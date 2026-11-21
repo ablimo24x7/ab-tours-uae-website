@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { contentCollectionAccess } from '../access'
 import { marketField } from '../fields/market'
+import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
@@ -10,6 +11,10 @@ export const Testimonials: CollectionConfig = {
     defaultColumns: ['name', 'countryOrCompany', 'consentGiven'],
   },
   access: contentCollectionAccess,
+  hooks: {
+    afterChange: [revalidatePage],
+    afterDelete: [revalidateAfterDelete],
+  },
   fields: [
     {
       name: 'quote',

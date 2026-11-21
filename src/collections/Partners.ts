@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { contentCollectionAccess } from '../access'
 import { marketField } from '../fields/market'
+import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const Partners: CollectionConfig = {
   slug: 'partners',
@@ -10,6 +11,10 @@ export const Partners: CollectionConfig = {
     defaultColumns: ['name', 'group', 'showOnHomepage', 'permissionConfirmed'],
   },
   access: contentCollectionAccess,
+  hooks: {
+    afterChange: [revalidatePage],
+    afterDelete: [revalidateAfterDelete],
+  },
   fields: [
     {
       name: 'name',

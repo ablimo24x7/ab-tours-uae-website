@@ -7,7 +7,7 @@ import { priceField } from '../fields/price'
 import { sectionControlsField } from '../fields/sectionControls'
 import { slugField } from '../fields/slug'
 import { checkUrlClash } from '../hooks/checkUrlClash'
-import { revalidatePage } from '../hooks/revalidatePage'
+import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const Packages: CollectionConfig = {
   slug: 'packages',
@@ -20,6 +20,7 @@ export const Packages: CollectionConfig = {
   hooks: {
     beforeValidate: [checkUrlClash],
     afterChange: [revalidatePage],
+    afterDelete: [revalidateAfterDelete],
   },
   fields: [
     {

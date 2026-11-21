@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 import { contentCollectionAccess } from '../access'
 import { marketField } from '../fields/market'
 import { richTextEditor } from '../fields/richText'
+import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const FAQs: CollectionConfig = {
   slug: 'faqs',
@@ -11,6 +12,10 @@ export const FAQs: CollectionConfig = {
     defaultColumns: ['question', 'group', 'sortOrder'],
   },
   access: contentCollectionAccess,
+  hooks: {
+    afterChange: [revalidatePage],
+    afterDelete: [revalidateAfterDelete],
+  },
   fields: [
     {
       name: 'question',

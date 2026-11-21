@@ -3,7 +3,7 @@ import { adminFieldOnly, contentCollectionAccess } from '../access'
 import { ALL_BLOCKS } from '../blocks'
 import { marketField } from '../fields/market'
 import { checkUrlClash } from '../hooks/checkUrlClash'
-import { revalidatePage } from '../hooks/revalidatePage'
+import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 const formatSlug = (val: string): string =>
   val
@@ -24,6 +24,7 @@ export const Pages: CollectionConfig = {
   hooks: {
     beforeValidate: [checkUrlClash],
     afterChange: [revalidatePage],
+    afterDelete: [revalidateAfterDelete],
   },
   fields: [
     {

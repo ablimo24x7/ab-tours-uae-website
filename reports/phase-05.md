@@ -65,5 +65,22 @@ Every block includes `settings` (`src/fields/blockSettings.ts`: `hidden`, `ancho
 - `pnpm build`: **Pass** (64 static/SSG paths built through `/[[...segments]]`)
 
 ## Known gaps & deviations
-- Content loaders in `src/content/index.ts` read `pages` from Payload Local API and fall back to `src/content/static/` for typed collections until Phases 06–08 and 11 complete the full CMS wiring and seed data.
 - `GeneralBlockRenderer` currently renders rich text paragraphs directly; full Lexical node serialization (headings, lists, links, inline uploads) will be polished in Phases 07–08.
+- Static fallback data in `src/content/static/` is still used **only when a CMS collection has `totalDocs === 0`**; those fallbacks will be removed after the Phase 11 seed.
+
+## Phase 05 review fixes
+1. **Typed content from the CMS (`src/content/index.ts`, `src/content/cmsMappers.ts`)**:
+   - Converted all collection loaders (`getEmirates`, `getEmirate`, `getDayTrips`, `getDayTrip`, `getPackages`, `getPackage`, `getTickets`, `getAdventures`, `getHolidayStyles`, `getHolidayStyle`, `getDestinations`, `getB2BServices`, `getB2BService`, `getGuides`, `getGuide`, `getBlogPosts`, `getBlogPost`, `getFAQGroups`, `getPartners`, `getHomepagePartners`, `getTestimonials`) to `async` functions reading from Payload Local API (`payload.find` with `overrideAccess: true`).
+   - Added typed mappers in `src/content/cmsMappers.ts` mapping Payload documents (including Lexical richText, media assets, prices, and ordered `holidayStyles.destinations`) to `src/content/types.ts` interfaces.
+   - `src/content/static/` is used strictly as a fallback when `totalDocs === 0` for that collection.
+2. **Revalidation (`src/hooks/revalidatePage.ts` & all content collections)**:
+   - Updated `revalidatePage` (`afterChange`) and added `revalidateAfterDelete` (`afterDelete`) to call `revalidatePath('/', 'layout')` as well as revalidating both the current and `previousDoc` URLs when a slug or parent changes.
+   - Attached both hooks to `Pages`, `Emirates`, `DayTrips`, `Packages`, `HolidayStyles`, `B2BServices`, `Guides`, `BlogPosts`, `Tickets`, `Destinations`, `Adventures`, `Partners`, `Testimonials`, and `FAQs`.
+3. **Split catch-all route (`src/templates/` & `src/app/(frontend)/[[...segments]]/page.tsx`)**:
+   - Extracted all inline JSX templates into `src/templates/` (`EmirateTemplate.tsx`, `DayTripsListTemplate.tsx`, `DayTripDetailTemplate.tsx`, `PackagesListTemplate.tsx`, `PackageDetailTemplate.tsx`, `TicketsTemplate.tsx`, `HolidayStyleTemplate.tsx`, `BespokeTemplate.tsx`, `B2BServiceTemplate.tsx`, `AboutTemplates.tsx`, `ResourcesTemplates.tsx`, `ContactAndLegalTemplates.tsx`).
+   - Refactored `src/app/(frontend)/[[...segments]]/page.tsx` to act solely as the async route resolver.
+4. **Fix verification**:
+   - `pnpm lint`: **Pass** (0 errors, 0 warnings)
+   - `pnpm typecheck`: **Pass** (`tsc --noEmit` exited with code 0)
+   - `pnpm build`: **Pass** (64 static/SSG pages generated)
+

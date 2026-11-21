@@ -4,7 +4,7 @@ import { marketField } from '../fields/market'
 import { richTextEditor } from '../fields/richText'
 import { slugField } from '../fields/slug'
 import { checkUrlClash } from '../hooks/checkUrlClash'
-import { revalidatePage } from '../hooks/revalidatePage'
+import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const Guides: CollectionConfig = {
   slug: 'guides',
@@ -17,6 +17,7 @@ export const Guides: CollectionConfig = {
   hooks: {
     beforeValidate: [checkUrlClash],
     afterChange: [revalidatePage],
+    afterDelete: [revalidateAfterDelete],
   },
   fields: [
     {

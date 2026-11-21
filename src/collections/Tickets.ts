@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 import { contentCollectionAccess } from '../access'
 import { marketField } from '../fields/market'
 import { priceField } from '../fields/price'
+import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const Tickets: CollectionConfig = {
   slug: 'tickets',
@@ -11,6 +12,10 @@ export const Tickets: CollectionConfig = {
     defaultColumns: ['name', 'emirate', 'price.priceType', 'price.amountAED'],
   },
   access: contentCollectionAccess,
+  hooks: {
+    afterChange: [revalidatePage],
+    afterDelete: [revalidateAfterDelete],
+  },
   fields: [
     {
       name: 'name',

@@ -1,0 +1,352 @@
+import type { FAQItem, MediaAsset } from '@/components/types'
+import type {
+  Adventure,
+  B2BService,
+  BlogPost,
+  DayTrip,
+  Destination,
+  Emirate,
+  Faq,
+  Guide,
+  HolidayStyle,
+  Media,
+  Package,
+  Partner,
+  Testimonial,
+  Ticket,
+} from '@/payload-types'
+import type {
+  AdventureItem,
+  B2BServiceItem,
+  BlogPostItem,
+  DayTripItem,
+  DestinationItem,
+  EmirateItem,
+  FAQGroupItem,
+  GuideItem,
+  HolidayStyleItem,
+  PackageItem,
+  PartnerItem,
+  PriceInfo,
+  TestimonialItem,
+  TicketItem,
+} from './types'
+
+const FALLBACK_IMAGE: MediaAsset = {
+  url: '/images/placeholders/uae-landscape.jpg',
+  alt: 'AB Tours UAE',
+  width: 1600,
+  height: 1200,
+}
+
+interface LexicalNode {
+  text?: unknown
+  children?: unknown
+  [k: string]: unknown
+}
+
+interface LexicalRoot {
+  root?: {
+    children?: LexicalNode[]
+  }
+  [k: string]: unknown
+}
+
+function collectNodeText(node: LexicalNode): string {
+  if (typeof node.text === 'string') return node.text
+  if (Array.isArray(node.children)) {
+    return node.children
+      .filter((child): child is LexicalNode => typeof child === 'object' && child !== null)
+      .map(collectNodeText)
+      .join('')
+  }
+  return ''
+}
+
+export function lexicalToParagraphs(value: LexicalRoot | null | undefined): string[] {
+  const children = value?.root?.children
+  if (!Array.isArray(children)) return []
+  return children.map(collectNodeText).map((s) => s.trim()).filter(Boolean)
+}
+
+export function lexicalToPlainText(value: LexicalRoot | null | undefined): string {
+  return lexicalToParagraphs(value).join(' ')
+}
+
+export function mediaToAsset(
+  media: number | Media | null | undefined,
+  fallbackAlt = 'AB Tours UAE',
+): MediaAsset {
+  if (media && typeof media === 'object' && media.url) {
+    return {
+      url: media.url,
+      alt: media.alt || fallbackAlt,
+      width: media.width ?? undefined,
+      height: media.height ?? undefined,
+    }
+  }
+  return { ...FALLBACK_IMAGE, alt: fallbackAlt }
+}
+
+export function mediaToUrl(media: number | Media | null | undefined): string | undefined {
+  if (media && typeof media === 'object' && media.url) {
+    return media.url
+  }
+  return undefined
+}
+
+export function mapPrice(price: {
+  priceType: 'from' | 'onRequest'
+  amountAED?: number | null
+  priceNote?: string | null
+}): PriceInfo {
+  return {
+    priceType: price.priceType === 'from' ? 'from_aed' : 'on_request',
+    amountAED: price.amountAED ?? undefined,
+    unit: price.priceNote ?? undefined,
+  }
+}
+
+function formatPriceLabel(price: PriceInfo): string {
+  if (price.priceType === 'from_aed' && typeof price.amountAED === 'number') {
+    return price.unit ? `From AED ${price.amountAED} ${price.unit}` : `From AED ${price.amountAED}`
+  }
+  return price.unit ? `Price on request · ${price.unit}` : 'Price on request'
+}
+
+export function mapFaq(faq: number | Faq): FAQItem | null {
+  if (!faq || typeof faq !== 'object') return null
+  return {
+    question: faq.question,
+    answer: lexicalToPlainText(faq.answer),
+  }
+}
+
+export function mapEmirate(doc: Emirate): EmirateItem {
+  const cover = mediaToAsset(doc.coverImage, doc.name)
+  const card = doc.cardImage ? mediaToAsset(doc.cardImage, doc.name) : cover
+  const storyImg = doc.storyImage ? mediaToAsset(doc.storyImage, doc.name) : card
+  return {
+    slug: doc.slug,
+    name: doc.name,
+    tagline: doc.intro,
+    heroImage: cover,
+    secondaryImage: storyImg,
+    videoUrl: mediaToUrl(doc.coverVideo),
+    storyParagraphs: lexicalToParagraphs(doc.story),
+    bestTime: doc.bestTime || '',
+    gettingThere: doc.gettingThere || '',
+    visaNote: doc.visaNote || '',
+    transfersNote: doc.transfers || '',
+    faqs: (doc.faqs || []).map(mapFaq).filter((f): f is FAQItem => f !== null),
+  }
+}
+
+export function mapDayTrip(doc: DayTrip): DayTripItem {
+  const emirateObj = typeof doc.emirate === 'object' && doc.emirate ? doc.emirate : null
+  const emirateSlug = emirateObj?.slug || ''
+  const emirateName = emirateObj?.name || ''
+  const price = mapPrice(doc.price)
+  return {
+    slug: doc.slug,
+    title: doc.title,
+    emirate: emirateSlug,
+    emirateName,
+    shortDescription: doc.shortDescription,
+    availabilityLabel: doc.durationAndTransport || 'Private or small group',
+    cardImage: mediaToAsset(doc.cardImage, doc.title),
+    durationAndTransport: doc.durationAndTransport || '',
+    pickupNote: doc.pickup || '',
+    price,
+    highlights: (doc.highlights || []).map((h) => h.text),
+    included: (doc.included || []).map((i) => i.text),
+    gallery: (doc.gallery || []).map((g) => mediaToAsset(g.image, doc.title)),
+    faqs: (doc.faqs || []).map(mapFaq).filter((f): f is FAQItem => f !== null),
+  }
+}
+
+export function mapPackage(doc: Package): PackageItem {
+  const route = (doc.route || [])
+    .map((r) => (typeof r === 'object' && r ? r.name : null))
+    .filter((n): n is string => Boolean(n))
+  const pdfObj = typeof doc.itineraryPdf === 'object' && doc.itineraryPdf ? doc.itineraryPdf : null
+  return {
+    slug: doc.slug,
+    title: doc.title,
+    days: doc.days,
+    style: doc.style,
+    cardImage: mediaToAsset(doc.mainImage, doc.title),
+    route,
+    intro: doc.intro,
+    summary: doc.summary || doc.intro,
+    price: mapPrice(doc.price),
+    itinerary: (doc.itinerary || []).map((d) => ({
+      place: d.place,
+      title: d.title,
+      text: d.text,
+      image: d.image ? mediaToAsset(d.image, d.title) : undefined,
+    })),
+    included: (doc.included || []).map((i) => i.text),
+    shapedAroundYou: (doc.shapedAroundYou || []).map((s) => s.text),
+    faqs: (doc.faqs || []).map(mapFaq).filter((f): f is FAQItem => f !== null),
+    pdfLabel: pdfObj?.filename || undefined,
+  }
+}
+
+export function mapTicket(doc: Ticket): TicketItem {
+  const emirateObj = typeof doc.emirate === 'object' && doc.emirate ? doc.emirate : null
+  const price = mapPrice(doc.price)
+  const slug = doc.name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+  return {
+    slug,
+    title: doc.name,
+    emirate: emirateObj?.name || '',
+    cardImage: mediaToAsset(doc.image, doc.name),
+    metaLabel: formatPriceLabel(price),
+  }
+}
+
+export function mapAdventure(doc: Adventure): AdventureItem {
+  const emirateObj = typeof doc.emirate === 'object' && doc.emirate ? doc.emirate : null
+  const slug = doc.title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+  return {
+    slug,
+    title: doc.title,
+    emirate: emirateObj?.slug || '',
+    emirateName: emirateObj?.name || '',
+    badge: doc.badge,
+    shortDescription: doc.description,
+    cardImage: mediaToAsset(doc.portraitImage, doc.title),
+    videoUrl: mediaToUrl(doc.hoverVideo),
+  }
+}
+
+export function mapHolidayStyle(doc: HolidayStyle): HolidayStyleItem {
+  return {
+    slug: doc.slug,
+    title: doc.title,
+    shortLine: doc.cardNote || doc.intro,
+    lead: doc.intro,
+    cardNote: doc.cardNote || '',
+    heroImage: mediaToAsset(doc.coverImage, doc.title),
+    disclaimerNote: 'Tailored around your dates, departure airport and passport requirements.',
+  }
+}
+
+export function mapDestination(
+  doc: Destination,
+  styleSlug = '',
+  styleTitle = '',
+): DestinationItem {
+  const joinedStyle = doc.holidayStyles?.docs?.find(
+    (s): s is HolidayStyle => typeof s === 'object' && s !== null,
+  )
+  const resolvedSlug = styleSlug || joinedStyle?.slug || ''
+  const resolvedTitle = styleTitle || joinedStyle?.title || ''
+  const price = mapPrice(doc.price)
+  const slug = doc.name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+  return {
+    slug,
+    name: doc.name,
+    styleSlug: resolvedSlug,
+    styleTitle: resolvedTitle,
+    cardImage: mediaToAsset(doc.image, doc.name),
+    cardNote: doc.bestSeason || formatPriceLabel(price),
+    shortDescription: doc.shortDescription || '',
+  }
+}
+
+export function mapB2BService(doc: B2BService): B2BServiceItem {
+  const cover = mediaToAsset(doc.coverImage, doc.title)
+  const secondary = doc.sectionImage ? mediaToAsset(doc.sectionImage, doc.title) : cover
+  return {
+    slug: doc.slug,
+    title: doc.title,
+    shortLine: doc.rowLine || doc.intro,
+    lead: doc.intro,
+    heroImage: cover,
+    secondaryImage: secondary,
+    description: lexicalToPlainText(doc.serviceDescription),
+    whatWeHandle: (doc.whatWeHandle || []).map((w) => w.text),
+    externalLinkLabel: doc.externalLink?.label || undefined,
+    externalLinkHref: doc.externalLink?.url || undefined,
+  }
+}
+
+export function mapGuide(doc: Guide): GuideItem {
+  return {
+    slug: doc.slug,
+    title: doc.title,
+    tag: doc.tag,
+    cardImage: mediaToAsset(doc.coverImage, doc.title),
+    intro: doc.intro,
+    bodyParagraphs: lexicalToParagraphs(doc.body),
+  }
+}
+
+export function mapBlogPost(doc: BlogPost): BlogPostItem {
+  return {
+    slug: doc.slug,
+    title: doc.title,
+    date: doc.publishedDate
+      ? new Date(doc.publishedDate).toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        })
+      : '',
+    category: doc.category,
+    summary: doc.summary,
+    cardImage: mediaToAsset(doc.coverImage, doc.title),
+    bodyParagraphs: lexicalToParagraphs(doc.body),
+  }
+}
+
+export function mapFaqGroups(docs: Faq[]): FAQGroupItem[] {
+  const groups: Record<Faq['group'], FAQGroupItem> = {
+    'UAE experiences': { groupKey: 'uae', groupTitle: 'UAE experiences', items: [] },
+    'International holidays': {
+      groupKey: 'international',
+      groupTitle: 'International holidays',
+      items: [],
+    },
+    'B2B & corporate': { groupKey: 'b2b', groupTitle: 'B2B & corporate', items: [] },
+  }
+  for (const doc of docs) {
+    const bucket = groups[doc.group]
+    if (bucket) {
+      bucket.items.push({
+        question: doc.question,
+        answer: lexicalToPlainText(doc.answer),
+      })
+    }
+  }
+  return Object.values(groups).filter((g) => g.items.length > 0)
+}
+
+export function mapPartner(doc: Partner): PartnerItem {
+  return {
+    id: String(doc.id),
+    name: doc.name,
+    category: doc.group,
+    showOnHomepage: Boolean(doc.showOnHomepage),
+  }
+}
+
+export function mapTestimonial(doc: Testimonial): TestimonialItem {
+  return {
+    id: String(doc.id),
+    quote: doc.quote,
+    author: doc.name,
+    locationOrCompany: doc.countryOrCompany,
+  }
+}

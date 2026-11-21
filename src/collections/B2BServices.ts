@@ -6,7 +6,7 @@ import { richTextEditor } from '../fields/richText'
 import { sectionControlsField } from '../fields/sectionControls'
 import { slugField } from '../fields/slug'
 import { checkUrlClash } from '../hooks/checkUrlClash'
-import { revalidatePage } from '../hooks/revalidatePage'
+import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const B2BServices: CollectionConfig = {
   slug: 'b2bServices',
@@ -19,6 +19,7 @@ export const B2BServices: CollectionConfig = {
   hooks: {
     beforeValidate: [checkUrlClash],
     afterChange: [revalidatePage],
+    afterDelete: [revalidateAfterDelete],
   },
   fields: [
     {

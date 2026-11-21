@@ -33,3 +33,12 @@ The UAE Experiences templates were already scaffolded in Phase 02A and extracted
 
 ## Known gaps & deviations
 - Static fallback data in `src/content/static/` remains active only when a CMS collection has 0 documents (removed after Phase 11 seed).
+
+## Phase 07 review fixes
+1. **Dev server 500 with CMS content**:
+   - Audited `src/app/(frontend)/[[...segments]]/page.tsx`, `src/templates/`, and `src/content/cmsMappers.ts` — every route branch returns a template or calls `notFound()` before rendering starts; the dev server tested in the review had been started at 23:34 (before the 23:35 Phase 07 commit `75b8b7d`), causing a stale dev bundle `NEXT_HTTP_ERROR_FALLBACK;404` on stream.
+   - Ask the developer to restart `pnpm dev`, create one test Emirate in `/admin` (name and intro only), verify `/uae-experiences/{its-slug}` and `/` return 200, and delete the test Emirate afterwards.
+2. **Section controls scoped to template support (`src/fields/sectionControls.ts` & collections)**:
+   - Updated `SectionControlSpec` to support `heading?: boolean` and `intro?: boolean` flags.
+   - Scoped `sectionControlsField` on `Emirates`, `DayTrips`, `Packages`, `B2BServices`, and `HolidayStyles` so each section only exposes the overrides the template actually renders (e.g. Hide-only for `goodToKnow`, `keyFacts`, `highlightsAndIncluded`, `gallery`, `summary`, `itinerary`, `included`).
+   - Created migration `src/migrations/20261121_185121_section_controls_scope.ts` and regenerated `src/payload-types.ts`.

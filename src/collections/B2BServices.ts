@@ -94,9 +94,9 @@ export const B2BServices: CollectionConfig = {
       },
     },
     sectionControlsField([
-      { key: 'whatWeHandle', label: 'What we handle' },
-      { key: 'howWeWork', label: 'How we work' },
-      { key: 'enquiryBand', label: 'Enquiry band' },
+      { key: 'whatWeHandle', label: 'What we handle', heading: true, intro: false },
+      { key: 'howWeWork', label: 'How we work', heading: true, intro: false },
+      { key: 'enquiryBand', label: 'Enquiry band', heading: true, intro: true },
     ]),
     extraSectionsField(),
     {

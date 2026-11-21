@@ -1311,13 +1311,12 @@ export interface Emirate {
    */
   enquiryBandHeading?: string | null;
   /**
-   * Hide any default template section or override its heading and intro. Leave empty for the default text.
+   * Hide any default template section or override its supported heading and intro. Leave empty for the default text.
    */
   sectionControls?: {
     story?: {
       hidden?: boolean | null;
       heading?: string | null;
-      intro?: string | null;
     };
     adventures?: {
       hidden?: boolean | null;
@@ -1327,27 +1326,21 @@ export interface Emirate {
     dayTrips?: {
       hidden?: boolean | null;
       heading?: string | null;
-      intro?: string | null;
     };
     packages?: {
       hidden?: boolean | null;
       heading?: string | null;
-      intro?: string | null;
     };
     tickets?: {
       hidden?: boolean | null;
       heading?: string | null;
-      intro?: string | null;
     };
     goodToKnow?: {
       hidden?: boolean | null;
-      heading?: string | null;
-      intro?: string | null;
     };
     faqs?: {
       hidden?: boolean | null;
       heading?: string | null;
-      intro?: string | null;
     };
     enquiryBand?: {
       hidden?: boolean | null;
@@ -2084,28 +2077,21 @@ export interface DayTrip {
    */
   faqs?: (number | Faq)[] | null;
   /**
-   * Hide any default template section or override its heading and intro. Leave empty for the default text.
+   * Hide any default template section or override its supported heading and intro. Leave empty for the default text.
    */
   sectionControls?: {
     keyFacts?: {
       hidden?: boolean | null;
-      heading?: string | null;
-      intro?: string | null;
     };
     highlightsAndIncluded?: {
       hidden?: boolean | null;
-      heading?: string | null;
-      intro?: string | null;
     };
     gallery?: {
       hidden?: boolean | null;
-      heading?: string | null;
-      intro?: string | null;
     };
     faqs?: {
       hidden?: boolean | null;
       heading?: string | null;
-      intro?: string | null;
     };
     enquiryBand?: {
       hidden?: boolean | null;
@@ -2815,28 +2801,21 @@ export interface Package {
    */
   faqs?: (number | Faq)[] | null;
   /**
-   * Hide any default template section or override its heading and intro. Leave empty for the default text.
+   * Hide any default template section or override its supported heading and intro. Leave empty for the default text.
    */
   sectionControls?: {
     summary?: {
       hidden?: boolean | null;
-      heading?: string | null;
-      intro?: string | null;
     };
     itinerary?: {
       hidden?: boolean | null;
-      heading?: string | null;
-      intro?: string | null;
     };
     included?: {
       hidden?: boolean | null;
-      heading?: string | null;
-      intro?: string | null;
     };
     faqs?: {
       hidden?: boolean | null;
       heading?: string | null;
-      intro?: string | null;
     };
   };
   /**
@@ -3502,13 +3481,12 @@ export interface HolidayStyle {
     | null;
   enquiryBandHeading?: string | null;
   /**
-   * Hide any default template section or override its heading and intro. Leave empty for the default text.
+   * Hide any default template section or override its supported heading and intro. Leave empty for the default text.
    */
   sectionControls?: {
     destinations?: {
       hidden?: boolean | null;
       heading?: string | null;
-      intro?: string | null;
     };
     enquiryBand?: {
       hidden?: boolean | null;
@@ -4252,18 +4230,16 @@ export interface B2BService {
    */
   rowLine?: string | null;
   /**
-   * Hide any default template section or override its heading and intro. Leave empty for the default text.
+   * Hide any default template section or override its supported heading and intro. Leave empty for the default text.
    */
   sectionControls?: {
     whatWeHandle?: {
       hidden?: boolean | null;
       heading?: string | null;
-      intro?: string | null;
     };
     howWeWork?: {
       hidden?: boolean | null;
       heading?: string | null;
-      intro?: string | null;
     };
     enquiryBand?: {
       hidden?: boolean | null;
@@ -6112,7 +6088,6 @@ export interface EmiratesSelect<T extends boolean = true> {
           | {
               hidden?: T;
               heading?: T;
-              intro?: T;
             };
         adventures?:
           | T
@@ -6126,35 +6101,29 @@ export interface EmiratesSelect<T extends boolean = true> {
           | {
               hidden?: T;
               heading?: T;
-              intro?: T;
             };
         packages?:
           | T
           | {
               hidden?: T;
               heading?: T;
-              intro?: T;
             };
         tickets?:
           | T
           | {
               hidden?: T;
               heading?: T;
-              intro?: T;
             };
         goodToKnow?:
           | T
           | {
               hidden?: T;
-              heading?: T;
-              intro?: T;
             };
         faqs?:
           | T
           | {
               hidden?: T;
               heading?: T;
-              intro?: T;
             };
         enquiryBand?:
           | T
@@ -6592,29 +6561,22 @@ export interface DayTripsSelect<T extends boolean = true> {
           | T
           | {
               hidden?: T;
-              heading?: T;
-              intro?: T;
             };
         highlightsAndIncluded?:
           | T
           | {
               hidden?: T;
-              heading?: T;
-              intro?: T;
             };
         gallery?:
           | T
           | {
               hidden?: T;
-              heading?: T;
-              intro?: T;
             };
         faqs?:
           | T
           | {
               hidden?: T;
               heading?: T;
-              intro?: T;
             };
         enquiryBand?:
           | T
@@ -7056,29 +7018,22 @@ export interface PackagesSelect<T extends boolean = true> {
           | T
           | {
               hidden?: T;
-              heading?: T;
-              intro?: T;
             };
         itinerary?:
           | T
           | {
               hidden?: T;
-              heading?: T;
-              intro?: T;
             };
         included?:
           | T
           | {
               hidden?: T;
-              heading?: T;
-              intro?: T;
             };
         faqs?:
           | T
           | {
               hidden?: T;
               heading?: T;
-              intro?: T;
             };
       };
   extraSections?:
@@ -7523,7 +7478,6 @@ export interface HolidayStylesSelect<T extends boolean = true> {
           | {
               hidden?: T;
               heading?: T;
-              intro?: T;
             };
         enquiryBand?:
           | T
@@ -7977,14 +7931,12 @@ export interface B2BServicesSelect<T extends boolean = true> {
           | {
               hidden?: T;
               heading?: T;
-              intro?: T;
             };
         howWeWork?:
           | T
           | {
               hidden?: T;
               heading?: T;
-              intro?: T;
             };
         enquiryBand?:
           | T

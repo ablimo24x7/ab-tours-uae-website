@@ -87,8 +87,8 @@ export const HolidayStyles: CollectionConfig = {
       label: 'Enquiry band heading',
     },
     sectionControlsField([
-      { key: 'destinations', label: 'Destinations / Steps' },
-      { key: 'enquiryBand', label: 'Enquiry band' },
+      { key: 'destinations', label: 'Destinations / Steps', heading: true, intro: false },
+      { key: 'enquiryBand', label: 'Enquiry band', heading: true, intro: true },
     ]),
     extraSectionsField(),
     {

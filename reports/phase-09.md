@@ -60,3 +60,15 @@ children: 0
 
 ## Known gaps & deviations
 - In development without `SMTP_HOST` configured, Payload logs the email output to the server console; live SMTP delivery requires `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `EMAIL_FROM_ADDRESS` in `.env`, plus recipient emails configured in `Form Settings` in `/admin`.
+
+## Phase 09 review fixes
+1. **Rate limit inside Payload's schema (`src/collections/RateLimitHits.ts`, `src/lib/rateLimit.ts`, `src/payload.config.ts`)**:
+   - Replaced the raw-SQL `enquiry_rate_limits` table with a hidden Payload collection `rateLimitHits` (`admin.hidden: true`, all access functions `() => false`), using Payload Local API (`delete`, `count`, `create` with `overrideAccess: true`) for the 5-per-10-minutes per-IP rate limit.
+   - Created migration `src/migrations/20261121_195702_rate_limit_hits_and_thankyou_default.ts` and regenerated `src/payload-types.ts`.
+   - Note: The reviewer already dropped `enquiry_rate_limits` from the dev database. If the developer's terminal ever asks to delete `enquiry_rate_limits`, answer **y**.
+2. **CSV formula injection protection (`src/app/api/enquiries/export/route.ts`)**:
+   - Updated `csvEscape` to prefix `'` to any cell starting with `=`, `+`, `-`, `@`, `\t`, or `\r`.
+3. **Thank-you default text (`src/globals/FormSettings.ts`, `src/app/api/enquiry/route.ts`)**:
+   - Changed `thankYouText` default and endpoint fallback to `"Our team will reply within [response time]."` (heading `"Your trip is in good hands"`).
+4. **Quote panel phone optional (`src/components/QuoteDrawer.tsx`, `src/lib/enquiryUtils.ts`)**:
+   - Made Phone / WhatsApp optional in `QuoteDrawer` and `quotePanelSchema`, matching the prototype.

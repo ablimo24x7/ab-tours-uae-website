@@ -24,7 +24,7 @@ export const quotePanelSchema = z.object({
   interestedIn: z.string().max(300).optional().default(''),
   name: z.string().trim().min(1).max(200),
   email: z.string().trim().email().max(200),
-  phone: z.string().trim().min(3).max(60),
+  phone: z.string().trim().max(60).optional().default(''),
   travelDates: z.string().max(200).optional().default(''),
   adults: z.number().int().min(1).max(100).optional().default(2),
   children: z.number().int().min(0).max(100).optional().default(0),
@@ -43,7 +43,7 @@ export const requestAQuoteSchema = z.object({
   budget: z.string().max(100).optional().default(''),
   name: z.string().trim().min(1).max(200),
   email: z.string().trim().email().max(200),
-  phone: z.string().trim().min(3).max(60),
+  phone: z.string().trim().max(60).optional().default(''),
   preferredContact: z.string().max(100).optional().default(''),
   message: z.string().max(4000).optional().default(''),
 })

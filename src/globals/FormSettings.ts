@@ -81,8 +81,7 @@ export const FormSettings: GlobalConfig = {
     {
       name: 'thankYouText',
       type: 'textarea',
-      defaultValue:
-        'Thank you — in the live site this becomes a lead in the CMS and our team replies.',
+      defaultValue: 'Our team will reply within [response time].',
     },
   ],
 }

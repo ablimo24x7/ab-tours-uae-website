@@ -198,7 +198,6 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
               Phone / WhatsApp
               <input
                 type="tel"
-                required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
               />

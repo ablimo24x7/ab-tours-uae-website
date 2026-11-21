@@ -85,6 +85,7 @@ export interface Config {
     faqs: Faq;
     clients: Client;
     enquiries: Enquiry;
+    rateLimitHits: RateLimitHit;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -117,6 +118,7 @@ export interface Config {
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
+    rateLimitHits: RateLimitHitsSelect<false> | RateLimitHitsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -5235,6 +5237,16 @@ export interface Enquiry {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rateLimitHits".
+ */
+export interface RateLimitHit {
+  id: number;
+  ip: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -5328,6 +5340,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'enquiries';
         value: number | Enquiry;
+      } | null)
+    | ({
+        relationTo: 'rateLimitHits';
+        value: number | RateLimitHit;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -8622,6 +8638,15 @@ export interface EnquiriesSelect<T extends boolean = true> {
   rawSubmission?: T;
   emailStatus?: T;
   emailError?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rateLimitHits_select".
+ */
+export interface RateLimitHitsSelect<T extends boolean = true> {
+  ip?: T;
   updatedAt?: T;
   createdAt?: T;
 }

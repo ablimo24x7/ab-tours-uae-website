@@ -4,7 +4,10 @@ import { getPayload, type Where } from 'payload'
 import { type AuthUser, hasRole } from '@/access/roles'
 
 function csvEscape(val: unknown): string {
-  const s = val === null || val === undefined ? '' : String(val)
+  let s = val === null || val === undefined ? '' : String(val)
+  if (/^[=+\-@\t\r]/.test(s)) {
+    s = `'${s}`
+  }
   if (s.includes('"') || s.includes(',') || s.includes('\n') || s.includes('\r')) {
     return `"${s.replace(/"/g, '""')}"`
   }

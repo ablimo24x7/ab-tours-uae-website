@@ -26,6 +26,7 @@ import { Media } from './collections/Media'
 import { Packages } from './collections/Packages'
 import { Pages } from './collections/Pages'
 import { Partners } from './collections/Partners'
+import { RateLimitHits } from './collections/RateLimitHits'
 import { Testimonials } from './collections/Testimonials'
 import { Tickets } from './collections/Tickets'
 import { Users } from './collections/Users'
@@ -74,6 +75,7 @@ export default buildConfig({
     FAQs,
     Clients,
     Enquiries,
+    RateLimitHits,
   ],
   globals: [
     Branding,

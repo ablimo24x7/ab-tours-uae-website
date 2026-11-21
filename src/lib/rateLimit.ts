@@ -1,44 +1,42 @@
 import type { Payload } from 'payload'
 
-interface PgPoolLike {
-  query: (sql: string, params?: unknown[]) => Promise<{ rows: Array<Record<string, unknown>> }>
-}
-
 const MAX_SUBMISSIONS = 5
-const WINDOW_MINUTES = 10
+const WINDOW_MS = 10 * 60 * 1000
 
 export async function checkEnquiryRateLimit(
   payload: Payload,
   ip: string,
 ): Promise<{ allowed: boolean }> {
-  const db = payload.db as unknown as { pool?: PgPoolLike }
-  const pool = db?.pool
-  if (!pool || typeof pool.query !== 'function') {
-    return { allowed: true }
-  }
+  const cutoff = new Date(Date.now() - WINDOW_MS).toISOString()
 
-  await pool.query(
-    `CREATE TABLE IF NOT EXISTS enquiry_rate_limits (
-      id SERIAL PRIMARY KEY,
-      ip TEXT NOT NULL,
-      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-    )`,
-  )
+  await payload.delete({
+    collection: 'rateLimitHits',
+    where: {
+      createdAt: { less_than: cutoff },
+    },
+    overrideAccess: true,
+  })
 
-  await pool.query(
-    `DELETE FROM enquiry_rate_limits WHERE created_at < NOW() - INTERVAL '${WINDOW_MINUTES} minutes'`,
-  )
+  const { totalDocs } = await payload.count({
+    collection: 'rateLimitHits',
+    where: {
+      and: [
+        { ip: { equals: ip } },
+        { createdAt: { greater_than_equal: cutoff } },
+      ],
+    },
+    overrideAccess: true,
+  })
 
-  const countRes = await pool.query(
-    `SELECT COUNT(*)::int AS cnt FROM enquiry_rate_limits WHERE ip = $1 AND created_at >= NOW() - INTERVAL '${WINDOW_MINUTES} minutes'`,
-    [ip],
-  )
-
-  const count = Number(countRes.rows[0]?.cnt ?? 0)
-  if (count >= MAX_SUBMISSIONS) {
+  if (totalDocs >= MAX_SUBMISSIONS) {
     return { allowed: false }
   }
 
-  await pool.query(`INSERT INTO enquiry_rate_limits (ip) VALUES ($1)`, [ip])
+  await payload.create({
+    collection: 'rateLimitHits',
+    data: { ip },
+    overrideAccess: true,
+  })
+
   return { allowed: true }
 }

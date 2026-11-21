@@ -344,6 +344,6 @@ export async function POST(req: Request) {
     thankYouHeading: formSettings?.thankYouHeading || 'Your trip is in good hands',
     thankYouText:
       formSettings?.thankYouText ||
-      'Thank you — our team has received your enquiry and will reply shortly.',
+      'Our team will reply within [response time].',
   })
 }

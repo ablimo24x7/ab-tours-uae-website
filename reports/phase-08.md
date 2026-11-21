@@ -33,3 +33,11 @@ The front-end templates and blocks for International Holidays, B2B & Corporate, 
 ## Known gaps & deviations
 - Form submission persistence and email notifications are deferred to Phase 09 as specified.
 - Static fallback data in `src/content/static/` remains active only when a CMS collection has 0 documents (removed after Phase 11 seed).
+
+## Phase 08 review fixes
+1. **Placeholder image (`public/images/placeholders/uae-landscape.jpg`, `next.config.ts`, `reports/phase-07.md`)**:
+   - Created `public/images/placeholders/uae-landscape.jpg` (1600 × 1200 brand cream/sand gradient, no text).
+   - Added `{ pathname: '/images/**' }` to `images.localPatterns` in `next.config.ts` so `next/image` accepts the placeholder for CMS items without an uploaded photo.
+   - Corrected `reports/phase-07.md` with the true cause of the dev-server 500.
+2. **Holiday style card note (`src/templates/HolidayStyleTemplate.tsx`)**:
+   - Updated destination cards to render `{style.cardNote || dest.cardNote}` so the Holiday Style's `cardNote` appears on every destination card as in the prototype.

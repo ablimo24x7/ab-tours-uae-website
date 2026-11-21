@@ -17,6 +17,9 @@ You are building the production website and CMS for **AB Tours UAE**, the UAE de
   - The adapter reads `DATABASE_URI` first, then `DATABASE_URL`.
   - **Never mix schema push and migrations on one database** (Payload's docs warn against it). In development, Payload pushes schema changes to the `dev` branch automatically. Production changes only through committed migrations: `pnpm payload migrate:create`, then `payload migrate` in the Vercel build.
   - Never point the dev server, push mode or `vercel env pull` at the production database.
+  - **Schema questions in the dev terminal.** When a phase renames or removes fields, Payload's dev push asks in the developer's terminal whether each column was created or renamed, and the dev server waits until it's answered.
+    - In the phase report, list every removed or renamed column and tell the developer exactly what to answer for each, before they restart `pnpm dev`.
+    - Prefer adding fields over renaming them.
 - Media storage: local disk in development. In production use **Vercel Blob** (`@payloadcms/storage-vercel-blob`), enabled only when `BLOB_READ_WRITE_TOKEN` is set, with `clientUploads: true`. Vercel Functions accept request bodies of at most 4.5 MB, and AB Tours will upload videos larger than that, so uploads must go directly from the browser to storage.
 - Vercel has no persistent disk. Never write files to the server's file system at runtime in production.
 - Email: `@payloadcms/email-nodemailer` (SMTP from environment variables).

@@ -64,7 +64,7 @@ export function HolidayStyleTemplate({
                     />
                     <span className="tag">{style.title}</span>
                   </div>
-                  <span className="meta">{dest.cardNote}</span>
+                  <span className="meta">{style.cardNote || dest.cardNote}</span>
                   <h3>{dest.name}</h3>
                   <p>{dest.shortDescription}</p>
                   <div className="actions">

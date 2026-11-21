@@ -50,3 +50,16 @@ The test content was deleted, and the 404 settings were restored to their origin
 ## For the developer
 - Start `pnpm dev` again; I stopped it to repair the database. It won't ask any questions now.
 - After the fixes, push. Nine commits are waiting.
+
+---
+
+# Phase 08 — re-check (22 Nov 2026)
+
+**Result: passed.** Commit `0af12a3` adds `public/images/placeholders/uae-landscape.jpg` (1600 × 1200 cream gradient, no text), allows `/images/**` in `images.localPatterns`, and shows the style's card note on destination cards.
+
+Tested on a review dev server with photo-less CMS content (an emirate, a day trip, a destination and a holiday style), deleted afterwards:
+- `/`, the emirate page, the day trips list and detail, and the holiday style page all return **200**; the dev log has no `Invalid src prop` errors;
+- `/_next/image` serves the placeholder (200, image/jpeg);
+- the card note appears on the holiday style's destination cards.
+
+Lint and typecheck pass. Not pushed yet (`main` is 9 commits ahead of GitHub).

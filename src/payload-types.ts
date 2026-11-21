@@ -83,6 +83,8 @@ export interface Config {
     guides: Guide;
     blogPosts: BlogPost;
     faqs: Faq;
+    clients: Client;
+    enquiries: Enquiry;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -91,6 +93,9 @@ export interface Config {
   collectionsJoins: {
     destinations: {
       holidayStyles: 'holidayStyles';
+    };
+    clients: {
+      enquiries: 'enquiries';
     };
   };
   collectionsSelect: {
@@ -110,6 +115,8 @@ export interface Config {
     guides: GuidesSelect<false> | GuidesSelect<true>;
     blogPosts: BlogPostsSelect<false> | BlogPostsSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
+    clients: ClientsSelect<false> | ClientsSelect<true>;
+    enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -5116,6 +5123,118 @@ export interface Ticket {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clients".
+ */
+export interface Client {
+  id: number;
+  name: string;
+  email?: string | null;
+  phone?: string | null;
+  country?: string | null;
+  company?: string | null;
+  clientType?:
+    | ('Individual' | 'Travel agency / tour operator' | 'Hotel or attraction' | 'Corporate client' | 'Other supplier')
+    | null;
+  preferredContact?: string | null;
+  firstSourcePage?: string | null;
+  firstEnquiryDate?: string | null;
+  lastEnquiryDate?: string | null;
+  enquiries?: {
+    docs?: (number | Enquiry)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  owner?: (number | null) | User;
+  tags?:
+    | {
+        tag: string;
+        id?: string | null;
+      }[]
+    | null;
+  internalNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries".
+ */
+export interface Enquiry {
+  id: number;
+  type: 'quote_panel' | 'request_a_quote' | 'consultation' | 'partner' | 'enquiry_band';
+  client: number | Client;
+  interestedIn?: string | null;
+  sourcePage?: string | null;
+  sourceItem?:
+    | ({
+        relationTo: 'emirates';
+        value: number | Emirate;
+      } | null)
+    | ({
+        relationTo: 'dayTrips';
+        value: number | DayTrip;
+      } | null)
+    | ({
+        relationTo: 'packages';
+        value: number | Package;
+      } | null)
+    | ({
+        relationTo: 'holidayStyles';
+        value: number | HolidayStyle;
+      } | null)
+    | ({
+        relationTo: 'b2bServices';
+        value: number | B2BService;
+      } | null);
+  route: 'leisure' | 'outbound' | 'b2b';
+  status: 'new' | 'contacted' | 'proposal_sent' | 'won' | 'lost';
+  owner?: (number | null) | User;
+  internalNotes?:
+    | {
+        note: string;
+        author?: (number | null) | User;
+        date?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  submitterName?: string | null;
+  submitterEmail?: string | null;
+  submitterPhone?: string | null;
+  travelDates?: string | null;
+  nights?: number | null;
+  adults?: number | null;
+  children?: number | null;
+  whereTo?: string | null;
+  budget?: string | null;
+  preferredContact?: string | null;
+  consultationTopic?: string | null;
+  consultationMethod?: string | null;
+  preferredDate?: string | null;
+  timeSlot?: string | null;
+  partnerType?: string | null;
+  company?: string | null;
+  country?: string | null;
+  licenceNumber?: string | null;
+  message?: string | null;
+  utmSource?: string | null;
+  utmMedium?: string | null;
+  utmCampaign?: string | null;
+  rawSubmission?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  emailStatus?: string | null;
+  emailError?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -5201,6 +5320,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'faqs';
         value: number | Faq;
+      } | null)
+    | ({
+        relationTo: 'clients';
+        value: number | Client;
+      } | null)
+    | ({
+        relationTo: 'enquiries';
+        value: number | Enquiry;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -8419,6 +8546,82 @@ export interface FaqsSelect<T extends boolean = true> {
   group?: T;
   sortOrder?: T;
   market?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clients_select".
+ */
+export interface ClientsSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  phone?: T;
+  country?: T;
+  company?: T;
+  clientType?: T;
+  preferredContact?: T;
+  firstSourcePage?: T;
+  firstEnquiryDate?: T;
+  lastEnquiryDate?: T;
+  enquiries?: T;
+  owner?: T;
+  tags?:
+    | T
+    | {
+        tag?: T;
+        id?: T;
+      };
+  internalNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries_select".
+ */
+export interface EnquiriesSelect<T extends boolean = true> {
+  type?: T;
+  client?: T;
+  interestedIn?: T;
+  sourcePage?: T;
+  sourceItem?: T;
+  route?: T;
+  status?: T;
+  owner?: T;
+  internalNotes?:
+    | T
+    | {
+        note?: T;
+        author?: T;
+        date?: T;
+        id?: T;
+      };
+  submitterName?: T;
+  submitterEmail?: T;
+  submitterPhone?: T;
+  travelDates?: T;
+  nights?: T;
+  adults?: T;
+  children?: T;
+  whereTo?: T;
+  budget?: T;
+  preferredContact?: T;
+  consultationTopic?: T;
+  consultationMethod?: T;
+  preferredDate?: T;
+  timeSlot?: T;
+  partnerType?: T;
+  company?: T;
+  country?: T;
+  licenceNumber?: T;
+  message?: T;
+  utmSource?: T;
+  utmMedium?: T;
+  utmCampaign?: T;
+  rawSubmission?: T;
+  emailStatus?: T;
+  emailError?: T;
   updatedAt?: T;
   createdAt?: T;
 }

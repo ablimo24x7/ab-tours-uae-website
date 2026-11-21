@@ -7,6 +7,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { Ornament } from '@/components/Ornament'
 import { useSiteShell } from '@/components/SiteShellContext'
 import type { MediaAsset } from '@/components/types'
+import { submitEnquiry } from '@/lib/submitEnquiry'
 
 export function ThreeStepQuoteForm({
   options,
@@ -14,6 +15,7 @@ export function ThreeStepQuoteForm({
   options: Array<{ label: string; image: MediaAsset }>
 }) {
   const { toast } = useSiteShell()
+  const [loadedAt] = useState<number>(() => Date.now())
   const [step, setStep] = useState(0)
   const [selected, setSelected] = useState<string[]>([])
   const [startDate, setStartDate] = useState('')
@@ -27,6 +29,8 @@ export function ThreeStepQuoteForm({
   const [phone, setPhone] = useState('')
   const [preferredContact, setPreferredContact] = useState('WhatsApp')
   const [notes, setNotes] = useState('')
+  const [website, setWebsite] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
   const goStep = (n: number) => {
     setStep(n)
@@ -39,23 +43,37 @@ export function ThreeStepQuoteForm({
     )
   }
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    console.log('[ThreeStepQuoteForm] submit:', {
-      selected,
+    if (submitting) return
+    setSubmitting(true)
+    const res = await submitEnquiry({
+      type: 'request_a_quote',
+      selectedOptions: selected,
       startDate,
-      nights: Number(nights),
-      adults: Number(adults),
-      children: Number(children),
+      nights: Number(nights) || 5,
+      adults: Number(adults) || 2,
+      children: Number(children) || 0,
       whereTo,
       budget,
-      fullName,
+      name: fullName,
       email,
       phone,
       preferredContact,
-      notes,
+      message: notes,
+      website,
+      loadedAt,
     })
-    toast('Thank you — in the live site this becomes a lead in the CMS and our team replies.')
+    setSubmitting(false)
+    if (!res.ok) {
+      toast(res.error || 'Unable to submit enquiry.')
+      return
+    }
+    toast(
+      res.replyTimePromise
+        ? `Thank you — our team will reply within ${res.replyTimePromise}.`
+        : 'Thank you — our team has received your enquiry.',
+    )
     setSelected([])
     setStartDate('')
     setWhereTo('')
@@ -100,6 +118,22 @@ export function ThreeStepQuoteForm({
         </div>
 
         <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            name="website"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              left: '-9999px',
+              width: '1px',
+              height: '1px',
+              opacity: 0,
+            }}
+          />
           <div className={`pstep${step === 0 ? ' on' : ''}`}>
             <h2>What are you planning?</h2>
             <div className="pick">
@@ -220,6 +254,7 @@ export function ThreeStepQuoteForm({
                 Phone / WhatsApp
                 <input
                   type="tel"
+                  required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                 />
@@ -269,6 +304,7 @@ export function ConsultationForm({
   times: string[]
 }) {
   const { toast } = useSiteShell()
+  const [loadedAt] = useState<number>(() => Date.now())
   const [topic, setTopic] = useState(topics[0] || '')
   const [channel, setChannel] = useState(channels[0] || '')
   const [date, setDate] = useState('')
@@ -276,19 +312,35 @@ export function ConsultationForm({
   const [fullName, setFullName] = useState('')
   const [phone, setPhone] = useState('')
   const [notes, setNotes] = useState('')
+  const [website, setWebsite] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    console.log('[ConsultationForm] submit:', {
-      topic,
-      channel,
-      date,
-      time,
-      fullName,
+    if (submitting) return
+    setSubmitting(true)
+    const res = await submitEnquiry({
+      type: 'consultation',
+      consultationTopic: topic,
+      consultationMethod: channel,
+      preferredDate: date,
+      timeSlot: time,
+      name: fullName,
       phone,
-      notes,
+      message: notes,
+      website,
+      loadedAt,
     })
-    toast('Thank you — in the live site this becomes a lead in the CMS and our team replies.')
+    setSubmitting(false)
+    if (!res.ok) {
+      toast(res.error || 'Unable to submit enquiry.')
+      return
+    }
+    toast(
+      res.replyTimePromise
+        ? `Thank you — our team will reply within ${res.replyTimePromise}.`
+        : 'Thank you — our team has received your consultation request.',
+    )
     setDate('')
     setFullName('')
     setPhone('')
@@ -299,6 +351,22 @@ export function ConsultationForm({
     <section className="pad-s">
       <div className="wrap" style={{ maxWidth: '880px' }}>
         <form className="grid2" onSubmit={handleSubmit}>
+          <input
+            type="text"
+            name="website"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              left: '-9999px',
+              width: '1px',
+              height: '1px',
+              opacity: 0,
+            }}
+          />
           <label className="field">
             Topic
             <select value={topic} onChange={(e) => setTopic(e.target.value)}>
@@ -371,6 +439,7 @@ export function PartnerEnquiryForm({
   interests: string[]
 }) {
   const { toast } = useSiteShell()
+  const [loadedAt] = useState<number>(() => Date.now())
   const [partnerType, setPartnerType] = useState(partnerTypes[0] || '')
   const [company, setCompany] = useState('')
   const [country, setCountry] = useState('')
@@ -379,20 +448,36 @@ export function PartnerEnquiryForm({
   const [email, setEmail] = useState('')
   const [interest, setInterest] = useState(interests[0] || '')
   const [notes, setNotes] = useState('')
+  const [website, setWebsite] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    console.log('[PartnerEnquiryForm] submit:', {
+    if (submitting) return
+    setSubmitting(true)
+    const res = await submitEnquiry({
+      type: 'partner',
       partnerType,
       company,
       country,
-      licence,
-      contactName,
+      licenceNumber: licence,
+      name: contactName,
       email,
-      interest,
-      notes,
+      interestedIn: interest,
+      message: notes,
+      website,
+      loadedAt,
     })
-    toast('Thank you — in the live site this becomes a lead in the CMS and our team replies.')
+    setSubmitting(false)
+    if (!res.ok) {
+      toast(res.error || 'Unable to submit enquiry.')
+      return
+    }
+    toast(
+      res.replyTimePromise
+        ? `Thank you — our team will reply within ${res.replyTimePromise}.`
+        : 'Thank you — our team has received your partner enquiry.',
+    )
     setCompany('')
     setCountry('')
     setLicence('')
@@ -405,6 +490,22 @@ export function PartnerEnquiryForm({
     <section className="pad-s">
       <div className="wrap" style={{ maxWidth: '880px' }}>
         <form className="grid2" onSubmit={handleSubmit}>
+          <input
+            type="text"
+            name="website"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              left: '-9999px',
+              width: '1px',
+              height: '1px',
+              opacity: 0,
+            }}
+          />
           <label className="field">
             I am a…
             <select value={partnerType} onChange={(e) => setPartnerType(e.target.value)}>
@@ -423,7 +524,7 @@ export function PartnerEnquiryForm({
           </label>
           <label className="field">
             Country
-            <input value={country} onChange={(e) => setCountry(e.target.value)} />
+            <input required value={country} onChange={(e) => setCountry(e.target.value)} />
           </label>
           <label className="field">
             Licence / registration no.

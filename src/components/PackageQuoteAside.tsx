@@ -4,6 +4,7 @@ import Link from 'next/link'
 import React, { useState } from 'react'
 import { useSiteShell } from '@/components/SiteShellContext'
 import type { PriceInfo } from '@/content/types'
+import { submitEnquiry } from '@/lib/submitEnquiry'
 import { PriceDisplay } from './PriceDisplay'
 
 export function PackageQuoteAside({
@@ -14,21 +15,38 @@ export function PackageQuoteAside({
   price: PriceInfo
 }) {
   const { toast } = useSiteShell()
+  const [loadedAt] = useState<number>(() => Date.now())
   const [name, setName] = useState('')
   const [contact, setContact] = useState('')
   const [dates, setDates] = useState('')
   const [travellers, setTravellers] = useState('2 adults')
+  const [website, setWebsite] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    console.log('[PackageQuoteAside] submit:', {
-      packageTitle,
+    if (submitting) return
+    setSubmitting(true)
+    const res = await submitEnquiry({
+      type: 'enquiry_band',
       name,
       contact,
-      dates,
+      travelDates: dates,
+      interestedIn: packageTitle,
       travellers,
+      website,
+      loadedAt,
     })
-    toast('Thank you — in the live site this becomes a lead in the CMS and our team replies.')
+    setSubmitting(false)
+    if (!res.ok) {
+      toast(res.error || 'Unable to submit enquiry.')
+      return
+    }
+    toast(
+      res.replyTimePromise
+        ? `Thank you — our team will reply within ${res.replyTimePromise}.`
+        : 'Thank you — our team has received your enquiry.',
+    )
     setName('')
     setContact('')
     setDates('')
@@ -41,6 +59,22 @@ export function PackageQuoteAside({
         <PriceDisplay price={price} />. We’ll tailor it and send a proposal.
       </p>
       <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          name="website"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: '-9999px',
+            width: '1px',
+            height: '1px',
+            opacity: 0,
+          }}
+        />
         <label className="field">
           Name
           <input required value={name} onChange={(e) => setName(e.target.value)} />
@@ -57,8 +91,13 @@ export function PackageQuoteAside({
           Travellers
           <input value={travellers} onChange={(e) => setTravellers(e.target.value)} />
         </label>
-        <button className="btn btn-green" type="submit" style={{ justifyContent: 'center' }}>
-          Send my request
+        <button
+          className="btn btn-green"
+          type="submit"
+          disabled={submitting}
+          style={{ justifyContent: 'center' }}
+        >
+          {submitting ? 'Sending…' : 'Send my request'}
         </button>
       </form>
       <p className="note" style={{ marginTop: '16px' }}>

@@ -58,6 +58,20 @@ export function SiteShellProvider({ children }: { children: React.ReactNode }) {
       } catch {
         // Ignore storage errors in private browsing
       }
+      try {
+        const params = new URLSearchParams(window.location.search)
+        const utmSource = params.get('utm_source') || ''
+        const utmMedium = params.get('utm_medium') || ''
+        const utmCampaign = params.get('utm_campaign') || ''
+        if (utmSource || utmMedium || utmCampaign) {
+          sessionStorage.setItem(
+            'abUtm',
+            JSON.stringify({ utmSource, utmMedium, utmCampaign }),
+          )
+        }
+      } catch {
+        // Ignore storage errors in private browsing
+      }
     })
     return () => cancelAnimationFrame(id)
   }, [])

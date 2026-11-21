@@ -14,9 +14,11 @@ import { fileURLToPath } from 'url'
 import { Adventures } from './collections/Adventures'
 import { B2BServices } from './collections/B2BServices'
 import { BlogPosts } from './collections/BlogPosts'
+import { Clients } from './collections/Clients'
 import { DayTrips } from './collections/DayTrips'
 import { Destinations } from './collections/Destinations'
 import { Emirates } from './collections/Emirates'
+import { Enquiries } from './collections/Enquiries'
 import { FAQs } from './collections/FAQs'
 import { Guides } from './collections/Guides'
 import { HolidayStyles } from './collections/HolidayStyles'
@@ -70,6 +72,8 @@ export default buildConfig({
     Guides,
     BlogPosts,
     FAQs,
+    Clients,
+    Enquiries,
   ],
   globals: [
     Branding,

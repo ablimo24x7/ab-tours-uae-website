@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useRef, useState } from 'react'
+import { submitEnquiry } from '@/lib/submitEnquiry'
 import { Ornament } from './Ornament'
 import { useSiteShell } from './SiteShellContext'
 import type { QuoteDrawerProps } from './types'
@@ -13,11 +14,13 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
     drawerSent,
     closeDrawer,
     markDrawerSent,
+    toast,
   } = useSiteShell()
 
   const drawerRef = useRef<HTMLElement>(null)
   const itemInputRef = useRef<HTMLInputElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const [loadedAt] = useState<number>(() => Date.now())
 
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
@@ -26,6 +29,9 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
   const [adults, setAdults] = useState('2')
   const [children, setChildren] = useState('0')
   const [message, setMessage] = useState('')
+  const [website, setWebsite] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [replyPromise, setReplyPromise] = useState(replyTimeText)
 
   useEffect(() => {
     if (!drawerOpen) return
@@ -74,20 +80,29 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
     }
   }, [drawerOpen, drawerSent, closeDrawer])
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const payload = {
-      interest: drawerItem,
-      fullName,
+    if (submitting) return
+    setSubmitting(true)
+    const res = await submitEnquiry({
+      type: 'quote_panel',
+      interestedIn: drawerItem,
+      name: fullName,
       email,
       phone,
       travelDates,
-      adults: Number(adults),
-      children: Number(children),
+      adults: Number(adults) || 2,
+      children: Number(children) || 0,
       message,
-      sourcePath: typeof window !== 'undefined' ? window.location.pathname : '',
+      website,
+      loadedAt,
+    })
+    setSubmitting(false)
+    if (!res.ok) {
+      toast(res.error || 'Unable to submit enquiry.')
+      return
     }
-    console.log('[QuoteDrawer] submit:', payload)
+    if (res.replyTimePromise) setReplyPromise(res.replyTimePromise)
     markDrawerSent()
     setFullName('')
     setEmail('')
@@ -135,6 +150,22 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
         </p>
 
         <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            name="website"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              left: '-9999px',
+              width: '1px',
+              height: '1px',
+              opacity: 0,
+            }}
+          />
           <label className="field">
             I’m interested in
             <input
@@ -167,6 +198,7 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
               Phone / WhatsApp
               <input
                 type="tel"
+                required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
               />
@@ -211,13 +243,13 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
           <button
             className="btn btn-green"
             type="submit"
+            disabled={submitting}
             style={{ justifyContent: 'center' }}
           >
-            Send my request
+            {submitting ? 'Sending…' : 'Send my request'}
           </button>
           <p style={{ fontSize: '12.5px', color: 'var(--muted)' }}>
-            In the live site every request is saved in the CMS as a lead, with the page it
-            came from.
+            Every request reaches our UAE travel designers directly.
           </p>
         </form>
 
@@ -228,7 +260,7 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
           </svg>
           <h2>Your trip is in good hands</h2>
           <p className="about" style={{ display: 'block' }}>
-            Our team will reply within {replyTimeText}.
+            Our team will reply within {replyPromise}.
           </p>
           <button type="button" className="btn btn-line" onClick={closeDrawer}>
             Close

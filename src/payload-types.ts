@@ -87,7 +87,11 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    destinations: {
+      holidayStyles: 'holidayStyles';
+    };
+  };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -743,7 +747,14 @@ export interface Destination {
     priceNote?: string | null;
   };
   visaNote?: string | null;
-  holidayStyles?: (number | HolidayStyle)[] | null;
+  /**
+   * Read-only reverse view of holiday styles that include this destination. Edit the ordered list on each Holiday Style.
+   */
+  holidayStyles?: {
+    docs?: (number | HolidayStyle)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   market?: 'UAE' | null;
   updatedAt: string;
   createdAt: string;

@@ -82,7 +82,7 @@ All 13 collections are grouped under `"Content"` in `/admin`, use `contentCollec
 | 08 | Page title | `holidayStyles` | `title` | |
 | 08 | Intro | `holidayStyles` | `intro` | |
 | 08 | Price or visa note | `holidayStyles` | `cardNote` | |
-| 08 | Destinations (name, photo, description, included, best season, price) | `destinations` | `name`, `image`, `shortDescription`, `included[].text`, `bestSeason`, `price`, `visaNote`, `holidayStyles` | Linked via `holidayStyles.destinations` & `destinations.holidayStyles` |
+| 08 | Destinations (name, photo, description, included, best season, price) | `destinations` | `name`, `image`, `shortDescription`, `included[].text`, `bestSeason`, `price`, `visaNote`, `holidayStyles` (read-only `join`) | `holidayStyles.destinations` is the single editable, sortable source of truth; `destinations.holidayStyles` uses Payload's `join` field (`on: 'destinations'`, `allowCreate: false`) as a read-only reverse view |
 | 08 | Enquiry band heading | `holidayStyles` | `enquiryBandHeading` | |
 | 08 | Bespoke section heading | `holidayStyles` | `sectionControls.destinations.heading` | Uses `sectionControls` override |
 | 08 | Bespoke four steps | `holidayStyles` | `bespokeSteps[].{name, line}` | Shown when `variant === 'bespoke'` |
@@ -109,9 +109,13 @@ All 13 collections are grouped under `"Content"` in `/admin`, use `contentCollec
 ## Verification results
 - `pnpm generate:types`: **Pass** (`src/payload-types.ts` updated and committed)
 - `pnpm payload migrate:create phase_04_content_collections`: **Pass** (`src/migrations/20261121_080828_phase_04_content_collections.ts`)
+- `pnpm payload migrate:create holiday_style_destinations`: **Pass**
 - `pnpm lint`: **Pass** (0 errors, 0 warnings)
 - `pnpm typecheck`: **Pass** (`tsc --noEmit` exited with code 0)
 - `pnpm build`: **Pass**
+
+## Review fix applied
+- Replaced the duplicate `destinations.holidayStyles` relationship with a Payload 3.94.1 `join` field (`collection: 'holidayStyles'`, `on: 'destinations'`, `allowCreate: false`) so `holidayStyles.destinations` is the single editable, sortable source of truth. Created migration `holiday_style_destinations`.
 
 ## Known gaps & deviations
 - `extraSections` (`src/fields/extraSections.ts`) currently has `blocks: []` and will be wired to the shared block library in Phase 05.

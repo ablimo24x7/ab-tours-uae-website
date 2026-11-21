@@ -1,5 +1,6 @@
 import * as migration_20261121_074209_initial from './20261121_074209_initial';
 import * as migration_20261121_080828_phase_04_content_collections from './20261121_080828_phase_04_content_collections';
+import * as migration_20261121_090655_holiday_style_destinations from './20261121_090655_holiday_style_destinations';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261121_080828_phase_04_content_collections.up,
     down: migration_20261121_080828_phase_04_content_collections.down,
-    name: '20261121_080828_phase_04_content_collections'
+    name: '20261121_080828_phase_04_content_collections',
+  },
+  {
+    up: migration_20261121_090655_holiday_style_destinations.up,
+    down: migration_20261121_090655_holiday_style_destinations.down,
+    name: '20261121_090655_holiday_style_destinations'
   },
 ];

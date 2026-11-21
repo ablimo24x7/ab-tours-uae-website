@@ -50,9 +50,15 @@ export const Destinations: CollectionConfig = {
     },
     {
       name: 'holidayStyles',
-      type: 'relationship',
-      relationTo: 'holidayStyles',
-      hasMany: true,
+      type: 'join',
+      collection: 'holidayStyles',
+      on: 'destinations',
+      admin: {
+        allowCreate: false,
+        defaultColumns: ['title', 'variant', 'sortOrder'],
+        description:
+          'Read-only reverse view of holiday styles that include this destination. Edit the ordered list on each Holiday Style.',
+      },
     },
     marketField(),
   ],

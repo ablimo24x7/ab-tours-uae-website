@@ -38,3 +38,10 @@ export const adminFieldOnly = {
 
 export const hideFromNonAdmin = ({ user }: { user: AuthUser | null | undefined }) =>
   !hasRole(user, 'admin')
+
+export const contentCollectionAccess = {
+  read: () => true,
+  create: isAdminOrEditor,
+  update: isAdminOrEditor,
+  delete: isAdmin,
+}

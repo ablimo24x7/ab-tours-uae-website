@@ -11,7 +11,20 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { Adventures } from './collections/Adventures'
+import { B2BServices } from './collections/B2BServices'
+import { BlogPosts } from './collections/BlogPosts'
+import { DayTrips } from './collections/DayTrips'
+import { Destinations } from './collections/Destinations'
+import { Emirates } from './collections/Emirates'
+import { FAQs } from './collections/FAQs'
+import { Guides } from './collections/Guides'
+import { HolidayStyles } from './collections/HolidayStyles'
 import { Media } from './collections/Media'
+import { Packages } from './collections/Packages'
+import { Partners } from './collections/Partners'
+import { Testimonials } from './collections/Testimonials'
+import { Tickets } from './collections/Tickets'
 import { Users } from './collections/Users'
 import { Branding } from './globals/Branding'
 import { ContactDetails } from './globals/ContactDetails'
@@ -39,7 +52,23 @@ export default buildConfig({
       },
     },
   },
-  collections: [Users, Media],
+  collections: [
+    Users,
+    Media,
+    Emirates,
+    DayTrips,
+    Packages,
+    Tickets,
+    HolidayStyles,
+    Destinations,
+    B2BServices,
+    Adventures,
+    Partners,
+    Testimonials,
+    Guides,
+    BlogPosts,
+    FAQs,
+  ],
   globals: [
     Branding,
     Header,

@@ -69,6 +69,19 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    emirates: Emirate;
+    dayTrips: DayTrip;
+    packages: Package;
+    tickets: Ticket;
+    holidayStyles: HolidayStyle;
+    destinations: Destination;
+    b2bServices: B2BService;
+    adventures: Adventure;
+    partners: Partner;
+    testimonials: Testimonial;
+    guides: Guide;
+    blogPosts: BlogPost;
+    faqs: Faq;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +91,19 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    emirates: EmiratesSelect<false> | EmiratesSelect<true>;
+    dayTrips: DayTripsSelect<false> | DayTripsSelect<true>;
+    packages: PackagesSelect<false> | PackagesSelect<true>;
+    tickets: TicketsSelect<false> | TicketsSelect<true>;
+    holidayStyles: HolidayStylesSelect<false> | HolidayStylesSelect<true>;
+    destinations: DestinationsSelect<false> | DestinationsSelect<true>;
+    b2bServices: B2BServicesSelect<false> | B2BServicesSelect<true>;
+    adventures: AdventuresSelect<false> | AdventuresSelect<true>;
+    partners: PartnersSelect<false> | PartnersSelect<true>;
+    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    guides: GuidesSelect<false> | GuidesSelect<true>;
+    blogPosts: BlogPostsSelect<false> | BlogPostsSelect<true>;
+    faqs: FaqsSelect<false> | FaqsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -222,6 +248,790 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "emirates".
+ */
+export interface Emirate {
+  id: number;
+  name: string;
+  /**
+   * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
+   */
+  slug: string;
+  /**
+   * Also used on the homepage card.
+   */
+  intro: string;
+  /**
+   * Landscape photo, at least 2400 × 1350 px (16:9). Also serves as fallback if a cover video is set.
+   */
+  coverImage?: (number | null) | Media;
+  /**
+   * Optional MP4 video, 10–20 seconds, 1920 × 1080, under 15 MB. If there is no video, the cover photo is shown.
+   */
+  coverVideo?: (number | null) | Media;
+  /**
+   * Portrait photo, at least 1200 × 1600 px (3:4).
+   */
+  cardImage?: (number | null) | Media;
+  /**
+   * Defaults to "{name}, our way" when left empty.
+   */
+  storyHeading?: string | null;
+  /**
+   * 2–3 short paragraphs.
+   */
+  story?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Portrait photo, at least 1200 × 1600 px (3:4).
+   */
+  storyImage?: (number | null) | Media;
+  bestTime?: string | null;
+  /**
+   * Travel time from Dubai.
+   */
+  gettingThere?: string | null;
+  visaNote?: string | null;
+  transfers?: string | null;
+  /**
+   * Select reusable FAQs to display on this page.
+   */
+  faqs?: (number | Faq)[] | null;
+  /**
+   * Defaults to "Plan your {name} experience" when left empty.
+   */
+  enquiryBandHeading?: string | null;
+  /**
+   * Hide any default template section or override its heading and intro. Leave empty for the default text.
+   */
+  sectionControls?: {
+    story?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    adventures?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    dayTrips?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    packages?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    tickets?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    goodToKnow?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    faqs?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    enquiryBand?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+  };
+  /**
+   * Optional additional sections rendered after the template defaults (block library connected in Phase 05).
+   */
+  extraSections?: unknown[] | null;
+  sortOrder?: number | null;
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: number;
+  question: string;
+  /**
+   * Answer in 1–3 clear sentences.
+   */
+  answer: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  group: 'UAE experiences' | 'International holidays' | 'B2B & corporate';
+  sortOrder?: number | null;
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "dayTrips".
+ */
+export interface DayTrip {
+  id: number;
+  title: string;
+  /**
+   * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
+   */
+  slug: string;
+  emirate: number | Emirate;
+  /**
+   * One line for the card.
+   */
+  shortDescription: string;
+  /**
+   * Landscape photo, at least 1600 × 1200 px (4:3).
+   */
+  cardImage?: (number | null) | Media;
+  durationAndTransport?: string | null;
+  /**
+   * Where and when guests are collected.
+   */
+  pickup?: string | null;
+  /**
+   * 3–6 key points.
+   */
+  highlights?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * What the price includes.
+   */
+  included?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Renders as "From AED …" or "Price on request".
+   */
+  price: {
+    priceType: 'from' | 'onRequest';
+    amountAED?: number | null;
+    /**
+     * e.g. per person, per ticket, or a group note.
+     */
+    priceNote?: string | null;
+  };
+  /**
+   * 3–6 more landscape photos (at least 1600 × 1200 px).
+   */
+  gallery?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Select reusable FAQs to display on this page.
+   */
+  faqs?: (number | Faq)[] | null;
+  /**
+   * Hide any default template section or override its heading and intro. Leave empty for the default text.
+   */
+  sectionControls?: {
+    keyFacts?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    highlightsAndIncluded?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    gallery?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    faqs?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    enquiryBand?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+  };
+  /**
+   * Optional additional sections rendered after the template defaults (block library connected in Phase 05).
+   */
+  extraSections?: unknown[] | null;
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "packages".
+ */
+export interface Package {
+  id: number;
+  title: string;
+  /**
+   * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
+   */
+  slug: string;
+  days: number;
+  style: 'Culture' | 'Family' | 'Desert' | 'Adventure';
+  /**
+   * Emirates in order.
+   */
+  route?: (number | Emirate)[] | null;
+  /**
+   * One or two sentences.
+   */
+  intro: string;
+  /**
+   * Landscape photo, at least 2400 × 1350 px (16:9).
+   */
+  mainImage?: (number | null) | Media;
+  /**
+   * Who it suits, what it covers, how it can be adjusted.
+   */
+  summary?: string | null;
+  itinerary?:
+    | {
+        place: string;
+        title: string;
+        text: string;
+        /**
+         * Optional landscape photo (at least 1600 × 1200 px).
+         */
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  included?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  shapedAroundYou?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Renders as "From AED …" or "Price on request".
+   */
+  price: {
+    priceType: 'from' | 'onRequest';
+    amountAED?: number | null;
+    /**
+     * e.g. per person, per ticket, or a group note.
+     */
+    priceNote?: string | null;
+  };
+  /**
+   * Optional downloadable PDF itinerary.
+   */
+  itineraryPdf?: (number | null) | Media;
+  /**
+   * Select reusable FAQs to display on this page.
+   */
+  faqs?: (number | Faq)[] | null;
+  /**
+   * Hide any default template section or override its heading and intro. Leave empty for the default text.
+   */
+  sectionControls?: {
+    summary?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    itinerary?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    included?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    faqs?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+  };
+  /**
+   * Optional additional sections rendered after the template defaults (block library connected in Phase 05).
+   */
+  extraSections?: unknown[] | null;
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tickets".
+ */
+export interface Ticket {
+  id: number;
+  name: string;
+  emirate: number | Emirate;
+  /**
+   * Landscape photo, at least 1600 × 1200 px (4:3).
+   */
+  image?: (number | null) | Media;
+  whatsIncluded?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * For example standard, prime time, combo.
+   */
+  ticketTypes?:
+    | {
+        name: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Renders as "From AED …" or "Price on request".
+   */
+  price: {
+    priceType: 'from' | 'onRequest';
+    amountAED?: number | null;
+    /**
+     * e.g. per person, per ticket, or a group note.
+     */
+    priceNote?: string | null;
+  };
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "holidayStyles".
+ */
+export interface HolidayStyle {
+  id: number;
+  title: string;
+  /**
+   * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
+   */
+  slug: string;
+  variant: 'standard' | 'bespoke';
+  /**
+   * Landscape photo, at least 2400 × 1350 px (16:9).
+   */
+  coverImage?: (number | null) | Media;
+  intro: string;
+  /**
+   * Shown on each destination card.
+   */
+  cardNote?: string | null;
+  destinations?: (number | Destination)[] | null;
+  /**
+   * Step name and one line each.
+   */
+  bespokeSteps?:
+    | {
+        name: string;
+        line: string;
+        id?: string | null;
+      }[]
+    | null;
+  enquiryBandHeading?: string | null;
+  /**
+   * Hide any default template section or override its heading and intro. Leave empty for the default text.
+   */
+  sectionControls?: {
+    destinations?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    enquiryBand?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+  };
+  /**
+   * Optional additional sections rendered after the template defaults (block library connected in Phase 05).
+   */
+  extraSections?: unknown[] | null;
+  sortOrder?: number | null;
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "destinations".
+ */
+export interface Destination {
+  id: number;
+  name: string;
+  /**
+   * Landscape photo, at least 1600 × 1200 px (4:3).
+   */
+  image?: (number | null) | Media;
+  /**
+   * 2–3 line description.
+   */
+  shortDescription?: string | null;
+  included?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  bestSeason?: string | null;
+  /**
+   * Renders as "From AED …" or "Price on request".
+   */
+  price: {
+    priceType: 'from' | 'onRequest';
+    amountAED?: number | null;
+    /**
+     * e.g. per person, per ticket, or a group note.
+     */
+    priceNote?: string | null;
+  };
+  visaNote?: string | null;
+  holidayStyles?: (number | HolidayStyle)[] | null;
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "b2bServices".
+ */
+export interface B2BService {
+  id: number;
+  title: string;
+  /**
+   * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
+   */
+  slug: string;
+  /**
+   * Landscape photo, at least 2400 × 1350 px (16:9).
+   */
+  coverImage?: (number | null) | Media;
+  intro: string;
+  /**
+   * 1–2 paragraphs.
+   */
+  serviceDescription?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * 4–6 points.
+   */
+  whatWeHandle?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Portrait photo, at least 1200 × 1600 px (3:4).
+   */
+  sectionImage?: (number | null) | Media;
+  /**
+   * Used by Transportation Services to link to AB Transport at ab.limo.
+   */
+  externalLink?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  enquiryBandHeading?: string | null;
+  /**
+   * Short line used in the homepage accordion.
+   */
+  rowLine?: string | null;
+  /**
+   * Hide any default template section or override its heading and intro. Leave empty for the default text.
+   */
+  sectionControls?: {
+    whatWeHandle?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    howWeWork?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+    enquiryBand?: {
+      hidden?: boolean | null;
+      heading?: string | null;
+      intro?: string | null;
+    };
+  };
+  /**
+   * Optional additional sections rendered after the template defaults (block library connected in Phase 05).
+   */
+  extraSections?: unknown[] | null;
+  sortOrder?: number | null;
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "adventures".
+ */
+export interface Adventure {
+  id: number;
+  title: string;
+  emirate: number | Emirate;
+  /**
+   * e.g. Bucket list, Sunrise, Thrill, Golden hour, Underwater.
+   */
+  badge: string;
+  description: string;
+  /**
+   * Portrait photo, at least 1200 × 1600 px (3:4).
+   */
+  portraitImage?: (number | null) | Media;
+  /**
+   * Optional short MP4 clip played on hover (or when visible on touch devices).
+   */
+  hoverVideo?: (number | null) | Media;
+  sortOrder?: number | null;
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners".
+ */
+export interface Partner {
+  id: number;
+  name: string;
+  /**
+   * Logo as SVG or transparent PNG, at least 600 px wide.
+   */
+  logo?: (number | null) | Media;
+  group: 'Hotels & resorts' | 'Attractions' | 'Airlines & cruise lines';
+  website?: string | null;
+  showOnHomepage?: boolean | null;
+  /**
+   * Confirm you may show this partner’s logo.
+   */
+  permissionConfirmed?: boolean | null;
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: number;
+  quote: string;
+  name: string;
+  countryOrCompany: string;
+  /**
+   * Optional related experience or service.
+   */
+  relatedItem?:
+    | ({
+        relationTo: 'emirates';
+        value: number | Emirate;
+      } | null)
+    | ({
+        relationTo: 'dayTrips';
+        value: number | DayTrip;
+      } | null)
+    | ({
+        relationTo: 'packages';
+        value: number | Package;
+      } | null)
+    | ({
+        relationTo: 'holidayStyles';
+        value: number | HolidayStyle;
+      } | null)
+    | ({
+        relationTo: 'b2bServices';
+        value: number | B2BService;
+      } | null);
+  /**
+   * Confirm the person agreed to be quoted (required before publishing).
+   */
+  consentGiven: boolean;
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guides".
+ */
+export interface Guide {
+  id: number;
+  title: string;
+  /**
+   * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
+   */
+  slug: string;
+  /**
+   * e.g. Planning, Culture, Dubai, Family, Adventure, Outbound.
+   */
+  tag: string;
+  /**
+   * Landscape photo, at least 1600 × 1200 px (4:3).
+   */
+  coverImage?: (number | null) | Media;
+  intro: string;
+  /**
+   * Article text (about 600–1,200 words).
+   */
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  relatedItems?:
+    | (
+        | {
+            relationTo: 'emirates';
+            value: number | Emirate;
+          }
+        | {
+            relationTo: 'dayTrips';
+            value: number | DayTrip;
+          }
+        | {
+            relationTo: 'packages';
+            value: number | Package;
+          }
+        | {
+            relationTo: 'destinations';
+            value: number | Destination;
+          }
+      )[]
+    | null;
+  publishedDate?: string | null;
+  author?: (number | null) | User;
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blogPosts".
+ */
+export interface BlogPost {
+  id: number;
+  title: string;
+  /**
+   * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
+   */
+  slug: string;
+  category: string;
+  /**
+   * Landscape photo, at least 1600 × 1200 px (4:3).
+   */
+  coverImage?: (number | null) | Media;
+  /**
+   * Short summary for the blog list.
+   */
+  summary: string;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  publishedDate?: string | null;
+  author?: (number | null) | User;
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -251,6 +1061,58 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'emirates';
+        value: number | Emirate;
+      } | null)
+    | ({
+        relationTo: 'dayTrips';
+        value: number | DayTrip;
+      } | null)
+    | ({
+        relationTo: 'packages';
+        value: number | Package;
+      } | null)
+    | ({
+        relationTo: 'tickets';
+        value: number | Ticket;
+      } | null)
+    | ({
+        relationTo: 'holidayStyles';
+        value: number | HolidayStyle;
+      } | null)
+    | ({
+        relationTo: 'destinations';
+        value: number | Destination;
+      } | null)
+    | ({
+        relationTo: 'b2bServices';
+        value: number | B2BService;
+      } | null)
+    | ({
+        relationTo: 'adventures';
+        value: number | Adventure;
+      } | null)
+    | ({
+        relationTo: 'partners';
+        value: number | Partner;
+      } | null)
+    | ({
+        relationTo: 'testimonials';
+        value: number | Testimonial;
+      } | null)
+    | ({
+        relationTo: 'guides';
+        value: number | Guide;
+      } | null)
+    | ({
+        relationTo: 'blogPosts';
+        value: number | BlogPost;
+      } | null)
+    | ({
+        relationTo: 'faqs';
+        value: number | Faq;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -385,6 +1247,507 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "emirates_select".
+ */
+export interface EmiratesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  intro?: T;
+  coverImage?: T;
+  coverVideo?: T;
+  cardImage?: T;
+  storyHeading?: T;
+  story?: T;
+  storyImage?: T;
+  bestTime?: T;
+  gettingThere?: T;
+  visaNote?: T;
+  transfers?: T;
+  faqs?: T;
+  enquiryBandHeading?: T;
+  sectionControls?:
+    | T
+    | {
+        story?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        adventures?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        dayTrips?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        packages?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        tickets?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        goodToKnow?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        faqs?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        enquiryBand?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+      };
+  extraSections?: T | {};
+  sortOrder?: T;
+  market?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "dayTrips_select".
+ */
+export interface DayTripsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  emirate?: T;
+  shortDescription?: T;
+  cardImage?: T;
+  durationAndTransport?: T;
+  pickup?: T;
+  highlights?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  included?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  price?:
+    | T
+    | {
+        priceType?: T;
+        amountAED?: T;
+        priceNote?: T;
+      };
+  gallery?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  faqs?: T;
+  sectionControls?:
+    | T
+    | {
+        keyFacts?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        highlightsAndIncluded?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        gallery?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        faqs?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        enquiryBand?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+      };
+  extraSections?: T | {};
+  market?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "packages_select".
+ */
+export interface PackagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  days?: T;
+  style?: T;
+  route?: T;
+  intro?: T;
+  mainImage?: T;
+  summary?: T;
+  itinerary?:
+    | T
+    | {
+        place?: T;
+        title?: T;
+        text?: T;
+        image?: T;
+        id?: T;
+      };
+  included?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  shapedAroundYou?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  price?:
+    | T
+    | {
+        priceType?: T;
+        amountAED?: T;
+        priceNote?: T;
+      };
+  itineraryPdf?: T;
+  faqs?: T;
+  sectionControls?:
+    | T
+    | {
+        summary?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        itinerary?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        included?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        faqs?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+      };
+  extraSections?: T | {};
+  market?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tickets_select".
+ */
+export interface TicketsSelect<T extends boolean = true> {
+  name?: T;
+  emirate?: T;
+  image?: T;
+  whatsIncluded?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  ticketTypes?:
+    | T
+    | {
+        name?: T;
+        description?: T;
+        id?: T;
+      };
+  price?:
+    | T
+    | {
+        priceType?: T;
+        amountAED?: T;
+        priceNote?: T;
+      };
+  market?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "holidayStyles_select".
+ */
+export interface HolidayStylesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  variant?: T;
+  coverImage?: T;
+  intro?: T;
+  cardNote?: T;
+  destinations?: T;
+  bespokeSteps?:
+    | T
+    | {
+        name?: T;
+        line?: T;
+        id?: T;
+      };
+  enquiryBandHeading?: T;
+  sectionControls?:
+    | T
+    | {
+        destinations?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        enquiryBand?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+      };
+  extraSections?: T | {};
+  sortOrder?: T;
+  market?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "destinations_select".
+ */
+export interface DestinationsSelect<T extends boolean = true> {
+  name?: T;
+  image?: T;
+  shortDescription?: T;
+  included?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  bestSeason?: T;
+  price?:
+    | T
+    | {
+        priceType?: T;
+        amountAED?: T;
+        priceNote?: T;
+      };
+  visaNote?: T;
+  holidayStyles?: T;
+  market?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "b2bServices_select".
+ */
+export interface B2BServicesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  coverImage?: T;
+  intro?: T;
+  serviceDescription?: T;
+  whatWeHandle?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  sectionImage?: T;
+  externalLink?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  enquiryBandHeading?: T;
+  rowLine?: T;
+  sectionControls?:
+    | T
+    | {
+        whatWeHandle?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        howWeWork?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+        enquiryBand?:
+          | T
+          | {
+              hidden?: T;
+              heading?: T;
+              intro?: T;
+            };
+      };
+  extraSections?: T | {};
+  sortOrder?: T;
+  market?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "adventures_select".
+ */
+export interface AdventuresSelect<T extends boolean = true> {
+  title?: T;
+  emirate?: T;
+  badge?: T;
+  description?: T;
+  portraitImage?: T;
+  hoverVideo?: T;
+  sortOrder?: T;
+  market?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners_select".
+ */
+export interface PartnersSelect<T extends boolean = true> {
+  name?: T;
+  logo?: T;
+  group?: T;
+  website?: T;
+  showOnHomepage?: T;
+  permissionConfirmed?: T;
+  market?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials_select".
+ */
+export interface TestimonialsSelect<T extends boolean = true> {
+  quote?: T;
+  name?: T;
+  countryOrCompany?: T;
+  relatedItem?: T;
+  consentGiven?: T;
+  market?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guides_select".
+ */
+export interface GuidesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  tag?: T;
+  coverImage?: T;
+  intro?: T;
+  body?: T;
+  relatedItems?: T;
+  publishedDate?: T;
+  author?: T;
+  market?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blogPosts_select".
+ */
+export interface BlogPostsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  category?: T;
+  coverImage?: T;
+  summary?: T;
+  body?: T;
+  publishedDate?: T;
+  author?: T;
+  market?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs_select".
+ */
+export interface FaqsSelect<T extends boolean = true> {
+  question?: T;
+  answer?: T;
+  group?: T;
+  sortOrder?: T;
+  market?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

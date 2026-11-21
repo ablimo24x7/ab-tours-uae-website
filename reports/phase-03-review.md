@@ -47,3 +47,11 @@ Log in as the Admin and as the Editor, and check:
 - the Editor can edit Header, Footer and Contact Details;
 - the Editor can change their own name, but not their role;
 - the Admin can't demote or deactivate themselves while they are the only Admin.
+
+---
+
+# Phase 03 — re-check (21 Nov 2026)
+
+**Result: passed locally.** Commit `848fda4` passes `req` to every hook Local API call and ignores `src/migrations/` in ESLint. The dev database has one active Admin and one active Editor, created through `/admin`. The developer confirmed it works.
+
+Still open: the phase 03 commits are not pushed yet (`main` is 2 ahead of GitHub). After pushing, confirm the Vercel build ran `payload migrate` and that `/admin` on Vercel shows the create-first-user screen.

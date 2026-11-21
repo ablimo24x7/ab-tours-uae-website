@@ -1,0 +1,67 @@
+import type { CollectionConfig } from 'payload'
+import { contentCollectionAccess } from '../access'
+import { marketField } from '../fields/market'
+
+export const Adventures: CollectionConfig = {
+  slug: 'adventures',
+  admin: {
+    useAsTitle: 'title',
+    group: 'Content',
+    defaultColumns: ['title', 'emirate', 'badge', 'sortOrder'],
+  },
+  access: contentCollectionAccess,
+  fields: [
+    {
+      name: 'title',
+      type: 'text',
+      required: true,
+    },
+    {
+      name: 'emirate',
+      type: 'relationship',
+      relationTo: 'emirates',
+      required: true,
+    },
+    {
+      name: 'badge',
+      type: 'text',
+      required: true,
+      admin: {
+        description: 'e.g. Bucket list, Sunrise, Thrill, Golden hour, Underwater.',
+      },
+    },
+    {
+      name: 'description',
+      type: 'text',
+      label: 'One-line description',
+      required: true,
+    },
+    {
+      name: 'portraitImage',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Portrait photo',
+      admin: {
+        description: 'Portrait photo, at least 1200 × 1600 px (3:4).',
+      },
+    },
+    {
+      name: 'hoverVideo',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Optional hover video',
+      admin: {
+        description: 'Optional short MP4 clip played on hover (or when visible on touch devices).',
+      },
+    },
+    {
+      name: 'sortOrder',
+      type: 'number',
+      defaultValue: 0,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    marketField(),
+  ],
+}

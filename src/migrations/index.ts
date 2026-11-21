@@ -1,9 +1,15 @@
 import * as migration_20261121_074209_initial from './20261121_074209_initial';
+import * as migration_20261121_080828_phase_04_content_collections from './20261121_080828_phase_04_content_collections';
 
 export const migrations = [
   {
     up: migration_20261121_074209_initial.up,
     down: migration_20261121_074209_initial.down,
-    name: '20261121_074209_initial'
+    name: '20261121_074209_initial',
+  },
+  {
+    up: migration_20261121_080828_phase_04_content_collections.up,
+    down: migration_20261121_080828_phase_04_content_collections.down,
+    name: '20261121_080828_phase_04_content_collections'
   },
 ];

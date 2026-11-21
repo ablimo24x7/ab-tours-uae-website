@@ -1,0 +1,124 @@
+import type { CollectionConfig } from 'payload'
+import { contentCollectionAccess } from '../access'
+import { extraSectionsField } from '../fields/extraSections'
+import { faqsField } from '../fields/faqs'
+import { marketField } from '../fields/market'
+import { priceField } from '../fields/price'
+import { sectionControlsField } from '../fields/sectionControls'
+import { slugField } from '../fields/slug'
+
+export const Packages: CollectionConfig = {
+  slug: 'packages',
+  admin: {
+    useAsTitle: 'title',
+    group: 'Content',
+    defaultColumns: ['title', 'days', 'style', 'price.priceType'],
+  },
+  access: contentCollectionAccess,
+  fields: [
+    {
+      name: 'title',
+      type: 'text',
+      required: true,
+    },
+    slugField('title'),
+    {
+      name: 'days',
+      type: 'number',
+      required: true,
+      min: 1,
+    },
+    {
+      name: 'style',
+      type: 'select',
+      required: true,
+      options: [
+        { label: 'Culture', value: 'Culture' },
+        { label: 'Family', value: 'Family' },
+        { label: 'Desert', value: 'Desert' },
+        { label: 'Adventure', value: 'Adventure' },
+      ],
+    },
+    {
+      name: 'route',
+      type: 'relationship',
+      relationTo: 'emirates',
+      hasMany: true,
+      admin: {
+        description: 'Emirates in order.',
+      },
+    },
+    {
+      name: 'intro',
+      type: 'textarea',
+      required: true,
+      admin: {
+        description: 'One or two sentences.',
+      },
+    },
+    {
+      name: 'mainImage',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Main photo',
+      admin: {
+        description: 'Landscape photo, at least 2400 × 1350 px (16:9).',
+      },
+    },
+    {
+      name: 'summary',
+      type: 'textarea',
+      admin: {
+        description: 'Who it suits, what it covers, how it can be adjusted.',
+      },
+    },
+    {
+      name: 'itinerary',
+      type: 'array',
+      label: 'Day-by-day itinerary',
+      fields: [
+        { name: 'place', type: 'text', required: true },
+        { name: 'title', type: 'text', required: true },
+        { name: 'text', type: 'textarea', required: true },
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          admin: {
+            description: 'Optional landscape photo (at least 1600 × 1200 px).',
+          },
+        },
+      ],
+    },
+    {
+      name: 'included',
+      type: 'array',
+      fields: [{ name: 'text', type: 'text', required: true }],
+    },
+    {
+      name: 'shapedAroundYou',
+      type: 'array',
+      label: 'Shaped around you',
+      fields: [{ name: 'text', type: 'text', required: true }],
+    },
+    priceField(),
+    {
+      name: 'itineraryPdf',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Itinerary PDF',
+      admin: {
+        description: 'Optional downloadable PDF itinerary.',
+      },
+    },
+    faqsField(),
+    sectionControlsField([
+      { key: 'summary', label: 'Summary' },
+      { key: 'itinerary', label: 'Day-by-day timeline' },
+      { key: 'included', label: 'Included & Shaped around you' },
+      { key: 'faqs', label: 'FAQs' },
+    ]),
+    extraSectionsField(),
+    marketField(),
+  ],
+}

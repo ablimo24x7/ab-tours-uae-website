@@ -1,0 +1,75 @@
+import type { CollectionConfig } from 'payload'
+import { contentCollectionAccess } from '../access'
+import { marketField } from '../fields/market'
+import { richTextEditor } from '../fields/richText'
+import { slugField } from '../fields/slug'
+
+export const Guides: CollectionConfig = {
+  slug: 'guides',
+  admin: {
+    useAsTitle: 'title',
+    group: 'Content',
+    defaultColumns: ['title', 'tag', 'publishedDate', 'author'],
+  },
+  access: contentCollectionAccess,
+  fields: [
+    {
+      name: 'title',
+      type: 'text',
+      required: true,
+    },
+    slugField('title'),
+    {
+      name: 'tag',
+      type: 'text',
+      required: true,
+      admin: {
+        description: 'e.g. Planning, Culture, Dubai, Family, Adventure, Outbound.',
+      },
+    },
+    {
+      name: 'coverImage',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Cover photo',
+      admin: {
+        description: 'Landscape photo, at least 1600 × 1200 px (4:3).',
+      },
+    },
+    {
+      name: 'intro',
+      type: 'textarea',
+      required: true,
+    },
+    {
+      name: 'body',
+      type: 'richText',
+      editor: richTextEditor(),
+      admin: {
+        description: 'Article text (about 600–1,200 words).',
+      },
+    },
+    {
+      name: 'relatedItems',
+      type: 'relationship',
+      relationTo: ['emirates', 'dayTrips', 'packages', 'destinations'],
+      hasMany: true,
+    },
+    {
+      name: 'publishedDate',
+      type: 'date',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'author',
+      type: 'relationship',
+      relationTo: 'users',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    marketField(),
+  ],
+}

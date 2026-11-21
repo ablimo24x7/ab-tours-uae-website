@@ -1,0 +1,143 @@
+import type { CollectionConfig } from 'payload'
+import { contentCollectionAccess } from '../access'
+import { extraSectionsField } from '../fields/extraSections'
+import { faqsField } from '../fields/faqs'
+import { marketField } from '../fields/market'
+import { richTextEditor } from '../fields/richText'
+import { sectionControlsField } from '../fields/sectionControls'
+import { slugField } from '../fields/slug'
+
+export const Emirates: CollectionConfig = {
+  slug: 'emirates',
+  admin: {
+    useAsTitle: 'name',
+    group: 'Content',
+    defaultColumns: ['name', 'slug', 'bestTime', 'sortOrder'],
+  },
+  access: contentCollectionAccess,
+  fields: [
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+    },
+    slugField('name'),
+    {
+      name: 'intro',
+      type: 'text',
+      label: 'One-line intro',
+      required: true,
+      admin: {
+        description: 'Also used on the homepage card.',
+      },
+    },
+    {
+      name: 'coverImage',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Cover photo',
+      admin: {
+        description: 'Landscape photo, at least 2400 × 1350 px (16:9). Also serves as fallback if a cover video is set.',
+      },
+    },
+    {
+      name: 'coverVideo',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Cover video',
+      admin: {
+        description: 'Optional MP4 video, 10–20 seconds, 1920 × 1080, under 15 MB. If there is no video, the cover photo is shown.',
+      },
+    },
+    {
+      name: 'cardImage',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Homepage card photo',
+      admin: {
+        description: 'Portrait photo, at least 1200 × 1600 px (3:4).',
+      },
+    },
+    {
+      name: 'storyHeading',
+      type: 'text',
+      label: 'Story heading',
+      admin: {
+        description: 'Defaults to "{name}, our way" when left empty.',
+      },
+    },
+    {
+      name: 'story',
+      type: 'richText',
+      label: 'Story text',
+      editor: richTextEditor(),
+      admin: {
+        description: '2–3 short paragraphs.',
+      },
+    },
+    {
+      name: 'storyImage',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Story photo',
+      admin: {
+        description: 'Portrait photo, at least 1200 × 1600 px (3:4).',
+      },
+    },
+    {
+      name: 'bestTime',
+      type: 'text',
+      label: 'Best time to visit',
+      defaultValue: '[Months]',
+    },
+    {
+      name: 'gettingThere',
+      type: 'text',
+      label: 'Getting there',
+      defaultValue: '[From Dubai: time]',
+      admin: {
+        description: 'Travel time from Dubai.',
+      },
+    },
+    {
+      name: 'visaNote',
+      type: 'text',
+      label: 'Visa note',
+      defaultValue: 'Depends on passport',
+    },
+    {
+      name: 'transfers',
+      type: 'text',
+      defaultValue: 'AB Transport',
+    },
+    faqsField(),
+    {
+      name: 'enquiryBandHeading',
+      type: 'text',
+      label: 'Enquiry band heading',
+      admin: {
+        description: 'Defaults to "Plan your {name} experience" when left empty.',
+      },
+    },
+    sectionControlsField([
+      { key: 'story', label: 'The story' },
+      { key: 'adventures', label: 'Adventures' },
+      { key: 'dayTrips', label: 'Day trips' },
+      { key: 'packages', label: 'Packages' },
+      { key: 'tickets', label: 'Tickets' },
+      { key: 'goodToKnow', label: 'Good to know' },
+      { key: 'faqs', label: 'FAQs' },
+      { key: 'enquiryBand', label: 'Enquiry band' },
+    ]),
+    extraSectionsField(),
+    {
+      name: 'sortOrder',
+      type: 'number',
+      defaultValue: 0,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    marketField(),
+  ],
+}

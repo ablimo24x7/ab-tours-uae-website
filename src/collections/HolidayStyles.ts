@@ -1,0 +1,97 @@
+import type { CollectionConfig } from 'payload'
+import { contentCollectionAccess } from '../access'
+import { extraSectionsField } from '../fields/extraSections'
+import { marketField } from '../fields/market'
+import { sectionControlsField } from '../fields/sectionControls'
+import { slugField } from '../fields/slug'
+
+export const HolidayStyles: CollectionConfig = {
+  slug: 'holidayStyles',
+  admin: {
+    useAsTitle: 'title',
+    group: 'Content',
+    defaultColumns: ['title', 'slug', 'variant', 'sortOrder'],
+  },
+  access: contentCollectionAccess,
+  fields: [
+    {
+      name: 'title',
+      type: 'text',
+      required: true,
+    },
+    slugField('title'),
+    {
+      name: 'variant',
+      type: 'select',
+      required: true,
+      defaultValue: 'standard',
+      options: [
+        { label: 'Standard', value: 'standard' },
+        { label: 'Bespoke', value: 'bespoke' },
+      ],
+    },
+    {
+      name: 'coverImage',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Cover photo',
+      admin: {
+        description: 'Landscape photo, at least 2400 × 1350 px (16:9).',
+      },
+    },
+    {
+      name: 'intro',
+      type: 'textarea',
+      required: true,
+    },
+    {
+      name: 'cardNote',
+      type: 'text',
+      label: 'Price or visa note',
+      admin: {
+        description: 'Shown on each destination card.',
+      },
+    },
+    {
+      name: 'destinations',
+      type: 'relationship',
+      relationTo: 'destinations',
+      hasMany: true,
+      admin: {
+        condition: (_, siblingData) => siblingData?.variant !== 'bespoke',
+      },
+    },
+    {
+      name: 'bespokeSteps',
+      type: 'array',
+      label: 'Four steps',
+      admin: {
+        condition: (_, siblingData) => siblingData?.variant === 'bespoke',
+        description: 'Step name and one line each.',
+      },
+      fields: [
+        { name: 'name', type: 'text', required: true },
+        { name: 'line', type: 'text', required: true },
+      ],
+    },
+    {
+      name: 'enquiryBandHeading',
+      type: 'text',
+      label: 'Enquiry band heading',
+    },
+    sectionControlsField([
+      { key: 'destinations', label: 'Destinations / Steps' },
+      { key: 'enquiryBand', label: 'Enquiry band' },
+    ]),
+    extraSectionsField(),
+    {
+      name: 'sortOrder',
+      type: 'number',
+      defaultValue: 0,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    marketField(),
+  ],
+}

@@ -1,0 +1,66 @@
+import type { CollectionConfig } from 'payload'
+import { contentCollectionAccess } from '../access'
+import { marketField } from '../fields/market'
+import { richTextEditor } from '../fields/richText'
+import { slugField } from '../fields/slug'
+
+export const BlogPosts: CollectionConfig = {
+  slug: 'blogPosts',
+  admin: {
+    useAsTitle: 'title',
+    group: 'Content',
+    defaultColumns: ['title', 'category', 'publishedDate', 'author'],
+  },
+  access: contentCollectionAccess,
+  fields: [
+    {
+      name: 'title',
+      type: 'text',
+      required: true,
+    },
+    slugField('title'),
+    {
+      name: 'category',
+      type: 'text',
+      required: true,
+    },
+    {
+      name: 'coverImage',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Cover photo',
+      admin: {
+        description: 'Landscape photo, at least 1600 × 1200 px (4:3).',
+      },
+    },
+    {
+      name: 'summary',
+      type: 'textarea',
+      required: true,
+      admin: {
+        description: 'Short summary for the blog list.',
+      },
+    },
+    {
+      name: 'body',
+      type: 'richText',
+      editor: richTextEditor(),
+    },
+    {
+      name: 'publishedDate',
+      type: 'date',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'author',
+      type: 'relationship',
+      relationTo: 'users',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    marketField(),
+  ],
+}

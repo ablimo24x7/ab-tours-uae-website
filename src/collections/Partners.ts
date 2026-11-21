@@ -1,0 +1,58 @@
+import type { CollectionConfig } from 'payload'
+import { contentCollectionAccess } from '../access'
+import { marketField } from '../fields/market'
+
+export const Partners: CollectionConfig = {
+  slug: 'partners',
+  admin: {
+    useAsTitle: 'name',
+    group: 'Content',
+    defaultColumns: ['name', 'group', 'showOnHomepage', 'permissionConfirmed'],
+  },
+  access: contentCollectionAccess,
+  fields: [
+    {
+      name: 'name',
+      type: 'text',
+      required: true,
+    },
+    {
+      name: 'logo',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        description: 'Logo as SVG or transparent PNG, at least 600 px wide.',
+      },
+    },
+    {
+      name: 'group',
+      type: 'select',
+      required: true,
+      options: [
+        { label: 'Hotels & resorts', value: 'Hotels & resorts' },
+        { label: 'Attractions', value: 'Attractions' },
+        { label: 'Airlines & cruise lines', value: 'Airlines & cruise lines' },
+      ],
+    },
+    {
+      name: 'website',
+      type: 'text',
+      label: 'Website link',
+    },
+    {
+      name: 'showOnHomepage',
+      type: 'checkbox',
+      defaultValue: false,
+    },
+    {
+      name: 'permissionConfirmed',
+      type: 'checkbox',
+      label: 'Permission confirmed',
+      defaultValue: false,
+      admin: {
+        description: 'Confirm you may show this partner’s logo.',
+      },
+    },
+    marketField(),
+  ],
+}

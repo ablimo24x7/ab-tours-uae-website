@@ -11,6 +11,11 @@ export const Adventures: CollectionConfig = {
     defaultColumns: ['title', 'emirate', 'badge', 'sortOrder'],
   },
   access: contentCollectionAccess,
+  versions: {
+    drafts: {
+      schedulePublish: true,
+    },
+  },
   hooks: {
     afterChange: [revalidatePage],
     afterDelete: [revalidateAfterDelete],

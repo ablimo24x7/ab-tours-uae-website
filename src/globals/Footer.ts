@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 import { isAdminOrEditor } from '../access'
 import { linkField } from '../fields/link'
+import { revalidateGlobal } from '../hooks/revalidatePage'
 
 export const Footer: GlobalConfig = {
   slug: 'footer',
@@ -10,6 +11,9 @@ export const Footer: GlobalConfig = {
   access: {
     read: () => true,
     update: isAdminOrEditor,
+  },
+  hooks: {
+    afterChange: [revalidateGlobal],
   },
   fields: [
     {

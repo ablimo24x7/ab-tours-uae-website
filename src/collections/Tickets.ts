@@ -12,6 +12,11 @@ export const Tickets: CollectionConfig = {
     defaultColumns: ['name', 'emirate', 'price.priceType', 'price.amountAED'],
   },
   access: contentCollectionAccess,
+  versions: {
+    drafts: {
+      schedulePublish: true,
+    },
+  },
   hooks: {
     afterChange: [revalidatePage],
     afterDelete: [revalidateAfterDelete],

@@ -5,6 +5,7 @@ import * as migration_20261121_092237_phase_05_pages_and_blocks from './20261121
 import * as migration_20261121_185121_section_controls_scope from './20261121_185121_section_controls_scope';
 import * as migration_20261121_193254_phase_09_clients_and_enquiries from './20261121_193254_phase_09_clients_and_enquiries';
 import * as migration_20261121_195702_rate_limit_hits_and_thankyou_default from './20261121_195702_rate_limit_hits_and_thankyou_default';
+import * as migration_20261121_200833_phase_10_drafts_seo_redirects from './20261121_200833_phase_10_drafts_seo_redirects';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261121_195702_rate_limit_hits_and_thankyou_default.up,
     down: migration_20261121_195702_rate_limit_hits_and_thankyou_default.down,
-    name: '20261121_195702_rate_limit_hits_and_thankyou_default'
+    name: '20261121_195702_rate_limit_hits_and_thankyou_default',
+  },
+  {
+    up: migration_20261121_200833_phase_10_drafts_seo_redirects.up,
+    down: migration_20261121_200833_phase_10_drafts_seo_redirects.down,
+    name: '20261121_200833_phase_10_drafts_seo_redirects'
   },
 ];

@@ -12,6 +12,11 @@ export const Destinations: CollectionConfig = {
     defaultColumns: ['name', 'bestSeason', 'price.priceType'],
   },
   access: contentCollectionAccess,
+  versions: {
+    drafts: {
+      schedulePublish: true,
+    },
+  },
   hooks: {
     afterChange: [revalidatePage],
     afterDelete: [revalidateAfterDelete],

@@ -11,6 +11,11 @@ export const Testimonials: CollectionConfig = {
     defaultColumns: ['name', 'countryOrCompany', 'consentGiven'],
   },
   access: contentCollectionAccess,
+  versions: {
+    drafts: {
+      schedulePublish: true,
+    },
+  },
   hooks: {
     afterChange: [revalidatePage],
     afterDelete: [revalidateAfterDelete],

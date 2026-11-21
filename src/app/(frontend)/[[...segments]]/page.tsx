@@ -1,7 +1,11 @@
-import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
+import { draftMode } from 'next/headers'
+import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import { ThreeStepQuoteForm } from '@/components/ContactForms'
+import { JsonLd } from '@/components/JsonLd'
 import { OverviewTemplate } from '@/components/OverviewTemplate'
 import { type AnyBlock, RenderBlocks } from '@/components/RenderBlocks'
+import type { CrumbItem } from '@/components/types'
 import {
   getAdventures,
   getAllCMSPageSegments,
@@ -27,10 +31,17 @@ import {
   getPackages,
   getPageByPathFromCMS,
   getPartners,
+  getRedirectForPath,
   getTestimonials,
   getTickets,
 } from '@/content'
 import { getCMSSiteData } from '@/content/globals'
+import {
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+  buildFaqPageJsonLd,
+} from '@/lib/jsonLd'
+import { buildPageMetadata } from '@/lib/seo'
 import {
   CompanyProfileTemplate,
   StrategicPartnersTemplate,
@@ -63,18 +74,38 @@ import { TicketsTemplate } from '@/templates/TicketsTemplate'
 
 export const dynamicParams = true
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ segments?: string[] }>
+}): Promise<Metadata> {
+  const [{ segments = [] }, { isEnabled: isDraft }] = await Promise.all([
+    params,
+    draftMode(),
+  ])
+  return buildPageMetadata(segments, isDraft)
+}
+
 export async function generateStaticParams() {
-  const [cmsPaths, emirates, dayTrips, packages, holidayStyles, b2bServices, guides, blogPosts] =
-    await Promise.all([
-      getAllCMSPageSegments(),
-      getEmirates(),
-      getDayTrips(),
-      getPackages(),
-      getHolidayStyles(),
-      getB2BServices(),
-      getGuides(),
-      getBlogPosts(),
-    ])
+  const [
+    cmsPaths,
+    emirates,
+    dayTrips,
+    packages,
+    holidayStyles,
+    b2bServices,
+    guides,
+    blogPosts,
+  ] = await Promise.all([
+    getAllCMSPageSegments(),
+    getEmirates(),
+    getDayTrips(),
+    getPackages(),
+    getHolidayStyles(),
+    getB2BServices(),
+    getGuides(),
+    getBlogPosts(),
+  ])
 
   const staticPaths: string[][] = [
     [],
@@ -121,7 +152,7 @@ export async function generateStaticParams() {
   return combined
 }
 
-async function getRenderData() {
+async function getRenderData(isDraft = false) {
   const [
     dayTrips,
     packages,
@@ -139,20 +170,20 @@ async function getRenderData() {
     faqGroups,
     siteData,
   ] = await Promise.all([
-    getDayTrips(),
-    getPackages(),
-    getAdventures(),
-    getHolidayStyles(),
-    getDestinations(),
-    getEmirates(),
-    getB2BServices(),
-    getGuides(),
-    getTickets(),
-    getPartners(),
-    getHomepagePartners(),
-    getTestimonials(),
-    getBlogPosts(),
-    getFAQGroups(),
+    getDayTrips(undefined, isDraft),
+    getPackages(undefined, isDraft),
+    getAdventures(undefined, isDraft),
+    getHolidayStyles(isDraft),
+    getDestinations(undefined, isDraft),
+    getEmirates(isDraft),
+    getB2BServices(isDraft),
+    getGuides(undefined, isDraft),
+    getTickets(undefined, isDraft),
+    getPartners(isDraft),
+    getHomepagePartners(isDraft),
+    getTestimonials(isDraft),
+    getBlogPosts(isDraft),
+    getFAQGroups(isDraft),
     getCMSSiteData(),
   ])
 
@@ -182,18 +213,46 @@ async function getRenderData() {
   }
 }
 
+function getBaseUrl(): string {
+  return (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(
+    /\/$/,
+    '',
+  )
+}
+
+function defaultCrumbsFromSegments(segments: string[]): CrumbItem[] {
+  const crumbs: CrumbItem[] = [{ label: 'Home', href: '/' }]
+  let acc = ''
+  segments.forEach((seg, idx) => {
+    acc += `/${seg}`
+    const label = seg
+      .split('-')
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' ')
+    crumbs.push(
+      idx === segments.length - 1 ? { label } : { label, href: acc },
+    )
+  })
+  return crumbs
+}
+
 export default async function CatchAllPage({
   params,
 }: {
   params: Promise<{ segments?: string[] }>
 }) {
-  const { segments = [] } = await params
+  const [{ segments = [] }, { isEnabled: isDraft }] = await Promise.all([
+    params,
+    draftMode(),
+  ])
+  const baseUrl = getBaseUrl()
+  const currentPath = segments.length === 0 ? '/' : `/${segments.join('/')}`
 
   // 1. Homepage
   if (segments.length === 0) {
     const [cmsHome, renderData] = await Promise.all([
-      getHomepagePageFromCMS(),
-      getRenderData(),
+      getHomepagePageFromCMS(isDraft),
+      getRenderData(isDraft),
     ])
     const blocks = (
       cmsHome?.layout && cmsHome.layout.length > 0 ? cmsHome.layout : getHomepage()
@@ -206,171 +265,412 @@ export default async function CatchAllPage({
   }
 
   // 2. CMS Page by full nested path
-  const cmsPage = await getPageByPathFromCMS(segments)
+  const cmsPage = await getPageByPathFromCMS(segments, isDraft)
   if (cmsPage && Array.isArray(cmsPage.layout) && cmsPage.layout.length > 0) {
-    const renderData = await getRenderData()
-    return <RenderBlocks blocks={cmsPage.layout as AnyBlock[]} data={renderData} />
+    const renderData = await getRenderData(isDraft)
+    const crumbs = defaultCrumbsFromSegments(segments)
+    return (
+      <>
+        <JsonLd data={buildBreadcrumbJsonLd(baseUrl, crumbs, currentPath)} />
+        <RenderBlocks blocks={cmsPage.layout as AnyBlock[]} data={renderData} />
+      </>
+    )
   }
 
   // 3. Typed routes & static fallbacks
   const [a, b, c] = segments
+  const defaultBreadcrumbLd = (
+    <JsonLd
+      data={buildBreadcrumbJsonLd(
+        baseUrl,
+        defaultCrumbsFromSegments(segments),
+        currentPath,
+      )}
+    />
+  )
 
   if (a === 'uae-experiences') {
     if (!b) {
       const page = getOverviewPage('uae-experiences')
-      return page ? <OverviewTemplate page={page} /> : notFound()
+      if (!page) notFound()
+      return (
+        <>
+          {defaultBreadcrumbLd}
+          <OverviewTemplate page={page} />
+        </>
+      )
     }
     if (b === 'day-trips') {
       if (!c) {
-        const [dayTrips, adventures] = await Promise.all([getDayTrips(), getAdventures()])
-        return <DayTripsListTemplate dayTrips={dayTrips} adventures={adventures} />
+        const [dayTrips, adventures] = await Promise.all([
+          getDayTrips(undefined, isDraft),
+          getAdventures(undefined, isDraft),
+        ])
+        return (
+          <>
+            {defaultBreadcrumbLd}
+            <DayTripsListTemplate dayTrips={dayTrips} adventures={adventures} />
+          </>
+        )
       }
-      const trip = await getDayTrip(c)
-      if (!trip) notFound()
-      const generalData = trip.extraSections?.length
-        ? (await getRenderData()).general
-        : undefined
-      return <DayTripDetailTemplate trip={trip} generalData={generalData} />
+      const trip = await getDayTrip(c, isDraft)
+      if (trip) {
+        const generalData = trip.extraSections?.length
+          ? (await getRenderData(isDraft)).general
+          : undefined
+        return (
+          <>
+            {defaultBreadcrumbLd}
+            {trip.faqs.length > 0 ? (
+              <JsonLd data={buildFaqPageJsonLd(trip.faqs)} />
+            ) : null}
+            <DayTripDetailTemplate trip={trip} generalData={generalData} />
+          </>
+        )
+      }
     }
     if (b === 'multi-city-packages') {
       if (!c) {
-        const packages = await getPackages()
-        return <PackagesListTemplate packages={packages} />
+        const packages = await getPackages(undefined, isDraft)
+        return (
+          <>
+            {defaultBreadcrumbLd}
+            <PackagesListTemplate packages={packages} />
+          </>
+        )
       }
-      const pkg = await getPackage(c)
-      if (!pkg) notFound()
-      const generalData = pkg.extraSections?.length
-        ? (await getRenderData()).general
-        : undefined
-      return <PackageDetailTemplate pkg={pkg} generalData={generalData} />
+      const pkg = await getPackage(c, isDraft)
+      if (pkg) {
+        const generalData = pkg.extraSections?.length
+          ? (await getRenderData(isDraft)).general
+          : undefined
+        return (
+          <>
+            {defaultBreadcrumbLd}
+            {pkg.faqs.length > 0 ? (
+              <JsonLd data={buildFaqPageJsonLd(pkg.faqs)} />
+            ) : null}
+            <PackageDetailTemplate pkg={pkg} generalData={generalData} />
+          </>
+        )
+      }
     }
     if (b === 'attraction-tickets' && !c) {
-      const [tickets, adventures] = await Promise.all([getTickets(), getAdventures()])
-      return <TicketsTemplate tickets={tickets} adventures={adventures} />
+      const [tickets, adventures] = await Promise.all([
+        getTickets(undefined, isDraft),
+        getAdventures(undefined, isDraft),
+      ])
+      return (
+        <>
+          {defaultBreadcrumbLd}
+          <TicketsTemplate tickets={tickets} adventures={adventures} />
+        </>
+      )
     }
     if (!c) {
-      const emirate = await getEmirate(b)
-      if (!emirate) notFound()
-      const [trips, pkgs, tks, adventures] = await Promise.all([
-        getDayTrips({ emirate: b }),
-        getPackages({ emirateName: emirate.name }),
-        getTickets({ emirateName: emirate.name }),
-        getAdventures({ emirate: b }),
-      ])
-      const generalData = emirate.extraSections?.length
-        ? (await getRenderData()).general
-        : undefined
-      return (
-        <EmirateTemplate
-          emirate={emirate}
-          trips={trips}
-          packages={pkgs}
-          tickets={tks}
-          adventures={adventures}
-          generalData={generalData}
-        />
-      )
+      const emirate = await getEmirate(b, isDraft)
+      if (emirate) {
+        const [trips, pkgs, tks, adventures] = await Promise.all([
+          getDayTrips({ emirate: b }, isDraft),
+          getPackages({ emirateName: emirate.name }, isDraft),
+          getTickets({ emirateName: emirate.name }, isDraft),
+          getAdventures({ emirate: b }, isDraft),
+        ])
+        const generalData = emirate.extraSections?.length
+          ? (await getRenderData(isDraft)).general
+          : undefined
+        return (
+          <>
+            {defaultBreadcrumbLd}
+            {emirate.faqs.length > 0 ? (
+              <JsonLd data={buildFaqPageJsonLd(emirate.faqs)} />
+            ) : null}
+            <EmirateTemplate
+              emirate={emirate}
+              trips={trips}
+              packages={pkgs}
+              tickets={tks}
+              adventures={adventures}
+              generalData={generalData}
+            />
+          </>
+        )
+      }
     }
   }
 
   if (a === 'international-holidays' && !c) {
     if (!b) {
       const page = getOverviewPage('international-holidays')
-      return page ? <OverviewTemplate page={page} /> : notFound()
+      if (page) {
+        return (
+          <>
+            {defaultBreadcrumbLd}
+            <OverviewTemplate page={page} />
+          </>
+        )
+      }
     }
     if (b === 'bespoke-itineraries') {
-      const style = await getHolidayStyle('bespoke-itineraries')
+      const style = await getHolidayStyle('bespoke-itineraries', isDraft)
       const generalData = style?.extraSections?.length
-        ? (await getRenderData()).general
+        ? (await getRenderData(isDraft)).general
         : undefined
-      return <BespokeTemplate style={style} generalData={generalData} />
+      return (
+        <>
+          {defaultBreadcrumbLd}
+          <BespokeTemplate style={style} generalData={generalData} />
+        </>
+      )
     }
-    const style = await getHolidayStyle(b)
-    if (!style) notFound()
-    const [destinations, generalData] = await Promise.all([
-      getDestinations({ styleSlug: b }),
-      style.extraSections?.length
-        ? getRenderData().then((r) => r.general)
-        : Promise.resolve(undefined),
-    ])
-    return (
-      <HolidayStyleTemplate
-        style={style}
-        destinations={destinations}
-        generalData={generalData}
-      />
-    )
+    const style = await getHolidayStyle(b, isDraft)
+    if (style) {
+      const [destinations, generalData] = await Promise.all([
+        getDestinations({ styleSlug: b }, isDraft),
+        style.extraSections?.length
+          ? getRenderData(isDraft).then((r) => r.general)
+          : Promise.resolve(undefined),
+      ])
+      return (
+        <>
+          {defaultBreadcrumbLd}
+          <HolidayStyleTemplate
+            style={style}
+            destinations={destinations}
+            generalData={generalData}
+          />
+        </>
+      )
+    }
   }
 
   if (a === 'b2b-corporate' && !c) {
     if (!b) {
       const page = getOverviewPage('b2b-corporate')
-      return page ? <OverviewTemplate page={page} /> : notFound()
+      if (page) {
+        return (
+          <>
+            {defaultBreadcrumbLd}
+            <OverviewTemplate page={page} />
+          </>
+        )
+      }
     }
-    const service = await getB2BService(b)
-    if (!service) notFound()
-    const generalData = service.extraSections?.length
-      ? (await getRenderData()).general
-      : undefined
-    return <B2BServiceTemplate service={service} generalData={generalData} />
+    const service = await getB2BService(b, isDraft)
+    if (service) {
+      const generalData = service.extraSections?.length
+        ? (await getRenderData(isDraft)).general
+        : undefined
+      return (
+        <>
+          {defaultBreadcrumbLd}
+          <B2BServiceTemplate service={service} generalData={generalData} />
+        </>
+      )
+    }
   }
 
   if (a === 'about' && !c) {
     if (!b) {
       const page = getOverviewPage('about')
-      return page ? <OverviewTemplate page={page} /> : notFound()
+      if (page) {
+        return (
+          <>
+            {defaultBreadcrumbLd}
+            <OverviewTemplate page={page} />
+          </>
+        )
+      }
     }
-    if (b === 'company-profile') return <CompanyProfileTemplate />
-    if (b === 'why-ab-tours') return <WhyABToursTemplate />
+    if (b === 'company-profile') {
+      return (
+        <>
+          {defaultBreadcrumbLd}
+          <CompanyProfileTemplate />
+        </>
+      )
+    }
+    if (b === 'why-ab-tours') {
+      return (
+        <>
+          {defaultBreadcrumbLd}
+          <WhyABToursTemplate />
+        </>
+      )
+    }
     if (b === 'strategic-partners') {
-      const partners = await getPartners()
-      return <StrategicPartnersTemplate partners={partners} />
+      const partners = await getPartners(isDraft)
+      return (
+        <>
+          {defaultBreadcrumbLd}
+          <StrategicPartnersTemplate partners={partners} />
+        </>
+      )
     }
     if (b === 'testimonials') {
-      const testimonials = await getTestimonials()
-      return <TestimonialsTemplate testimonials={testimonials} />
+      const testimonials = await getTestimonials(isDraft)
+      return (
+        <>
+          {defaultBreadcrumbLd}
+          <TestimonialsTemplate testimonials={testimonials} />
+        </>
+      )
     }
   }
 
   if (a === 'resources') {
     if (!b) {
       const page = getOverviewPage('resources')
-      return page ? <OverviewTemplate page={page} /> : notFound()
+      if (page) {
+        return (
+          <>
+            {defaultBreadcrumbLd}
+            <OverviewTemplate page={page} />
+          </>
+        )
+      }
     }
     if (b === 'travel-guides') {
       if (!c) {
-        const guides = await getGuides()
-        return <GuidesListTemplate guides={guides} />
+        const guides = await getGuides(undefined, isDraft)
+        return (
+          <>
+            {defaultBreadcrumbLd}
+            <GuidesListTemplate guides={guides} />
+          </>
+        )
       }
-      const [guide, allGuides] = await Promise.all([getGuide(c), getGuides()])
-      if (!guide) notFound()
-      const related = allGuides.filter((g) => g.slug !== c).slice(0, 3)
-      return <GuideArticleTemplate guide={guide} related={related} />
+      const [guide, allGuides] = await Promise.all([
+        getGuide(c, isDraft),
+        getGuides(undefined, isDraft),
+      ])
+      if (guide) {
+        const related = allGuides.filter((g) => g.slug !== c).slice(0, 3)
+        return (
+          <>
+            {defaultBreadcrumbLd}
+            <JsonLd
+              data={buildArticleJsonLd({
+                title: guide.title,
+                description: guide.intro,
+                url: `${baseUrl}${currentPath}`,
+                image: guide.cardImage.url.startsWith('/')
+                  ? `${baseUrl}${guide.cardImage.url}`
+                  : guide.cardImage.url,
+              })}
+            />
+            <GuideArticleTemplate guide={guide} related={related} />
+          </>
+        )
+      }
     }
     if (b === 'blog') {
       if (!c) {
-        const posts = await getBlogPosts()
-        return <BlogListTemplate posts={posts} />
+        const posts = await getBlogPosts(isDraft)
+        return (
+          <>
+            {defaultBreadcrumbLd}
+            <BlogListTemplate posts={posts} />
+          </>
+        )
       }
-      const post = await getBlogPost(c)
-      return post ? <BlogPostTemplate post={post} /> : notFound()
+      const post = await getBlogPost(c, isDraft)
+      if (post) {
+        return (
+          <>
+            {defaultBreadcrumbLd}
+            <JsonLd
+              data={buildArticleJsonLd({
+                title: post.title,
+                description: post.summary,
+                url: `${baseUrl}${currentPath}`,
+                image: post.cardImage.url.startsWith('/')
+                  ? `${baseUrl}${post.cardImage.url}`
+                  : post.cardImage.url,
+                datePublished: post.date || undefined,
+              })}
+            />
+            <BlogPostTemplate post={post} />
+          </>
+        )
+      }
     }
     if (b === 'faqs' && !c) {
-      const groups = await getFAQGroups()
-      return <FAQsTemplate groups={groups} />
+      const groups = await getFAQGroups(isDraft)
+      const allFaqItems = groups.flatMap((g) => g.items)
+      return (
+        <>
+          {defaultBreadcrumbLd}
+          {allFaqItems.length > 0 ? (
+            <JsonLd data={buildFaqPageJsonLd(allFaqItems)} />
+          ) : null}
+          <FAQsTemplate groups={groups} />
+        </>
+      )
     }
   }
 
   if (a === 'contact' && !c) {
     const site = await getCMSSiteData()
-    if (!b) return <ContactHubTemplate site={site} />
-    if (b === 'request-a-quote') return <ThreeStepQuoteForm options={site.quotePlannerOptions} />
-    if (b === 'consultation-request') return <ConsultationRequestTemplate site={site} />
-    if (b === 'partner-enquiries') return <PartnerEnquiriesTemplate site={site} />
+    if (!b) {
+      return (
+        <>
+          {defaultBreadcrumbLd}
+          <ContactHubTemplate site={site} />
+        </>
+      )
+    }
+    if (b === 'request-a-quote') {
+      return (
+        <>
+          {defaultBreadcrumbLd}
+          <ThreeStepQuoteForm options={site.quotePlannerOptions} />
+        </>
+      )
+    }
+    if (b === 'consultation-request') {
+      return (
+        <>
+          {defaultBreadcrumbLd}
+          <ConsultationRequestTemplate site={site} />
+        </>
+      )
+    }
+    if (b === 'partner-enquiries') {
+      return (
+        <>
+          {defaultBreadcrumbLd}
+          <PartnerEnquiriesTemplate site={site} />
+        </>
+      )
+    }
   }
 
-  if (a === 'privacy-policy' && !b) return <PrivacyPolicyTemplate />
-  if (a === 'terms' && !b) return <TermsTemplate />
+  if (a === 'privacy-policy' && !b) {
+    return (
+      <>
+        {defaultBreadcrumbLd}
+        <PrivacyPolicyTemplate />
+      </>
+    )
+  }
+  if (a === 'terms' && !b) {
+    return (
+      <>
+        {defaultBreadcrumbLd}
+        <TermsTemplate />
+      </>
+    )
+  }
+
+  // 4. Check redirects before 404
+  const foundRedirect = await getRedirectForPath(currentPath)
+  if (foundRedirect) {
+    if (foundRedirect.permanent) {
+      permanentRedirect(foundRedirect.url)
+    }
+    redirect(foundRedirect.url)
+  }
 
   notFound()
 }

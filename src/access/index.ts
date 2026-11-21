@@ -40,7 +40,15 @@ export const hideFromNonAdmin = ({ user }: { user: AuthUser | null | undefined }
   !hasRole(user, 'admin')
 
 export const contentCollectionAccess = {
-  read: () => true,
+  read: ({ req: { user } }: Parameters<Access>[0]) => {
+    const authUser = user as AuthUser | null
+    if (hasRole(authUser, 'admin') || hasRole(authUser, 'editor')) return true
+    return {
+      _status: {
+        equals: 'published',
+      },
+    }
+  },
   create: isAdminOrEditor,
   update: isAdminOrEditor,
   delete: isAdmin,

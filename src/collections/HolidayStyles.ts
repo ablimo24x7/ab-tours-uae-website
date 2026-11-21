@@ -5,6 +5,7 @@ import { marketField } from '../fields/market'
 import { sectionControlsField } from '../fields/sectionControls'
 import { slugField } from '../fields/slug'
 import { checkUrlClash } from '../hooks/checkUrlClash'
+import { createAutoRedirect } from '../hooks/createAutoRedirect'
 import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const HolidayStyles: CollectionConfig = {
@@ -15,9 +16,14 @@ export const HolidayStyles: CollectionConfig = {
     defaultColumns: ['title', 'slug', 'variant', 'sortOrder'],
   },
   access: contentCollectionAccess,
+  versions: {
+    drafts: {
+      schedulePublish: true,
+    },
+  },
   hooks: {
     beforeValidate: [checkUrlClash],
-    afterChange: [revalidatePage],
+    afterChange: [createAutoRedirect, revalidatePage],
     afterDelete: [revalidateAfterDelete],
   },
   fields: [

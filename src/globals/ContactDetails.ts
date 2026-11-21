@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 import { isAdminOrEditor } from '../access'
+import { revalidateGlobal } from '../hooks/revalidatePage'
 
 export const ContactDetails: GlobalConfig = {
   slug: 'contact-details',
@@ -9,6 +10,9 @@ export const ContactDetails: GlobalConfig = {
   access: {
     read: () => true,
     update: isAdminOrEditor,
+  },
+  hooks: {
+    afterChange: [revalidateGlobal],
   },
   fields: [
     {

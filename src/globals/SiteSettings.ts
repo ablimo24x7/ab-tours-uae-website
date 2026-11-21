@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 import { hideFromNonAdmin, isAdmin } from '../access'
+import { revalidateGlobal } from '../hooks/revalidatePage'
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
@@ -10,6 +11,9 @@ export const SiteSettings: GlobalConfig = {
   access: {
     read: isAdmin,
     update: isAdmin,
+  },
+  hooks: {
+    afterChange: [revalidateGlobal],
   },
   fields: [
     {

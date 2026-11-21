@@ -1,6 +1,6 @@
 import config from '@payload-config'
-import { getPayload } from 'payload'
-import type { Page } from '@/payload-types'
+import { getPayload, type Where } from 'payload'
+import type { Media, Page } from '@/payload-types'
 import { buildPageUrl } from '@/lib/urlResolver'
 import {
   mapAdventure,
@@ -59,15 +59,22 @@ async function tryGetPayload() {
   }
 }
 
-export async function getHomepagePageFromCMS(): Promise<Page | null> {
+function publishedWhere(isDraft: boolean, extra?: Where): Where | undefined {
+  if (isDraft) return extra
+  const pub: Where = { _status: { equals: 'published' } }
+  return extra ? { and: [pub, extra] } : pub
+}
+
+export async function getHomepagePageFromCMS(isDraft = false): Promise<Page | null> {
   const payload = await tryGetPayload()
   if (!payload) return null
   try {
     const res = await payload.find({
       collection: 'pages',
-      where: { isHomepage: { equals: true } },
+      where: publishedWhere(isDraft, { isHomepage: { equals: true } }),
       limit: 1,
       depth: 2,
+      draft: isDraft,
       overrideAccess: true,
     })
     return res.docs[0] || null
@@ -76,15 +83,20 @@ export async function getHomepagePageFromCMS(): Promise<Page | null> {
   }
 }
 
-export async function getPageByPathFromCMS(segments: string[]): Promise<Page | null> {
+export async function getPageByPathFromCMS(
+  segments: string[],
+  isDraft = false,
+): Promise<Page | null> {
   const payload = await tryGetPayload()
   if (!payload) return null
   const targetUrl = `/${segments.join('/')}`
   try {
     const res = await payload.find({
       collection: 'pages',
+      where: publishedWhere(isDraft),
       limit: 200,
       depth: 2,
+      draft: isDraft,
       overrideAccess: true,
     })
     return (
@@ -102,8 +114,10 @@ export async function getAllCMSPageSegments(): Promise<string[][]> {
   try {
     const res = await payload.find({
       collection: 'pages',
+      where: publishedWhere(false),
       limit: 500,
       depth: 0,
+      draft: false,
       overrideAccess: true,
     })
     return res.docs
@@ -112,6 +126,103 @@ export async function getAllCMSPageSegments(): Promise<string[][]> {
       .filter((segs) => segs.length > 0)
   } catch {
     return []
+  }
+}
+
+export async function getRedirectForPath(
+  pathname: string,
+): Promise<{ url: string; permanent: boolean } | null> {
+  const payload = await tryGetPayload()
+  if (!payload) return null
+  try {
+    const res = await payload.find({
+      collection: 'redirects',
+      where: { from: { equals: pathname } },
+      limit: 1,
+      depth: 1,
+      overrideAccess: true,
+    })
+    const doc = res.docs[0]
+    if (!doc) return null
+
+    let targetUrl: string | null = null
+    if (doc.to?.type === 'custom' && doc.to.url) {
+      targetUrl = doc.to.url
+    } else if (doc.to?.type === 'reference' && doc.to.reference) {
+      const ref = doc.to.reference
+      if (typeof ref.value === 'object' && ref.value) {
+        if (ref.relationTo === 'pages') {
+          targetUrl = buildPageUrl(ref.value as Page)
+        } else if ('slug' in ref.value && typeof ref.value.slug === 'string') {
+          const { buildCollectionUrl } = await import('@/lib/urlResolver')
+          targetUrl = buildCollectionUrl(ref.relationTo, ref.value.slug)
+        }
+      }
+    }
+
+    if (!targetUrl || targetUrl === pathname) return null
+    return {
+      url: targetUrl,
+      permanent: doc.type !== '302',
+    }
+  } catch {
+    return null
+  }
+}
+
+export interface CMSSeoDoc {
+  title?: string | null
+  description?: string | null
+  imageUrl?: string | null
+  noindex?: boolean | null
+}
+
+export async function getSeoForCollectionDoc(
+  collection:
+    | 'emirates'
+    | 'dayTrips'
+    | 'packages'
+    | 'holidayStyles'
+    | 'b2bServices'
+    | 'guides'
+    | 'blogPosts',
+  slug: string,
+  isDraft = false,
+): Promise<CMSSeoDoc | null> {
+  const payload = await tryGetPayload()
+  if (!payload) return null
+  try {
+    const res = await payload.find({
+      collection,
+      where: publishedWhere(isDraft, { slug: { equals: slug } }),
+      limit: 1,
+      depth: 1,
+      draft: isDraft,
+      overrideAccess: true,
+    })
+    const doc = res.docs[0] as
+      | {
+          meta?: {
+            title?: string | null
+            description?: string | null
+            image?: number | Media | null
+            noindex?: boolean | null
+          }
+        }
+      | undefined
+    if (!doc?.meta) return null
+    const img =
+      doc.meta.image && typeof doc.meta.image === 'object' && doc.meta.image.url
+        ? doc.meta.image.url
+        : null
+    return {
+      title: doc.meta.title,
+      description: doc.meta.description,
+      imageUrl: img,
+      noindex: doc.meta.noindex,
+    }
+  } catch {
+    return null
   }
 }
 
@@ -130,15 +241,17 @@ export function getOverviewPage(key: string): StaticOverviewPage | undefined {
 // Note: each collection loader below falls back to src/content/static/ only when
 // the CMS collection has 0 documents (totalDocs === 0). Remove fallbacks after Phase 11 seed.
 
-export async function getEmirates(): Promise<EmirateItem[]> {
+export async function getEmirates(isDraft = false): Promise<EmirateItem[]> {
   const payload = await tryGetPayload()
   if (payload) {
     try {
       const res = await payload.find({
         collection: 'emirates',
+        where: publishedWhere(isDraft),
         sort: 'sortOrder',
         limit: 100,
         depth: 2,
+        draft: isDraft,
         overrideAccess: true,
       })
       if (res.totalDocs > 0) return res.docs.map(mapEmirate)
@@ -149,20 +262,28 @@ export async function getEmirates(): Promise<EmirateItem[]> {
   return emirates
 }
 
-export async function getEmirate(slug: string): Promise<EmirateItem | undefined> {
-  const items = await getEmirates()
+export async function getEmirate(
+  slug: string,
+  isDraft = false,
+): Promise<EmirateItem | undefined> {
+  const items = await getEmirates(isDraft)
   return items.find((e) => e.slug === slug)
 }
 
-export async function getDayTrips(filter?: { emirate?: string }): Promise<DayTripItem[]> {
+export async function getDayTrips(
+  filter?: { emirate?: string },
+  isDraft = false,
+): Promise<DayTripItem[]> {
   const payload = await tryGetPayload()
   let items: DayTripItem[] = dayTrips
   if (payload) {
     try {
       const res = await payload.find({
         collection: 'dayTrips',
+        where: publishedWhere(isDraft),
         limit: 200,
         depth: 2,
+        draft: isDraft,
         overrideAccess: true,
       })
       if (res.totalDocs > 0) items = res.docs.map(mapDayTrip)
@@ -174,20 +295,28 @@ export async function getDayTrips(filter?: { emirate?: string }): Promise<DayTri
   return items.filter((t) => t.emirate === filter.emirate)
 }
 
-export async function getDayTrip(slug: string): Promise<DayTripItem | undefined> {
-  const items = await getDayTrips()
+export async function getDayTrip(
+  slug: string,
+  isDraft = false,
+): Promise<DayTripItem | undefined> {
+  const items = await getDayTrips(undefined, isDraft)
   return items.find((t) => t.slug === slug)
 }
 
-export async function getPackages(filter?: { emirateName?: string }): Promise<PackageItem[]> {
+export async function getPackages(
+  filter?: { emirateName?: string },
+  isDraft = false,
+): Promise<PackageItem[]> {
   const payload = await tryGetPayload()
   let items: PackageItem[] = packages
   if (payload) {
     try {
       const res = await payload.find({
         collection: 'packages',
+        where: publishedWhere(isDraft),
         limit: 200,
         depth: 2,
+        draft: isDraft,
         overrideAccess: true,
       })
       if (res.totalDocs > 0) items = res.docs.map(mapPackage)
@@ -199,20 +328,28 @@ export async function getPackages(filter?: { emirateName?: string }): Promise<Pa
   return items.filter((p) => p.route.includes(filter.emirateName!))
 }
 
-export async function getPackage(slug: string): Promise<PackageItem | undefined> {
-  const items = await getPackages()
+export async function getPackage(
+  slug: string,
+  isDraft = false,
+): Promise<PackageItem | undefined> {
+  const items = await getPackages(undefined, isDraft)
   return items.find((p) => p.slug === slug)
 }
 
-export async function getTickets(filter?: { emirateName?: string }): Promise<TicketItem[]> {
+export async function getTickets(
+  filter?: { emirateName?: string },
+  isDraft = false,
+): Promise<TicketItem[]> {
   const payload = await tryGetPayload()
   let items: TicketItem[] = tickets
   if (payload) {
     try {
       const res = await payload.find({
         collection: 'tickets',
+        where: publishedWhere(isDraft),
         limit: 200,
         depth: 2,
+        draft: isDraft,
         overrideAccess: true,
       })
       if (res.totalDocs > 0) items = res.docs.map(mapTicket)
@@ -224,16 +361,21 @@ export async function getTickets(filter?: { emirateName?: string }): Promise<Tic
   return items.filter((t) => t.emirate === filter.emirateName)
 }
 
-export async function getAdventures(filter?: { emirate?: string }): Promise<AdventureItem[]> {
+export async function getAdventures(
+  filter?: { emirate?: string },
+  isDraft = false,
+): Promise<AdventureItem[]> {
   const payload = await tryGetPayload()
   let items: AdventureItem[] = adventures
   if (payload) {
     try {
       const res = await payload.find({
         collection: 'adventures',
+        where: publishedWhere(isDraft),
         sort: 'sortOrder',
         limit: 200,
         depth: 2,
+        draft: isDraft,
         overrideAccess: true,
       })
       if (res.totalDocs > 0) items = res.docs.map(mapAdventure)
@@ -245,15 +387,17 @@ export async function getAdventures(filter?: { emirate?: string }): Promise<Adve
   return items.filter((a) => a.emirate === filter.emirate)
 }
 
-export async function getHolidayStyles(): Promise<HolidayStyleItem[]> {
+export async function getHolidayStyles(isDraft = false): Promise<HolidayStyleItem[]> {
   const payload = await tryGetPayload()
   if (payload) {
     try {
       const res = await payload.find({
         collection: 'holidayStyles',
+        where: publishedWhere(isDraft),
         sort: 'sortOrder',
         limit: 100,
         depth: 2,
+        draft: isDraft,
         overrideAccess: true,
       })
       if (res.totalDocs > 0) return res.docs.map(mapHolidayStyle)
@@ -264,21 +408,28 @@ export async function getHolidayStyles(): Promise<HolidayStyleItem[]> {
   return holidayStyles
 }
 
-export async function getHolidayStyle(slug: string): Promise<HolidayStyleItem | undefined> {
-  const items = await getHolidayStyles()
+export async function getHolidayStyle(
+  slug: string,
+  isDraft = false,
+): Promise<HolidayStyleItem | undefined> {
+  const items = await getHolidayStyles(isDraft)
   return items.find((s) => s.slug === slug)
 }
 
-export async function getDestinations(filter?: { styleSlug?: string }): Promise<DestinationItem[]> {
+export async function getDestinations(
+  filter?: { styleSlug?: string },
+  isDraft = false,
+): Promise<DestinationItem[]> {
   const payload = await tryGetPayload()
   if (payload) {
     try {
       if (filter?.styleSlug) {
         const styleRes = await payload.find({
           collection: 'holidayStyles',
-          where: { slug: { equals: filter.styleSlug } },
+          where: publishedWhere(isDraft, { slug: { equals: filter.styleSlug } }),
           limit: 1,
           depth: 2,
+          draft: isDraft,
           overrideAccess: true,
         })
         const styleDoc = styleRes.docs[0]
@@ -293,8 +444,10 @@ export async function getDestinations(filter?: { styleSlug?: string }): Promise<
       }
       const res = await payload.find({
         collection: 'destinations',
+        where: publishedWhere(isDraft),
         limit: 200,
         depth: 2,
+        draft: isDraft,
         overrideAccess: true,
       })
       if (res.totalDocs > 0) {
@@ -310,15 +463,17 @@ export async function getDestinations(filter?: { styleSlug?: string }): Promise<
   return destinations.filter((d) => d.styleSlug === filter.styleSlug)
 }
 
-export async function getB2BServices(): Promise<B2BServiceItem[]> {
+export async function getB2BServices(isDraft = false): Promise<B2BServiceItem[]> {
   const payload = await tryGetPayload()
   if (payload) {
     try {
       const res = await payload.find({
         collection: 'b2bServices',
+        where: publishedWhere(isDraft),
         sort: 'sortOrder',
         limit: 100,
         depth: 2,
+        draft: isDraft,
         overrideAccess: true,
       })
       if (res.totalDocs > 0) return res.docs.map(mapB2BService)
@@ -329,21 +484,26 @@ export async function getB2BServices(): Promise<B2BServiceItem[]> {
   return b2bServices
 }
 
-export async function getB2BService(slug: string): Promise<B2BServiceItem | undefined> {
-  const items = await getB2BServices()
+export async function getB2BService(
+  slug: string,
+  isDraft = false,
+): Promise<B2BServiceItem | undefined> {
+  const items = await getB2BServices(isDraft)
   return items.find((s) => s.slug === slug)
 }
 
-export async function getGuides(limit?: number): Promise<GuideItem[]> {
+export async function getGuides(limit?: number, isDraft = false): Promise<GuideItem[]> {
   const payload = await tryGetPayload()
   let items: GuideItem[] = guides
   if (payload) {
     try {
       const res = await payload.find({
         collection: 'guides',
+        where: publishedWhere(isDraft),
         sort: '-publishedDate',
         limit: 200,
         depth: 2,
+        draft: isDraft,
         overrideAccess: true,
       })
       if (res.totalDocs > 0) items = res.docs.map(mapGuide)
@@ -354,20 +514,25 @@ export async function getGuides(limit?: number): Promise<GuideItem[]> {
   return typeof limit === 'number' ? items.slice(0, limit) : items
 }
 
-export async function getGuide(slug: string): Promise<GuideItem | undefined> {
-  const items = await getGuides()
+export async function getGuide(
+  slug: string,
+  isDraft = false,
+): Promise<GuideItem | undefined> {
+  const items = await getGuides(undefined, isDraft)
   return items.find((g) => g.slug === slug)
 }
 
-export async function getBlogPosts(): Promise<BlogPostItem[]> {
+export async function getBlogPosts(isDraft = false): Promise<BlogPostItem[]> {
   const payload = await tryGetPayload()
   if (payload) {
     try {
       const res = await payload.find({
         collection: 'blogPosts',
+        where: publishedWhere(isDraft),
         sort: '-publishedDate',
         limit: 200,
         depth: 2,
+        draft: isDraft,
         overrideAccess: true,
       })
       if (res.totalDocs > 0) return res.docs.map(mapBlogPost)
@@ -378,20 +543,25 @@ export async function getBlogPosts(): Promise<BlogPostItem[]> {
   return blogPosts
 }
 
-export async function getBlogPost(slug: string): Promise<BlogPostItem | undefined> {
-  const items = await getBlogPosts()
+export async function getBlogPost(
+  slug: string,
+  isDraft = false,
+): Promise<BlogPostItem | undefined> {
+  const items = await getBlogPosts(isDraft)
   return items.find((p) => p.slug === slug)
 }
 
-export async function getFAQGroups(): Promise<FAQGroupItem[]> {
+export async function getFAQGroups(isDraft = false): Promise<FAQGroupItem[]> {
   const payload = await tryGetPayload()
   if (payload) {
     try {
       const res = await payload.find({
         collection: 'faqs',
+        where: publishedWhere(isDraft),
         sort: 'sortOrder',
         limit: 200,
         depth: 1,
+        draft: isDraft,
         overrideAccess: true,
       })
       if (res.totalDocs > 0) return mapFaqGroups(res.docs)
@@ -402,14 +572,16 @@ export async function getFAQGroups(): Promise<FAQGroupItem[]> {
   return faqGroups
 }
 
-export async function getPartners(): Promise<PartnerItem[]> {
+export async function getPartners(isDraft = false): Promise<PartnerItem[]> {
   const payload = await tryGetPayload()
   if (payload) {
     try {
       const res = await payload.find({
         collection: 'partners',
+        where: publishedWhere(isDraft),
         limit: 200,
         depth: 1,
+        draft: isDraft,
         overrideAccess: true,
       })
       if (res.totalDocs > 0) return res.docs.map(mapPartner)
@@ -420,15 +592,18 @@ export async function getPartners(): Promise<PartnerItem[]> {
   return partners
 }
 
-export async function getHomepagePartners(): Promise<Array<{ id: string; label: string }>> {
+export async function getHomepagePartners(
+  isDraft = false,
+): Promise<Array<{ id: string; label: string }>> {
   const payload = await tryGetPayload()
   if (payload) {
     try {
       const res = await payload.find({
         collection: 'partners',
-        where: { showOnHomepage: { equals: true } },
+        where: publishedWhere(isDraft, { showOnHomepage: { equals: true } }),
         limit: 20,
         depth: 1,
+        draft: isDraft,
         overrideAccess: true,
       })
       if (res.totalDocs > 0) {
@@ -444,14 +619,16 @@ export async function getHomepagePartners(): Promise<Array<{ id: string; label: 
   return homepagePartnerPlaceholders
 }
 
-export async function getTestimonials(): Promise<TestimonialItem[]> {
+export async function getTestimonials(isDraft = false): Promise<TestimonialItem[]> {
   const payload = await tryGetPayload()
   if (payload) {
     try {
       const res = await payload.find({
         collection: 'testimonials',
+        where: publishedWhere(isDraft),
         limit: 100,
         depth: 1,
+        draft: isDraft,
         overrideAccess: true,
       })
       if (res.totalDocs > 0) return res.docs.map(mapTestimonial)

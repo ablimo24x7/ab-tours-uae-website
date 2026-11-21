@@ -11,6 +11,11 @@ export const Partners: CollectionConfig = {
     defaultColumns: ['name', 'group', 'showOnHomepage', 'permissionConfirmed'],
   },
   access: contentCollectionAccess,
+  versions: {
+    drafts: {
+      schedulePublish: true,
+    },
+  },
   hooks: {
     afterChange: [revalidatePage],
     afterDelete: [revalidateAfterDelete],

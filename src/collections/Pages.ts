@@ -3,6 +3,7 @@ import { adminFieldOnly, contentCollectionAccess } from '../access'
 import { ALL_BLOCKS } from '../blocks'
 import { marketField } from '../fields/market'
 import { checkUrlClash } from '../hooks/checkUrlClash'
+import { createAutoRedirect } from '../hooks/createAutoRedirect'
 import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 const formatSlug = (val: string): string =>
@@ -21,9 +22,14 @@ export const Pages: CollectionConfig = {
     defaultColumns: ['title', 'slug', 'isHomepage', 'updatedAt'],
   },
   access: contentCollectionAccess,
+  versions: {
+    drafts: {
+      schedulePublish: true,
+    },
+  },
   hooks: {
     beforeValidate: [checkUrlClash],
-    afterChange: [revalidatePage],
+    afterChange: [createAutoRedirect, revalidatePage],
     afterDelete: [revalidateAfterDelete],
   },
   fields: [

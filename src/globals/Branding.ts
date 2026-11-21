@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 import { isAdminOrEditor } from '../access'
+import { revalidateGlobal } from '../hooks/revalidatePage'
 
 const hexValidator = (val: string | null | undefined): true | string => {
   if (!val || val.trim() === '') return true
@@ -16,6 +17,9 @@ export const Branding: GlobalConfig = {
   access: {
     read: () => true,
     update: isAdminOrEditor,
+  },
+  hooks: {
+    afterChange: [revalidateGlobal],
   },
   fields: [
     {

@@ -52,5 +52,9 @@ This repository is prepared for **Antigravity** to build in phases, with **Claud
 - `pnpm lint` — run ESLint
 - `pnpm typecheck` — run TypeScript type checking (`tsc --noEmit`)
 - `pnpm generate:types` — regenerate `src/payload-types.ts`
+- `pnpm jobs:run` — trigger Payload scheduled-publish and job-runner endpoints locally using `CRON_SECRET`
 - `pnpm seed` — run the CMS seed script (populated in Phase 11)
 - `pnpm test:e2e` — run Playwright end-to-end tests
+
+### Scheduled publishing (Vercel Cron)
+`vercel.json` configures Vercel Cron jobs every 5 minutes (`*/5 * * * *`) for `/api/payload-jobs/handle-schedules` and `/api/payload-jobs/run`, authenticated with `CRON_SECRET`. **Vercel Pro** (paid team plan) is required for sub-daily cron schedules; Vercel Hobby only allows once per day.

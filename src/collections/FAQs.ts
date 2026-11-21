@@ -12,6 +12,11 @@ export const FAQs: CollectionConfig = {
     defaultColumns: ['question', 'group', 'sortOrder'],
   },
   access: contentCollectionAccess,
+  versions: {
+    drafts: {
+      schedulePublish: true,
+    },
+  },
   hooks: {
     afterChange: [revalidatePage],
     afterDelete: [revalidateAfterDelete],

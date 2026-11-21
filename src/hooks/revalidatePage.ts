@@ -1,5 +1,9 @@
 import { revalidatePath } from 'next/cache'
-import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload'
+import type {
+  CollectionAfterChangeHook,
+  CollectionAfterDeleteHook,
+  GlobalAfterChangeHook,
+} from 'payload'
 import { buildCollectionUrl, buildPageUrl } from '../lib/urlResolver'
 
 function revalidateDocPaths(
@@ -44,5 +48,14 @@ export const revalidateAfterDelete: CollectionAfterDeleteHook = ({
   doc,
 }) => {
   revalidateDocPaths(collection.slug, doc as Record<string, unknown> | undefined)
+  return doc
+}
+
+export const revalidateGlobal: GlobalAfterChangeHook = ({ doc }) => {
+  try {
+    revalidatePath('/', 'layout')
+  } catch {
+    // Ignore outside Next.js server request
+  }
   return doc
 }

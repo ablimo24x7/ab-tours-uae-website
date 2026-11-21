@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 import { adminFieldOnly, isAdminOrEditor } from '../access'
+import { revalidateGlobal } from '../hooks/revalidatePage'
 
 export const FormSettings: GlobalConfig = {
   slug: 'form-settings',
@@ -9,6 +10,9 @@ export const FormSettings: GlobalConfig = {
   access: {
     read: isAdminOrEditor,
     update: isAdminOrEditor,
+  },
+  hooks: {
+    afterChange: [revalidateGlobal],
   },
   fields: [
     {

@@ -6,6 +6,7 @@ import type {
   MediaAsset,
   NavGroup,
 } from '@/components/types'
+import { buildTravelAgencyJsonLd } from '@/lib/jsonLd'
 import type { SiteData } from './types'
 import { siteData } from './static/site'
 
@@ -37,25 +38,39 @@ export interface CMSSiteShell {
   whatsappNumber: string
   replyTimeText: string
   colourStyle: Record<string, string>
+  analyticsId?: string
+  defaultSeoDescription?: string
+  shareImageUrl?: string
+  travelAgencyJsonLd: Record<string, unknown>
 }
 
 export async function getCMSSiteShell(): Promise<CMSSiteShell> {
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+  ).replace(/\/$/, '')
   const fallback: CMSSiteShell = {
     header: siteData.header,
     footer: siteData.footer,
     whatsappNumber: siteData.whatsapp.number,
     replyTimeText: siteData.replyTimeText,
     colourStyle: {},
+    travelAgencyJsonLd: buildTravelAgencyJsonLd({
+      name: 'AB Tours UAE',
+      url: baseUrl,
+      address: siteData.contactDetails.office,
+      telephone: siteData.contactDetails.phone,
+    }),
   }
 
   try {
     const payload = await getPayload({ config })
-    const [branding, headerDoc, footerDoc, contactDoc, formDoc] = await Promise.all([
+    const [branding, headerDoc, footerDoc, contactDoc, formDoc, siteDoc] = await Promise.all([
       payload.findGlobal({ slug: 'branding', depth: 1, overrideAccess: true }),
       payload.findGlobal({ slug: 'header', depth: 1, overrideAccess: true }),
       payload.findGlobal({ slug: 'footer', depth: 1, overrideAccess: true }),
       payload.findGlobal({ slug: 'contact-details', depth: 1, overrideAccess: true }),
       payload.findGlobal({ slug: 'form-settings', depth: 1, overrideAccess: true }),
+      payload.findGlobal({ slug: 'site-settings', depth: 1, overrideAccess: true }),
     ])
 
     const colourStyle: Record<string, string> = {}
@@ -145,12 +160,28 @@ export async function getCMSSiteShell(): Promise<CMSSiteShell> {
       logoImage: whiteLogo || fullColourLogo,
     }
 
+    const shareImage = resolveMedia(branding?.defaultSocialImage, 'AB Tours UAE')
+    const socialLinks = (contactDoc?.socialLinks || [])
+      .map((s) => s.url)
+      .filter((u): u is string => Boolean(u))
+
     return {
       header,
       footer,
       whatsappNumber: contactDoc?.whatsappNumber || siteData.whatsapp.number,
       replyTimeText: formDoc?.replyTimePromise || siteData.replyTimeText,
       colourStyle,
+      analyticsId: siteDoc?.analyticsId || undefined,
+      defaultSeoDescription: siteDoc?.defaultSeoDescription || undefined,
+      shareImageUrl: shareImage?.url,
+      travelAgencyJsonLd: buildTravelAgencyJsonLd({
+        name: siteDoc?.siteName || 'AB Tours UAE',
+        url: baseUrl,
+        logo: fullColourLogo?.url ? `${baseUrl}${fullColourLogo.url}` : undefined,
+        address: contactDoc?.officeAddress || siteData.contactDetails.office,
+        telephone: contactDoc?.phone || siteData.contactDetails.phone,
+        sameAs: socialLinks,
+      }),
     }
   } catch {
     return fallback

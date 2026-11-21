@@ -7,6 +7,7 @@ import { priceField } from '../fields/price'
 import { sectionControlsField } from '../fields/sectionControls'
 import { slugField } from '../fields/slug'
 import { checkUrlClash } from '../hooks/checkUrlClash'
+import { createAutoRedirect } from '../hooks/createAutoRedirect'
 import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const DayTrips: CollectionConfig = {
@@ -17,9 +18,14 @@ export const DayTrips: CollectionConfig = {
     defaultColumns: ['title', 'emirate', 'price.priceType', 'price.amountAED'],
   },
   access: contentCollectionAccess,
+  versions: {
+    drafts: {
+      schedulePublish: true,
+    },
+  },
   hooks: {
     beforeValidate: [checkUrlClash],
-    afterChange: [revalidatePage],
+    afterChange: [createAutoRedirect, revalidatePage],
     afterDelete: [revalidateAfterDelete],
   },
   fields: [

@@ -1,15 +1,16 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { nestedDocsPlugin } from '@payloadcms/plugin-nested-docs'
-// redirectsPlugin is installed; registered in Phase 10 once routed collections exist
-// (Payload throws if redirectsPlugin is registered with no collections).
+import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import path from 'path'
-import { buildConfig } from 'payload'
+import { buildConfig, type PayloadRequest } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
+import { isAdmin, isAdminOrEditor } from './access'
+import { buildCollectionUrl, buildPageUrl } from './lib/urlResolver'
 
 import { Adventures } from './collections/Adventures'
 import { B2BServices } from './collections/B2BServices'
@@ -43,11 +44,50 @@ const dirname = path.dirname(filename)
 const blobEnabled = Boolean(process.env.BLOB_READ_WRITE_TOKEN)
 const smtpPort = Number(process.env.SMTP_PORT || 587)
 
+const ROUTED_COLLECTIONS = [
+  'pages',
+  'emirates',
+  'dayTrips',
+  'packages',
+  'holidayStyles',
+  'b2bServices',
+  'guides',
+  'blogPosts',
+]
+
+function getPreviewTargetUrl(collectionSlug: string | undefined, data: Record<string, unknown>): string {
+  if (collectionSlug === 'pages') {
+    return buildPageUrl(data as { isHomepage?: boolean | null; slug?: string | null; breadcrumbs?: Array<{ url?: string | null }> | null })
+  }
+  if (collectionSlug && typeof data.slug === 'string' && data.slug) {
+    return buildCollectionUrl(collectionSlug, data.slug)
+  }
+  return '/'
+}
+
 export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: {
       baseDir: path.resolve(dirname),
+    },
+    livePreview: {
+      url: ({ data, collectionConfig }) => {
+        const targetPath = getPreviewTargetUrl(
+          collectionConfig?.slug,
+          (data || {}) as Record<string, unknown>,
+        )
+        const secret = process.env.PREVIEW_SECRET || ''
+        const base = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+        const params = new URLSearchParams({ path: targetPath, secret })
+        return `${base}/api/preview?${params.toString()}`
+      },
+      breakpoints: [
+        { label: 'Mobile', name: 'mobile', width: 375, height: 812 },
+        { label: 'Tablet', name: 'tablet', width: 768, height: 1024 },
+        { label: 'Desktop', name: 'desktop', width: 1440, height: 900 },
+      ],
+      collections: ROUTED_COLLECTIONS,
     },
     components: {
       graphics: {
@@ -115,9 +155,83 @@ export default buildConfig({
       })
     : undefined,
   sharp,
+  jobs: {
+    access: {
+      run: ({ req }: { req: PayloadRequest }): boolean => {
+        if (req.user) return true
+        const secret = process.env.CRON_SECRET
+        if (!secret) return false
+        const authHeader = req.headers.get('authorization')
+        return authHeader === `Bearer ${secret}`
+      },
+    },
+  },
   plugins: [
-    seoPlugin({}),
-    // redirectsPlugin is added in Phase 10 once routed collections (e.g. pages) exist.
+    seoPlugin({
+      collections: ROUTED_COLLECTIONS,
+      uploadsCollection: 'media',
+      tabbedUI: true,
+      generateTitle: ({ doc }) => {
+        const d = (doc || {}) as { title?: string; name?: string }
+        const label = d.title || d.name || 'AB Tours UAE'
+        return `${label} | AB Tours UAE`
+      },
+      generateDescription: ({ doc }) => {
+        const d = (doc || {}) as {
+          intro?: string
+          shortDescription?: string
+          summary?: string
+        }
+        return d.intro || d.shortDescription || d.summary || ''
+      },
+      generateImage: async ({ doc, req }) => {
+        const d = (doc || {}) as { meta?: { image?: number | { id?: number } } }
+        if (d.meta?.image) {
+          return typeof d.meta.image === 'object'
+            ? (d.meta.image.id ?? '')
+            : d.meta.image
+        }
+        try {
+          const branding = await req.payload.findGlobal({
+            slug: 'branding',
+            depth: 0,
+            overrideAccess: true,
+          })
+          if (branding?.defaultSocialImage) {
+            return typeof branding.defaultSocialImage === 'object'
+              ? branding.defaultSocialImage.id
+              : branding.defaultSocialImage
+          }
+        } catch {
+          // Ignore if branding has no shareImage yet
+        }
+        return ''
+      },
+      fields: ({ defaultFields }) => [
+        ...defaultFields,
+        {
+          name: 'noindex',
+          type: 'checkbox',
+          label: 'No index (hide from search engines)',
+          defaultValue: false,
+        },
+      ],
+    }),
+    redirectsPlugin({
+      collections: ROUTED_COLLECTIONS,
+      redirectTypes: ['301', '302'],
+      overrides: {
+        access: {
+          read: isAdminOrEditor,
+          create: isAdmin,
+          update: isAdmin,
+          delete: isAdmin,
+        },
+        admin: {
+          group: 'Settings',
+        },
+      },
+    }),
     nestedDocsPlugin({
       collections: ['pages'],
       generateLabel: (_, doc) => (typeof doc?.title === 'string' ? doc.title : ''),

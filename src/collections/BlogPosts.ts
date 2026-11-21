@@ -4,6 +4,7 @@ import { marketField } from '../fields/market'
 import { richTextEditor } from '../fields/richText'
 import { slugField } from '../fields/slug'
 import { checkUrlClash } from '../hooks/checkUrlClash'
+import { createAutoRedirect } from '../hooks/createAutoRedirect'
 import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const BlogPosts: CollectionConfig = {
@@ -14,9 +15,14 @@ export const BlogPosts: CollectionConfig = {
     defaultColumns: ['title', 'category', 'publishedDate', 'author'],
   },
   access: contentCollectionAccess,
+  versions: {
+    drafts: {
+      schedulePublish: true,
+    },
+  },
   hooks: {
     beforeValidate: [checkUrlClash],
-    afterChange: [revalidatePage],
+    afterChange: [createAutoRedirect, revalidatePage],
     afterDelete: [revalidateAfterDelete],
   },
   fields: [

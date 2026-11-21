@@ -6,6 +6,8 @@ import { marketField } from '../fields/market'
 import { priceField } from '../fields/price'
 import { sectionControlsField } from '../fields/sectionControls'
 import { slugField } from '../fields/slug'
+import { checkUrlClash } from '../hooks/checkUrlClash'
+import { revalidatePage } from '../hooks/revalidatePage'
 
 export const DayTrips: CollectionConfig = {
   slug: 'dayTrips',
@@ -15,6 +17,10 @@ export const DayTrips: CollectionConfig = {
     defaultColumns: ['title', 'emirate', 'price.priceType', 'price.amountAED'],
   },
   access: contentCollectionAccess,
+  hooks: {
+    beforeValidate: [checkUrlClash],
+    afterChange: [revalidatePage],
+  },
   fields: [
     {
       name: 'title',

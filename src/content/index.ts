@@ -1,3 +1,7 @@
+import config from '@payload-config'
+import { getPayload } from 'payload'
+import type { Page } from '@/payload-types'
+import { buildPageUrl } from '@/lib/urlResolver'
 import { adventures } from './static/adventures'
 import { b2bServices } from './static/b2bServices'
 import { blogPosts } from './static/blogPosts'
@@ -31,6 +35,70 @@ import type {
   TestimonialItem,
   TicketItem,
 } from './types'
+
+async function tryGetPayload() {
+  try {
+    return await getPayload({ config })
+  } catch {
+    return null
+  }
+}
+
+export async function getHomepagePageFromCMS(): Promise<Page | null> {
+  const payload = await tryGetPayload()
+  if (!payload) return null
+  try {
+    const res = await payload.find({
+      collection: 'pages',
+      where: { isHomepage: { equals: true } },
+      limit: 1,
+      depth: 2,
+      overrideAccess: true,
+    })
+    return res.docs[0] || null
+  } catch {
+    return null
+  }
+}
+
+export async function getPageByPathFromCMS(segments: string[]): Promise<Page | null> {
+  const payload = await tryGetPayload()
+  if (!payload) return null
+  const targetUrl = `/${segments.join('/')}`
+  try {
+    const res = await payload.find({
+      collection: 'pages',
+      limit: 200,
+      depth: 2,
+      overrideAccess: true,
+    })
+    return (
+      res.docs.find((doc) => !doc.isHomepage && buildPageUrl(doc) === targetUrl) ||
+      null
+    )
+  } catch {
+    return null
+  }
+}
+
+export async function getAllCMSPageSegments(): Promise<string[][]> {
+  const payload = await tryGetPayload()
+  if (!payload) return []
+  try {
+    const res = await payload.find({
+      collection: 'pages',
+      limit: 500,
+      depth: 0,
+      overrideAccess: true,
+    })
+    return res.docs
+      .filter((doc) => !doc.isHomepage)
+      .map((doc) => buildPageUrl(doc).replace(/^\//, '').split('/').filter(Boolean))
+      .filter((segs) => segs.length > 0)
+  } catch {
+    return []
+  }
+}
 
 export function getSiteData(): SiteData {
   return siteData

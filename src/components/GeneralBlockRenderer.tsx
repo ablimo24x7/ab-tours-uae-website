@@ -1,0 +1,594 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import React from 'react'
+import { AdventuresRail } from '@/components/AdventuresRail'
+import { ArrowIcon } from '@/components/ArrowIcon'
+import {
+  ConsultationForm,
+  PartnerEnquiryForm,
+  ThreeStepQuoteForm,
+} from '@/components/ContactForms'
+import { EnquiryBand } from '@/components/EnquiryBand'
+import { Ornament } from '@/components/Ornament'
+import { PackageRows } from '@/components/PackageRows'
+import { PageHero } from '@/components/PageHero'
+import { PlainHero } from '@/components/PlainHero'
+import type { MediaAsset } from '@/components/types'
+import type {
+  AdventureItem,
+  BlogPostItem,
+  DayTripItem,
+  DestinationItem,
+  FAQGroupItem,
+  GuideItem,
+  PackageItem,
+  PartnerItem,
+  SiteData,
+  TestimonialItem,
+  TicketItem,
+} from '@/content/types'
+
+export interface GeneralBlockContextData {
+  dayTrips: DayTripItem[]
+  packages: PackageItem[]
+  tickets: TicketItem[]
+  guides: GuideItem[]
+  destinations: DestinationItem[]
+  adventures: AdventureItem[]
+  partners: PartnerItem[]
+  testimonials: TestimonialItem[]
+  blogPosts: BlogPostItem[]
+  faqGroups: FAQGroupItem[]
+  siteData: SiteData
+}
+
+interface MediaDocLike {
+  url?: string | null
+  alt?: string | null
+}
+
+function toMedia(val: unknown, fallbackAlt = ''): MediaAsset {
+  if (val && typeof val === 'object' && 'url' in val && typeof (val as MediaDocLike).url === 'string') {
+    const m = val as MediaDocLike
+    return { url: m.url!, alt: m.alt || fallbackAlt }
+  }
+  return {
+    url: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1600&q=78&auto=format&fit=crop',
+    alt: fallbackAlt,
+  }
+}
+
+function resolveLink(link: Record<string, unknown> | null | undefined, fallback = '#'): string {
+  if (!link) return fallback
+  if (link.type === 'external' && typeof link.url === 'string' && link.url) return link.url
+  if (typeof link.internalPath === 'string' && link.internalPath) return link.internalPath
+  const ref = link.reference as { value?: { slug?: string } } | undefined
+  if (ref?.value?.slug) return `/${ref.value.slug}`
+  return fallback
+}
+
+function extractPlainParagraphs(richText: unknown): string[] {
+  if (!richText || typeof richText !== 'object') return []
+  const root = (richText as { root?: { children?: Array<{ children?: Array<{ text?: string }> }> } }).root
+  if (!root?.children) return []
+  return root.children
+    .map((node) => (node.children || []).map((c) => c.text || '').join(''))
+    .filter((line) => line.trim().length > 0)
+}
+
+export function GeneralBlockRenderer({
+  block,
+  data,
+}: {
+  block: Record<string, unknown> & {
+    blockType: string
+    settings?: { hidden?: boolean; anchorId?: string; theme?: string }
+  }
+  data: GeneralBlockContextData
+}) {
+  if (block.settings?.hidden) return null
+
+  const anchorId = block.settings?.anchorId || undefined
+  const wrapWithAnchor = (node: React.ReactNode) =>
+    anchorId ? <div id={anchorId}>{node}</div> : <>{node}</>
+
+  switch (block.blockType) {
+    case 'pageHero': {
+      const buttons = Array.isArray(block.buttons) ? block.buttons : []
+      return wrapWithAnchor(
+        <PageHero
+          image={toMedia(block.image, String(block.title || ''))}
+          videoUrl={
+            block.video && typeof block.video === 'object' && 'url' in block.video
+              ? String((block.video as MediaDocLike).url || '')
+              : undefined
+          }
+          eyebrow={typeof block.eyebrow === 'string' ? block.eyebrow : undefined}
+          title={String(block.title || '')}
+          lead={typeof block.lead === 'string' ? block.lead : undefined}
+          ctas={buttons.map((b: Record<string, unknown>) => ({
+            label: String(b.label || ''),
+            href: resolveLink(b.link as Record<string, unknown> | undefined),
+            quoteItem: typeof b.quoteItem === 'string' && b.quoteItem ? b.quoteItem : undefined,
+            variant: (b.variant as 'green' | 'sun' | 'ghost' | 'line') || 'green',
+          }))}
+        />,
+      )
+    }
+
+    case 'plainHero':
+      return wrapWithAnchor(
+        <PlainHero
+          eyebrow={typeof block.eyebrow === 'string' ? block.eyebrow : undefined}
+          title={String(block.title || '')}
+          lead={typeof block.lead === 'string' ? block.lead : undefined}
+        />,
+      )
+
+    case 'linkCards': {
+      const cards = Array.isArray(block.cards) ? block.cards : []
+      return wrapWithAnchor(
+        <section className="pad">
+          <div className="wrap">
+            {block.heading ? (
+              <div className="head rv">
+                <div>
+                  {typeof block.eyebrow === 'string' ? (
+                    <span className="eyebrow">{block.eyebrow}</span>
+                  ) : null}
+                  <h2>{String(block.heading)}</h2>
+                </div>
+              </div>
+            ) : null}
+            <div className="cards">
+              {cards.map((c: Record<string, unknown>, idx: number) => (
+                <Link
+                  key={idx}
+                  className="box rv"
+                  href={resolveLink(c.link as Record<string, unknown> | undefined)}
+                >
+                  {typeof c.eyebrow === 'string' ? (
+                    <span className="eyebrow">{c.eyebrow}</span>
+                  ) : null}
+                  <h3>{String(c.title || '')}</h3>
+                  {typeof c.description === 'string' ? <p>{c.description}</p> : null}
+                  <span className="link" style={{ marginTop: 'auto' }}>
+                    Explore <ArrowIcon />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>,
+      )
+    }
+
+    case 'cardGrid': {
+      const source = String(block.source || 'dayTrips')
+      const items =
+        source === 'tickets'
+          ? data.tickets.map((t) => ({
+              title: t.title,
+              tag: t.emirate,
+              meta: t.metaLabel,
+              text: '',
+              image: t.cardImage,
+              href: '#',
+              quote: `Tickets: ${t.title}`,
+            }))
+          : source === 'guides'
+            ? data.guides.map((g) => ({
+                title: g.title,
+                tag: g.tag,
+                meta: '',
+                text: g.intro,
+                image: g.cardImage,
+                href: `/resources/travel-guides/${g.slug}`,
+                quote: undefined,
+              }))
+            : source === 'destinations'
+              ? data.destinations.map((d) => ({
+                  title: d.name,
+                  tag: d.styleTitle,
+                  meta: d.cardNote,
+                  text: d.shortDescription,
+                  image: d.cardImage,
+                  href: `/international-holidays/${d.styleSlug}`,
+                  quote: `${d.styleTitle}: ${d.name}`,
+                }))
+              : data.dayTrips.map((t) => ({
+                  title: t.title,
+                  tag: t.emirateName,
+                  meta: t.availabilityLabel,
+                  text: t.shortDescription,
+                  image: t.cardImage,
+                  href: `/uae-experiences/day-trips/${t.slug}`,
+                  quote: `Day trip: ${t.title}`,
+                }))
+
+      return wrapWithAnchor(
+        <section className="pad">
+          <div className="wrap">
+            {block.heading ? (
+              <div className="head rv">
+                <div>
+                  {typeof block.eyebrow === 'string' ? (
+                    <span className="eyebrow">{block.eyebrow}</span>
+                  ) : null}
+                  <h2>{String(block.heading)}</h2>
+                </div>
+              </div>
+            ) : null}
+            <div className="cards">
+              {items.map((item, idx) => (
+                <div key={idx} className="card rv">
+                  <Link href={item.href} style={{ display: 'contents' }}>
+                    <div className="ph wide" style={{ position: 'relative' }}>
+                      <Image
+                        src={item.image.url}
+                        alt={item.image.alt}
+                        fill
+                        sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 33vw"
+                        style={{ objectFit: 'cover' }}
+                      />
+                      {item.tag ? <span className="tag">{item.tag}</span> : null}
+                    </div>
+                  </Link>
+                  {item.meta ? <span className="meta">{item.meta}</span> : null}
+                  <h3>
+                    <Link href={item.href} style={{ textDecoration: 'none' }}>
+                      {item.title}
+                    </Link>
+                  </h3>
+                  {item.text ? <p>{item.text}</p> : null}
+                  {item.quote ? (
+                    <div className="actions">
+                      <button type="button" className="link" data-quote={item.quote}>
+                        Request a quote <ArrowIcon />
+                      </button>
+                    </div>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+            {typeof block.noteBelow === 'string' && block.noteBelow ? (
+              <p className="rv" style={{ color: 'var(--muted)', marginTop: '40px' }}>
+                {block.noteBelow}
+              </p>
+            ) : null}
+          </div>
+        </section>,
+      )
+    }
+
+    case 'packageRows':
+      return wrapWithAnchor(
+        <section className="pad">
+          <div className="wrap">
+            {block.heading ? (
+              <div className="head rv">
+                <h2>{String(block.heading)}</h2>
+              </div>
+            ) : null}
+            <PackageRows packages={data.packages} />
+          </div>
+        </section>,
+      )
+
+    case 'editorialTextImage': {
+      const paragraphs = extractPlainParagraphs(block.body)
+      const listItems = Array.isArray(block.list) ? block.list : []
+      const media = toMedia(block.image, String(block.heading || ''))
+      return wrapWithAnchor(
+        <section className="pad">
+          <div className="wrap editorial">
+            <div className="rv">
+              <Ornament />
+              <h2>{String(block.heading || '')}</h2>
+              {paragraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+              {listItems.length > 0 ? (
+                <ul>
+                  {listItems.map((li: Record<string, unknown>, idx: number) => (
+                    <li key={idx}>{String(li.text || '')}</li>
+                  ))}
+                </ul>
+              ) : null}
+              {typeof block.buttonLabel === 'string' && block.buttonLabel ? (
+                <Link
+                  className="btn btn-line"
+                  href={resolveLink(block.buttonLink as Record<string, unknown> | undefined)}
+                >
+                  {block.buttonLabel}
+                </Link>
+              ) : null}
+            </div>
+            <div className="img rv" style={{ position: 'relative' }}>
+              <Image
+                src={media.url}
+                alt={media.alt}
+                fill
+                sizes="(max-width: 900px) 100vw, 50vw"
+                style={{ objectFit: 'cover' }}
+              />
+            </div>
+          </div>
+        </section>,
+      )
+    }
+
+    case 'steps': {
+      const steps = Array.isArray(block.steps) ? block.steps : []
+      return wrapWithAnchor(
+        <section className="pad-s bg-sand" style={{ padding: '100px 0' }}>
+          <div className="wrap">
+            <div className="head rv">
+              <h2>{String(block.heading || '')}</h2>
+            </div>
+            <div className="steps rv">
+              {steps.map((s: Record<string, unknown>, idx: number) => (
+                <div key={idx}>
+                  <b>{String(s.name || '')}</b>
+                  <span>{String(s.line || '')}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>,
+      )
+    }
+
+    case 'keyFacts': {
+      const facts = Array.isArray(block.facts) ? block.facts : []
+      return wrapWithAnchor(
+        <section className="pad-s">
+          <div className="wrap">
+            <div className="facts rv">
+              {facts.map((f: Record<string, unknown>, idx: number) => (
+                <div key={idx}>
+                  <span>{String(f.label || '')}</span>
+                  <b>{String(f.value || '')}</b>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>,
+      )
+    }
+
+    case 'numberedCards': {
+      const cards = Array.isArray(block.cards) ? block.cards : []
+      return wrapWithAnchor(
+        <section className="pad">
+          <div className="wrap">
+            <div className="cards">
+              {cards.map((c: Record<string, unknown>, idx: number) => (
+                <div key={idx} className="box rv">
+                  <span className="ic">0{idx + 1}</span>
+                  <h3>{String(c.title || '')}</h3>
+                  <p>{String(c.description || '')}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>,
+      )
+    }
+
+    case 'logoGrid': {
+      const groups: Array<PartnerItem['category']> = [
+        'Hotels & resorts',
+        'Attractions',
+        'Airlines & cruise lines',
+      ]
+      return wrapWithAnchor(
+        <section className="pad">
+          <div className="wrap">
+            {groups.map((g) => (
+              <div key={g} className="rv" style={{ marginBottom: '50px' }}>
+                <span className="eyebrow">{g}</span>
+                <div className="logos">
+                  {data.partners
+                    .filter((p) => p.category === g)
+                    .map((p) => (
+                      <span key={p.id}>{p.name}</span>
+                    ))}
+                </div>
+              </div>
+            ))}
+            {typeof block.buttonLabel === 'string' && block.buttonLabel ? (
+              <Link
+                className="btn btn-green"
+                href={resolveLink(block.buttonLink as Record<string, unknown> | undefined)}
+              >
+                {block.buttonLabel} <ArrowIcon />
+              </Link>
+            ) : null}
+          </div>
+        </section>,
+      )
+    }
+
+    case 'testimonialsGrid':
+      return wrapWithAnchor(
+        <section className="pad">
+          <div className="wrap">
+            <div className="quotes">
+              {data.testimonials.map((t) => (
+                <figure
+                  key={t.id}
+                  className="quote rv"
+                  style={{ border: '1px solid var(--line)' }}
+                >
+                  <blockquote>“{t.quote}”</blockquote>
+                  <figcaption>
+                    {t.author}, {t.locationOrCompany}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>,
+      )
+
+    case 'blogList':
+      return wrapWithAnchor(
+        <section className="pad">
+          <div className="wrap">
+            {data.blogPosts.map((post) => (
+              <Link
+                key={post.slug}
+                className="jrow rv"
+                href={`/resources/blog/${post.slug}`}
+              >
+                <div className="img" style={{ position: 'relative' }}>
+                  <Image
+                    src={post.cardImage.url}
+                    alt={post.cardImage.alt}
+                    fill
+                    sizes="(max-width: 900px) 100vw, 50vw"
+                    style={{ objectFit: 'cover' }}
+                  />
+                </div>
+                <div>
+                  <span className="eyebrow">
+                    {post.date} · {post.category}
+                  </span>
+                  <h3>{post.title}</h3>
+                  <p style={{ color: '#3C4A66', marginBottom: '20px' }}>{post.summary}</p>
+                  <span className="link">
+                    Read more <ArrowIcon />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>,
+      )
+
+    case 'faqGroups':
+      return wrapWithAnchor(
+        <section className="pad-s">
+          <div className="wrap faq">
+            {data.faqGroups.map((group) => (
+              <React.Fragment key={group.groupKey}>
+                <h3>{group.groupTitle}</h3>
+                {group.items.map((item) => (
+                  <details key={item.question}>
+                    <summary>{item.question}</summary>
+                    <p>{item.answer}</p>
+                  </details>
+                ))}
+              </React.Fragment>
+            ))}
+          </div>
+        </section>,
+      )
+
+    case 'enquiryBand':
+      return wrapWithAnchor(
+        <EnquiryBand
+          title={String(block.heading || '')}
+          description={String(block.text || '')}
+          defaultInterest={
+            typeof block.defaultInterest === 'string' ? block.defaultInterest : ''
+          }
+        />,
+      )
+
+    case 'contactCards': {
+      const cards = Array.isArray(block.cards) ? block.cards : []
+      return wrapWithAnchor(
+        <section className="pad-s">
+          <div className="wrap">
+            <div className="cta3">
+              {cards.map((c: Record<string, unknown>, idx: number) => {
+                const bg =
+                  c.colour === 'blue'
+                    ? 'var(--blue)'
+                    : c.colour === 'tintBlue'
+                      ? 'var(--tint-blue)'
+                      : 'var(--green)'
+                const fg = c.colour === 'tintBlue' ? 'var(--navy)' : '#fff'
+                return (
+                  <Link
+                    key={idx}
+                    className="rv"
+                    href={resolveLink(c.link as Record<string, unknown> | undefined)}
+                    style={{ background: bg, color: fg }}
+                  >
+                    <h3>{String(c.title || '')}</h3>
+                    <p>{String(c.description || '')}</p>
+                    <span className="link" style={{ color: fg }}>
+                      {String(c.linkLabel || 'Start')} <ArrowIcon />
+                    </span>
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+        </section>,
+      )
+    }
+
+    case 'richText': {
+      const paragraphs = extractPlainParagraphs(block.body)
+      return wrapWithAnchor(
+        <section className="pad">
+          <div className="wrap" style={{ maxWidth: '820px' }}>
+            <div className="rv">
+              {paragraphs.map((p, idx) => (
+                <p
+                  key={idx}
+                  style={{ color: '#3C4A66', fontSize: '16.5px', marginBottom: '18px' }}
+                >
+                  {p}
+                </p>
+              ))}
+            </div>
+          </div>
+        </section>,
+      )
+    }
+
+    case 'form': {
+      const formType = String(block.formType || 'quote')
+      if (formType === 'consultation') {
+        return wrapWithAnchor(
+          <ConsultationForm
+            topics={data.siteData.consultationFormOptions.topics}
+            channels={data.siteData.consultationFormOptions.channels}
+            times={data.siteData.consultationFormOptions.times}
+          />,
+        )
+      }
+      if (formType === 'partner') {
+        return wrapWithAnchor(
+          <PartnerEnquiryForm
+            partnerTypes={data.siteData.partnerFormOptions.partnerTypes}
+            interests={data.siteData.partnerFormOptions.interests}
+          />,
+        )
+      }
+      return wrapWithAnchor(
+        <ThreeStepQuoteForm options={data.siteData.quotePlannerOptions} />,
+      )
+    }
+
+    case 'adventures':
+      return wrapWithAnchor(
+        <AdventuresRail
+          heading={String(block.heading || 'Go big. The UAE does.')}
+          items={data.adventures}
+          light={block.settings?.theme === 'light'}
+        />,
+      )
+
+    default:
+      if (process.env.NODE_ENV === 'development') {
+        console.warn('Unknown block type:', block.blockType)
+      }
+      return null
+  }
+}

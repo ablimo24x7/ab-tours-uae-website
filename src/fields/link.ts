@@ -10,7 +10,7 @@ export const linkField = (name = 'link', label = 'Link'): Field => ({
       type: 'radio',
       defaultValue: 'internal',
       options: [
-        { label: 'Internal path', value: 'internal' },
+        { label: 'Internal document', value: 'internal' },
         { label: 'External URL', value: 'external' },
       ],
       admin: {
@@ -18,12 +18,30 @@ export const linkField = (name = 'link', label = 'Link'): Field => ({
       },
     },
     {
-      name: 'internalPath',
-      type: 'text',
-      label: 'Internal path',
+      name: 'reference',
+      type: 'relationship',
+      label: 'Document to link to',
+      relationTo: [
+        'pages',
+        'emirates',
+        'dayTrips',
+        'packages',
+        'holidayStyles',
+        'b2bServices',
+        'guides',
+        'blogPosts',
+      ],
       admin: {
         condition: (_, siblingData) => siblingData?.type !== 'external',
-        description: 'e.g. /uae-experiences/dubai (document picker added in Phase 05)',
+      },
+    },
+    {
+      name: 'internalPath',
+      type: 'text',
+      label: 'Fallback internal path',
+      admin: {
+        condition: (_, siblingData) => siblingData?.type !== 'external',
+        description: 'Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.',
       },
     },
     {

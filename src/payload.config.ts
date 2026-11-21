@@ -22,6 +22,7 @@ import { Guides } from './collections/Guides'
 import { HolidayStyles } from './collections/HolidayStyles'
 import { Media } from './collections/Media'
 import { Packages } from './collections/Packages'
+import { Pages } from './collections/Pages'
 import { Partners } from './collections/Partners'
 import { Testimonials } from './collections/Testimonials'
 import { Tickets } from './collections/Tickets'
@@ -55,6 +56,7 @@ export default buildConfig({
   collections: [
     Users,
     Media,
+    Pages,
     Emirates,
     DayTrips,
     Packages,
@@ -111,7 +113,10 @@ export default buildConfig({
     seoPlugin({}),
     // redirectsPlugin is added in Phase 10 once routed collections (e.g. pages) exist.
     nestedDocsPlugin({
-      collections: [],
+      collections: ['pages'],
+      generateLabel: (_, doc) => (typeof doc?.title === 'string' ? doc.title : ''),
+      generateURL: (docs) =>
+        docs.reduce((url, doc) => `${url}/${typeof doc?.slug === 'string' ? doc.slug : ''}`, ''),
     }),
     ...(blobEnabled
       ? [

@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    pages: Page;
     emirates: Emirate;
     dayTrips: DayTrip;
     packages: Package;
@@ -95,6 +96,7 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     emirates: EmiratesSelect<false> | EmiratesSelect<true>;
     dayTrips: DayTripsSelect<false> | DayTripsSelect<true>;
     packages: PackagesSelect<false> | PackagesSelect<true>;
@@ -252,6 +254,996 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  /**
+   * Lower-case, hyphenated URL segment. Full URL is built from parent + slug.
+   */
+  slug: string;
+  /**
+   * Set this page as the site homepage (only one allowed; Admin only).
+   */
+  isHomepage?: boolean | null;
+  layout?:
+    | (
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            slides?:
+              | {
+                  locationLabel: string;
+                  headline: string;
+                  video?: (number | null) | Media;
+                  fallbackImage: number | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            filmButtonLabel?: string | null;
+            filmAnchorId?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'heroSlider';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            exploreLabel?: string | null;
+            datesLabel?: string | null;
+            submitLabel?: string | null;
+            dateOptions?:
+              | {
+                  label: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'planBar';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            intro?: string | null;
+            linkLabel?: string | null;
+            linkHref?: string | null;
+            allLabel?: string | null;
+            moods?:
+              | {
+                  name: string;
+                  line?: string | null;
+                  iconKey: 'thrill' | 'culture' | 'relax' | 'family' | 'city';
+                  items?:
+                    | {
+                        title: string;
+                        emirate?: (number | null) | Emirate;
+                        image?: (number | null) | Media;
+                        link?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'thingsToDo';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            intro?: string | null;
+            linkLabel?: string | null;
+            linkHref?: string | null;
+            /**
+             * Leave empty to show all packages.
+             */
+            packages?: (number | Package)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'packagesStack';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+              theme?: ('default' | 'light' | 'dark') | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            intro?: string | null;
+            source?: ('all' | 'emirate' | 'selected') | null;
+            emirate?: (number | null) | Emirate;
+            selectedAdventures?: (number | Adventure)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'adventuresRail';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            intro?: string | null;
+            linkLabel?: string | null;
+            linkHref?: string | null;
+            /**
+             * Leave empty to show all holiday styles.
+             */
+            holidayStyles?: (number | HolidayStyle)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'holidayStylesFilter';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            intro?: string | null;
+            chapters?:
+              | {
+                  name: string;
+                  place: string;
+                  video?: (number | null) | Media;
+                  poster: number | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'filmChapters';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            prefixText?: string | null;
+            highlightedPhrase?: string | null;
+            suffixText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'statement';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            intro?: string | null;
+            /**
+             * Leave empty to show all emirates.
+             */
+            emirates?: (number | Emirate)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'emiratesRail';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            line?: string | null;
+            buttonLabel?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'spinCompass';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            tag?: string | null;
+            headlinePrefix?: string | null;
+            headlineHighlight?: string | null;
+            text?: string | null;
+            quickLinks?:
+              | {
+                  label: string;
+                  href: string;
+                  id?: string | null;
+                }[]
+              | null;
+            buttonLabel?: string | null;
+            quoteItem?: string | null;
+            backgroundImage?: (number | null) | Media;
+            bridgeToDark?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'seasonCampaign';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            intro?: string | null;
+            /**
+             * Leave empty to show all B2B services.
+             */
+            services?: (number | B2BService)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'b2bAccordion';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            label?: string | null;
+            /**
+             * Leave empty to show partners marked "show on homepage".
+             */
+            partners?: (number | Partner)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'partnersStrip';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            hashtag?: string | null;
+            heading?: string | null;
+            intro?: string | null;
+            photos?:
+              | {
+                  image: number | Media;
+                  caption: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'momentsWall';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            linkLabel?: string | null;
+            linkHref?: string | null;
+            count?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'guidesGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            headingPrefix?: string | null;
+            headingHighlight?: string | null;
+            rows?:
+              | {
+                  title: string;
+                  line: string;
+                  href: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactRows';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            image: number | Media;
+            video?: (number | null) | Media;
+            eyebrow?: string | null;
+            title: string;
+            lead?: string | null;
+            showBreadcrumbs?: boolean | null;
+            buttons?:
+              | {
+                  label: string;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  quoteItem?: string | null;
+                  variant?: ('green' | 'sun' | 'ghost' | 'line') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'pageHero';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            title: string;
+            lead?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'plainHero';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            showChildPagesAutomatically?: boolean | null;
+            cards?:
+              | {
+                  eyebrow?: string | null;
+                  title: string;
+                  description?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'linkCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            source: 'dayTrips' | 'tickets' | 'guides' | 'destinations' | 'packages' | 'manual';
+            emirateFilter?: (number | null) | Emirate;
+            cardStyle?: ('wide' | 'portrait') | null;
+            manualCards?:
+              | {
+                  image?: (number | null) | Media;
+                  tag?: string | null;
+                  meta?: string | null;
+                  title: string;
+                  text?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  quoteItem?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            noteBelow?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cardGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading?: string | null;
+            /**
+             * Leave empty to show all packages.
+             */
+            packages?: (number | Package)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'packageRows';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading: string;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            list?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            image?: (number | null) | Media;
+            buttonLabel?: string | null;
+            buttonLink?: {
+              type?: ('internal' | 'external') | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: number | Page;
+                  } | null)
+                | ({
+                    relationTo: 'emirates';
+                    value: number | Emirate;
+                  } | null)
+                | ({
+                    relationTo: 'dayTrips';
+                    value: number | DayTrip;
+                  } | null)
+                | ({
+                    relationTo: 'packages';
+                    value: number | Package;
+                  } | null)
+                | ({
+                    relationTo: 'holidayStyles';
+                    value: number | HolidayStyle;
+                  } | null)
+                | ({
+                    relationTo: 'b2bServices';
+                    value: number | B2BService;
+                  } | null)
+                | ({
+                    relationTo: 'guides';
+                    value: number | Guide;
+                  } | null)
+                | ({
+                    relationTo: 'blogPosts';
+                    value: number | BlogPost;
+                  } | null);
+              /**
+               * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+               */
+              internalPath?: string | null;
+              url?: string | null;
+              newTab?: boolean | null;
+            };
+            downloadFile?: (number | null) | Media;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'editorialTextImage';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+              theme?: ('default' | 'light' | 'dark') | null;
+            };
+            heading: string;
+            steps?:
+              | {
+                  name: string;
+                  line: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'steps';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            facts?:
+              | {
+                  label: string;
+                  value: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'keyFacts';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            cards?:
+              | {
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'numberedCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            groupByType?: boolean | null;
+            /**
+             * Leave empty to show all partners.
+             */
+            partners?: (number | Partner)[] | null;
+            buttonLabel?: string | null;
+            buttonLink?: {
+              type?: ('internal' | 'external') | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: number | Page;
+                  } | null)
+                | ({
+                    relationTo: 'emirates';
+                    value: number | Emirate;
+                  } | null)
+                | ({
+                    relationTo: 'dayTrips';
+                    value: number | DayTrip;
+                  } | null)
+                | ({
+                    relationTo: 'packages';
+                    value: number | Package;
+                  } | null)
+                | ({
+                    relationTo: 'holidayStyles';
+                    value: number | HolidayStyle;
+                  } | null)
+                | ({
+                    relationTo: 'b2bServices';
+                    value: number | B2BService;
+                  } | null)
+                | ({
+                    relationTo: 'guides';
+                    value: number | Guide;
+                  } | null)
+                | ({
+                    relationTo: 'blogPosts';
+                    value: number | BlogPost;
+                  } | null);
+              /**
+               * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+               */
+              internalPath?: string | null;
+              url?: string | null;
+              newTab?: boolean | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'logoGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all testimonials.
+             */
+            testimonials?: (number | Testimonial)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'testimonialsGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all blog posts.
+             */
+            posts?: (number | BlogPost)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'blogList';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all FAQs grouped by category.
+             */
+            selectedFaqs?: (number | Faq)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faqGroups';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading: string;
+            text?: string | null;
+            defaultInterest?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'enquiryBand';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            cards?:
+              | {
+                  title: string;
+                  description: string;
+                  linkLabel?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  colour?: ('green' | 'blue' | 'tintBlue') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            body: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            formType: 'quote' | 'consultation' | 'partner';
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'form';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+              theme?: ('default' | 'light' | 'dark') | null;
+            };
+            heading?: string | null;
+            /**
+             * Optional filter by emirate.
+             */
+            emirate?: (number | null) | Emirate;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'adventures';
+          }
+      )[]
+    | null;
+  market?: 'UAE' | null;
+  parent?: (number | null) | Page;
+  breadcrumbs?:
+    | {
+        doc?: (number | null) | Page;
+        url?: string | null;
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "emirates".
  */
 export interface Emirate {
@@ -364,9 +1356,630 @@ export interface Emirate {
     };
   };
   /**
-   * Optional additional sections rendered after the template defaults (block library connected in Phase 05).
+   * Optional additional sections rendered after the template defaults.
    */
-  extraSections?: unknown[] | null;
+  extraSections?:
+    | (
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            image: number | Media;
+            video?: (number | null) | Media;
+            eyebrow?: string | null;
+            title: string;
+            lead?: string | null;
+            showBreadcrumbs?: boolean | null;
+            buttons?:
+              | {
+                  label: string;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  quoteItem?: string | null;
+                  variant?: ('green' | 'sun' | 'ghost' | 'line') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'pageHero';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            title: string;
+            lead?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'plainHero';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            showChildPagesAutomatically?: boolean | null;
+            cards?:
+              | {
+                  eyebrow?: string | null;
+                  title: string;
+                  description?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'linkCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            source: 'dayTrips' | 'tickets' | 'guides' | 'destinations' | 'packages' | 'manual';
+            emirateFilter?: (number | null) | Emirate;
+            cardStyle?: ('wide' | 'portrait') | null;
+            manualCards?:
+              | {
+                  image?: (number | null) | Media;
+                  tag?: string | null;
+                  meta?: string | null;
+                  title: string;
+                  text?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  quoteItem?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            noteBelow?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cardGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading?: string | null;
+            /**
+             * Leave empty to show all packages.
+             */
+            packages?: (number | Package)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'packageRows';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading: string;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            list?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            image?: (number | null) | Media;
+            buttonLabel?: string | null;
+            buttonLink?: {
+              type?: ('internal' | 'external') | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: number | Page;
+                  } | null)
+                | ({
+                    relationTo: 'emirates';
+                    value: number | Emirate;
+                  } | null)
+                | ({
+                    relationTo: 'dayTrips';
+                    value: number | DayTrip;
+                  } | null)
+                | ({
+                    relationTo: 'packages';
+                    value: number | Package;
+                  } | null)
+                | ({
+                    relationTo: 'holidayStyles';
+                    value: number | HolidayStyle;
+                  } | null)
+                | ({
+                    relationTo: 'b2bServices';
+                    value: number | B2BService;
+                  } | null)
+                | ({
+                    relationTo: 'guides';
+                    value: number | Guide;
+                  } | null)
+                | ({
+                    relationTo: 'blogPosts';
+                    value: number | BlogPost;
+                  } | null);
+              /**
+               * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+               */
+              internalPath?: string | null;
+              url?: string | null;
+              newTab?: boolean | null;
+            };
+            downloadFile?: (number | null) | Media;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'editorialTextImage';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+              theme?: ('default' | 'light' | 'dark') | null;
+            };
+            heading: string;
+            steps?:
+              | {
+                  name: string;
+                  line: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'steps';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            facts?:
+              | {
+                  label: string;
+                  value: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'keyFacts';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            cards?:
+              | {
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'numberedCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            groupByType?: boolean | null;
+            /**
+             * Leave empty to show all partners.
+             */
+            partners?: (number | Partner)[] | null;
+            buttonLabel?: string | null;
+            buttonLink?: {
+              type?: ('internal' | 'external') | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: number | Page;
+                  } | null)
+                | ({
+                    relationTo: 'emirates';
+                    value: number | Emirate;
+                  } | null)
+                | ({
+                    relationTo: 'dayTrips';
+                    value: number | DayTrip;
+                  } | null)
+                | ({
+                    relationTo: 'packages';
+                    value: number | Package;
+                  } | null)
+                | ({
+                    relationTo: 'holidayStyles';
+                    value: number | HolidayStyle;
+                  } | null)
+                | ({
+                    relationTo: 'b2bServices';
+                    value: number | B2BService;
+                  } | null)
+                | ({
+                    relationTo: 'guides';
+                    value: number | Guide;
+                  } | null)
+                | ({
+                    relationTo: 'blogPosts';
+                    value: number | BlogPost;
+                  } | null);
+              /**
+               * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+               */
+              internalPath?: string | null;
+              url?: string | null;
+              newTab?: boolean | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'logoGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all testimonials.
+             */
+            testimonials?: (number | Testimonial)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'testimonialsGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all blog posts.
+             */
+            posts?: (number | BlogPost)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'blogList';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all FAQs grouped by category.
+             */
+            selectedFaqs?: (number | Faq)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faqGroups';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading: string;
+            text?: string | null;
+            defaultInterest?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'enquiryBand';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            cards?:
+              | {
+                  title: string;
+                  description: string;
+                  linkLabel?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  colour?: ('green' | 'blue' | 'tintBlue') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            body: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            formType: 'quote' | 'consultation' | 'partner';
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'form';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+              theme?: ('default' | 'light' | 'dark') | null;
+            };
+            heading?: string | null;
+            /**
+             * Optional filter by emirate.
+             */
+            emirate?: (number | null) | Emirate;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'adventures';
+          }
+      )[]
+    | null;
   sortOrder?: number | null;
   market?: 'UAE' | null;
   updatedAt: string;
@@ -501,9 +2114,630 @@ export interface DayTrip {
     };
   };
   /**
-   * Optional additional sections rendered after the template defaults (block library connected in Phase 05).
+   * Optional additional sections rendered after the template defaults.
    */
-  extraSections?: unknown[] | null;
+  extraSections?:
+    | (
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            image: number | Media;
+            video?: (number | null) | Media;
+            eyebrow?: string | null;
+            title: string;
+            lead?: string | null;
+            showBreadcrumbs?: boolean | null;
+            buttons?:
+              | {
+                  label: string;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  quoteItem?: string | null;
+                  variant?: ('green' | 'sun' | 'ghost' | 'line') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'pageHero';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            title: string;
+            lead?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'plainHero';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            showChildPagesAutomatically?: boolean | null;
+            cards?:
+              | {
+                  eyebrow?: string | null;
+                  title: string;
+                  description?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'linkCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            source: 'dayTrips' | 'tickets' | 'guides' | 'destinations' | 'packages' | 'manual';
+            emirateFilter?: (number | null) | Emirate;
+            cardStyle?: ('wide' | 'portrait') | null;
+            manualCards?:
+              | {
+                  image?: (number | null) | Media;
+                  tag?: string | null;
+                  meta?: string | null;
+                  title: string;
+                  text?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  quoteItem?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            noteBelow?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cardGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading?: string | null;
+            /**
+             * Leave empty to show all packages.
+             */
+            packages?: (number | Package)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'packageRows';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading: string;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            list?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            image?: (number | null) | Media;
+            buttonLabel?: string | null;
+            buttonLink?: {
+              type?: ('internal' | 'external') | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: number | Page;
+                  } | null)
+                | ({
+                    relationTo: 'emirates';
+                    value: number | Emirate;
+                  } | null)
+                | ({
+                    relationTo: 'dayTrips';
+                    value: number | DayTrip;
+                  } | null)
+                | ({
+                    relationTo: 'packages';
+                    value: number | Package;
+                  } | null)
+                | ({
+                    relationTo: 'holidayStyles';
+                    value: number | HolidayStyle;
+                  } | null)
+                | ({
+                    relationTo: 'b2bServices';
+                    value: number | B2BService;
+                  } | null)
+                | ({
+                    relationTo: 'guides';
+                    value: number | Guide;
+                  } | null)
+                | ({
+                    relationTo: 'blogPosts';
+                    value: number | BlogPost;
+                  } | null);
+              /**
+               * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+               */
+              internalPath?: string | null;
+              url?: string | null;
+              newTab?: boolean | null;
+            };
+            downloadFile?: (number | null) | Media;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'editorialTextImage';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+              theme?: ('default' | 'light' | 'dark') | null;
+            };
+            heading: string;
+            steps?:
+              | {
+                  name: string;
+                  line: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'steps';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            facts?:
+              | {
+                  label: string;
+                  value: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'keyFacts';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            cards?:
+              | {
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'numberedCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            groupByType?: boolean | null;
+            /**
+             * Leave empty to show all partners.
+             */
+            partners?: (number | Partner)[] | null;
+            buttonLabel?: string | null;
+            buttonLink?: {
+              type?: ('internal' | 'external') | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: number | Page;
+                  } | null)
+                | ({
+                    relationTo: 'emirates';
+                    value: number | Emirate;
+                  } | null)
+                | ({
+                    relationTo: 'dayTrips';
+                    value: number | DayTrip;
+                  } | null)
+                | ({
+                    relationTo: 'packages';
+                    value: number | Package;
+                  } | null)
+                | ({
+                    relationTo: 'holidayStyles';
+                    value: number | HolidayStyle;
+                  } | null)
+                | ({
+                    relationTo: 'b2bServices';
+                    value: number | B2BService;
+                  } | null)
+                | ({
+                    relationTo: 'guides';
+                    value: number | Guide;
+                  } | null)
+                | ({
+                    relationTo: 'blogPosts';
+                    value: number | BlogPost;
+                  } | null);
+              /**
+               * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+               */
+              internalPath?: string | null;
+              url?: string | null;
+              newTab?: boolean | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'logoGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all testimonials.
+             */
+            testimonials?: (number | Testimonial)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'testimonialsGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all blog posts.
+             */
+            posts?: (number | BlogPost)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'blogList';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all FAQs grouped by category.
+             */
+            selectedFaqs?: (number | Faq)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faqGroups';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading: string;
+            text?: string | null;
+            defaultInterest?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'enquiryBand';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            cards?:
+              | {
+                  title: string;
+                  description: string;
+                  linkLabel?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  colour?: ('green' | 'blue' | 'tintBlue') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            body: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            formType: 'quote' | 'consultation' | 'partner';
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'form';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+              theme?: ('default' | 'light' | 'dark') | null;
+            };
+            heading?: string | null;
+            /**
+             * Optional filter by emirate.
+             */
+            emirate?: (number | null) | Emirate;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'adventures';
+          }
+      )[]
+    | null;
   market?: 'UAE' | null;
   updatedAt: string;
   createdAt: string;
@@ -606,52 +2840,630 @@ export interface Package {
     };
   };
   /**
-   * Optional additional sections rendered after the template defaults (block library connected in Phase 05).
+   * Optional additional sections rendered after the template defaults.
    */
-  extraSections?: unknown[] | null;
-  market?: 'UAE' | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "tickets".
- */
-export interface Ticket {
-  id: number;
-  name: string;
-  emirate: number | Emirate;
-  /**
-   * Landscape photo, at least 1600 × 1200 px (4:3).
-   */
-  image?: (number | null) | Media;
-  whatsIncluded?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
+  extraSections?:
+    | (
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            image: number | Media;
+            video?: (number | null) | Media;
+            eyebrow?: string | null;
+            title: string;
+            lead?: string | null;
+            showBreadcrumbs?: boolean | null;
+            buttons?:
+              | {
+                  label: string;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  quoteItem?: string | null;
+                  variant?: ('green' | 'sun' | 'ghost' | 'line') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'pageHero';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            title: string;
+            lead?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'plainHero';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            showChildPagesAutomatically?: boolean | null;
+            cards?:
+              | {
+                  eyebrow?: string | null;
+                  title: string;
+                  description?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'linkCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            source: 'dayTrips' | 'tickets' | 'guides' | 'destinations' | 'packages' | 'manual';
+            emirateFilter?: (number | null) | Emirate;
+            cardStyle?: ('wide' | 'portrait') | null;
+            manualCards?:
+              | {
+                  image?: (number | null) | Media;
+                  tag?: string | null;
+                  meta?: string | null;
+                  title: string;
+                  text?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  quoteItem?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            noteBelow?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cardGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading?: string | null;
+            /**
+             * Leave empty to show all packages.
+             */
+            packages?: (number | Package)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'packageRows';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading: string;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            list?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            image?: (number | null) | Media;
+            buttonLabel?: string | null;
+            buttonLink?: {
+              type?: ('internal' | 'external') | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: number | Page;
+                  } | null)
+                | ({
+                    relationTo: 'emirates';
+                    value: number | Emirate;
+                  } | null)
+                | ({
+                    relationTo: 'dayTrips';
+                    value: number | DayTrip;
+                  } | null)
+                | ({
+                    relationTo: 'packages';
+                    value: number | Package;
+                  } | null)
+                | ({
+                    relationTo: 'holidayStyles';
+                    value: number | HolidayStyle;
+                  } | null)
+                | ({
+                    relationTo: 'b2bServices';
+                    value: number | B2BService;
+                  } | null)
+                | ({
+                    relationTo: 'guides';
+                    value: number | Guide;
+                  } | null)
+                | ({
+                    relationTo: 'blogPosts';
+                    value: number | BlogPost;
+                  } | null);
+              /**
+               * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+               */
+              internalPath?: string | null;
+              url?: string | null;
+              newTab?: boolean | null;
+            };
+            downloadFile?: (number | null) | Media;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'editorialTextImage';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+              theme?: ('default' | 'light' | 'dark') | null;
+            };
+            heading: string;
+            steps?:
+              | {
+                  name: string;
+                  line: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'steps';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            facts?:
+              | {
+                  label: string;
+                  value: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'keyFacts';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            cards?:
+              | {
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'numberedCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            groupByType?: boolean | null;
+            /**
+             * Leave empty to show all partners.
+             */
+            partners?: (number | Partner)[] | null;
+            buttonLabel?: string | null;
+            buttonLink?: {
+              type?: ('internal' | 'external') | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: number | Page;
+                  } | null)
+                | ({
+                    relationTo: 'emirates';
+                    value: number | Emirate;
+                  } | null)
+                | ({
+                    relationTo: 'dayTrips';
+                    value: number | DayTrip;
+                  } | null)
+                | ({
+                    relationTo: 'packages';
+                    value: number | Package;
+                  } | null)
+                | ({
+                    relationTo: 'holidayStyles';
+                    value: number | HolidayStyle;
+                  } | null)
+                | ({
+                    relationTo: 'b2bServices';
+                    value: number | B2BService;
+                  } | null)
+                | ({
+                    relationTo: 'guides';
+                    value: number | Guide;
+                  } | null)
+                | ({
+                    relationTo: 'blogPosts';
+                    value: number | BlogPost;
+                  } | null);
+              /**
+               * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+               */
+              internalPath?: string | null;
+              url?: string | null;
+              newTab?: boolean | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'logoGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all testimonials.
+             */
+            testimonials?: (number | Testimonial)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'testimonialsGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all blog posts.
+             */
+            posts?: (number | BlogPost)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'blogList';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all FAQs grouped by category.
+             */
+            selectedFaqs?: (number | Faq)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faqGroups';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading: string;
+            text?: string | null;
+            defaultInterest?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'enquiryBand';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            cards?:
+              | {
+                  title: string;
+                  description: string;
+                  linkLabel?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  colour?: ('green' | 'blue' | 'tintBlue') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            body: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            formType: 'quote' | 'consultation' | 'partner';
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'form';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+              theme?: ('default' | 'light' | 'dark') | null;
+            };
+            heading?: string | null;
+            /**
+             * Optional filter by emirate.
+             */
+            emirate?: (number | null) | Emirate;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'adventures';
+          }
+      )[]
     | null;
-  /**
-   * For example standard, prime time, combo.
-   */
-  ticketTypes?:
-    | {
-        name: string;
-        description?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Renders as "From AED …" or "Price on request".
-   */
-  price: {
-    priceType: 'from' | 'onRequest';
-    amountAED?: number | null;
-    /**
-     * e.g. per person, per ticket, or a group note.
-     */
-    priceNote?: string | null;
-  };
   market?: 'UAE' | null;
   updatedAt: string;
   createdAt: string;
@@ -705,9 +3517,630 @@ export interface HolidayStyle {
     };
   };
   /**
-   * Optional additional sections rendered after the template defaults (block library connected in Phase 05).
+   * Optional additional sections rendered after the template defaults.
    */
-  extraSections?: unknown[] | null;
+  extraSections?:
+    | (
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            image: number | Media;
+            video?: (number | null) | Media;
+            eyebrow?: string | null;
+            title: string;
+            lead?: string | null;
+            showBreadcrumbs?: boolean | null;
+            buttons?:
+              | {
+                  label: string;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  quoteItem?: string | null;
+                  variant?: ('green' | 'sun' | 'ghost' | 'line') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'pageHero';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            title: string;
+            lead?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'plainHero';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            showChildPagesAutomatically?: boolean | null;
+            cards?:
+              | {
+                  eyebrow?: string | null;
+                  title: string;
+                  description?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'linkCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            source: 'dayTrips' | 'tickets' | 'guides' | 'destinations' | 'packages' | 'manual';
+            emirateFilter?: (number | null) | Emirate;
+            cardStyle?: ('wide' | 'portrait') | null;
+            manualCards?:
+              | {
+                  image?: (number | null) | Media;
+                  tag?: string | null;
+                  meta?: string | null;
+                  title: string;
+                  text?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  quoteItem?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            noteBelow?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cardGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading?: string | null;
+            /**
+             * Leave empty to show all packages.
+             */
+            packages?: (number | Package)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'packageRows';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading: string;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            list?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            image?: (number | null) | Media;
+            buttonLabel?: string | null;
+            buttonLink?: {
+              type?: ('internal' | 'external') | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: number | Page;
+                  } | null)
+                | ({
+                    relationTo: 'emirates';
+                    value: number | Emirate;
+                  } | null)
+                | ({
+                    relationTo: 'dayTrips';
+                    value: number | DayTrip;
+                  } | null)
+                | ({
+                    relationTo: 'packages';
+                    value: number | Package;
+                  } | null)
+                | ({
+                    relationTo: 'holidayStyles';
+                    value: number | HolidayStyle;
+                  } | null)
+                | ({
+                    relationTo: 'b2bServices';
+                    value: number | B2BService;
+                  } | null)
+                | ({
+                    relationTo: 'guides';
+                    value: number | Guide;
+                  } | null)
+                | ({
+                    relationTo: 'blogPosts';
+                    value: number | BlogPost;
+                  } | null);
+              /**
+               * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+               */
+              internalPath?: string | null;
+              url?: string | null;
+              newTab?: boolean | null;
+            };
+            downloadFile?: (number | null) | Media;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'editorialTextImage';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+              theme?: ('default' | 'light' | 'dark') | null;
+            };
+            heading: string;
+            steps?:
+              | {
+                  name: string;
+                  line: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'steps';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            facts?:
+              | {
+                  label: string;
+                  value: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'keyFacts';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            cards?:
+              | {
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'numberedCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            groupByType?: boolean | null;
+            /**
+             * Leave empty to show all partners.
+             */
+            partners?: (number | Partner)[] | null;
+            buttonLabel?: string | null;
+            buttonLink?: {
+              type?: ('internal' | 'external') | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: number | Page;
+                  } | null)
+                | ({
+                    relationTo: 'emirates';
+                    value: number | Emirate;
+                  } | null)
+                | ({
+                    relationTo: 'dayTrips';
+                    value: number | DayTrip;
+                  } | null)
+                | ({
+                    relationTo: 'packages';
+                    value: number | Package;
+                  } | null)
+                | ({
+                    relationTo: 'holidayStyles';
+                    value: number | HolidayStyle;
+                  } | null)
+                | ({
+                    relationTo: 'b2bServices';
+                    value: number | B2BService;
+                  } | null)
+                | ({
+                    relationTo: 'guides';
+                    value: number | Guide;
+                  } | null)
+                | ({
+                    relationTo: 'blogPosts';
+                    value: number | BlogPost;
+                  } | null);
+              /**
+               * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+               */
+              internalPath?: string | null;
+              url?: string | null;
+              newTab?: boolean | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'logoGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all testimonials.
+             */
+            testimonials?: (number | Testimonial)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'testimonialsGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all blog posts.
+             */
+            posts?: (number | BlogPost)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'blogList';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all FAQs grouped by category.
+             */
+            selectedFaqs?: (number | Faq)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faqGroups';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading: string;
+            text?: string | null;
+            defaultInterest?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'enquiryBand';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            cards?:
+              | {
+                  title: string;
+                  description: string;
+                  linkLabel?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  colour?: ('green' | 'blue' | 'tintBlue') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            body: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            formType: 'quote' | 'consultation' | 'partner';
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'form';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+              theme?: ('default' | 'light' | 'dark') | null;
+            };
+            heading?: string | null;
+            /**
+             * Optional filter by emirate.
+             */
+            emirate?: (number | null) | Emirate;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'adventures';
+          }
+      )[]
+    | null;
   sortOrder?: number | null;
   market?: 'UAE' | null;
   updatedAt: string;
@@ -839,99 +4272,631 @@ export interface B2BService {
     };
   };
   /**
-   * Optional additional sections rendered after the template defaults (block library connected in Phase 05).
+   * Optional additional sections rendered after the template defaults.
    */
-  extraSections?: unknown[] | null;
+  extraSections?:
+    | (
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            image: number | Media;
+            video?: (number | null) | Media;
+            eyebrow?: string | null;
+            title: string;
+            lead?: string | null;
+            showBreadcrumbs?: boolean | null;
+            buttons?:
+              | {
+                  label: string;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  quoteItem?: string | null;
+                  variant?: ('green' | 'sun' | 'ghost' | 'line') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'pageHero';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            title: string;
+            lead?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'plainHero';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            showChildPagesAutomatically?: boolean | null;
+            cards?:
+              | {
+                  eyebrow?: string | null;
+                  title: string;
+                  description?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'linkCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            eyebrow?: string | null;
+            heading?: string | null;
+            source: 'dayTrips' | 'tickets' | 'guides' | 'destinations' | 'packages' | 'manual';
+            emirateFilter?: (number | null) | Emirate;
+            cardStyle?: ('wide' | 'portrait') | null;
+            manualCards?:
+              | {
+                  image?: (number | null) | Media;
+                  tag?: string | null;
+                  meta?: string | null;
+                  title: string;
+                  text?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  quoteItem?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            noteBelow?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cardGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading?: string | null;
+            /**
+             * Leave empty to show all packages.
+             */
+            packages?: (number | Package)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'packageRows';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading: string;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            list?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            image?: (number | null) | Media;
+            buttonLabel?: string | null;
+            buttonLink?: {
+              type?: ('internal' | 'external') | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: number | Page;
+                  } | null)
+                | ({
+                    relationTo: 'emirates';
+                    value: number | Emirate;
+                  } | null)
+                | ({
+                    relationTo: 'dayTrips';
+                    value: number | DayTrip;
+                  } | null)
+                | ({
+                    relationTo: 'packages';
+                    value: number | Package;
+                  } | null)
+                | ({
+                    relationTo: 'holidayStyles';
+                    value: number | HolidayStyle;
+                  } | null)
+                | ({
+                    relationTo: 'b2bServices';
+                    value: number | B2BService;
+                  } | null)
+                | ({
+                    relationTo: 'guides';
+                    value: number | Guide;
+                  } | null)
+                | ({
+                    relationTo: 'blogPosts';
+                    value: number | BlogPost;
+                  } | null);
+              /**
+               * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+               */
+              internalPath?: string | null;
+              url?: string | null;
+              newTab?: boolean | null;
+            };
+            downloadFile?: (number | null) | Media;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'editorialTextImage';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+              theme?: ('default' | 'light' | 'dark') | null;
+            };
+            heading: string;
+            steps?:
+              | {
+                  name: string;
+                  line: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'steps';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            facts?:
+              | {
+                  label: string;
+                  value: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'keyFacts';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            cards?:
+              | {
+                  title: string;
+                  description: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'numberedCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            groupByType?: boolean | null;
+            /**
+             * Leave empty to show all partners.
+             */
+            partners?: (number | Partner)[] | null;
+            buttonLabel?: string | null;
+            buttonLink?: {
+              type?: ('internal' | 'external') | null;
+              reference?:
+                | ({
+                    relationTo: 'pages';
+                    value: number | Page;
+                  } | null)
+                | ({
+                    relationTo: 'emirates';
+                    value: number | Emirate;
+                  } | null)
+                | ({
+                    relationTo: 'dayTrips';
+                    value: number | DayTrip;
+                  } | null)
+                | ({
+                    relationTo: 'packages';
+                    value: number | Package;
+                  } | null)
+                | ({
+                    relationTo: 'holidayStyles';
+                    value: number | HolidayStyle;
+                  } | null)
+                | ({
+                    relationTo: 'b2bServices';
+                    value: number | B2BService;
+                  } | null)
+                | ({
+                    relationTo: 'guides';
+                    value: number | Guide;
+                  } | null)
+                | ({
+                    relationTo: 'blogPosts';
+                    value: number | BlogPost;
+                  } | null);
+              /**
+               * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+               */
+              internalPath?: string | null;
+              url?: string | null;
+              newTab?: boolean | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'logoGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all testimonials.
+             */
+            testimonials?: (number | Testimonial)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'testimonialsGrid';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all blog posts.
+             */
+            posts?: (number | BlogPost)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'blogList';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            /**
+             * Leave empty to show all FAQs grouped by category.
+             */
+            selectedFaqs?: (number | Faq)[] | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faqGroups';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            heading: string;
+            text?: string | null;
+            defaultInterest?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'enquiryBand';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            cards?:
+              | {
+                  title: string;
+                  description: string;
+                  linkLabel?: string | null;
+                  link?: {
+                    type?: ('internal' | 'external') | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'emirates';
+                          value: number | Emirate;
+                        } | null)
+                      | ({
+                          relationTo: 'dayTrips';
+                          value: number | DayTrip;
+                        } | null)
+                      | ({
+                          relationTo: 'packages';
+                          value: number | Package;
+                        } | null)
+                      | ({
+                          relationTo: 'holidayStyles';
+                          value: number | HolidayStyle;
+                        } | null)
+                      | ({
+                          relationTo: 'b2bServices';
+                          value: number | B2BService;
+                        } | null)
+                      | ({
+                          relationTo: 'guides';
+                          value: number | Guide;
+                        } | null)
+                      | ({
+                          relationTo: 'blogPosts';
+                          value: number | BlogPost;
+                        } | null);
+                    /**
+                     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
+                     */
+                    internalPath?: string | null;
+                    url?: string | null;
+                    newTab?: boolean | null;
+                  };
+                  colour?: ('green' | 'blue' | 'tintBlue') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactCards';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            body: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+            };
+            formType: 'quote' | 'consultation' | 'partner';
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'form';
+          }
+        | {
+            settings?: {
+              hidden?: boolean | null;
+              /**
+               * Optional HTML id for in-page links (no #).
+               */
+              anchorId?: string | null;
+              theme?: ('default' | 'light' | 'dark') | null;
+            };
+            heading?: string | null;
+            /**
+             * Optional filter by emirate.
+             */
+            emirate?: (number | null) | Emirate;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'adventures';
+          }
+      )[]
+    | null;
   sortOrder?: number | null;
-  market?: 'UAE' | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "adventures".
- */
-export interface Adventure {
-  id: number;
-  title: string;
-  emirate: number | Emirate;
-  /**
-   * e.g. Bucket list, Sunrise, Thrill, Golden hour, Underwater.
-   */
-  badge: string;
-  description: string;
-  /**
-   * Portrait photo, at least 1200 × 1600 px (3:4).
-   */
-  portraitImage?: (number | null) | Media;
-  /**
-   * Optional short MP4 clip played on hover (or when visible on touch devices).
-   */
-  hoverVideo?: (number | null) | Media;
-  sortOrder?: number | null;
-  market?: 'UAE' | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "partners".
- */
-export interface Partner {
-  id: number;
-  name: string;
-  /**
-   * Logo as SVG or transparent PNG, at least 600 px wide.
-   */
-  logo?: (number | null) | Media;
-  group: 'Hotels & resorts' | 'Attractions' | 'Airlines & cruise lines';
-  website?: string | null;
-  showOnHomepage?: boolean | null;
-  /**
-   * Confirm you may show this partner’s logo.
-   */
-  permissionConfirmed?: boolean | null;
-  market?: 'UAE' | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "testimonials".
- */
-export interface Testimonial {
-  id: number;
-  quote: string;
-  name: string;
-  countryOrCompany: string;
-  /**
-   * Optional related experience or service.
-   */
-  relatedItem?:
-    | ({
-        relationTo: 'emirates';
-        value: number | Emirate;
-      } | null)
-    | ({
-        relationTo: 'dayTrips';
-        value: number | DayTrip;
-      } | null)
-    | ({
-        relationTo: 'packages';
-        value: number | Package;
-      } | null)
-    | ({
-        relationTo: 'holidayStyles';
-        value: number | HolidayStyle;
-      } | null)
-    | ({
-        relationTo: 'b2bServices';
-        value: number | B2BService;
-      } | null);
-  /**
-   * Confirm the person agreed to be quoted (required before publishing).
-   */
-  consentGiven: boolean;
   market?: 'UAE' | null;
   updatedAt: string;
   createdAt: string;
@@ -1043,6 +5008,138 @@ export interface BlogPost {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners".
+ */
+export interface Partner {
+  id: number;
+  name: string;
+  /**
+   * Logo as SVG or transparent PNG, at least 600 px wide.
+   */
+  logo?: (number | null) | Media;
+  group: 'Hotels & resorts' | 'Attractions' | 'Airlines & cruise lines';
+  website?: string | null;
+  showOnHomepage?: boolean | null;
+  /**
+   * Confirm you may show this partner’s logo.
+   */
+  permissionConfirmed?: boolean | null;
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: number;
+  quote: string;
+  name: string;
+  countryOrCompany: string;
+  /**
+   * Optional related experience or service.
+   */
+  relatedItem?:
+    | ({
+        relationTo: 'emirates';
+        value: number | Emirate;
+      } | null)
+    | ({
+        relationTo: 'dayTrips';
+        value: number | DayTrip;
+      } | null)
+    | ({
+        relationTo: 'packages';
+        value: number | Package;
+      } | null)
+    | ({
+        relationTo: 'holidayStyles';
+        value: number | HolidayStyle;
+      } | null)
+    | ({
+        relationTo: 'b2bServices';
+        value: number | B2BService;
+      } | null);
+  /**
+   * Confirm the person agreed to be quoted (required before publishing).
+   */
+  consentGiven: boolean;
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "adventures".
+ */
+export interface Adventure {
+  id: number;
+  title: string;
+  emirate: number | Emirate;
+  /**
+   * e.g. Bucket list, Sunrise, Thrill, Golden hour, Underwater.
+   */
+  badge: string;
+  description: string;
+  /**
+   * Portrait photo, at least 1200 × 1600 px (3:4).
+   */
+  portraitImage?: (number | null) | Media;
+  /**
+   * Optional short MP4 clip played on hover (or when visible on touch devices).
+   */
+  hoverVideo?: (number | null) | Media;
+  sortOrder?: number | null;
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tickets".
+ */
+export interface Ticket {
+  id: number;
+  name: string;
+  emirate: number | Emirate;
+  /**
+   * Landscape photo, at least 1600 × 1200 px (4:3).
+   */
+  image?: (number | null) | Media;
+  whatsIncluded?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * For example standard, prime time, combo.
+   */
+  ticketTypes?:
+    | {
+        name: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Renders as "From AED …" or "Price on request".
+   */
+  price: {
+    priceType: 'from' | 'onRequest';
+    amountAED?: number | null;
+    /**
+     * e.g. per person, per ticket, or a group note.
+     */
+    priceNote?: string | null;
+  };
+  market?: 'UAE' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -1072,6 +5169,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
       } | null)
     | ({
         relationTo: 'emirates';
@@ -1261,6 +5362,730 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  isHomepage?: T;
+  layout?:
+    | T
+    | {
+        heroSlider?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              slides?:
+                | T
+                | {
+                    locationLabel?: T;
+                    headline?: T;
+                    video?: T;
+                    fallbackImage?: T;
+                    id?: T;
+                  };
+              filmButtonLabel?: T;
+              filmAnchorId?: T;
+              id?: T;
+              blockName?: T;
+            };
+        planBar?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              exploreLabel?: T;
+              datesLabel?: T;
+              submitLabel?: T;
+              dateOptions?:
+                | T
+                | {
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        thingsToDo?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              intro?: T;
+              linkLabel?: T;
+              linkHref?: T;
+              allLabel?: T;
+              moods?:
+                | T
+                | {
+                    name?: T;
+                    line?: T;
+                    iconKey?: T;
+                    items?:
+                      | T
+                      | {
+                          title?: T;
+                          emirate?: T;
+                          image?: T;
+                          link?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        packagesStack?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              intro?: T;
+              linkLabel?: T;
+              linkHref?: T;
+              packages?: T;
+              id?: T;
+              blockName?: T;
+            };
+        adventuresRail?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                    theme?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              intro?: T;
+              source?: T;
+              emirate?: T;
+              selectedAdventures?: T;
+              id?: T;
+              blockName?: T;
+            };
+        holidayStylesFilter?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              intro?: T;
+              linkLabel?: T;
+              linkHref?: T;
+              holidayStyles?: T;
+              id?: T;
+              blockName?: T;
+            };
+        filmChapters?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              intro?: T;
+              chapters?:
+                | T
+                | {
+                    name?: T;
+                    place?: T;
+                    video?: T;
+                    poster?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        statement?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              prefixText?: T;
+              highlightedPhrase?: T;
+              suffixText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        emiratesRail?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              intro?: T;
+              emirates?: T;
+              id?: T;
+              blockName?: T;
+            };
+        spinCompass?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              line?: T;
+              buttonLabel?: T;
+              id?: T;
+              blockName?: T;
+            };
+        seasonCampaign?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              tag?: T;
+              headlinePrefix?: T;
+              headlineHighlight?: T;
+              text?: T;
+              quickLinks?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              buttonLabel?: T;
+              quoteItem?: T;
+              backgroundImage?: T;
+              bridgeToDark?: T;
+              id?: T;
+              blockName?: T;
+            };
+        b2bAccordion?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              intro?: T;
+              services?: T;
+              id?: T;
+              blockName?: T;
+            };
+        partnersStrip?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              label?: T;
+              partners?: T;
+              id?: T;
+              blockName?: T;
+            };
+        momentsWall?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              hashtag?: T;
+              heading?: T;
+              intro?: T;
+              photos?:
+                | T
+                | {
+                    image?: T;
+                    caption?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        guidesGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              linkLabel?: T;
+              linkHref?: T;
+              count?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contactRows?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              headingPrefix?: T;
+              headingHighlight?: T;
+              rows?:
+                | T
+                | {
+                    title?: T;
+                    line?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        pageHero?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              image?: T;
+              video?: T;
+              eyebrow?: T;
+              title?: T;
+              lead?: T;
+              showBreadcrumbs?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    quoteItem?: T;
+                    variant?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        plainHero?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              title?: T;
+              lead?: T;
+              id?: T;
+              blockName?: T;
+            };
+        linkCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              showChildPagesAutomatically?: T;
+              cards?:
+                | T
+                | {
+                    eyebrow?: T;
+                    title?: T;
+                    description?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        cardGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              source?: T;
+              emirateFilter?: T;
+              cardStyle?: T;
+              manualCards?:
+                | T
+                | {
+                    image?: T;
+                    tag?: T;
+                    meta?: T;
+                    title?: T;
+                    text?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    quoteItem?: T;
+                    id?: T;
+                  };
+              noteBelow?: T;
+              id?: T;
+              blockName?: T;
+            };
+        packageRows?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              packages?: T;
+              id?: T;
+              blockName?: T;
+            };
+        editorialTextImage?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              body?: T;
+              list?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              image?: T;
+              buttonLabel?: T;
+              buttonLink?:
+                | T
+                | {
+                    type?: T;
+                    reference?: T;
+                    internalPath?: T;
+                    url?: T;
+                    newTab?: T;
+                  };
+              downloadFile?: T;
+              id?: T;
+              blockName?: T;
+            };
+        steps?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                    theme?: T;
+                  };
+              heading?: T;
+              steps?:
+                | T
+                | {
+                    name?: T;
+                    line?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        keyFacts?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              facts?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        numberedCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        logoGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              groupByType?: T;
+              partners?: T;
+              buttonLabel?: T;
+              buttonLink?:
+                | T
+                | {
+                    type?: T;
+                    reference?: T;
+                    internalPath?: T;
+                    url?: T;
+                    newTab?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        testimonialsGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              testimonials?: T;
+              id?: T;
+              blockName?: T;
+            };
+        blogList?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              posts?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faqGroups?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              selectedFaqs?: T;
+              id?: T;
+              blockName?: T;
+            };
+        enquiryBand?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              text?: T;
+              defaultInterest?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contactCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    linkLabel?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    colour?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        richText?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
+        form?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              formType?: T;
+              id?: T;
+              blockName?: T;
+            };
+        adventures?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                    theme?: T;
+                  };
+              heading?: T;
+              emirate?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  market?: T;
+  parent?: T;
+  breadcrumbs?:
+    | T
+    | {
+        doc?: T;
+        url?: T;
+        label?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "emirates_select".
  */
 export interface EmiratesSelect<T extends boolean = true> {
@@ -1339,7 +6164,384 @@ export interface EmiratesSelect<T extends boolean = true> {
               intro?: T;
             };
       };
-  extraSections?: T | {};
+  extraSections?:
+    | T
+    | {
+        pageHero?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              image?: T;
+              video?: T;
+              eyebrow?: T;
+              title?: T;
+              lead?: T;
+              showBreadcrumbs?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    quoteItem?: T;
+                    variant?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        plainHero?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              title?: T;
+              lead?: T;
+              id?: T;
+              blockName?: T;
+            };
+        linkCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              showChildPagesAutomatically?: T;
+              cards?:
+                | T
+                | {
+                    eyebrow?: T;
+                    title?: T;
+                    description?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        cardGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              source?: T;
+              emirateFilter?: T;
+              cardStyle?: T;
+              manualCards?:
+                | T
+                | {
+                    image?: T;
+                    tag?: T;
+                    meta?: T;
+                    title?: T;
+                    text?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    quoteItem?: T;
+                    id?: T;
+                  };
+              noteBelow?: T;
+              id?: T;
+              blockName?: T;
+            };
+        packageRows?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              packages?: T;
+              id?: T;
+              blockName?: T;
+            };
+        editorialTextImage?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              body?: T;
+              list?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              image?: T;
+              buttonLabel?: T;
+              buttonLink?:
+                | T
+                | {
+                    type?: T;
+                    reference?: T;
+                    internalPath?: T;
+                    url?: T;
+                    newTab?: T;
+                  };
+              downloadFile?: T;
+              id?: T;
+              blockName?: T;
+            };
+        steps?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                    theme?: T;
+                  };
+              heading?: T;
+              steps?:
+                | T
+                | {
+                    name?: T;
+                    line?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        keyFacts?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              facts?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        numberedCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        logoGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              groupByType?: T;
+              partners?: T;
+              buttonLabel?: T;
+              buttonLink?:
+                | T
+                | {
+                    type?: T;
+                    reference?: T;
+                    internalPath?: T;
+                    url?: T;
+                    newTab?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        testimonialsGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              testimonials?: T;
+              id?: T;
+              blockName?: T;
+            };
+        blogList?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              posts?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faqGroups?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              selectedFaqs?: T;
+              id?: T;
+              blockName?: T;
+            };
+        enquiryBand?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              text?: T;
+              defaultInterest?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contactCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    linkLabel?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    colour?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        richText?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
+        form?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              formType?: T;
+              id?: T;
+              blockName?: T;
+            };
+        adventures?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                    theme?: T;
+                  };
+              heading?: T;
+              emirate?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
   sortOrder?: T;
   market?: T;
   updatedAt?: T;
@@ -1422,7 +6624,384 @@ export interface DayTripsSelect<T extends boolean = true> {
               intro?: T;
             };
       };
-  extraSections?: T | {};
+  extraSections?:
+    | T
+    | {
+        pageHero?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              image?: T;
+              video?: T;
+              eyebrow?: T;
+              title?: T;
+              lead?: T;
+              showBreadcrumbs?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    quoteItem?: T;
+                    variant?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        plainHero?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              title?: T;
+              lead?: T;
+              id?: T;
+              blockName?: T;
+            };
+        linkCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              showChildPagesAutomatically?: T;
+              cards?:
+                | T
+                | {
+                    eyebrow?: T;
+                    title?: T;
+                    description?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        cardGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              source?: T;
+              emirateFilter?: T;
+              cardStyle?: T;
+              manualCards?:
+                | T
+                | {
+                    image?: T;
+                    tag?: T;
+                    meta?: T;
+                    title?: T;
+                    text?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    quoteItem?: T;
+                    id?: T;
+                  };
+              noteBelow?: T;
+              id?: T;
+              blockName?: T;
+            };
+        packageRows?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              packages?: T;
+              id?: T;
+              blockName?: T;
+            };
+        editorialTextImage?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              body?: T;
+              list?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              image?: T;
+              buttonLabel?: T;
+              buttonLink?:
+                | T
+                | {
+                    type?: T;
+                    reference?: T;
+                    internalPath?: T;
+                    url?: T;
+                    newTab?: T;
+                  };
+              downloadFile?: T;
+              id?: T;
+              blockName?: T;
+            };
+        steps?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                    theme?: T;
+                  };
+              heading?: T;
+              steps?:
+                | T
+                | {
+                    name?: T;
+                    line?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        keyFacts?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              facts?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        numberedCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        logoGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              groupByType?: T;
+              partners?: T;
+              buttonLabel?: T;
+              buttonLink?:
+                | T
+                | {
+                    type?: T;
+                    reference?: T;
+                    internalPath?: T;
+                    url?: T;
+                    newTab?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        testimonialsGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              testimonials?: T;
+              id?: T;
+              blockName?: T;
+            };
+        blogList?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              posts?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faqGroups?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              selectedFaqs?: T;
+              id?: T;
+              blockName?: T;
+            };
+        enquiryBand?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              text?: T;
+              defaultInterest?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contactCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    linkLabel?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    colour?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        richText?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
+        form?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              formType?: T;
+              id?: T;
+              blockName?: T;
+            };
+        adventures?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                    theme?: T;
+                  };
+              heading?: T;
+              emirate?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
   market?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1502,7 +7081,384 @@ export interface PackagesSelect<T extends boolean = true> {
               intro?: T;
             };
       };
-  extraSections?: T | {};
+  extraSections?:
+    | T
+    | {
+        pageHero?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              image?: T;
+              video?: T;
+              eyebrow?: T;
+              title?: T;
+              lead?: T;
+              showBreadcrumbs?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    quoteItem?: T;
+                    variant?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        plainHero?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              title?: T;
+              lead?: T;
+              id?: T;
+              blockName?: T;
+            };
+        linkCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              showChildPagesAutomatically?: T;
+              cards?:
+                | T
+                | {
+                    eyebrow?: T;
+                    title?: T;
+                    description?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        cardGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              source?: T;
+              emirateFilter?: T;
+              cardStyle?: T;
+              manualCards?:
+                | T
+                | {
+                    image?: T;
+                    tag?: T;
+                    meta?: T;
+                    title?: T;
+                    text?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    quoteItem?: T;
+                    id?: T;
+                  };
+              noteBelow?: T;
+              id?: T;
+              blockName?: T;
+            };
+        packageRows?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              packages?: T;
+              id?: T;
+              blockName?: T;
+            };
+        editorialTextImage?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              body?: T;
+              list?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              image?: T;
+              buttonLabel?: T;
+              buttonLink?:
+                | T
+                | {
+                    type?: T;
+                    reference?: T;
+                    internalPath?: T;
+                    url?: T;
+                    newTab?: T;
+                  };
+              downloadFile?: T;
+              id?: T;
+              blockName?: T;
+            };
+        steps?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                    theme?: T;
+                  };
+              heading?: T;
+              steps?:
+                | T
+                | {
+                    name?: T;
+                    line?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        keyFacts?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              facts?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        numberedCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        logoGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              groupByType?: T;
+              partners?: T;
+              buttonLabel?: T;
+              buttonLink?:
+                | T
+                | {
+                    type?: T;
+                    reference?: T;
+                    internalPath?: T;
+                    url?: T;
+                    newTab?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        testimonialsGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              testimonials?: T;
+              id?: T;
+              blockName?: T;
+            };
+        blogList?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              posts?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faqGroups?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              selectedFaqs?: T;
+              id?: T;
+              blockName?: T;
+            };
+        enquiryBand?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              text?: T;
+              defaultInterest?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contactCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    linkLabel?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    colour?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        richText?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
+        form?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              formType?: T;
+              id?: T;
+              blockName?: T;
+            };
+        adventures?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                    theme?: T;
+                  };
+              heading?: T;
+              emirate?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
   market?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1577,7 +7533,384 @@ export interface HolidayStylesSelect<T extends boolean = true> {
               intro?: T;
             };
       };
-  extraSections?: T | {};
+  extraSections?:
+    | T
+    | {
+        pageHero?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              image?: T;
+              video?: T;
+              eyebrow?: T;
+              title?: T;
+              lead?: T;
+              showBreadcrumbs?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    quoteItem?: T;
+                    variant?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        plainHero?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              title?: T;
+              lead?: T;
+              id?: T;
+              blockName?: T;
+            };
+        linkCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              showChildPagesAutomatically?: T;
+              cards?:
+                | T
+                | {
+                    eyebrow?: T;
+                    title?: T;
+                    description?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        cardGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              source?: T;
+              emirateFilter?: T;
+              cardStyle?: T;
+              manualCards?:
+                | T
+                | {
+                    image?: T;
+                    tag?: T;
+                    meta?: T;
+                    title?: T;
+                    text?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    quoteItem?: T;
+                    id?: T;
+                  };
+              noteBelow?: T;
+              id?: T;
+              blockName?: T;
+            };
+        packageRows?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              packages?: T;
+              id?: T;
+              blockName?: T;
+            };
+        editorialTextImage?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              body?: T;
+              list?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              image?: T;
+              buttonLabel?: T;
+              buttonLink?:
+                | T
+                | {
+                    type?: T;
+                    reference?: T;
+                    internalPath?: T;
+                    url?: T;
+                    newTab?: T;
+                  };
+              downloadFile?: T;
+              id?: T;
+              blockName?: T;
+            };
+        steps?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                    theme?: T;
+                  };
+              heading?: T;
+              steps?:
+                | T
+                | {
+                    name?: T;
+                    line?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        keyFacts?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              facts?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        numberedCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        logoGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              groupByType?: T;
+              partners?: T;
+              buttonLabel?: T;
+              buttonLink?:
+                | T
+                | {
+                    type?: T;
+                    reference?: T;
+                    internalPath?: T;
+                    url?: T;
+                    newTab?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        testimonialsGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              testimonials?: T;
+              id?: T;
+              blockName?: T;
+            };
+        blogList?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              posts?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faqGroups?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              selectedFaqs?: T;
+              id?: T;
+              blockName?: T;
+            };
+        enquiryBand?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              text?: T;
+              defaultInterest?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contactCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    linkLabel?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    colour?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        richText?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
+        form?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              formType?: T;
+              id?: T;
+              blockName?: T;
+            };
+        adventures?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                    theme?: T;
+                  };
+              heading?: T;
+              emirate?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
   sortOrder?: T;
   market?: T;
   updatedAt?: T;
@@ -1661,7 +7994,384 @@ export interface B2BServicesSelect<T extends boolean = true> {
               intro?: T;
             };
       };
-  extraSections?: T | {};
+  extraSections?:
+    | T
+    | {
+        pageHero?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              image?: T;
+              video?: T;
+              eyebrow?: T;
+              title?: T;
+              lead?: T;
+              showBreadcrumbs?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    quoteItem?: T;
+                    variant?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        plainHero?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              title?: T;
+              lead?: T;
+              id?: T;
+              blockName?: T;
+            };
+        linkCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              showChildPagesAutomatically?: T;
+              cards?:
+                | T
+                | {
+                    eyebrow?: T;
+                    title?: T;
+                    description?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        cardGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              eyebrow?: T;
+              heading?: T;
+              source?: T;
+              emirateFilter?: T;
+              cardStyle?: T;
+              manualCards?:
+                | T
+                | {
+                    image?: T;
+                    tag?: T;
+                    meta?: T;
+                    title?: T;
+                    text?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    quoteItem?: T;
+                    id?: T;
+                  };
+              noteBelow?: T;
+              id?: T;
+              blockName?: T;
+            };
+        packageRows?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              packages?: T;
+              id?: T;
+              blockName?: T;
+            };
+        editorialTextImage?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              body?: T;
+              list?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              image?: T;
+              buttonLabel?: T;
+              buttonLink?:
+                | T
+                | {
+                    type?: T;
+                    reference?: T;
+                    internalPath?: T;
+                    url?: T;
+                    newTab?: T;
+                  };
+              downloadFile?: T;
+              id?: T;
+              blockName?: T;
+            };
+        steps?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                    theme?: T;
+                  };
+              heading?: T;
+              steps?:
+                | T
+                | {
+                    name?: T;
+                    line?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        keyFacts?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              facts?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        numberedCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        logoGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              groupByType?: T;
+              partners?: T;
+              buttonLabel?: T;
+              buttonLink?:
+                | T
+                | {
+                    type?: T;
+                    reference?: T;
+                    internalPath?: T;
+                    url?: T;
+                    newTab?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        testimonialsGrid?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              testimonials?: T;
+              id?: T;
+              blockName?: T;
+            };
+        blogList?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              posts?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faqGroups?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              selectedFaqs?: T;
+              id?: T;
+              blockName?: T;
+            };
+        enquiryBand?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              heading?: T;
+              text?: T;
+              defaultInterest?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contactCards?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    linkLabel?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          reference?: T;
+                          internalPath?: T;
+                          url?: T;
+                          newTab?: T;
+                        };
+                    colour?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        richText?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
+        form?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                  };
+              formType?: T;
+              id?: T;
+              blockName?: T;
+            };
+        adventures?:
+          | T
+          | {
+              settings?:
+                | T
+                | {
+                    hidden?: T;
+                    anchorId?: T;
+                    theme?: T;
+                  };
+              heading?: T;
+              emirate?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
   sortOrder?: T;
   market?: T;
   updatedAt?: T;
@@ -1835,8 +8545,41 @@ export interface Header {
         label: string;
         link?: {
           type?: ('internal' | 'external') | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'emirates';
+                value: number | Emirate;
+              } | null)
+            | ({
+                relationTo: 'dayTrips';
+                value: number | DayTrip;
+              } | null)
+            | ({
+                relationTo: 'packages';
+                value: number | Package;
+              } | null)
+            | ({
+                relationTo: 'holidayStyles';
+                value: number | HolidayStyle;
+              } | null)
+            | ({
+                relationTo: 'b2bServices';
+                value: number | B2BService;
+              } | null)
+            | ({
+                relationTo: 'guides';
+                value: number | Guide;
+              } | null)
+            | ({
+                relationTo: 'blogPosts';
+                value: number | BlogPost;
+              } | null);
           /**
-           * e.g. /uae-experiences/dubai (document picker added in Phase 05)
+           * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
            */
           internalPath?: string | null;
           url?: string | null;
@@ -1850,8 +8593,41 @@ export interface Header {
         label: string;
         link?: {
           type?: ('internal' | 'external') | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'emirates';
+                value: number | Emirate;
+              } | null)
+            | ({
+                relationTo: 'dayTrips';
+                value: number | DayTrip;
+              } | null)
+            | ({
+                relationTo: 'packages';
+                value: number | Package;
+              } | null)
+            | ({
+                relationTo: 'holidayStyles';
+                value: number | HolidayStyle;
+              } | null)
+            | ({
+                relationTo: 'b2bServices';
+                value: number | B2BService;
+              } | null)
+            | ({
+                relationTo: 'guides';
+                value: number | Guide;
+              } | null)
+            | ({
+                relationTo: 'blogPosts';
+                value: number | BlogPost;
+              } | null);
           /**
-           * e.g. /uae-experiences/dubai (document picker added in Phase 05)
+           * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
            */
           internalPath?: string | null;
           url?: string | null;
@@ -1865,8 +8641,41 @@ export interface Header {
               shortLine?: string | null;
               link?: {
                 type?: ('internal' | 'external') | null;
+                reference?:
+                  | ({
+                      relationTo: 'pages';
+                      value: number | Page;
+                    } | null)
+                  | ({
+                      relationTo: 'emirates';
+                      value: number | Emirate;
+                    } | null)
+                  | ({
+                      relationTo: 'dayTrips';
+                      value: number | DayTrip;
+                    } | null)
+                  | ({
+                      relationTo: 'packages';
+                      value: number | Package;
+                    } | null)
+                  | ({
+                      relationTo: 'holidayStyles';
+                      value: number | HolidayStyle;
+                    } | null)
+                  | ({
+                      relationTo: 'b2bServices';
+                      value: number | B2BService;
+                    } | null)
+                  | ({
+                      relationTo: 'guides';
+                      value: number | Guide;
+                    } | null)
+                  | ({
+                      relationTo: 'blogPosts';
+                      value: number | BlogPost;
+                    } | null);
                 /**
-                 * e.g. /uae-experiences/dubai (document picker added in Phase 05)
+                 * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
                  */
                 internalPath?: string | null;
                 url?: string | null;
@@ -1881,8 +8690,41 @@ export interface Header {
   ctaLabel?: string | null;
   ctaLink?: {
     type?: ('internal' | 'external') | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'emirates';
+          value: number | Emirate;
+        } | null)
+      | ({
+          relationTo: 'dayTrips';
+          value: number | DayTrip;
+        } | null)
+      | ({
+          relationTo: 'packages';
+          value: number | Package;
+        } | null)
+      | ({
+          relationTo: 'holidayStyles';
+          value: number | HolidayStyle;
+        } | null)
+      | ({
+          relationTo: 'b2bServices';
+          value: number | B2BService;
+        } | null)
+      | ({
+          relationTo: 'guides';
+          value: number | Guide;
+        } | null)
+      | ({
+          relationTo: 'blogPosts';
+          value: number | BlogPost;
+        } | null);
     /**
-     * e.g. /uae-experiences/dubai (document picker added in Phase 05)
+     * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
      */
     internalPath?: string | null;
     url?: string | null;
@@ -1906,8 +8748,41 @@ export interface Footer {
               label: string;
               link?: {
                 type?: ('internal' | 'external') | null;
+                reference?:
+                  | ({
+                      relationTo: 'pages';
+                      value: number | Page;
+                    } | null)
+                  | ({
+                      relationTo: 'emirates';
+                      value: number | Emirate;
+                    } | null)
+                  | ({
+                      relationTo: 'dayTrips';
+                      value: number | DayTrip;
+                    } | null)
+                  | ({
+                      relationTo: 'packages';
+                      value: number | Package;
+                    } | null)
+                  | ({
+                      relationTo: 'holidayStyles';
+                      value: number | HolidayStyle;
+                    } | null)
+                  | ({
+                      relationTo: 'b2bServices';
+                      value: number | B2BService;
+                    } | null)
+                  | ({
+                      relationTo: 'guides';
+                      value: number | Guide;
+                    } | null)
+                  | ({
+                      relationTo: 'blogPosts';
+                      value: number | BlogPost;
+                    } | null);
                 /**
-                 * e.g. /uae-experiences/dubai (document picker added in Phase 05)
+                 * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
                  */
                 internalPath?: string | null;
                 url?: string | null;
@@ -1925,8 +8800,41 @@ export interface Footer {
         label: string;
         link?: {
           type?: ('internal' | 'external') | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'emirates';
+                value: number | Emirate;
+              } | null)
+            | ({
+                relationTo: 'dayTrips';
+                value: number | DayTrip;
+              } | null)
+            | ({
+                relationTo: 'packages';
+                value: number | Package;
+              } | null)
+            | ({
+                relationTo: 'holidayStyles';
+                value: number | HolidayStyle;
+              } | null)
+            | ({
+                relationTo: 'b2bServices';
+                value: number | B2BService;
+              } | null)
+            | ({
+                relationTo: 'guides';
+                value: number | Guide;
+              } | null)
+            | ({
+                relationTo: 'blogPosts';
+                value: number | BlogPost;
+              } | null);
           /**
-           * e.g. /uae-experiences/dubai (document picker added in Phase 05)
+           * Optional fallback path (e.g. /uae-experiences/dubai) when no document is selected.
            */
           internalPath?: string | null;
           url?: string | null;
@@ -2078,6 +8986,7 @@ export interface HeaderSelect<T extends boolean = true> {
           | T
           | {
               type?: T;
+              reference?: T;
               internalPath?: T;
               url?: T;
               newTab?: T;
@@ -2092,6 +9001,7 @@ export interface HeaderSelect<T extends boolean = true> {
           | T
           | {
               type?: T;
+              reference?: T;
               internalPath?: T;
               url?: T;
               newTab?: T;
@@ -2107,6 +9017,7 @@ export interface HeaderSelect<T extends boolean = true> {
                 | T
                 | {
                     type?: T;
+                    reference?: T;
                     internalPath?: T;
                     url?: T;
                     newTab?: T;
@@ -2120,6 +9031,7 @@ export interface HeaderSelect<T extends boolean = true> {
     | T
     | {
         type?: T;
+        reference?: T;
         internalPath?: T;
         url?: T;
         newTab?: T;
@@ -2146,6 +9058,7 @@ export interface FooterSelect<T extends boolean = true> {
                 | T
                 | {
                     type?: T;
+                    reference?: T;
                     internalPath?: T;
                     url?: T;
                     newTab?: T;
@@ -2163,6 +9076,7 @@ export interface FooterSelect<T extends boolean = true> {
           | T
           | {
               type?: T;
+              reference?: T;
               internalPath?: T;
               url?: T;
               newTab?: T;

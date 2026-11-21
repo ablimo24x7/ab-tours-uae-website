@@ -5,6 +5,8 @@ import { marketField } from '../fields/market'
 import { richTextEditor } from '../fields/richText'
 import { sectionControlsField } from '../fields/sectionControls'
 import { slugField } from '../fields/slug'
+import { checkUrlClash } from '../hooks/checkUrlClash'
+import { revalidatePage } from '../hooks/revalidatePage'
 
 export const B2BServices: CollectionConfig = {
   slug: 'b2bServices',
@@ -14,6 +16,10 @@ export const B2BServices: CollectionConfig = {
     defaultColumns: ['title', 'slug', 'rowLine', 'sortOrder'],
   },
   access: contentCollectionAccess,
+  hooks: {
+    beforeValidate: [checkUrlClash],
+    afterChange: [revalidatePage],
+  },
   fields: [
     {
       name: 'title',

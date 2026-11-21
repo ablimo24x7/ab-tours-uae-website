@@ -4,6 +4,8 @@ import { extraSectionsField } from '../fields/extraSections'
 import { marketField } from '../fields/market'
 import { sectionControlsField } from '../fields/sectionControls'
 import { slugField } from '../fields/slug'
+import { checkUrlClash } from '../hooks/checkUrlClash'
+import { revalidatePage } from '../hooks/revalidatePage'
 
 export const HolidayStyles: CollectionConfig = {
   slug: 'holidayStyles',
@@ -13,6 +15,10 @@ export const HolidayStyles: CollectionConfig = {
     defaultColumns: ['title', 'slug', 'variant', 'sortOrder'],
   },
   access: contentCollectionAccess,
+  hooks: {
+    beforeValidate: [checkUrlClash],
+    afterChange: [revalidatePage],
+  },
   fields: [
     {
       name: 'title',

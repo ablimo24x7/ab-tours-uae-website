@@ -3,6 +3,8 @@ import { contentCollectionAccess } from '../access'
 import { marketField } from '../fields/market'
 import { richTextEditor } from '../fields/richText'
 import { slugField } from '../fields/slug'
+import { checkUrlClash } from '../hooks/checkUrlClash'
+import { revalidatePage } from '../hooks/revalidatePage'
 
 export const Guides: CollectionConfig = {
   slug: 'guides',
@@ -12,6 +14,10 @@ export const Guides: CollectionConfig = {
     defaultColumns: ['title', 'tag', 'publishedDate', 'author'],
   },
   access: contentCollectionAccess,
+  hooks: {
+    beforeValidate: [checkUrlClash],
+    afterChange: [revalidatePage],
+  },
   fields: [
     {
       name: 'title',

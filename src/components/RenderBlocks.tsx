@@ -1,5 +1,9 @@
 import React from 'react'
 import { AdventuresRail } from '@/components/AdventuresRail'
+import {
+  GeneralBlockRenderer,
+  type GeneralBlockContextData,
+} from '@/components/GeneralBlockRenderer'
 import type {
   AdventureItem,
   B2BServiceItem,
@@ -37,203 +41,257 @@ export interface RenderBlocksContextData {
   b2bServices: B2BServiceItem[]
   partners: Array<{ id: string; label: string }>
   guides: GuideItem[]
+  general?: GeneralBlockContextData
 }
+
+export type AnyBlock =
+  | (HomepageBlock & { settings?: { hidden?: boolean; anchorId?: string } })
+  | (Record<string, unknown> & {
+      blockType: string
+      settings?: { hidden?: boolean; anchorId?: string }
+    })
 
 export function RenderBlocks({
   blocks,
   data,
 }: {
-  blocks: HomepageBlock[]
+  blocks: AnyBlock[]
   data: RenderBlocksContextData
 }) {
   return (
     <>
       {blocks.map((block, index) => {
+        if ('settings' in block && block.settings?.hidden) {
+          return null
+        }
+
         const key = `${block.blockType}-${index}`
         switch (block.blockType) {
-          case 'heroSlider':
+          case 'heroSlider': {
+            const b = block as Extract<HomepageBlock, { blockType: 'heroSlider' }>
             return (
               <HeroSliderBlock
                 key={key}
-                slides={block.slides}
-                filmButtonLabel={block.filmButtonLabel}
-                filmAnchorId={block.filmAnchorId}
+                slides={b.slides}
+                filmButtonLabel={b.filmButtonLabel}
+                filmAnchorId={b.filmAnchorId}
               />
             )
-          case 'planBar':
+          }
+          case 'planBar': {
+            const b = block as Extract<HomepageBlock, { blockType: 'planBar' }>
             return (
               <PlanBarBlock
                 key={key}
-                exploreLabel={block.exploreLabel}
-                datesLabel={block.datesLabel}
-                submitLabel={block.submitLabel}
-                dateOptions={block.dateOptions}
-                exploreGroups={block.exploreGroups}
+                exploreLabel={b.exploreLabel}
+                datesLabel={b.datesLabel}
+                submitLabel={b.submitLabel}
+                dateOptions={b.dateOptions}
+                exploreGroups={b.exploreGroups}
               />
             )
-          case 'thingsToDo':
+          }
+          case 'thingsToDo': {
+            const b = block as Extract<HomepageBlock, { blockType: 'thingsToDo' }>
             return (
               <ThingsToDoBlock
                 key={key}
-                eyebrow={block.eyebrow}
-                heading={block.heading}
-                intro={block.intro}
-                linkLabel={block.linkLabel}
-                linkHref={block.linkHref}
-                allLabel={block.allLabel}
-                moods={block.moods}
+                eyebrow={b.eyebrow}
+                heading={b.heading}
+                intro={b.intro}
+                linkLabel={b.linkLabel}
+                linkHref={b.linkHref}
+                allLabel={b.allLabel}
+                moods={b.moods}
                 dayTrips={data.dayTrips}
               />
             )
-          case 'packagesStack':
+          }
+          case 'packagesStack': {
+            const b = block as Extract<HomepageBlock, { blockType: 'packagesStack' }>
             return (
               <PackagesStackBlock
                 key={key}
-                eyebrow={block.eyebrow}
-                heading={block.heading}
-                intro={block.intro}
-                linkLabel={block.linkLabel}
-                linkHref={block.linkHref}
+                eyebrow={b.eyebrow}
+                heading={b.heading}
+                intro={b.intro}
+                linkLabel={b.linkLabel}
+                linkHref={b.linkHref}
                 packages={data.packages}
               />
             )
-          case 'adventuresRail':
+          }
+          case 'adventuresRail': {
+            const b = block as Extract<HomepageBlock, { blockType: 'adventuresRail' }>
             return (
               <AdventuresRail
                 key={key}
-                eyebrow={block.eyebrow}
-                heading={block.heading}
-                intro={block.intro}
+                eyebrow={b.eyebrow}
+                heading={b.heading}
+                intro={b.intro}
                 items={data.adventures}
               />
             )
-          case 'holidayStylesFilter':
+          }
+          case 'holidayStylesFilter': {
+            const b = block as Extract<HomepageBlock, { blockType: 'holidayStylesFilter' }>
             return (
               <HolidayStylesFilterBlock
                 key={key}
-                eyebrow={block.eyebrow}
-                heading={block.heading}
-                intro={block.intro}
-                linkLabel={block.linkLabel}
-                linkHref={block.linkHref}
-                allLabel={block.allLabel}
+                eyebrow={b.eyebrow}
+                heading={b.heading}
+                intro={b.intro}
+                linkLabel={b.linkLabel}
+                linkHref={b.linkHref}
+                allLabel={b.allLabel}
                 styles={data.holidayStyles}
                 destinations={data.destinations}
-                bespokeCard={block.bespokeCard}
+                bespokeCard={b.bespokeCard}
               />
             )
-          case 'filmChapters':
+          }
+          case 'filmChapters': {
+            const b = block as Extract<HomepageBlock, { blockType: 'filmChapters' }>
             return (
               <FilmChaptersBlock
                 key={key}
-                anchorId={block.anchorId}
-                eyebrow={block.eyebrow}
-                heading={block.heading}
-                intro={block.intro}
-                chapters={block.chapters}
+                anchorId={b.anchorId}
+                eyebrow={b.eyebrow}
+                heading={b.heading}
+                intro={b.intro}
+                chapters={b.chapters}
               />
             )
-          case 'statement':
+          }
+          case 'statement': {
+            const b = block as Extract<HomepageBlock, { blockType: 'statement' }>
             return (
               <StatementBlock
                 key={key}
-                eyebrow={block.eyebrow}
-                prefixText={block.prefixText}
-                highlightedPhrase={block.highlightedPhrase}
-                suffixText={block.suffixText}
+                eyebrow={b.eyebrow}
+                prefixText={b.prefixText}
+                highlightedPhrase={b.highlightedPhrase}
+                suffixText={b.suffixText}
               />
             )
-          case 'emiratesRail':
+          }
+          case 'emiratesRail': {
+            const b = block as Extract<HomepageBlock, { blockType: 'emiratesRail' }>
             return (
               <EmiratesRailBlock
                 key={key}
-                eyebrow={block.eyebrow}
-                heading={block.heading}
-                intro={block.intro}
+                eyebrow={b.eyebrow}
+                heading={b.heading}
+                intro={b.intro}
                 emirates={data.emirates}
               />
             )
-          case 'spinCompass':
+          }
+          case 'spinCompass': {
+            const b = block as Extract<HomepageBlock, { blockType: 'spinCompass' }>
             return (
               <SpinCompassBlock
                 key={key}
-                eyebrow={block.eyebrow}
-                heading={block.heading}
-                line={block.line}
-                buttonLabel={block.buttonLabel}
+                eyebrow={b.eyebrow}
+                heading={b.heading}
+                line={b.line}
+                buttonLabel={b.buttonLabel}
                 adventures={data.adventures}
               />
             )
-          case 'seasonCampaign':
+          }
+          case 'seasonCampaign': {
+            const b = block as Extract<HomepageBlock, { blockType: 'seasonCampaign' }>
             return (
               <SeasonCampaignBlock
                 key={key}
-                tag={block.tag}
-                headlinePrefix={block.headlinePrefix}
-                headlineHighlight={block.headlineHighlight}
-                text={block.text}
-                quickLinks={block.quickLinks}
-                buttonLabel={block.buttonLabel}
-                quoteItem={block.quoteItem}
-                backgroundImage={block.backgroundImage}
-                bridgeToDark={block.bridgeToDark}
+                tag={b.tag}
+                headlinePrefix={b.headlinePrefix}
+                headlineHighlight={b.headlineHighlight}
+                text={b.text}
+                quickLinks={b.quickLinks}
+                buttonLabel={b.buttonLabel}
+                quoteItem={b.quoteItem}
+                backgroundImage={b.backgroundImage}
+                bridgeToDark={b.bridgeToDark}
               />
             )
-          case 'b2bAccordion':
+          }
+          case 'b2bAccordion': {
+            const b = block as Extract<HomepageBlock, { blockType: 'b2bAccordion' }>
             return (
               <B2BAccordionBlock
                 key={key}
-                eyebrow={block.eyebrow}
-                heading={block.heading}
-                intro={block.intro}
+                eyebrow={b.eyebrow}
+                heading={b.heading}
+                intro={b.intro}
                 services={data.b2bServices}
               />
             )
-          case 'partnersStrip':
+          }
+          case 'partnersStrip': {
+            const b = block as Extract<HomepageBlock, { blockType: 'partnersStrip' }>
             return (
               <PartnersStripBlock
                 key={key}
-                label={block.label}
+                label={b.label}
                 items={data.partners}
               />
             )
-          case 'momentsWall':
+          }
+          case 'momentsWall': {
+            const b = block as Extract<HomepageBlock, { blockType: 'momentsWall' }>
             return (
               <MomentsWallBlock
                 key={key}
-                hashtag={block.hashtag}
-                heading={block.heading}
-                intro={block.intro}
-                topRow={block.topRow}
-                bottomRow={block.bottomRow}
+                hashtag={b.hashtag}
+                heading={b.heading}
+                intro={b.intro}
+                topRow={b.topRow}
+                bottomRow={b.bottomRow}
               />
             )
-          case 'guidesGrid':
+          }
+          case 'guidesGrid': {
+            const b = block as Extract<HomepageBlock, { blockType: 'guidesGrid' }>
             return (
               <GuidesGridBlock
                 key={key}
-                eyebrow={block.eyebrow}
-                heading={block.heading}
-                linkLabel={block.linkLabel}
-                linkHref={block.linkHref}
-                guides={data.guides.slice(0, block.count)}
+                eyebrow={b.eyebrow}
+                heading={b.heading}
+                linkLabel={b.linkLabel}
+                linkHref={b.linkHref}
+                guides={data.guides.slice(0, b.count)}
               />
             )
-          case 'contactRows':
+          }
+          case 'contactRows': {
+            const b = block as Extract<HomepageBlock, { blockType: 'contactRows' }>
             return (
               <ContactRowsBlock
                 key={key}
-                eyebrow={block.eyebrow}
-                headingPrefix={block.headingPrefix}
-                headingHighlight={block.headingHighlight}
-                rows={block.rows}
+                eyebrow={b.eyebrow}
+                headingPrefix={b.headingPrefix}
+                headingHighlight={b.headingHighlight}
+                rows={b.rows}
               />
             )
-          default:
+          }
+          default: {
+            if (data.general) {
+              return (
+                <GeneralBlockRenderer
+                  key={key}
+                  block={block as Record<string, unknown> & { blockType: string }}
+                  data={data.general}
+                />
+              )
+            }
             if (process.env.NODE_ENV === 'development') {
-              console.warn('Unknown block type:', block)
+              console.warn('Unknown block type:', block.blockType)
             }
             return null
+          }
         }
       })}
     </>

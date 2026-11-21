@@ -2,10 +2,10 @@ import Link from 'next/link'
 import React from 'react'
 import { ArrowIcon } from '@/components/ArrowIcon'
 import { PlainHero } from '@/components/PlainHero'
-import { getSiteData } from '@/content'
+import { getCMSSiteData } from '@/content/globals'
 
-export default function NotFound() {
-  const { notFound } = getSiteData()
+export default async function NotFound() {
+  const { notFound } = await getCMSSiteData()
 
   return (
     <>

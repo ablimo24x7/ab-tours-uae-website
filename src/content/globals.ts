@@ -6,6 +6,7 @@ import type {
   MediaAsset,
   NavGroup,
 } from '@/components/types'
+import type { SiteData } from './types'
 import { siteData } from './static/site'
 
 interface LinkGroupValue {
@@ -153,5 +154,70 @@ export async function getCMSSiteShell(): Promise<CMSSiteShell> {
     }
   } catch {
     return fallback
+  }
+}
+
+export async function getCMSSiteData(): Promise<SiteData> {
+  try {
+    const payload = await getPayload({ config })
+    const [siteDoc, contactDoc, formDoc] = await Promise.all([
+      payload.findGlobal({ slug: 'site-settings', depth: 1, overrideAccess: true }),
+      payload.findGlobal({ slug: 'contact-details', depth: 1, overrideAccess: true }),
+      payload.findGlobal({ slug: 'form-settings', depth: 1, overrideAccess: true }),
+    ])
+
+    const quoteOptions =
+      formDoc?.quotePlanningOptions && formDoc.quotePlanningOptions.length > 0
+        ? formDoc.quotePlanningOptions.map((opt, idx) => {
+            const fallbackOpt =
+              siteData.quotePlannerOptions[idx % siteData.quotePlannerOptions.length]
+            return {
+              label: opt.label,
+              image: resolveMedia(opt.photo, opt.label) || fallbackOpt.image,
+            }
+          })
+        : siteData.quotePlannerOptions
+
+    const mapLabels = (arr: Array<{ label: string }> | null | undefined, fallback: string[]) =>
+      arr && arr.length > 0 ? arr.map((item) => item.label).filter(Boolean) : fallback
+
+    return {
+      ...siteData,
+      replyTimeText: formDoc?.replyTimePromise || siteData.replyTimeText,
+      contactDetails: {
+        office: contactDoc?.officeAddress || siteData.contactDetails.office,
+        phone: contactDoc?.phone || siteData.contactDetails.phone,
+        whatsapp: contactDoc?.whatsappNumber || siteData.contactDetails.whatsapp,
+        email: contactDoc?.email || siteData.contactDetails.email,
+      },
+      quotePlannerOptions: quoteOptions,
+      consultationFormOptions: {
+        topics: mapLabels(
+          formDoc?.consultationTopics,
+          siteData.consultationFormOptions.topics,
+        ),
+        channels: mapLabels(
+          formDoc?.consultationMethods,
+          siteData.consultationFormOptions.channels,
+        ),
+        times: mapLabels(formDoc?.timeSlots, siteData.consultationFormOptions.times),
+      },
+      partnerFormOptions: {
+        partnerTypes: mapLabels(
+          formDoc?.partnerTypes,
+          siteData.partnerFormOptions.partnerTypes,
+        ),
+        interests: mapLabels(
+          formDoc?.partnerInterests,
+          siteData.partnerFormOptions.interests,
+        ),
+      },
+      notFound: {
+        title: siteDoc?.notFoundTitle || siteData.notFound.title,
+        lead: siteDoc?.notFoundText || siteData.notFound.lead,
+      },
+    }
+  } catch {
+    return siteData
   }
 }

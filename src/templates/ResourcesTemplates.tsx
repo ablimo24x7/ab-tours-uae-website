@@ -99,7 +99,38 @@ export function GuideArticleTemplate({
           </div>
         </div>
       </section>
-      {related.length > 0 ? (
+      {guide.relatedLinks?.length ? (
+        <section className="pad-s bg-sand">
+          <div className="wrap">
+            <div className="head rv">
+              <h2>Related experiences</h2>
+              <Link className="link" href="/resources/travel-guides">
+                All guides <ArrowIcon />
+              </Link>
+            </div>
+            <div className="cards">
+              {guide.relatedLinks.map((item) => (
+                <Link key={item.href} className="card rv" href={item.href}>
+                  <div className="ph wide" style={{ position: 'relative' }}>
+                    <Image
+                      src={item.image.url}
+                      alt={item.image.alt}
+                      fill
+                      sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 33vw"
+                      style={{ objectFit: 'cover' }}
+                    />
+                    <span className="tag">{item.tag}</span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <span className="link">
+                    Explore <ArrowIcon />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : related.length > 0 ? (
         <section className="pad-s bg-sand">
           <div className="wrap">
             <div className="head rv">

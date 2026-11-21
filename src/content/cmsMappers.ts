@@ -268,11 +268,16 @@ export function mapHolidayStyle(doc: HolidayStyle): HolidayStyleItem {
   return {
     slug: doc.slug,
     title: doc.title,
+    variant: doc.variant,
     shortLine: doc.cardNote || doc.intro,
     lead: doc.intro,
     cardNote: doc.cardNote || '',
     heroImage: mediaToAsset(doc.coverImage, doc.title),
     disclaimerNote: 'Tailored around your dates, departure airport and passport requirements.',
+    bespokeSteps: (doc.bespokeSteps || []).map((s) => ({ name: s.name, line: s.line })),
+    enquiryBandHeading: doc.enquiryBandHeading || undefined,
+    sectionControls: mapSectionControls(doc.sectionControls as Record<string, unknown> | undefined),
+    extraSections: mapExtraSections(doc.extraSections),
   }
 }
 
@@ -316,10 +321,55 @@ export function mapB2BService(doc: B2BService): B2BServiceItem {
     whatWeHandle: (doc.whatWeHandle || []).map((w) => w.text),
     externalLinkLabel: doc.externalLink?.label || undefined,
     externalLinkHref: doc.externalLink?.url || undefined,
+    enquiryBandHeading: doc.enquiryBandHeading || undefined,
+    sectionControls: mapSectionControls(doc.sectionControls as Record<string, unknown> | undefined),
+    extraSections: mapExtraSections(doc.extraSections),
   }
 }
 
 export function mapGuide(doc: Guide): GuideItem {
+  const relatedLinks = (doc.relatedItems || [])
+    .map((rel) => {
+      if (!rel || typeof rel.value !== 'object' || !rel.value) return null
+      if (rel.relationTo === 'emirates') {
+        return {
+          title: rel.value.name,
+          href: `/uae-experiences/${rel.value.slug}`,
+          tag: 'Emirate',
+          image: mediaToAsset(rel.value.cardImage || rel.value.coverImage, rel.value.name),
+        }
+      }
+      if (rel.relationTo === 'dayTrips') {
+        return {
+          title: rel.value.title,
+          href: `/uae-experiences/day-trips/${rel.value.slug}`,
+          tag: 'Day Trip',
+          image: mediaToAsset(rel.value.cardImage, rel.value.title),
+        }
+      }
+      if (rel.relationTo === 'packages') {
+        return {
+          title: rel.value.title,
+          href: `/uae-experiences/multi-city-packages/${rel.value.slug}`,
+          tag: `${rel.value.days} days`,
+          image: mediaToAsset(rel.value.mainImage, rel.value.title),
+        }
+      }
+      if (rel.relationTo === 'destinations') {
+        const joined = rel.value.holidayStyles?.docs?.find(
+          (s): s is HolidayStyle => typeof s === 'object' && s !== null,
+        )
+        return {
+          title: rel.value.name,
+          href: joined ? `/international-holidays/${joined.slug}` : '/international-holidays',
+          tag: joined?.title || 'Destination',
+          image: mediaToAsset(rel.value.image, rel.value.name),
+        }
+      }
+      return null
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null)
+
   return {
     slug: doc.slug,
     title: doc.title,
@@ -327,6 +377,7 @@ export function mapGuide(doc: Guide): GuideItem {
     cardImage: mediaToAsset(doc.coverImage, doc.title),
     intro: doc.intro,
     bodyParagraphs: lexicalToParagraphs(doc.body),
+    relatedLinks: relatedLinks.length > 0 ? relatedLinks : undefined,
   }
 }
 

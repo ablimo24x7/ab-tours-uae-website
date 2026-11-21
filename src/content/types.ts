@@ -116,11 +116,16 @@ export interface AdventureItem {
 export interface HolidayStyleItem {
   slug: string
   title: string
+  variant?: 'standard' | 'bespoke'
   shortLine: string
   lead: string
   cardNote: string
   heroImage: MediaAsset
   disclaimerNote: string
+  bespokeSteps?: Array<{ name: string; line: string }>
+  enquiryBandHeading?: string
+  sectionControls?: Record<string, SectionControlItem>
+  extraSections?: ExtraSectionBlock[]
 }
 
 export interface DestinationItem {
@@ -145,6 +150,9 @@ export interface B2BServiceItem {
   externalLinkLabel?: string
   externalLinkHref?: string
   externalLinkToast?: string
+  enquiryBandHeading?: string
+  sectionControls?: Record<string, SectionControlItem>
+  extraSections?: ExtraSectionBlock[]
 }
 
 export interface GuideItem {
@@ -154,6 +162,7 @@ export interface GuideItem {
   cardImage: MediaAsset
   intro: string
   bodyParagraphs: string[]
+  relatedLinks?: Array<{ title: string; href: string; tag: string; image: MediaAsset }>
 }
 
 export interface BlogPostItem {

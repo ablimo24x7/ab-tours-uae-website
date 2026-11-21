@@ -27,10 +27,10 @@ import {
   getPackages,
   getPageByPathFromCMS,
   getPartners,
-  getSiteData,
   getTestimonials,
   getTickets,
 } from '@/content'
+import { getCMSSiteData } from '@/content/globals'
 import {
   CompanyProfileTemplate,
   StrategicPartnersTemplate,
@@ -137,6 +137,7 @@ async function getRenderData() {
     testimonials,
     blogPosts,
     faqGroups,
+    siteData,
   ] = await Promise.all([
     getDayTrips(),
     getPackages(),
@@ -152,8 +153,8 @@ async function getRenderData() {
     getTestimonials(),
     getBlogPosts(),
     getFAQGroups(),
+    getCMSSiteData(),
   ])
-  const siteData = getSiteData()
 
   return {
     dayTrips,
@@ -278,12 +279,27 @@ export default async function CatchAllPage({
       return page ? <OverviewTemplate page={page} /> : notFound()
     }
     if (b === 'bespoke-itineraries') {
-      return <BespokeTemplate />
+      const style = await getHolidayStyle('bespoke-itineraries')
+      const generalData = style?.extraSections?.length
+        ? (await getRenderData()).general
+        : undefined
+      return <BespokeTemplate style={style} generalData={generalData} />
     }
     const style = await getHolidayStyle(b)
     if (!style) notFound()
-    const destinations = await getDestinations({ styleSlug: b })
-    return <HolidayStyleTemplate style={style} destinations={destinations} />
+    const [destinations, generalData] = await Promise.all([
+      getDestinations({ styleSlug: b }),
+      style.extraSections?.length
+        ? getRenderData().then((r) => r.general)
+        : Promise.resolve(undefined),
+    ])
+    return (
+      <HolidayStyleTemplate
+        style={style}
+        destinations={destinations}
+        generalData={generalData}
+      />
+    )
   }
 
   if (a === 'b2b-corporate' && !c) {
@@ -292,7 +308,11 @@ export default async function CatchAllPage({
       return page ? <OverviewTemplate page={page} /> : notFound()
     }
     const service = await getB2BService(b)
-    return service ? <B2BServiceTemplate service={service} /> : notFound()
+    if (!service) notFound()
+    const generalData = service.extraSections?.length
+      ? (await getRenderData()).general
+      : undefined
+    return <B2BServiceTemplate service={service} generalData={generalData} />
   }
 
   if (a === 'about' && !c) {
@@ -342,7 +362,7 @@ export default async function CatchAllPage({
   }
 
   if (a === 'contact' && !c) {
-    const site = getSiteData()
+    const site = await getCMSSiteData()
     if (!b) return <ContactHubTemplate site={site} />
     if (b === 'request-a-quote') return <ThreeStepQuoteForm options={site.quotePlannerOptions} />
     if (b === 'consultation-request') return <ConsultationRequestTemplate site={site} />

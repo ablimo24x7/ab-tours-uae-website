@@ -22,12 +22,14 @@ import type {
   DayTripItem,
   DestinationItem,
   EmirateItem,
+  ExtraSectionBlock,
   FAQGroupItem,
   GuideItem,
   HolidayStyleItem,
   PackageItem,
   PartnerItem,
   PriceInfo,
+  SectionControlItem,
   TestimonialItem,
   TicketItem,
 } from './types'
@@ -122,6 +124,32 @@ export function mapFaq(faq: number | Faq): FAQItem | null {
   }
 }
 
+export function mapSectionControls(
+  controls: Record<string, unknown> | null | undefined,
+): Record<string, SectionControlItem> | undefined {
+  if (!controls || typeof controls !== 'object') return undefined
+  const out: Record<string, SectionControlItem> = {}
+  for (const [key, val] of Object.entries(controls)) {
+    if (val && typeof val === 'object') {
+      const v = val as { hidden?: boolean | null; heading?: string | null; intro?: string | null }
+      out[key] = {
+        hidden: Boolean(v.hidden),
+        heading: v.heading || undefined,
+        intro: v.intro || undefined,
+      }
+    }
+  }
+  return Object.keys(out).length > 0 ? out : undefined
+}
+
+export function mapExtraSections(sections: unknown): ExtraSectionBlock[] | undefined {
+  if (!Array.isArray(sections) || sections.length === 0) return undefined
+  return sections.filter(
+    (s): s is ExtraSectionBlock =>
+      typeof s === 'object' && s !== null && typeof (s as { blockType?: unknown }).blockType === 'string',
+  )
+}
+
 export function mapEmirate(doc: Emirate): EmirateItem {
   const cover = mediaToAsset(doc.coverImage, doc.name)
   const card = doc.cardImage ? mediaToAsset(doc.cardImage, doc.name) : cover
@@ -133,12 +161,16 @@ export function mapEmirate(doc: Emirate): EmirateItem {
     heroImage: cover,
     secondaryImage: storyImg,
     videoUrl: mediaToUrl(doc.coverVideo),
+    storyHeading: doc.storyHeading || undefined,
     storyParagraphs: lexicalToParagraphs(doc.story),
     bestTime: doc.bestTime || '',
     gettingThere: doc.gettingThere || '',
     visaNote: doc.visaNote || '',
     transfersNote: doc.transfers || '',
     faqs: (doc.faqs || []).map(mapFaq).filter((f): f is FAQItem => f !== null),
+    enquiryBandHeading: doc.enquiryBandHeading || undefined,
+    sectionControls: mapSectionControls(doc.sectionControls as Record<string, unknown> | undefined),
+    extraSections: mapExtraSections(doc.extraSections),
   }
 }
 
@@ -162,6 +194,8 @@ export function mapDayTrip(doc: DayTrip): DayTripItem {
     included: (doc.included || []).map((i) => i.text),
     gallery: (doc.gallery || []).map((g) => mediaToAsset(g.image, doc.title)),
     faqs: (doc.faqs || []).map(mapFaq).filter((f): f is FAQItem => f !== null),
+    sectionControls: mapSectionControls(doc.sectionControls as Record<string, unknown> | undefined),
+    extraSections: mapExtraSections(doc.extraSections),
   }
 }
 
@@ -190,6 +224,9 @@ export function mapPackage(doc: Package): PackageItem {
     shapedAroundYou: (doc.shapedAroundYou || []).map((s) => s.text),
     faqs: (doc.faqs || []).map(mapFaq).filter((f): f is FAQItem => f !== null),
     pdfLabel: pdfObj?.filename || undefined,
+    pdfUrl: pdfObj?.url || undefined,
+    sectionControls: mapSectionControls(doc.sectionControls as Record<string, unknown> | undefined),
+    extraSections: mapExtraSections(doc.extraSections),
   }
 }
 

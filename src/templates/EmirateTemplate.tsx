@@ -4,6 +4,10 @@ import { AdventuresRail } from '@/components/AdventuresRail'
 import { ArrowIcon } from '@/components/ArrowIcon'
 import { EnquiryBand } from '@/components/EnquiryBand'
 import { FAQList } from '@/components/FAQList'
+import {
+  type GeneralBlockContextData,
+  GeneralBlockRenderer,
+} from '@/components/GeneralBlockRenderer'
 import { Ornament } from '@/components/Ornament'
 import { PackageRows } from '@/components/PackageRows'
 import { PageHero } from '@/components/PageHero'
@@ -21,6 +25,7 @@ interface EmirateTemplateProps {
   packages: PackageItem[]
   tickets: TicketItem[]
   adventures: AdventureItem[]
+  generalData?: GeneralBlockContextData
 }
 
 export function EmirateTemplate({
@@ -29,7 +34,33 @@ export function EmirateTemplate({
   packages,
   tickets,
   adventures,
+  generalData,
 }: EmirateTemplateProps) {
+  const sc = emirate.sectionControls
+  const showStory = !sc?.story?.hidden
+  const showAdventures = !sc?.adventures?.hidden && adventures.length >= 2
+  const showTrips = !sc?.dayTrips?.hidden && trips.length > 0
+  const showPackages = !sc?.packages?.hidden && packages.length > 0
+  const showTickets = !sc?.tickets?.hidden && tickets.length > 0
+  const showKnow = !sc?.goodToKnow?.hidden
+  const showFaqs = !sc?.faqs?.hidden && emirate.faqs.length > 0
+  const showEnquiry = !sc?.enquiryBand?.hidden
+
+  const storyHeading =
+    sc?.story?.heading || emirate.storyHeading || `${emirate.name}, our way`
+  const adventuresHeading = sc?.adventures?.heading || `Thrills in ${emirate.name}`
+  const tripsHeading = sc?.dayTrips?.heading || `Day trips in ${emirate.name}`
+  const packagesHeading = sc?.packages?.heading || `Packages including ${emirate.name}`
+  const ticketsHeading =
+    sc?.tickets?.heading || `Attraction tickets in ${emirate.name}`
+  const faqsHeading = sc?.faqs?.heading || `${emirate.name} — your questions`
+  const enquiryHeading =
+    sc?.enquiryBand?.heading ||
+    emirate.enquiryBandHeading ||
+    `Plan your ${emirate.name} experience`
+  const enquiryDesc =
+    sc?.enquiryBand?.intro || 'A travel designer replies with ideas and a quote.'
+
   return (
     <>
       <PageHero
@@ -58,40 +89,48 @@ export function EmirateTemplate({
       />
       <nav className="jump" aria-label="On this page">
         <div className="wrap">
-          <a href="#story">The story</a>
-          {trips.length > 0 ? <a href="#trips">Day trips</a> : null}
-          {packages.length > 0 ? <a href="#packages">Packages</a> : null}
-          {tickets.length > 0 ? <a href="#tickets">Tickets</a> : null}
-          <a href="#know">Good to know</a>
-          <a href="#faq">FAQs</a>
+          {showStory ? <a href="#story">The story</a> : null}
+          {showTrips ? <a href="#trips">Day trips</a> : null}
+          {showPackages ? <a href="#packages">Packages</a> : null}
+          {showTickets ? <a href="#tickets">Tickets</a> : null}
+          {showKnow ? <a href="#know">Good to know</a> : null}
+          {showFaqs ? <a href="#faq">FAQs</a> : null}
         </div>
       </nav>
-      <section className="pad" id="story">
-        <div className="wrap editorial">
-          <div className="rv">
-            <Ornament />
-            <h2>{emirate.name}, our way</h2>
-            {emirate.storyParagraphs.map((p, idx) => (
-              <p key={idx}>{p}</p>
-            ))}
+      {showStory ? (
+        <section className="pad" id="story">
+          <div className="wrap editorial">
+            <div className="rv">
+              <Ornament />
+              <h2>{storyHeading}</h2>
+              {emirate.storyParagraphs.map((p, idx) => (
+                <p key={idx}>{p}</p>
+              ))}
+            </div>
+            <div className="img rv" style={{ position: 'relative' }}>
+              <Image
+                src={emirate.secondaryImage.url}
+                alt={emirate.secondaryImage.alt}
+                fill
+                sizes="(max-width: 900px) 100vw, 50vw"
+                style={{ objectFit: 'cover' }}
+              />
+            </div>
           </div>
-          <div className="img rv" style={{ position: 'relative' }}>
-            <Image
-              src={emirate.secondaryImage.url}
-              alt={emirate.secondaryImage.alt}
-              fill
-              sizes="(max-width: 900px) 100vw, 50vw"
-              style={{ objectFit: 'cover' }}
-            />
-          </div>
-        </div>
-      </section>
-      <AdventuresRail heading={`Thrills in ${emirate.name}`} items={adventures} />
-      {trips.length > 0 ? (
+        </section>
+      ) : null}
+      {showAdventures ? (
+        <AdventuresRail
+          heading={adventuresHeading}
+          intro={sc?.adventures?.intro}
+          items={adventures}
+        />
+      ) : null}
+      {showTrips ? (
         <section className="pad-s bg-sand" id="trips" style={{ padding: '100px 0' }}>
           <div className="wrap">
             <div className="head rv">
-              <h2>Day trips in {emirate.name}</h2>
+              <h2>{tripsHeading}</h2>
               <Link className="link" href="/uae-experiences/day-trips">
                 All day trips <ArrowIcon />
               </Link>
@@ -139,21 +178,21 @@ export function EmirateTemplate({
           </div>
         </section>
       ) : null}
-      {packages.length > 0 ? (
+      {showPackages ? (
         <section className="pad" id="packages">
           <div className="wrap">
             <div className="head rv">
-              <h2>Packages including {emirate.name}</h2>
+              <h2>{packagesHeading}</h2>
             </div>
             <PackageRows packages={packages.slice(0, 2)} />
           </div>
         </section>
       ) : null}
-      {tickets.length > 0 ? (
+      {showTickets ? (
         <section className="pad-s" id="tickets">
           <div className="wrap">
             <div className="head rv">
-              <h2>Attraction tickets in {emirate.name}</h2>
+              <h2>{ticketsHeading}</h2>
               <Link className="link" href="/uae-experiences/attraction-tickets">
                 All tickets <ArrowIcon />
               </Link>
@@ -188,36 +227,51 @@ export function EmirateTemplate({
           </div>
         </section>
       ) : null}
-      <section className="pad-s" id="know">
-        <div className="wrap">
-          <div className="facts rv">
-            <div>
-              <span>Best time</span>
-              <b>{emirate.bestTime}</b>
-            </div>
-            <div>
-              <span>Getting there</span>
-              <b>{emirate.gettingThere}</b>
-            </div>
-            <div>
-              <span>Visa</span>
-              <b>{emirate.visaNote}</b>
-            </div>
-            <div>
-              <span>Transfers</span>
-              <b>{emirate.transfersNote}</b>
+      {showKnow ? (
+        <section className="pad-s" id="know">
+          <div className="wrap">
+            <div className="facts rv">
+              <div>
+                <span>Best time</span>
+                <b>{emirate.bestTime}</b>
+              </div>
+              <div>
+                <span>Getting there</span>
+                <b>{emirate.gettingThere}</b>
+              </div>
+              <div>
+                <span>Visa</span>
+                <b>{emirate.visaNote}</b>
+              </div>
+              <div>
+                <span>Transfers</span>
+                <b>{emirate.transfersNote}</b>
+              </div>
             </div>
           </div>
+        </section>
+      ) : null}
+      {showFaqs ? (
+        <div id="faq">
+          <FAQList title={faqsHeading} items={emirate.faqs} />
         </div>
-      </section>
-      <div id="faq">
-        <FAQList title={`${emirate.name} — your questions`} items={emirate.faqs} />
-      </div>
-      <EnquiryBand
-        title={`Plan your ${emirate.name} experience`}
-        description="A travel designer replies with ideas and a quote."
-        defaultInterest={emirate.name}
-      />
+      ) : null}
+      {showEnquiry ? (
+        <EnquiryBand
+          title={enquiryHeading}
+          description={enquiryDesc}
+          defaultInterest={emirate.name}
+        />
+      ) : null}
+      {generalData && emirate.extraSections?.length
+        ? emirate.extraSections.map((block, idx) => (
+            <GeneralBlockRenderer
+              key={`extra-${idx}`}
+              block={block}
+              data={generalData}
+            />
+          ))
+        : null}
     </>
   )
 }

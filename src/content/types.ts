@@ -18,6 +18,17 @@ export interface PriceInfo {
   unit?: string
 }
 
+export interface SectionControlItem {
+  hidden?: boolean
+  heading?: string
+  intro?: string
+}
+
+export type ExtraSectionBlock = Record<string, unknown> & {
+  blockType: string
+  settings?: { hidden?: boolean; anchorId?: string; theme?: string }
+}
+
 export interface EmirateItem {
   slug: string
   name: string
@@ -25,12 +36,16 @@ export interface EmirateItem {
   heroImage: MediaAsset
   secondaryImage: MediaAsset
   videoUrl?: string
+  storyHeading?: string
   storyParagraphs: string[]
   bestTime: string
   gettingThere: string
   visaNote: string
   transfersNote: string
   faqs: FAQItem[]
+  enquiryBandHeading?: string
+  sectionControls?: Record<string, SectionControlItem>
+  extraSections?: ExtraSectionBlock[]
 }
 
 export interface DayTripItem {
@@ -48,6 +63,8 @@ export interface DayTripItem {
   included: string[]
   gallery: MediaAsset[]
   faqs: FAQItem[]
+  sectionControls?: Record<string, SectionControlItem>
+  extraSections?: ExtraSectionBlock[]
 }
 
 export interface PackageDayItem {
@@ -72,6 +89,9 @@ export interface PackageItem {
   shapedAroundYou: string[]
   faqs: FAQItem[]
   pdfLabel?: string
+  pdfUrl?: string
+  sectionControls?: Record<string, SectionControlItem>
+  extraSections?: ExtraSectionBlock[]
 }
 
 export interface TicketItem {

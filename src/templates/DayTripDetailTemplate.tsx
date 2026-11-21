@@ -1,11 +1,28 @@
 import Image from 'next/image'
 import { EnquiryBand } from '@/components/EnquiryBand'
 import { FAQList } from '@/components/FAQList'
+import {
+  type GeneralBlockContextData,
+  GeneralBlockRenderer,
+} from '@/components/GeneralBlockRenderer'
 import { PageHero } from '@/components/PageHero'
 import { PriceDisplay } from '@/components/PriceDisplay'
 import type { DayTripItem } from '@/content/types'
 
-export function DayTripDetailTemplate({ trip }: { trip: DayTripItem }) {
+export function DayTripDetailTemplate({
+  trip,
+  generalData,
+}: {
+  trip: DayTripItem
+  generalData?: GeneralBlockContextData
+}) {
+  const sc = trip.sectionControls
+  const showFacts = !sc?.keyFacts?.hidden
+  const showHighlights = !sc?.highlightsAndIncluded?.hidden
+  const showGallery = !sc?.gallery?.hidden && trip.gallery.length > 0
+  const showFaqs = !sc?.faqs?.hidden && trip.faqs.length > 0
+  const showEnquiry = !sc?.enquiryBand?.hidden
+
   return (
     <>
       <PageHero
@@ -32,53 +49,57 @@ export function DayTripDetailTemplate({ trip }: { trip: DayTripItem }) {
           },
         ]}
       />
-      <section className="pad-s">
-        <div className="wrap">
-          <div className="facts rv">
-            <div>
-              <span>Duration &amp; transport</span>
-              <b>{trip.durationAndTransport}</b>
-            </div>
-            <div>
-              <span>Pickup</span>
-              <b>{trip.pickupNote}</b>
-            </div>
-            <div>
-              <span>Emirate</span>
-              <b>{trip.emirateName}</b>
-            </div>
-            <div>
-              <span>Price</span>
-              <b>
-                <PriceDisplay price={trip.price} />
-              </b>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="pad-s">
-        <div className="wrap">
-          <div className="inc rv">
-            <div style={{ background: 'var(--tint-green)' }}>
-              <b>Highlights</b>
-              <ul>
-                {trip.highlights.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-            <div style={{ background: 'var(--sand)' }}>
-              <b>Included</b>
-              <ul>
-                {trip.included.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+      {showFacts ? (
+        <section className="pad-s">
+          <div className="wrap">
+            <div className="facts rv">
+              <div>
+                <span>Duration &amp; transport</span>
+                <b>{trip.durationAndTransport}</b>
+              </div>
+              <div>
+                <span>Pickup</span>
+                <b>{trip.pickupNote}</b>
+              </div>
+              <div>
+                <span>Emirate</span>
+                <b>{trip.emirateName}</b>
+              </div>
+              <div>
+                <span>Price</span>
+                <b>
+                  <PriceDisplay price={trip.price} />
+                </b>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-      {trip.gallery.length > 0 ? (
+        </section>
+      ) : null}
+      {showHighlights ? (
+        <section className="pad-s">
+          <div className="wrap">
+            <div className="inc rv">
+              <div style={{ background: 'var(--tint-green)' }}>
+                <b>Highlights</b>
+                <ul>
+                  {trip.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div style={{ background: 'var(--sand)' }}>
+                <b>Included</b>
+                <ul>
+                  {trip.included.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
+      {showGallery ? (
         <section className="pad-s">
           <div className="wrap">
             <div className="cards">
@@ -99,14 +120,31 @@ export function DayTripDetailTemplate({ trip }: { trip: DayTripItem }) {
           </div>
         </section>
       ) : null}
-      {trip.faqs.length > 0 ? (
-        <FAQList title="About this day trip" items={trip.faqs} />
+      {showFaqs ? (
+        <FAQList
+          title={sc?.faqs?.heading || 'About this day trip'}
+          items={trip.faqs}
+        />
       ) : null}
-      <EnquiryBand
-        title={`Plan ${trip.title}`}
-        description="A travel designer replies with availability and a tailored quote."
-        defaultInterest={`Day trip: ${trip.title}`}
-      />
+      {showEnquiry ? (
+        <EnquiryBand
+          title={sc?.enquiryBand?.heading || `Plan ${trip.title}`}
+          description={
+            sc?.enquiryBand?.intro ||
+            'A travel designer replies with availability and a tailored quote.'
+          }
+          defaultInterest={`Day trip: ${trip.title}`}
+        />
+      ) : null}
+      {generalData && trip.extraSections?.length
+        ? trip.extraSections.map((block, idx) => (
+            <GeneralBlockRenderer
+              key={`extra-${idx}`}
+              block={block}
+              data={generalData}
+            />
+          ))
+        : null}
     </>
   )
 }

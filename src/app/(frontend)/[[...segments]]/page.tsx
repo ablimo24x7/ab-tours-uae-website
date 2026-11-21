@@ -225,7 +225,11 @@ export default async function CatchAllPage({
         return <DayTripsListTemplate dayTrips={dayTrips} adventures={adventures} />
       }
       const trip = await getDayTrip(c)
-      return trip ? <DayTripDetailTemplate trip={trip} /> : notFound()
+      if (!trip) notFound()
+      const generalData = trip.extraSections?.length
+        ? (await getRenderData()).general
+        : undefined
+      return <DayTripDetailTemplate trip={trip} generalData={generalData} />
     }
     if (b === 'multi-city-packages') {
       if (!c) {
@@ -233,7 +237,11 @@ export default async function CatchAllPage({
         return <PackagesListTemplate packages={packages} />
       }
       const pkg = await getPackage(c)
-      return pkg ? <PackageDetailTemplate pkg={pkg} /> : notFound()
+      if (!pkg) notFound()
+      const generalData = pkg.extraSections?.length
+        ? (await getRenderData()).general
+        : undefined
+      return <PackageDetailTemplate pkg={pkg} generalData={generalData} />
     }
     if (b === 'attraction-tickets' && !c) {
       const [tickets, adventures] = await Promise.all([getTickets(), getAdventures()])
@@ -248,6 +256,9 @@ export default async function CatchAllPage({
         getTickets({ emirateName: emirate.name }),
         getAdventures({ emirate: b }),
       ])
+      const generalData = emirate.extraSections?.length
+        ? (await getRenderData()).general
+        : undefined
       return (
         <EmirateTemplate
           emirate={emirate}
@@ -255,6 +266,7 @@ export default async function CatchAllPage({
           packages={pkgs}
           tickets={tks}
           adventures={adventures}
+          generalData={generalData}
         />
       )
     }

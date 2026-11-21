@@ -165,17 +165,32 @@ export function GeneralBlockRenderer({
 
     case 'cardGrid': {
       const source = String(block.source || 'dayTrips')
+      const emirateFilter =
+        block.emirateFilter &&
+        typeof block.emirateFilter === 'object' &&
+        'slug' in block.emirateFilter
+          ? String((block.emirateFilter as { slug?: string }).slug || '')
+          : ''
+      const emirateFilterName =
+        block.emirateFilter &&
+        typeof block.emirateFilter === 'object' &&
+        'name' in block.emirateFilter
+          ? String((block.emirateFilter as { name?: string }).name || '')
+          : ''
+
       const items =
         source === 'tickets'
-          ? data.tickets.map((t) => ({
-              title: t.title,
-              tag: t.emirate,
-              meta: t.metaLabel,
-              text: '',
-              image: t.cardImage,
-              href: '#',
-              quote: `Tickets: ${t.title}`,
-            }))
+          ? data.tickets
+              .filter((t) => !emirateFilterName || t.emirate === emirateFilterName)
+              .map((t) => ({
+                title: t.title,
+                tag: t.emirate,
+                meta: t.metaLabel,
+                text: '',
+                image: t.cardImage,
+                href: '',
+                quote: `Tickets: ${t.title}`,
+              }))
           : source === 'guides'
             ? data.guides.map((g) => ({
                 title: g.title,
@@ -196,15 +211,17 @@ export function GeneralBlockRenderer({
                   href: `/international-holidays/${d.styleSlug}`,
                   quote: `${d.styleTitle}: ${d.name}`,
                 }))
-              : data.dayTrips.map((t) => ({
-                  title: t.title,
-                  tag: t.emirateName,
-                  meta: t.availabilityLabel,
-                  text: t.shortDescription,
-                  image: t.cardImage,
-                  href: `/uae-experiences/day-trips/${t.slug}`,
-                  quote: `Day trip: ${t.title}`,
-                }))
+              : data.dayTrips
+                  .filter((t) => !emirateFilter || t.emirate === emirateFilter)
+                  .map((t) => ({
+                    title: t.title,
+                    tag: t.emirateName,
+                    meta: t.availabilityLabel,
+                    text: t.shortDescription,
+                    image: t.cardImage,
+                    href: `/uae-experiences/day-trips/${t.slug}`,
+                    quote: `Day trip: ${t.title}`,
+                  }))
 
       return wrapWithAnchor(
         <section className="pad">
@@ -220,36 +237,49 @@ export function GeneralBlockRenderer({
               </div>
             ) : null}
             <div className="cards">
-              {items.map((item, idx) => (
-                <div key={idx} className="card rv">
-                  <Link href={item.href} style={{ display: 'contents' }}>
-                    <div className="ph wide" style={{ position: 'relative' }}>
-                      <Image
-                        src={item.image.url}
-                        alt={item.image.alt}
-                        fill
-                        sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 33vw"
-                        style={{ objectFit: 'cover' }}
-                      />
-                      {item.tag ? <span className="tag">{item.tag}</span> : null}
-                    </div>
-                  </Link>
-                  {item.meta ? <span className="meta">{item.meta}</span> : null}
-                  <h3>
-                    <Link href={item.href} style={{ textDecoration: 'none' }}>
-                      {item.title}
-                    </Link>
-                  </h3>
-                  {item.text ? <p>{item.text}</p> : null}
-                  {item.quote ? (
-                    <div className="actions">
-                      <button type="button" className="link" data-quote={item.quote}>
-                        Request a quote <ArrowIcon />
-                      </button>
-                    </div>
-                  ) : null}
-                </div>
-              ))}
+              {items.map((item, idx) => {
+                const imgBox = (
+                  <div className="ph wide" style={{ position: 'relative' }}>
+                    <Image
+                      src={item.image.url}
+                      alt={item.image.alt}
+                      fill
+                      sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 33vw"
+                      style={{ objectFit: 'cover' }}
+                    />
+                    {item.tag ? <span className="tag">{item.tag}</span> : null}
+                  </div>
+                )
+                return (
+                  <div key={idx} className="card rv">
+                    {item.href ? (
+                      <Link href={item.href} style={{ display: 'contents' }}>
+                        {imgBox}
+                      </Link>
+                    ) : (
+                      imgBox
+                    )}
+                    {item.meta ? <span className="meta">{item.meta}</span> : null}
+                    <h3>
+                      {item.href ? (
+                        <Link href={item.href} style={{ textDecoration: 'none' }}>
+                          {item.title}
+                        </Link>
+                      ) : (
+                        item.title
+                      )}
+                    </h3>
+                    {item.text ? <p>{item.text}</p> : null}
+                    {item.quote ? (
+                      <div className="actions">
+                        <button type="button" className="link" data-quote={item.quote}>
+                          Request a quote <ArrowIcon />
+                        </button>
+                      </div>
+                    ) : null}
+                  </div>
+                )
+              })}
             </div>
             {typeof block.noteBelow === 'string' && block.noteBelow ? (
               <p className="rv" style={{ color: 'var(--muted)', marginTop: '40px' }}>

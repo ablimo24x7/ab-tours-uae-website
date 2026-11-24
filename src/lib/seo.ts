@@ -7,7 +7,6 @@ import {
   getGuide,
   getHolidayStyle,
   getHomepagePageFromCMS,
-  getOverviewPage,
   getPackage,
   getPageByPathFromCMS,
   getSeoForCollectionDoc,
@@ -203,12 +202,6 @@ export async function buildPageMetadata(
           description = seo?.description || item.summary
           imageUrl = seo?.imageUrl || item.cardImage.url || imageUrl
           noindex = Boolean(seo?.noindex)
-        }
-      } else if (!b && (a === 'uae-experiences' || a === 'international-holidays' || a === 'b2b-corporate' || a === 'about' || a === 'resources')) {
-        const ov = getOverviewPage(a)
-        if (ov) {
-          title = `${ov.title} | AB Tours UAE`
-          description = ov.lead
         }
       } else if (STATIC_TITLES[path]) {
         title = `${STATIC_TITLES[path].title} | AB Tours UAE`

@@ -381,6 +381,18 @@ export function RenderBlocks({
               selectedStyles.length > 0
                 ? selectedStyles.map(mapHolidayStyle)
                 : data.holidayStyles
+            const bespokeDoc = data.holidayStyles.find(
+              (s) => s.slug === 'bespoke-itineraries',
+            )
+            const bespokeCard = bespokeDoc
+              ? {
+                  title: bespokeDoc.title,
+                  text: bespokeDoc.shortLine || bespokeDoc.lead,
+                  avail: def.bespokeCard.avail,
+                  href: '/international-holidays/bespoke-itineraries',
+                  image: bespokeDoc.heroImage,
+                }
+              : def.bespokeCard
             return (
               <HolidayStylesFilterBlock
                 key={key}
@@ -414,11 +426,7 @@ export function RenderBlocks({
                 }
                 styles={styles}
                 destinations={data.destinations}
-                bespokeCard={
-                  raw.bespokeCard && typeof raw.bespokeCard === 'object'
-                    ? (raw.bespokeCard as typeof def.bespokeCard)
-                    : def.bespokeCard
-                }
+                bespokeCard={bespokeCard}
               />
             )
           }

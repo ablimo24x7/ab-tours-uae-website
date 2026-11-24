@@ -98,9 +98,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   const shouldReset = argv.includes('--reset')
 
   if (isProd && !allowProd) {
-    throw new Error(
-      'Refusing to run seed in production without --allow-production.',
-    )
+    throw new Error('Refusing to run seed in production without --allow-production.')
   }
   if (isProd && shouldReset) {
     throw new Error('Refusing --reset when NODE_ENV=production.')
@@ -193,13 +191,8 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   for (let i = 0; i < emirates.length; i++) {
     const e = emirates[i]
     const coverId = await media.ensureImage(e.heroImage.url, e.heroImage.alt)
-    const videoId = e.videoUrl
-      ? await media.ensureVideo(e.videoUrl, e.name)
-      : null
-    const storyImgId = await media.ensureImage(
-      e.secondaryImage.url,
-      e.secondaryImage.alt,
-    )
+    const videoId = e.videoUrl ? await media.ensureVideo(e.videoUrl, e.name) : null
+    const storyImgId = await media.ensureImage(e.secondaryImage.url, e.secondaryImage.alt)
     const id = await upsertByField(payload, 'emirates', 'slug', e.slug, {
       name: e.name,
       slug: e.slug,
@@ -227,9 +220,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     if (!emirateId) continue
     const cardId = await media.ensureImage(trip.cardImage.url, trip.cardImage.alt)
     const galleryIds = (
-      await Promise.all(
-        trip.gallery.map((g) => media.ensureImage(g.url, g.alt)),
-      )
+      await Promise.all(trip.gallery.map((g) => media.ensureImage(g.url, g.alt)))
     ).filter((id): id is number => id !== null)
 
     await upsertByField(payload, 'dayTrips', 'slug', trip.slug, {
@@ -260,7 +251,9 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
         place: d.place,
         title: d.title,
         text: d.text,
-        image: d.image ? (await media.ensureImage(d.image.url, d.image.alt)) || undefined : undefined,
+        image: d.image
+          ? (await media.ensureImage(d.image.url, d.image.alt)) || undefined
+          : undefined,
       })),
     )
 
@@ -302,9 +295,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     const emirateId = emirateIdBySlug.get(adv.emirate)
     if (!emirateId) continue
     const imgId = await media.ensureImage(adv.cardImage.url, adv.cardImage.alt)
-    const vidId = adv.videoUrl
-      ? await media.ensureVideo(adv.videoUrl, adv.title)
-      : null
+    const vidId = adv.videoUrl ? await media.ensureVideo(adv.videoUrl, adv.title) : null
     await upsertByField(payload, 'adventures', 'title', adv.title, {
       title: adv.title,
       emirate: emirateId,
@@ -359,8 +350,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     slug: 'bespoke-itineraries',
     variant: 'bespoke',
     coverImage: mapImgId || undefined,
-    intro:
-      'A holiday designed from a blank page — around your dates, interests and budget.',
+    intro: 'A holiday designed from a blank page — around your dates, interests and budget.',
     bespokeSteps: [
       { name: 'Consultation', line: 'A conversation about what you love.' },
       { name: 'First draft', line: 'A route, hotels and experiences.' },
@@ -375,10 +365,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   for (let i = 0; i < b2bServices.length; i++) {
     const svc = b2bServices[i]
     const coverId = await media.ensureImage(svc.heroImage.url, svc.heroImage.alt)
-    const secId = await media.ensureImage(
-      svc.secondaryImage.url,
-      svc.secondaryImage.alt,
-    )
+    const secId = await media.ensureImage(svc.secondaryImage.url, svc.secondaryImage.alt)
     await upsertByField(payload, 'b2bServices', 'slug', svc.slug, {
       title: svc.title,
       slug: svc.slug,
@@ -463,7 +450,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
 
   // 13. Testimonials (6)
   for (const t of testimonials) {
-    await upsertByField(payload, 'testimonials', 'name', t.author, {
+    await upsertByField(payload, 'testimonials', 'quote', t.quote, {
       quote: t.quote,
       name: t.author,
       countryOrCompany: t.locationOrCompany,
@@ -573,16 +560,8 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     data: {
       replyTimePromise: siteData.replyTimeText,
       quotePlanningOptions,
-      budgetLevels: [
-        { label: 'Budget' },
-        { label: 'Midrange' },
-        { label: 'Premium' },
-      ],
-      preferredContactMethods: [
-        { label: 'WhatsApp' },
-        { label: 'Email' },
-        { label: 'Phone call' },
-      ],
+      budgetLevels: [{ label: 'Budget' }, { label: 'Midrange' }, { label: 'Premium' }],
+      preferredContactMethods: [{ label: 'WhatsApp' }, { label: 'Email' }, { label: 'Phone call' }],
       consultationTopics: siteData.consultationFormOptions.topics.map((label) => ({
         label,
       })),

@@ -1,9 +1,7 @@
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 import { notFound, permanentRedirect, redirect } from 'next/navigation'
-import { ThreeStepQuoteForm } from '@/components/ContactForms'
 import { JsonLd } from '@/components/JsonLd'
-import { OverviewTemplate } from '@/components/OverviewTemplate'
 import { type AnyBlock, RenderBlocks } from '@/components/RenderBlocks'
 import type { CrumbItem } from '@/components/types'
 import {
@@ -23,10 +21,8 @@ import {
   getGuides,
   getHolidayStyle,
   getHolidayStyles,
-  getHomepage,
   getHomepagePageFromCMS,
   getHomepagePartners,
-  getOverviewPage,
   getPackage,
   getPackages,
   getPageByPathFromCMS,
@@ -42,35 +38,16 @@ import {
   buildFaqPageJsonLd,
 } from '@/lib/jsonLd'
 import { buildPageMetadata } from '@/lib/seo'
-import {
-  CompanyProfileTemplate,
-  StrategicPartnersTemplate,
-  TestimonialsTemplate,
-  WhyABToursTemplate,
-} from '@/templates/AboutTemplates'
 import { B2BServiceTemplate } from '@/templates/B2BServiceTemplate'
 import { BespokeTemplate } from '@/templates/BespokeTemplate'
-import {
-  ConsultationRequestTemplate,
-  ContactHubTemplate,
-  PartnerEnquiriesTemplate,
-  PrivacyPolicyTemplate,
-  TermsTemplate,
-} from '@/templates/ContactAndLegalTemplates'
 import { DayTripDetailTemplate } from '@/templates/DayTripDetailTemplate'
-import { DayTripsListTemplate } from '@/templates/DayTripsListTemplate'
 import { EmirateTemplate } from '@/templates/EmirateTemplate'
 import { HolidayStyleTemplate } from '@/templates/HolidayStyleTemplate'
 import { PackageDetailTemplate } from '@/templates/PackageDetailTemplate'
-import { PackagesListTemplate } from '@/templates/PackagesListTemplate'
 import {
-  BlogListTemplate,
   BlogPostTemplate,
-  FAQsTemplate,
   GuideArticleTemplate,
-  GuidesListTemplate,
 } from '@/templates/ResourcesTemplates'
-import { TicketsTemplate } from '@/templates/TicketsTemplate'
 
 export const dynamicParams = true
 
@@ -254,9 +231,10 @@ export default async function CatchAllPage({
       getHomepagePageFromCMS(isDraft),
       getRenderData(isDraft),
     ])
-    const blocks = (
-      cmsHome?.layout && cmsHome.layout.length > 0 ? cmsHome.layout : getHomepage()
-    ) as AnyBlock[]
+    if (!cmsHome?.layout || cmsHome.layout.length === 0) {
+      notFound()
+    }
+    const blocks = cmsHome.layout as AnyBlock[]
     return (
       <div className="is-home">
         <RenderBlocks blocks={blocks} data={renderData} />
@@ -277,7 +255,7 @@ export default async function CatchAllPage({
     )
   }
 
-  // 3. Typed routes & static fallbacks
+  // 3. Collection item routes (seeded Pages are handled in step 2; missing/unpublished Pages 404)
   const [a, b, c] = segments
   const defaultBreadcrumbLd = (
     <JsonLd
@@ -289,30 +267,8 @@ export default async function CatchAllPage({
     />
   )
 
-  if (a === 'uae-experiences') {
-    if (!b) {
-      const page = getOverviewPage('uae-experiences')
-      if (!page) notFound()
-      return (
-        <>
-          {defaultBreadcrumbLd}
-          <OverviewTemplate page={page} />
-        </>
-      )
-    }
-    if (b === 'day-trips') {
-      if (!c) {
-        const [dayTrips, adventures] = await Promise.all([
-          getDayTrips(undefined, isDraft),
-          getAdventures(undefined, isDraft),
-        ])
-        return (
-          <>
-            {defaultBreadcrumbLd}
-            <DayTripsListTemplate dayTrips={dayTrips} adventures={adventures} />
-          </>
-        )
-      }
+  if (a === 'uae-experiences' && b) {
+    if (b === 'day-trips' && c) {
       const trip = await getDayTrip(c, isDraft)
       if (trip) {
         const generalData = trip.extraSections?.length
@@ -329,16 +285,7 @@ export default async function CatchAllPage({
         )
       }
     }
-    if (b === 'multi-city-packages') {
-      if (!c) {
-        const packages = await getPackages(undefined, isDraft)
-        return (
-          <>
-            {defaultBreadcrumbLd}
-            <PackagesListTemplate packages={packages} />
-          </>
-        )
-      }
+    if (b === 'multi-city-packages' && c) {
       const pkg = await getPackage(c, isDraft)
       if (pkg) {
         const generalData = pkg.extraSections?.length
@@ -355,19 +302,12 @@ export default async function CatchAllPage({
         )
       }
     }
-    if (b === 'attraction-tickets' && !c) {
-      const [tickets, adventures] = await Promise.all([
-        getTickets(undefined, isDraft),
-        getAdventures(undefined, isDraft),
-      ])
-      return (
-        <>
-          {defaultBreadcrumbLd}
-          <TicketsTemplate tickets={tickets} adventures={adventures} />
-        </>
-      )
-    }
-    if (!c) {
+    if (
+      !c &&
+      b !== 'day-trips' &&
+      b !== 'multi-city-packages' &&
+      b !== 'attraction-tickets'
+    ) {
       const emirate = await getEmirate(b, isDraft)
       if (emirate) {
         const [trips, pkgs, tks, adventures] = await Promise.all([
@@ -399,32 +339,20 @@ export default async function CatchAllPage({
     }
   }
 
-  if (a === 'international-holidays' && !c) {
-    if (!b) {
-      const page = getOverviewPage('international-holidays')
-      if (page) {
+  if (a === 'international-holidays' && b && !c) {
+    const style = await getHolidayStyle(b, isDraft)
+    if (style) {
+      if (b === 'bespoke-itineraries') {
+        const generalData = style.extraSections?.length
+          ? (await getRenderData(isDraft)).general
+          : undefined
         return (
           <>
             {defaultBreadcrumbLd}
-            <OverviewTemplate page={page} />
+            <BespokeTemplate style={style} generalData={generalData} />
           </>
         )
       }
-    }
-    if (b === 'bespoke-itineraries') {
-      const style = await getHolidayStyle('bespoke-itineraries', isDraft)
-      const generalData = style?.extraSections?.length
-        ? (await getRenderData(isDraft)).general
-        : undefined
-      return (
-        <>
-          {defaultBreadcrumbLd}
-          <BespokeTemplate style={style} generalData={generalData} />
-        </>
-      )
-    }
-    const style = await getHolidayStyle(b, isDraft)
-    if (style) {
       const [destinations, generalData] = await Promise.all([
         getDestinations({ styleSlug: b }, isDraft),
         style.extraSections?.length
@@ -444,18 +372,7 @@ export default async function CatchAllPage({
     }
   }
 
-  if (a === 'b2b-corporate' && !c) {
-    if (!b) {
-      const page = getOverviewPage('b2b-corporate')
-      if (page) {
-        return (
-          <>
-            {defaultBreadcrumbLd}
-            <OverviewTemplate page={page} />
-          </>
-        )
-      }
-    }
+  if (a === 'b2b-corporate' && b && !c) {
     const service = await getB2BService(b, isDraft)
     if (service) {
       const generalData = service.extraSections?.length
@@ -470,76 +387,8 @@ export default async function CatchAllPage({
     }
   }
 
-  if (a === 'about' && !c) {
-    if (!b) {
-      const page = getOverviewPage('about')
-      if (page) {
-        return (
-          <>
-            {defaultBreadcrumbLd}
-            <OverviewTemplate page={page} />
-          </>
-        )
-      }
-    }
-    if (b === 'company-profile') {
-      return (
-        <>
-          {defaultBreadcrumbLd}
-          <CompanyProfileTemplate />
-        </>
-      )
-    }
-    if (b === 'why-ab-tours') {
-      return (
-        <>
-          {defaultBreadcrumbLd}
-          <WhyABToursTemplate />
-        </>
-      )
-    }
-    if (b === 'strategic-partners') {
-      const partners = await getPartners(isDraft)
-      return (
-        <>
-          {defaultBreadcrumbLd}
-          <StrategicPartnersTemplate partners={partners} />
-        </>
-      )
-    }
-    if (b === 'testimonials') {
-      const testimonials = await getTestimonials(isDraft)
-      return (
-        <>
-          {defaultBreadcrumbLd}
-          <TestimonialsTemplate testimonials={testimonials} />
-        </>
-      )
-    }
-  }
-
-  if (a === 'resources') {
-    if (!b) {
-      const page = getOverviewPage('resources')
-      if (page) {
-        return (
-          <>
-            {defaultBreadcrumbLd}
-            <OverviewTemplate page={page} />
-          </>
-        )
-      }
-    }
+  if (a === 'resources' && c) {
     if (b === 'travel-guides') {
-      if (!c) {
-        const guides = await getGuides(undefined, isDraft)
-        return (
-          <>
-            {defaultBreadcrumbLd}
-            <GuidesListTemplate guides={guides} />
-          </>
-        )
-      }
       const [guide, allGuides] = await Promise.all([
         getGuide(c, isDraft),
         getGuides(undefined, isDraft),
@@ -565,15 +414,6 @@ export default async function CatchAllPage({
       }
     }
     if (b === 'blog') {
-      if (!c) {
-        const posts = await getBlogPosts(isDraft)
-        return (
-          <>
-            {defaultBreadcrumbLd}
-            <BlogListTemplate posts={posts} />
-          </>
-        )
-      }
       const post = await getBlogPost(c, isDraft)
       if (post) {
         return (
@@ -595,72 +435,6 @@ export default async function CatchAllPage({
         )
       }
     }
-    if (b === 'faqs' && !c) {
-      const groups = await getFAQGroups(isDraft)
-      const allFaqItems = groups.flatMap((g) => g.items)
-      return (
-        <>
-          {defaultBreadcrumbLd}
-          {allFaqItems.length > 0 ? (
-            <JsonLd data={buildFaqPageJsonLd(allFaqItems)} />
-          ) : null}
-          <FAQsTemplate groups={groups} />
-        </>
-      )
-    }
-  }
-
-  if (a === 'contact' && !c) {
-    const site = await getCMSSiteData()
-    if (!b) {
-      return (
-        <>
-          {defaultBreadcrumbLd}
-          <ContactHubTemplate site={site} />
-        </>
-      )
-    }
-    if (b === 'request-a-quote') {
-      return (
-        <>
-          {defaultBreadcrumbLd}
-          <ThreeStepQuoteForm options={site.quotePlannerOptions} />
-        </>
-      )
-    }
-    if (b === 'consultation-request') {
-      return (
-        <>
-          {defaultBreadcrumbLd}
-          <ConsultationRequestTemplate site={site} />
-        </>
-      )
-    }
-    if (b === 'partner-enquiries') {
-      return (
-        <>
-          {defaultBreadcrumbLd}
-          <PartnerEnquiriesTemplate site={site} />
-        </>
-      )
-    }
-  }
-
-  if (a === 'privacy-policy' && !b) {
-    return (
-      <>
-        {defaultBreadcrumbLd}
-        <PrivacyPolicyTemplate />
-      </>
-    )
-  }
-  if (a === 'terms' && !b) {
-    return (
-      <>
-        {defaultBreadcrumbLd}
-        <TermsTemplate />
-      </>
-    )
   }
 
   // 4. Check redirects before 404

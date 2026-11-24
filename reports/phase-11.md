@@ -37,3 +37,9 @@
 ## Known gaps & deviations
 - `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` were not set in `.env` during the automated seed run, so Admin user creation was skipped (existing users were untouched).
 - All prototype media downloaded without failures; no text or media failed to seed.
+
+## Fixes (review round)
+- **Testimonials upsert key (`src/seed/index.ts`)**: Changed testimonial upsert from `name` (`[Name]` on all 6 placeholders) to `quote` (unique per testimonial). Re-ran `pnpm seed` on dev and confirmed 6 published testimonials in the database and on `/about/testimonials`.
+- **Static fallbacks removed (`src/content/index.ts`, `src/app/(frontend)/[[...segments]]/page.tsx`, `src/lib/seo.ts`)**: Removed all `src/content/static/` imports and fallbacks from runtime loaders (`getPayload` errors now throw instead of silently returning prototype data; empty collections return `[]`), and removed static page/template fallbacks in `[[...segments]]/page.tsx` so missing or unpublished seeded Pages return 404. `src/content/static/` remains intact for `src/seed/`.
+- **Homepage Bespoke card from CMS (`src/components/RenderBlocks.tsx`)**: Built the `holidayStylesFilter` block's Bespoke card from the `bespoke-itineraries` `holidayStyles` document (`title`, `shortLine || lead`, `heroImage`, `/international-holidays/bespoke-itineraries`) instead of `def.bespokeCard`.
+- **Verification**: `pnpm lint`, `pnpm typecheck`, and `pnpm build` passed after all fixes.

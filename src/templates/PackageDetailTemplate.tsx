@@ -33,7 +33,7 @@ export function PackageDetailTemplate({
         crumbs={[
           { label: 'Home', href: '/' },
           { label: 'UAE Experiences', href: '/uae-experiences' },
-          { label: 'Multi-City Packages', href: '/uae-experiences/multi-city-packages' },
+          { label: 'UAE Packages', href: '/uae-experiences/uae-packages' },
           { label: pkg.title },
         ]}
       />

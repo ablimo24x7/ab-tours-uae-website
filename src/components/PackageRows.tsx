@@ -11,7 +11,7 @@ export function PackageRows({ packages }: { packages: PackageItem[] }) {
         <Link
           key={pkg.slug}
           className="jrow rv"
-          href={`/uae-experiences/multi-city-packages/${pkg.slug}`}
+          href={`/uae-experiences/uae-packages/${pkg.slug}`}
         >
           <div className="img" style={{ position: 'relative' }}>
             <Image

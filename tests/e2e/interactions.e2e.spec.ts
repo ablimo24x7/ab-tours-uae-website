@@ -97,7 +97,7 @@ test.describe('Homepage & inner-page interactions', () => {
   })
 
   test('package detail sticky quote box renders', async ({ page }) => {
-    await page.goto('/uae-experiences/multi-city-packages/7-day-uae-highlights')
+    await page.goto('/uae-experiences/uae-packages/7-day-uae-highlights')
     const aside = page.locator('aside.aside')
     await expect(aside).toBeVisible()
     await expect(aside.getByRole('button', { name: /send my request/i })).toBeVisible()

@@ -61,7 +61,7 @@ export const homepageBlocks: HomepageBlock[] = [
           'Fujairah',
           'Umm Al Quwain',
           'Day Trips',
-          'Multi-City Packages',
+          'UAE Packages',
           'Attraction Tickets',
         ],
       },
@@ -276,11 +276,11 @@ export const homepageBlocks: HomepageBlock[] = [
   },
   {
     blockType: 'packagesStack',
-    eyebrow: 'Multi-City Packages',
+    eyebrow: 'UAE Packages',
     heading: 'Journeys across the Emirates',
     intro: 'Ready-made routes our travel designers adjust to your dates, pace and budget.',
     linkLabel: 'All packages',
-    linkHref: '/uae-experiences/multi-city-packages',
+    linkHref: '/uae-experiences/uae-packages',
   },
   {
     blockType: 'adventuresRail',

@@ -20,10 +20,10 @@ const STATIC_TITLES: Record<string, { title: string; description: string }> = {
     description:
       'Full days out from Dubai with a guide and private transport — the easiest way to see more of the Emirates.',
   },
-  '/uae-experiences/multi-city-packages': {
-    title: 'Multi-City Packages',
+  '/uae-experiences/uae-packages': {
+    title: 'UAE Packages',
     description:
-      'Routes across two or more emirates, tailored to your dates, pace and budget.',
+      'Packages in one emirate or across several, tailored to your dates, pace and budget.',
   },
   '/uae-experiences/attraction-tickets': {
     title: 'Attraction Tickets',
@@ -134,7 +134,7 @@ export async function buildPageMetadata(
           imageUrl = seo?.imageUrl || item.cardImage.url || imageUrl
           noindex = Boolean(seo?.noindex)
         }
-      } else if (a === 'uae-experiences' && b === 'multi-city-packages' && c) {
+      } else if (a === 'uae-experiences' && b === 'uae-packages' && c) {
         const [item, seo] = await Promise.all([
           getPackage(c, isDraft),
           getSeoForCollectionDoc('packages', c, isDraft),

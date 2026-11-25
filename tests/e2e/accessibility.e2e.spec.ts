@@ -7,7 +7,7 @@ const TEMPLATES = [
   '/uae-experiences/dubai',
   '/uae-experiences/day-trips',
   '/uae-experiences/day-trips/abu-dhabi-in-a-day',
-  '/uae-experiences/multi-city-packages/7-day-uae-highlights',
+  '/uae-experiences/uae-packages/7-day-uae-highlights',
   '/uae-experiences/attraction-tickets',
   '/international-holidays/easy-visa-destinations',
   '/b2b-corporate/dmc-services',

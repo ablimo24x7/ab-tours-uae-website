@@ -7,7 +7,7 @@ const STATIC_ROUTES = [
   '/',
   '/uae-experiences',
   '/uae-experiences/day-trips',
-  '/uae-experiences/multi-city-packages',
+  '/uae-experiences/uae-packages',
   '/uae-experiences/attraction-tickets',
   '/international-holidays',
   '/international-holidays/bespoke-itineraries',

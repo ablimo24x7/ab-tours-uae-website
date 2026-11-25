@@ -350,7 +350,7 @@ export function mapGuide(doc: Guide): GuideItem {
       if (rel.relationTo === 'packages') {
         return {
           title: rel.value.title,
-          href: `/uae-experiences/multi-city-packages/${rel.value.slug}`,
+          href: `/uae-experiences/uae-packages/${rel.value.slug}`,
           tag: `${rel.value.days} days`,
           image: mediaToAsset(rel.value.mainImage, rel.value.title),
         }

@@ -285,7 +285,7 @@ export default async function CatchAllPage({
         )
       }
     }
-    if (b === 'multi-city-packages' && c) {
+    if (b === 'uae-packages' && c) {
       const pkg = await getPackage(c, isDraft)
       if (pkg) {
         const generalData = pkg.extraSections?.length
@@ -305,7 +305,7 @@ export default async function CatchAllPage({
     if (
       !c &&
       b !== 'day-trips' &&
-      b !== 'multi-city-packages' &&
+      b !== 'uae-packages' &&
       b !== 'attraction-tickets'
     ) {
       const emirate = await getEmirate(b, isDraft)

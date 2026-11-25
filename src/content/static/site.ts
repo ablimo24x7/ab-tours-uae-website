@@ -29,7 +29,7 @@ export const siteData: SiteData = {
         key: 'uae-experiences',
         label: 'UAE Experiences',
         intro:
-          'Emirates, day trips, multi-city packages and attraction tickets — all arranged by our UAE team.',
+          'Emirates, day trips, UAE packages and attraction tickets — all arranged by our UAE team.',
         overviewHref: '/uae-experiences',
         featureImage: img(IMG.desert, 'UAE desert dunes', 700),
         items: [
@@ -69,9 +69,9 @@ export const siteData: SiteData = {
             href: '/uae-experiences/day-trips',
           },
           {
-            title: 'Multi-City Packages',
-            description: 'Two or more emirates',
-            href: '/uae-experiences/multi-city-packages',
+            title: 'UAE Packages',
+            description: 'One emirate or several',
+            href: '/uae-experiences/uae-packages',
           },
           {
             title: 'Attraction Tickets',
@@ -226,7 +226,7 @@ export const siteData: SiteData = {
   },
   quotePlannerOptions: [
     { label: 'UAE experience', image: img(IMG.desert, 'UAE experience', 500) },
-    { label: 'Multi-city package', image: img(IMG.mosque, 'Multi-city package', 500) },
+    { label: 'UAE package', image: img(IMG.mosque, 'UAE package', 500) },
     { label: 'Attraction tickets', image: img(IMG.frame, 'Attraction tickets', 500) },
     { label: 'International holiday', image: img(IMG.istanbul, 'International holiday', 500) },
     { label: 'Cruise', image: img(IMG.cruise, 'Cruise', 500) },
@@ -267,7 +267,7 @@ export const overviewPages: Record<string, StaticOverviewPage> = {
   'uae-experiences': {
     key: 'uae-experiences',
     title: 'UAE Experiences',
-    lead: 'Emirates, day trips, multi-city packages and attraction tickets — all arranged by our UAE team.',
+    lead: 'Emirates, day trips, UAE packages and attraction tickets — all arranged by our UAE team.',
     heroImage: img(IMG.desert, 'UAE Experiences', 1800),
     heroVideoUrl: V('37412322/15845259_1280_720_60fps'),
     crumbs: [{ label: 'Home', href: '/' }, { label: 'UAE Experiences' }],

@@ -8,14 +8,14 @@ export function PackagesListTemplate({ packages }: { packages: PackageItem[] }) 
   return (
     <>
       <PageHero
-        image={img(IMG.dunes, 'Multi-City Packages', 1800)}
+        image={img(IMG.dunes, 'UAE Packages', 1800)}
         eyebrow="UAE Experiences"
-        title="Multi-City Packages"
-        lead="Routes across two or more emirates, tailored to your dates, pace and budget."
+        title="UAE Packages"
+        lead="Packages in one emirate or across several, tailored to your dates, pace and budget."
         crumbs={[
           { label: 'Home', href: '/' },
           { label: 'UAE Experiences', href: '/uae-experiences' },
-          { label: 'Multi-City Packages' },
+          { label: 'UAE Packages' },
         ]}
       />
       <section className="pad">
@@ -26,7 +26,7 @@ export function PackagesListTemplate({ packages }: { packages: PackageItem[] }) 
       <EnquiryBand
         title="Prefer a route made from scratch?"
         description="Tell us the emirates you want to see and we’ll design it."
-        defaultInterest="Multi-city package"
+        defaultInterest="UAE package"
       />
     </>
   )

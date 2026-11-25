@@ -425,28 +425,28 @@ export async function seedPages(
   }
 
   const dunesImg = await media.ensureImage(
-    img(IMG.dunes, 'Multi-City Packages', 1800).url,
-    'Multi-City Packages',
+    img(IMG.dunes, 'UAE Packages', 1800).url,
+    'UAE Packages',
   )
   if (dunesImg) {
     await upsertPage(payload, {
-      title: 'Multi-City Packages',
-      slug: 'multi-city-packages',
+      title: 'UAE Packages',
+      slug: 'uae-packages',
       parent: uaeId,
       layout: [
         {
           blockType: 'pageHero',
           image: dunesImg,
           eyebrow: 'UAE Experiences',
-          title: 'Multi-City Packages',
-          lead: 'Routes across two or more emirates, tailored to your dates, pace and budget.',
+          title: 'UAE Packages',
+          lead: 'Packages in one emirate or across several, tailored to your dates, pace and budget.',
         },
         { blockType: 'packageRows' },
         {
           blockType: 'enquiryBand',
           heading: 'Prefer a route made from scratch?',
           text: 'Tell us the emirates you want to see and we’ll design it.',
-          defaultInterest: 'Multi-city package',
+          defaultInterest: 'UAE package',
         },
       ],
     })

@@ -11,8 +11,8 @@ const ALL_URLS = [
   '/uae-experiences/umm-al-quwain',
   '/uae-experiences/day-trips',
   '/uae-experiences/day-trips/abu-dhabi-in-a-day',
-  '/uae-experiences/multi-city-packages',
-  '/uae-experiences/multi-city-packages/7-day-uae-highlights',
+  '/uae-experiences/uae-packages',
+  '/uae-experiences/uae-packages/7-day-uae-highlights',
   '/uae-experiences/attraction-tickets',
   '/international-holidays',
   '/international-holidays/easy-visa-destinations',
@@ -285,6 +285,75 @@ test.describe('Forms, links, and redirects', () => {
           .delete({ collection: 'redirects', id: r.id, overrideAccess: true })
           .catch(() => {})
       }
+    }
+  })
+
+  test('old multi-city-packages URLs redirect permanently to uae-packages', async ({
+    request,
+  }) => {
+    const listRes = await request.get('/uae-experiences/multi-city-packages', {
+      maxRedirects: 0,
+    })
+    expect([301, 308]).toContain(listRes.status())
+    expect(listRes.headers()['location']).toMatch(/\/uae-experiences\/uae-packages$/)
+
+    const detailRes = await request.get(
+      '/uae-experiences/multi-city-packages/7-day-uae-highlights',
+      { maxRedirects: 0 },
+    )
+    expect([301, 308]).toContain(detailRes.status())
+    expect(detailRes.headers()['location']).toMatch(
+      /\/uae-experiences\/uae-packages\/7-day-uae-highlights$/,
+    )
+  })
+
+  test('single-emirate UAE package renders with one route stop and no connector', async ({
+    page,
+    browserName,
+  }, testInfo) => {
+    test.skip(
+      browserName !== 'chromium' || testInfo.project.name !== 'chromium',
+      'Single-project single-emirate package check',
+    )
+    test.setTimeout(90_000)
+    const payload = await getTestPayload()
+    const dubai = await payload.find({
+      collection: 'emirates',
+      where: { slug: { equals: 'dubai' } },
+      limit: 1,
+      overrideAccess: true,
+    })
+    const dubaiId = dubai.docs[0]?.id
+    expect(dubaiId).toBeTruthy()
+
+    const slug = `dubai-only-escape-${Date.now()}`
+    const created = await payload.create({
+      collection: 'packages',
+      data: {
+        title: 'Dubai Only Escape',
+        slug,
+        days: 3,
+        style: 'Culture',
+        route: [dubaiId!],
+        intro: 'Three days focused purely on Dubai.',
+        price: { priceType: 'from', amountAED: 1990, priceNote: 'per person' },
+        _status: 'published',
+      },
+      overrideAccess: true,
+    })
+
+    try {
+      await page.goto(`/uae-experiences/uae-packages/${slug}`, {
+        waitUntil: 'domcontentloaded',
+      })
+      await expect(page.locator('h1')).toContainText('Dubai Only Escape')
+      const routeEl = page.locator('.route').first()
+      await expect(routeEl).toContainText('Dubai')
+      await expect(routeEl.locator('i')).toHaveCount(0)
+    } finally {
+      await payload
+        .delete({ collection: 'packages', id: created.id, overrideAccess: true })
+        .catch(() => {})
     }
   })
 })

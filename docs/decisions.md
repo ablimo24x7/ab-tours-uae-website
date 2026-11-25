@@ -4,6 +4,7 @@ Decisions made by Beetrix360 and AB Tours that the build must follow. Newest fir
 
 | Date | Decision |
 |---|---|
+| 25 Nov 2026 | Rename **Multi-City Packages** to **UAE Packages** across labels, copy, and URLs (`/uae-experiences/uae-packages` and `/uae-experiences/uae-packages/{package}`), with permanent redirects from `/uae-experiences/multi-city-packages` and `/uae-experiences/multi-city-packages/{package}`. Packages support one or more emirates in `route`. |
 | 21 Nov 2026 | **The developer runs the dev server.** Antigravity only writes code and runs commands that finish by themselves (lint, typecheck, build, install, git). |
 | 21 Nov 2026 | **Dev first, tests later.** Phases are checked in the dev server in the browser, with lint and typecheck. Automated tests (Playwright, vitest) wait until phase 12. No command is waited on for more than 3 minutes. |
 | 21 Nov 2026 | **Hosting: Vercel** (AB Group team, paid plan; GitHub `ablimo24x7/ab-tours-uae-website`). Vercel Blob for media (direct uploads, to get around the 4.5 MB limit) and Vercel Cron for scheduled publishing. |

@@ -12,6 +12,10 @@ import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const Packages: CollectionConfig = {
   slug: 'packages',
+  labels: {
+    singular: 'UAE Package',
+    plural: 'UAE Packages',
+  },
   admin: {
     useAsTitle: 'title',
     group: 'Content',

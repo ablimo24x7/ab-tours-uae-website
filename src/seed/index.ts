@@ -584,6 +584,22 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   // 15. Pages
   await seedPages(payload, media, { emirateIdBySlug })
 
+  // 16. Permanent redirects from Multi-City Packages to UAE Packages
+  await upsertByField(payload, 'redirects', 'from', '/uae-experiences/multi-city-packages', {
+    from: '/uae-experiences/multi-city-packages',
+    to: { type: 'custom', url: '/uae-experiences/uae-packages' },
+    type: '301',
+  })
+  for (const pkg of packages) {
+    const oldUrl = `/uae-experiences/multi-city-packages/${pkg.slug}`
+    const newUrl = `/uae-experiences/uae-packages/${pkg.slug}`
+    await upsertByField(payload, 'redirects', 'from', oldUrl, {
+      from: oldUrl,
+      to: { type: 'custom', url: newUrl },
+      type: '301',
+    })
+  }
+
   if (media.failures.length > 0) {
     console.warn('[seed] Failed media downloads:', media.failures)
   } else {

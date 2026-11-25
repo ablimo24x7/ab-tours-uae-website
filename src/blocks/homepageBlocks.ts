@@ -93,7 +93,7 @@ export const PackagesStackBlockConfig: Block = {
   labels: { singular: 'Packages Stack', plural: 'Packages Stacks' },
   fields: [
     blockSettingsField(),
-    { name: 'eyebrow', type: 'text', defaultValue: 'Multi-City Packages' },
+    { name: 'eyebrow', type: 'text', defaultValue: 'UAE Packages' },
     { name: 'heading', type: 'text', defaultValue: 'Journeys across the Emirates' },
     {
       name: 'intro',
@@ -105,7 +105,7 @@ export const PackagesStackBlockConfig: Block = {
     {
       name: 'linkHref',
       type: 'text',
-      defaultValue: '/uae-experiences/multi-city-packages',
+      defaultValue: '/uae-experiences/uae-packages',
     },
     {
       name: 'packages',

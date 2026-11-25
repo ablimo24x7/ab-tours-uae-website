@@ -14,13 +14,45 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1440, height: 900 },
+      },
+    },
+    {
+      name: 'firefox',
+      use: {
+        ...devices['Desktop Firefox'],
+        viewport: { width: 1440, height: 900 },
+      },
+    },
+    {
+      name: 'webkit',
+      use: {
+        ...devices['Desktop Safari'],
+        viewport: { width: 1440, height: 900 },
+      },
+    },
+    {
+      name: 'mobile-pixel-7',
+      use: { ...devices['Pixel 7'] },
+    },
+    {
+      name: 'mobile-iphone-14',
+      use: { ...devices['iPhone 14'] },
+    },
+    {
+      name: 'tablet',
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 768, height: 1024 },
+      },
     },
   ],
   webServer: {
-    command: 'pnpm dev',
+    command: 'pnpm start',
     reuseExistingServer: true,
     url: 'http://localhost:3000',
-    timeout: 120_000,
+    timeout: 60_000,
   },
 })

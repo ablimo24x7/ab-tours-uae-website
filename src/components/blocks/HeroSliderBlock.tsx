@@ -19,7 +19,9 @@ export function HeroSliderBlock({
   const [prevSlide, setPrevSlide] = useState<number | null>(null)
   const [paused, setPaused] = useState(false)
   const [barRunKey, setBarRunKey] = useState(0)
+  const heroRef = useRef<HTMLElement | null>(null)
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([])
+  const inViewRef = useRef(true)
 
   const total = slides.length
   const nextIndex = total > 0 ? (active + 1) % total : 0
@@ -44,6 +46,28 @@ export function HeroSliderBlock({
   )
 
   useEffect(() => {
+    const el = heroRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0]
+        if (!entry) return
+        inViewRef.current = entry.isIntersecting
+        const currentVideo = videoRefs.current[active]
+        if (!currentVideo) return
+        if (!entry.isIntersecting || paused) {
+          currentVideo.pause()
+        } else {
+          currentVideo.play().catch(() => {})
+        }
+      },
+      { threshold: 0.05 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [active, paused])
+
+  useEffect(() => {
     videoRefs.current.forEach((video, idx) => {
       if (!video) return
       if (idx === active) {
@@ -53,7 +77,7 @@ export function HeroSliderBlock({
         } catch {
           // Ignore seek errors before metadata loads
         }
-        if (!paused) {
+        if (!paused && inViewRef.current) {
           video.play().catch(() => {})
         } else {
           video.pause()
@@ -78,7 +102,12 @@ export function HeroSliderBlock({
   }
 
   return (
-    <section className="hero ch" id="hero" aria-label="AB Tours UAE video showcase">
+    <section
+      ref={heroRef}
+      className="hero ch"
+      id="hero"
+      aria-label="AB Tours UAE video showcase"
+    >
       {slides.map((slide, index) => {
         const isOn = index === active
         const isNext = index === nextIndex && total > 1
@@ -120,7 +149,7 @@ export function HeroSliderBlock({
             />
             <div className="ch-copy">
               <span className="eyebrow">{slide.locationLabel}</span>
-              <h1>{slide.headline}</h1>
+              {isOn ? <h1>{slide.headline}</h1> : <h2 aria-hidden="true">{slide.headline}</h2>}
             </div>
           </div>
         )

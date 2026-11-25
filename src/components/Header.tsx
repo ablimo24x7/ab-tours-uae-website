@@ -90,7 +90,15 @@ export function Header({
         </div>
 
         <div className="wrap bar">
-          <Link className="logo" href="/" aria-label="AB Tours UAE home">
+          <Link
+            className="logo"
+            href="/"
+            aria-label={
+              (isSolid ? logoImage : logoWhiteImage || logoImage)
+                ? 'AB Tours UAE home'
+                : undefined
+            }
+          >
             {(isSolid ? logoImage : logoWhiteImage || logoImage) ? (
               <Image
                 src={(isSolid ? logoImage : logoWhiteImage || logoImage)!.url}
@@ -106,6 +114,7 @@ export function Header({
                   <span>{logoSecondary}</span>
                 </b>
                 <small>{logoSubtext}</small>
+                <span className="sr"> home</span>
               </>
             )}
           </Link>
@@ -222,7 +231,11 @@ export function Header({
         </div>
       </header>
 
-      <div className={`menu${mobileOpen ? ' open' : ''}`} aria-hidden={!mobileOpen}>
+      <div
+        className={`menu${mobileOpen ? ' open' : ''}`}
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
+      >
         <button
           type="button"
           className="menu-close"

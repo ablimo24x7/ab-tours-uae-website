@@ -131,6 +131,7 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
+    push: !process.env.VITEST && !process.env.PLAYWRIGHT_NO_PUSH,
     pool: {
       connectionString:
         process.env.DATABASE_URI || process.env.DATABASE_URL || '',

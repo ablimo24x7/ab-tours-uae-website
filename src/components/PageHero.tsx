@@ -18,6 +18,14 @@ export function PageHero({
   return (
     <section className="hero page-hero">
       <div className="slide on">
+        <Image
+          src={image.url}
+          alt={image.alt}
+          fill
+          priority
+          sizes="100vw"
+          style={{ objectFit: 'cover' }}
+        />
         {videoUrl ? (
           <video
             muted
@@ -35,16 +43,7 @@ export function PageHero({
               objectFit: 'cover',
             }}
           />
-        ) : (
-          <Image
-            src={image.url}
-            alt={image.alt}
-            fill
-            priority
-            sizes="100vw"
-            style={{ objectFit: 'cover' }}
-          />
-        )}
+        ) : null}
       </div>
 
       <div className="hero-copy">

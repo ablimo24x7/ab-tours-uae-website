@@ -31,6 +31,7 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
   const [message, setMessage] = useState('')
   const [website, setWebsite] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [formError, setFormError] = useState('')
   const [replyPromise, setReplyPromise] = useState(replyTimeText)
 
   useEffect(() => {
@@ -83,6 +84,11 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (submitting) return
+    if (!fullName.trim() || !email.trim() || !email.includes('@')) {
+      setFormError('Please enter your full name and a valid email address.')
+      return
+    }
+    setFormError('')
     setSubmitting(true)
     const res = await submitEnquiry({
       type: 'quote_panel',
@@ -99,7 +105,9 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
     })
     setSubmitting(false)
     if (!res.ok) {
-      toast(res.error || 'Unable to submit enquiry.')
+      const msg = res.error || 'Unable to submit enquiry.'
+      setFormError(msg)
+      toast(msg)
       return
     }
     if (res.replyTimePromise) setReplyPromise(res.replyTimePromise)
@@ -127,6 +135,7 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
         aria-modal="true"
         aria-labelledby="dTitle"
         aria-hidden={!drawerOpen}
+        inert={!drawerOpen}
       >
         <button
           ref={closeButtonRef}
@@ -149,7 +158,7 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
             : 'Tell us a little and a travel designer will reply with a proposal.'}
         </p>
 
-        <form onSubmit={handleSubmit}>
+        <form noValidate onSubmit={handleSubmit}>
           <input
             type="text"
             name="website"
@@ -239,6 +248,11 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
               onChange={(e) => setMessage(e.target.value)}
             />
           </label>
+          {formError ? (
+            <p role="alert" aria-live="polite" style={{ color: '#991b1b', fontSize: '14px', margin: '0' }}>
+              {formError}
+            </p>
+          ) : null}
           <button
             className="btn btn-green"
             type="submit"

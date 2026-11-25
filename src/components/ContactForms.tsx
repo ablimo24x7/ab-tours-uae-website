@@ -31,6 +31,8 @@ export function ThreeStepQuoteForm({
   const [notes, setNotes] = useState('')
   const [website, setWebsite] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [formError, setFormError] = useState('')
+  const [successMsg, setSuccessMsg] = useState('')
 
   const goStep = (n: number) => {
     setStep(n)
@@ -46,6 +48,12 @@ export function ThreeStepQuoteForm({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (submitting) return
+    if (!fullName.trim() || !email.trim() || !email.includes('@') || !phone.trim()) {
+      setFormError('Please enter your full name, valid email address, and phone number.')
+      return
+    }
+    setFormError('')
+    setSuccessMsg('')
     setSubmitting(true)
     const res = await submitEnquiry({
       type: 'request_a_quote',
@@ -66,14 +74,16 @@ export function ThreeStepQuoteForm({
     })
     setSubmitting(false)
     if (!res.ok) {
-      toast(res.error || 'Unable to submit enquiry.')
+      const msg = res.error || 'Unable to submit enquiry.'
+      setFormError(msg)
+      toast(msg)
       return
     }
-    toast(
-      res.replyTimePromise
-        ? `Thank you — our team will reply within ${res.replyTimePromise}.`
-        : 'Thank you — our team has received your enquiry.',
-    )
+    const okMsg = res.replyTimePromise
+      ? `Thank you — our team will reply within ${res.replyTimePromise}.`
+      : 'Thank you — our team has received your enquiry.'
+    setSuccessMsg(okMsg)
+    toast(okMsg)
     setSelected([])
     setStartDate('')
     setWhereTo('')
@@ -117,7 +127,22 @@ export function ThreeStepQuoteForm({
           <span className={step >= 2 ? 'on' : undefined} />
         </div>
 
-        <form onSubmit={handleSubmit}>
+        <form noValidate onSubmit={handleSubmit}>
+          {successMsg ? (
+            <p
+              role="status"
+              aria-live="polite"
+              style={{
+                background: 'var(--tint-green)',
+                color: 'var(--green-dark)',
+                padding: '14px 18px',
+                borderRadius: '12px',
+                marginBottom: '18px',
+              }}
+            >
+              {successMsg}
+            </p>
+          ) : null}
           <input
             type="text"
             name="website"
@@ -157,6 +182,11 @@ export function ThreeStepQuoteForm({
                 </label>
               ))}
             </div>
+            {formError ? (
+              <p role="alert" aria-live="polite" style={{ color: '#991b1b', fontSize: '14px', marginTop: '14px' }}>
+                {formError}
+              </p>
+            ) : null}
             <div className="pnav">
               <span />
               <button type="button" className="btn btn-green" onClick={() => goStep(1)}>
@@ -220,6 +250,11 @@ export function ThreeStepQuoteForm({
                 </select>
               </label>
             </div>
+            {formError ? (
+              <p role="alert" aria-live="polite" style={{ color: '#991b1b', fontSize: '14px', marginTop: '14px' }}>
+                {formError}
+              </p>
+            ) : null}
             <div className="pnav">
               <button type="button" className="btn btn-line" onClick={() => goStep(0)}>
                 Back
@@ -279,6 +314,11 @@ export function ThreeStepQuoteForm({
                 />
               </label>
             </div>
+            {formError ? (
+              <p role="alert" aria-live="polite" style={{ color: '#991b1b', fontSize: '14px', marginTop: '14px' }}>
+                {formError}
+              </p>
+            ) : null}
             <div className="pnav">
               <button type="button" className="btn btn-line" onClick={() => goStep(1)}>
                 Back
@@ -314,10 +354,18 @@ export function ConsultationForm({
   const [notes, setNotes] = useState('')
   const [website, setWebsite] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [formError, setFormError] = useState('')
+  const [successMsg, setSuccessMsg] = useState('')
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (submitting) return
+    if (!fullName.trim() || !phone.trim()) {
+      setFormError('Please enter your full name and phone / WhatsApp number.')
+      return
+    }
+    setFormError('')
+    setSuccessMsg('')
     setSubmitting(true)
     const res = await submitEnquiry({
       type: 'consultation',
@@ -333,14 +381,16 @@ export function ConsultationForm({
     })
     setSubmitting(false)
     if (!res.ok) {
-      toast(res.error || 'Unable to submit enquiry.')
+      const msg = res.error || 'Unable to submit enquiry.'
+      setFormError(msg)
+      toast(msg)
       return
     }
-    toast(
-      res.replyTimePromise
-        ? `Thank you — our team will reply within ${res.replyTimePromise}.`
-        : 'Thank you — our team has received your consultation request.',
-    )
+    const okMsg = res.replyTimePromise
+      ? `Thank you — our team will reply within ${res.replyTimePromise}.`
+      : 'Thank you — our team has received your consultation request.'
+    setSuccessMsg(okMsg)
+    toast(okMsg)
     setDate('')
     setFullName('')
     setPhone('')
@@ -350,7 +400,7 @@ export function ConsultationForm({
   return (
     <section className="pad-s">
       <div className="wrap" style={{ maxWidth: '880px' }}>
-        <form className="grid2" onSubmit={handleSubmit}>
+        <form noValidate className="grid2" onSubmit={handleSubmit}>
           <input
             type="text"
             name="website"
@@ -421,6 +471,26 @@ export function ConsultationForm({
             />
           </label>
           <div className="full">
+            {formError ? (
+              <p role="alert" aria-live="polite" style={{ color: '#991b1b', fontSize: '14px', marginBottom: '12px' }}>
+                {formError}
+              </p>
+            ) : null}
+            {successMsg ? (
+              <p
+                role="status"
+                aria-live="polite"
+                style={{
+                  background: 'var(--tint-green)',
+                  color: 'var(--green-dark)',
+                  padding: '14px 18px',
+                  borderRadius: '12px',
+                  marginBottom: '12px',
+                }}
+              >
+                {successMsg}
+              </p>
+            ) : null}
             <button className="btn btn-green" type="submit">
               Request my consultation <ArrowIcon />
             </button>
@@ -450,10 +520,18 @@ export function PartnerEnquiryForm({
   const [notes, setNotes] = useState('')
   const [website, setWebsite] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [formError, setFormError] = useState('')
+  const [successMsg, setSuccessMsg] = useState('')
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (submitting) return
+    if (!company.trim() || !country.trim() || !contactName.trim() || !email.trim() || !email.includes('@')) {
+      setFormError('Please enter your company, country, contact name, and valid email address.')
+      return
+    }
+    setFormError('')
+    setSuccessMsg('')
     setSubmitting(true)
     const res = await submitEnquiry({
       type: 'partner',
@@ -470,14 +548,16 @@ export function PartnerEnquiryForm({
     })
     setSubmitting(false)
     if (!res.ok) {
-      toast(res.error || 'Unable to submit enquiry.')
+      const msg = res.error || 'Unable to submit enquiry.'
+      setFormError(msg)
+      toast(msg)
       return
     }
-    toast(
-      res.replyTimePromise
-        ? `Thank you — our team will reply within ${res.replyTimePromise}.`
-        : 'Thank you — our team has received your partner enquiry.',
-    )
+    const okMsg = res.replyTimePromise
+      ? `Thank you — our team will reply within ${res.replyTimePromise}.`
+      : 'Thank you — our team has received your partner enquiry.'
+    setSuccessMsg(okMsg)
+    toast(okMsg)
     setCompany('')
     setCountry('')
     setLicence('')
@@ -489,7 +569,7 @@ export function PartnerEnquiryForm({
   return (
     <section className="pad-s">
       <div className="wrap" style={{ maxWidth: '880px' }}>
-        <form className="grid2" onSubmit={handleSubmit}>
+        <form noValidate className="grid2" onSubmit={handleSubmit}>
           <input
             type="text"
             name="website"
@@ -564,6 +644,26 @@ export function PartnerEnquiryForm({
             />
           </label>
           <div className="full">
+            {formError ? (
+              <p role="alert" aria-live="polite" style={{ color: '#991b1b', fontSize: '14px', marginBottom: '12px' }}>
+                {formError}
+              </p>
+            ) : null}
+            {successMsg ? (
+              <p
+                role="status"
+                aria-live="polite"
+                style={{
+                  background: 'var(--tint-green)',
+                  color: 'var(--green-dark)',
+                  padding: '14px 18px',
+                  borderRadius: '12px',
+                  marginBottom: '12px',
+                }}
+              >
+                {successMsg}
+              </p>
+            ) : null}
             <button className="btn btn-green" type="submit">
               Send partner enquiry <ArrowIcon />
             </button>

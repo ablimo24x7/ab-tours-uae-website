@@ -2,9 +2,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { AdventuresRail } from '@/components/AdventuresRail'
 import { ArrowIcon } from '@/components/ArrowIcon'
+import { FilterableListing } from '@/components/FilterableListing'
 import { PageHero } from '@/components/PageHero'
 import { PriceDisplay } from '@/components/PriceDisplay'
 import { IMG, img } from '@/content/static/media'
+import { buildTicketFilters } from '@/lib/listingFilters'
 import type { AdventureItem, TicketItem } from '@/content/types'
 
 interface TicketsTemplateProps {
@@ -13,6 +15,7 @@ interface TicketsTemplateProps {
 }
 
 export function TicketsTemplate({ tickets, adventures }: TicketsTemplateProps) {
+  const ticketFilters = buildTicketFilters(tickets)
   return (
     <>
       <PageHero
@@ -28,7 +31,11 @@ export function TicketsTemplate({ tickets, adventures }: TicketsTemplateProps) {
       />
       <section className="pad">
         <div className="wrap">
-          <div className="cards">
+          <FilterableListing
+            layout="cards"
+            groups={ticketFilters.groups}
+            items={ticketFilters.meta}
+          >
             {tickets.map((ticket) => {
               const href = `/uae-experiences/attraction-tickets/${ticket.slug}`
               return (
@@ -69,7 +76,7 @@ export function TicketsTemplate({ tickets, adventures }: TicketsTemplateProps) {
                 </div>
               )
             })}
-          </div>
+          </FilterableListing>
           <p className="rv" style={{ color: 'var(--muted)', marginTop: '40px' }}>
             Ticket requests are confirmed by our team with dates, times and the best
             combination for your group.

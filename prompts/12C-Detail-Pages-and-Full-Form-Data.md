@@ -61,13 +61,13 @@ On card and tile fields, add `maxLength` and an admin description that shows the
 
 Do not cut text with CSS. Report any seed or test content that is now over its limit.
 
-## Tests
-- Ticket and destination detail pages return 200 with one `h1`.
-- Cards link to them.
-- A destination opened under a style it doesn't belong to returns 404.
-- Emirate details show only when filled in.
-- axe and the link check pass.
+## Checks
+**No Playwright or other automated tests in this phase** (decision of 30 Nov 2026). Do not write, change or run e2e tests. Claude checks these in the browser during review:
+- ticket and destination detail pages load with one `h1`;
+- cards link to them;
+- a destination opened under a style it doesn't belong to returns 404;
+- emirate details show only when filled in.
 
 ## Done when
 - Every row of `docs/form-field-check.md` marked "no place" for forms 04, 05, 07 and 08 is visible on a page. The report shows a table of form field → page and section.
-- Lint, typecheck, build and `pnpm test:e2e` pass.
+- `pnpm lint`, `pnpm typecheck` and `pnpm build` pass.

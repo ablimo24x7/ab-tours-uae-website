@@ -3,9 +3,11 @@ import Link from 'next/link'
 import { AdventuresRail } from '@/components/AdventuresRail'
 import { ArrowIcon } from '@/components/ArrowIcon'
 import { EnquiryBand } from '@/components/EnquiryBand'
+import { FilterableListing } from '@/components/FilterableListing'
 import { PageHero } from '@/components/PageHero'
 import { PriceDisplay } from '@/components/PriceDisplay'
 import { IMG, V, img } from '@/content/static/media'
+import { buildDayTripFilters } from '@/lib/listingFilters'
 import type { AdventureItem, DayTripItem } from '@/content/types'
 
 interface DayTripsListTemplateProps {
@@ -14,6 +16,7 @@ interface DayTripsListTemplateProps {
 }
 
 export function DayTripsListTemplate({ dayTrips, adventures }: DayTripsListTemplateProps) {
+  const tripFilters = buildDayTripFilters(dayTrips)
   return (
     <>
       <PageHero
@@ -30,7 +33,11 @@ export function DayTripsListTemplate({ dayTrips, adventures }: DayTripsListTempl
       />
       <section className="pad">
         <div className="wrap">
-          <div className="cards">
+          <FilterableListing
+            layout="cards"
+            groups={tripFilters.groups}
+            items={tripFilters.meta}
+          >
             {dayTrips.map((trip) => (
               <div key={trip.slug} className="card rv">
                 <Link
@@ -72,7 +79,7 @@ export function DayTripsListTemplate({ dayTrips, adventures }: DayTripsListTempl
                 </div>
               </div>
             ))}
-          </div>
+          </FilterableListing>
         </div>
       </section>
       <AdventuresRail heading="Go big. The UAE does." items={adventures} light />

@@ -2,12 +2,14 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowIcon } from '@/components/ArrowIcon'
 import { EnquiryBand } from '@/components/EnquiryBand'
+import { FilterableListing } from '@/components/FilterableListing'
 import {
   type GeneralBlockContextData,
   GeneralBlockRenderer,
 } from '@/components/GeneralBlockRenderer'
 import { PageHero } from '@/components/PageHero'
 import { PriceDisplay } from '@/components/PriceDisplay'
+import { buildDestinationFilters } from '@/lib/listingFilters'
 import type { DestinationItem, HolidayStyleItem } from '@/content/types'
 
 interface HolidayStyleTemplateProps {
@@ -32,6 +34,8 @@ export function HolidayStyleTemplate({
     sc?.enquiryBand?.intro ||
     'Tell us where and when; we’ll send options that fit your budget.'
 
+  const destFilters = buildDestinationFilters(destinations)
+
   return (
     <>
       <PageHero
@@ -53,7 +57,12 @@ export function HolidayStyleTemplate({
                 <h2>{sc.destinations.heading}</h2>
               </div>
             ) : null}
-            <div className="cards">
+            <FilterableListing
+              layout="cards"
+              groups={destFilters.groups}
+              items={destFilters.meta}
+              showFilters={style.showFilters !== false}
+            >
               {destinations.map((dest) => {
                 const href = `/international-holidays/${style.slug}/${dest.slug}`
                 return (
@@ -95,7 +104,7 @@ export function HolidayStyleTemplate({
                   </div>
                 )
               })}
-            </div>
+            </FilterableListing>
             <p className="rv" style={{ color: 'var(--muted)', marginTop: '40px' }}>
               {style.disclaimerNote}
             </p>

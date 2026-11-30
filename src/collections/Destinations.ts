@@ -80,6 +80,23 @@ export const Destinations: CollectionConfig = {
         description: 'Fact tile value (up to 40 characters).',
       },
     },
+    {
+      name: 'region',
+      type: 'select',
+      label: 'Region',
+      options: [
+        { label: 'Middle East & Gulf', value: 'Middle East & Gulf' },
+        { label: 'Caucasus & Central Asia', value: 'Caucasus & Central Asia' },
+        { label: 'Europe & Mediterranean', value: 'Europe & Mediterranean' },
+        { label: 'Asia', value: 'Asia' },
+        { label: 'Indian Ocean', value: 'Indian Ocean' },
+        { label: 'Africa', value: 'Africa' },
+        { label: 'Americas', value: 'Americas' },
+      ],
+      admin: {
+        description: 'Optional region used for filtering on holiday style pages.',
+      },
+    },
     priceField(),
     {
       name: 'visaNote',

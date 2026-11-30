@@ -83,6 +83,15 @@ export const HolidayStyles: CollectionConfig = {
       },
     },
     {
+      name: 'showFilters',
+      type: 'checkbox',
+      label: 'Show filter bar when > 6 items',
+      defaultValue: true,
+      admin: {
+        condition: (_, siblingData) => siblingData?.variant !== 'bespoke',
+      },
+    },
+    {
       name: 'bespokeSteps',
       type: 'array',
       label: 'Four steps',

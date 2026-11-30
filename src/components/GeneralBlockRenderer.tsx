@@ -9,11 +9,23 @@ import {
   ThreeStepQuoteForm,
 } from '@/components/ContactForms'
 import { EnquiryBand } from '@/components/EnquiryBand'
+import {
+  FilterableListing,
+  type FilterableItemMeta,
+  type FilterGroup,
+} from '@/components/FilterableListing'
 import { Ornament } from '@/components/Ornament'
 import { PackageRows } from '@/components/PackageRows'
 import { PageHero } from '@/components/PageHero'
 import { PlainHero } from '@/components/PlainHero'
 import { PriceDisplay } from '@/components/PriceDisplay'
+import {
+  buildActivityFilters,
+  buildDayTripFilters,
+  buildDestinationFilters,
+  buildPackageFilters,
+  buildTicketFilters,
+} from '@/lib/listingFilters'
 import type { MediaAsset } from '@/components/types'
 import type {
   ActivityItem,
@@ -182,7 +194,35 @@ export function GeneralBlockRenderer({
           ? String((block.emirateFilter as { name?: string }).name || '')
           : ''
 
-      const activeEmirate = emirateFilter || data.searchEmirate || ''
+      const showFilters = block.showFilters !== false
+      const rawActivities = (data.activities || []).filter(
+        (a) => !emirateFilter || a.emirate === emirateFilter,
+      )
+      const filteredActivities =
+        rawActivities.length <= 6 && !emirateFilter && data.searchEmirate
+          ? rawActivities.filter((a) => a.emirate === data.searchEmirate)
+          : rawActivities
+      const filteredDayTrips = data.dayTrips.filter(
+        (t) => !emirateFilter || t.emirate === emirateFilter,
+      )
+      const filteredTickets = data.tickets.filter(
+        (t) => !emirateFilterName || t.emirate === emirateFilterName,
+      )
+
+      let filterData: { groups: FilterGroup[]; meta: FilterableItemMeta[] } = {
+        groups: [],
+        meta: [],
+      }
+      if (source === 'activities') {
+        filterData = buildActivityFilters(filteredActivities)
+      } else if (source === 'dayTrips') {
+        filterData = buildDayTripFilters(filteredDayTrips)
+      } else if (source === 'tickets') {
+        filterData = buildTicketFilters(filteredTickets)
+      } else if (source === 'destinations') {
+        filterData = buildDestinationFilters(data.destinations)
+      }
+
       const items: Array<{
         title: string
         tag: string
@@ -193,34 +233,30 @@ export function GeneralBlockRenderer({
         quote?: string
       }> =
         source === 'activities'
-          ? (data.activities || [])
-              .filter((a) => !activeEmirate || a.emirate === activeEmirate)
-              .map((a) => ({
-                title: a.title,
-                tag: a.category || a.emirateName,
-                meta: (
-                  <>
-                    {a.durationAndTransport ? `${a.durationAndTransport} · ` : ''}
-                    <PriceDisplay price={a.price} />
-                  </>
-                ),
-                text: a.shortDescription,
-                image: a.cardImage,
-                href: `/uae-experiences/activities/${a.slug}`,
-                quote: `Activity: ${a.title}`,
-              }))
+          ? filteredActivities.map((a) => ({
+              title: a.title,
+              tag: a.category || a.emirateName,
+              meta: (
+                <>
+                  {a.durationAndTransport ? `${a.durationAndTransport} · ` : ''}
+                  <PriceDisplay price={a.price} />
+                </>
+              ),
+              text: a.shortDescription,
+              image: a.cardImage,
+              href: `/uae-experiences/activities/${a.slug}`,
+              quote: `Activity: ${a.title}`,
+            }))
           : source === 'tickets'
-            ? data.tickets
-                .filter((t) => !emirateFilterName || t.emirate === emirateFilterName)
-                .map((t) => ({
-                  title: t.title,
-                  tag: t.emirate,
-                  meta: t.price ? <PriceDisplay price={t.price} /> : t.metaLabel,
-                  text: '',
-                  image: t.cardImage,
-                  href: `/uae-experiences/attraction-tickets/${t.slug}`,
-                  quote: `Tickets: ${t.title}`,
-                }))
+            ? filteredTickets.map((t) => ({
+                title: t.title,
+                tag: t.emirate,
+                meta: t.price ? <PriceDisplay price={t.price} /> : t.metaLabel,
+                text: '',
+                image: t.cardImage,
+                href: `/uae-experiences/attraction-tickets/${t.slug}`,
+                quote: `Tickets: ${t.title}`,
+              }))
             : source === 'guides'
               ? data.guides.map((g) => ({
                   title: g.title,
@@ -248,22 +284,20 @@ export function GeneralBlockRenderer({
                       : '',
                     quote: `${d.styleTitle}: ${d.name}`,
                   }))
-                : data.dayTrips
-                    .filter((t) => !emirateFilter || t.emirate === emirateFilter)
-                    .map((t) => ({
-                      title: t.title,
-                      tag: t.emirateName,
-                      meta: (
-                        <>
-                          {t.durationAndTransport ? `${t.durationAndTransport} · ` : ''}
-                          <PriceDisplay price={t.price} />
-                        </>
-                      ),
-                      text: t.shortDescription,
-                      image: t.cardImage,
-                      href: `/uae-experiences/day-trips/${t.slug}`,
-                      quote: `Day trip: ${t.title}`,
-                    }))
+                : filteredDayTrips.map((t) => ({
+                    title: t.title,
+                    tag: t.emirateName,
+                    meta: (
+                      <>
+                        {t.durationAndTransport ? `${t.durationAndTransport} · ` : ''}
+                        <PriceDisplay price={t.price} />
+                      </>
+                    ),
+                    text: t.shortDescription,
+                    image: t.cardImage,
+                    href: `/uae-experiences/day-trips/${t.slug}`,
+                    quote: `Day trip: ${t.title}`,
+                  }))
 
       return wrapWithAnchor(
         <section className="pad">
@@ -278,7 +312,12 @@ export function GeneralBlockRenderer({
                 </div>
               </div>
             ) : null}
-            <div className="cards">
+            <FilterableListing
+              layout="cards"
+              groups={filterData.groups}
+              items={filterData.meta}
+              showFilters={showFilters}
+            >
               {items.map((item, idx) => {
                 const imgBox = (
                   <div className="ph wide" style={{ position: 'relative' }}>
@@ -322,7 +361,7 @@ export function GeneralBlockRenderer({
                   </div>
                 )
               })}
-            </div>
+            </FilterableListing>
             {typeof block.noteBelow === 'string' && block.noteBelow ? (
               <p className="rv" style={{ color: 'var(--muted)', marginTop: '40px' }}>
                 {block.noteBelow}
@@ -333,7 +372,8 @@ export function GeneralBlockRenderer({
       )
     }
 
-    case 'packageRows':
+    case 'packageRows': {
+      const pkgFilters = buildPackageFilters(data.packages)
       return wrapWithAnchor(
         <section className="pad">
           <div className="wrap">
@@ -342,10 +382,18 @@ export function GeneralBlockRenderer({
                 <h2>{String(block.heading)}</h2>
               </div>
             ) : null}
-            <PackageRows packages={data.packages} />
+            <FilterableListing
+              layout="rows"
+              groups={pkgFilters.groups}
+              items={pkgFilters.meta}
+              showFilters={block.showFilters !== false}
+            >
+              <PackageRows packages={data.packages} />
+            </FilterableListing>
           </div>
         </section>,
       )
+    }
 
     case 'editorialTextImage': {
       const paragraphs = extractPlainParagraphs(block.body)

@@ -156,6 +156,7 @@ export interface HolidayStyleItem {
   heroImage: MediaAsset
   disclaimerNote: string
   bespokeSteps?: Array<{ name: string; line: string }>
+  showFilters?: boolean
   enquiryBandHeading?: string
   sectionControls?: Record<string, SectionControlItem>
   extraSections?: ExtraSectionBlock[]
@@ -172,6 +173,7 @@ export interface DestinationItem {
   longDescription?: string
   included?: string[]
   bestSeason?: string
+  region?: string
   visaNote?: string
   price?: PriceInfo
   hasPrice?: boolean

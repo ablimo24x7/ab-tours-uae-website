@@ -845,6 +845,7 @@ export interface Page {
                   id?: string | null;
                 }[]
               | null;
+            showFilters?: boolean | null;
             noteBelow?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -863,6 +864,7 @@ export interface Page {
              * Leave empty to show all packages.
              */
             packages?: (number | Package)[] | null;
+            showFilters?: boolean | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'packageRows';
@@ -1627,6 +1629,7 @@ export interface Emirate {
                   id?: string | null;
                 }[]
               | null;
+            showFilters?: boolean | null;
             noteBelow?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -1645,6 +1648,7 @@ export interface Emirate {
              * Leave empty to show all packages.
              */
             packages?: (number | Package)[] | null;
+            showFilters?: boolean | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'packageRows';
@@ -2401,6 +2405,7 @@ export interface DayTrip {
                   id?: string | null;
                 }[]
               | null;
+            showFilters?: boolean | null;
             noteBelow?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -2419,6 +2424,7 @@ export interface DayTrip {
              * Leave empty to show all packages.
              */
             packages?: (number | Package)[] | null;
+            showFilters?: boolean | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'packageRows';
@@ -3139,6 +3145,7 @@ export interface Package {
                   id?: string | null;
                 }[]
               | null;
+            showFilters?: boolean | null;
             noteBelow?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -3157,6 +3164,7 @@ export interface Package {
              * Leave empty to show all packages.
              */
             packages?: (number | Package)[] | null;
+            showFilters?: boolean | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'packageRows';
@@ -3587,6 +3595,7 @@ export interface HolidayStyle {
    */
   cardNote?: string | null;
   destinations?: (number | Destination)[] | null;
+  showFilters?: boolean | null;
   /**
    * Step name and one line each.
    */
@@ -3831,6 +3840,7 @@ export interface HolidayStyle {
                   id?: string | null;
                 }[]
               | null;
+            showFilters?: boolean | null;
             noteBelow?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -3849,6 +3859,7 @@ export interface HolidayStyle {
              * Leave empty to show all packages.
              */
             packages?: (number | Package)[] | null;
+            showFilters?: boolean | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'packageRows';
@@ -4292,6 +4303,20 @@ export interface Destination {
    */
   bestSeason?: string | null;
   /**
+   * Optional region used for filtering on holiday style pages.
+   */
+  region?:
+    | (
+        | 'Middle East & Gulf'
+        | 'Caucasus & Central Asia'
+        | 'Europe & Mediterranean'
+        | 'Asia'
+        | 'Indian Ocean'
+        | 'Africa'
+        | 'Americas'
+      )
+    | null;
+  /**
    * Renders as "From AED …" or "Price on request".
    */
   price: {
@@ -4630,6 +4655,7 @@ export interface B2BService {
                   id?: string | null;
                 }[]
               | null;
+            showFilters?: boolean | null;
             noteBelow?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -4648,6 +4674,7 @@ export interface B2BService {
              * Leave empty to show all packages.
              */
             packages?: (number | Package)[] | null;
+            showFilters?: boolean | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'packageRows';
@@ -5596,6 +5623,7 @@ export interface Activity {
                   id?: string | null;
                 }[]
               | null;
+            showFilters?: boolean | null;
             noteBelow?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -5614,6 +5642,7 @@ export interface Activity {
              * Leave empty to show all packages.
              */
             packages?: (number | Package)[] | null;
+            showFilters?: boolean | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'packageRows';
@@ -7075,6 +7104,7 @@ export interface PagesSelect<T extends boolean = true> {
                     quoteItem?: T;
                     id?: T;
                   };
+              showFilters?: T;
               noteBelow?: T;
               id?: T;
               blockName?: T;
@@ -7090,6 +7120,7 @@ export interface PagesSelect<T extends boolean = true> {
                   };
               heading?: T;
               packages?: T;
+              showFilters?: T;
               id?: T;
               blockName?: T;
             };
@@ -7552,6 +7583,7 @@ export interface EmiratesSelect<T extends boolean = true> {
                     quoteItem?: T;
                     id?: T;
                   };
+              showFilters?: T;
               noteBelow?: T;
               id?: T;
               blockName?: T;
@@ -7567,6 +7599,7 @@ export interface EmiratesSelect<T extends boolean = true> {
                   };
               heading?: T;
               packages?: T;
+              showFilters?: T;
               id?: T;
               blockName?: T;
             };
@@ -8030,6 +8063,7 @@ export interface ActivitiesSelect<T extends boolean = true> {
                     quoteItem?: T;
                     id?: T;
                   };
+              showFilters?: T;
               noteBelow?: T;
               id?: T;
               blockName?: T;
@@ -8045,6 +8079,7 @@ export interface ActivitiesSelect<T extends boolean = true> {
                   };
               heading?: T;
               packages?: T;
+              showFilters?: T;
               id?: T;
               blockName?: T;
             };
@@ -8491,6 +8526,7 @@ export interface DayTripsSelect<T extends boolean = true> {
                     quoteItem?: T;
                     id?: T;
                   };
+              showFilters?: T;
               noteBelow?: T;
               id?: T;
               blockName?: T;
@@ -8506,6 +8542,7 @@ export interface DayTripsSelect<T extends boolean = true> {
                   };
               heading?: T;
               packages?: T;
+              showFilters?: T;
               id?: T;
               blockName?: T;
             };
@@ -8950,6 +8987,7 @@ export interface PackagesSelect<T extends boolean = true> {
                     quoteItem?: T;
                     id?: T;
                   };
+              showFilters?: T;
               noteBelow?: T;
               id?: T;
               blockName?: T;
@@ -8965,6 +9003,7 @@ export interface PackagesSelect<T extends boolean = true> {
                   };
               heading?: T;
               packages?: T;
+              showFilters?: T;
               id?: T;
               blockName?: T;
             };
@@ -9269,6 +9308,7 @@ export interface HolidayStylesSelect<T extends boolean = true> {
   intro?: T;
   cardNote?: T;
   destinations?: T;
+  showFilters?: T;
   bespokeSteps?:
     | T
     | {
@@ -9413,6 +9453,7 @@ export interface HolidayStylesSelect<T extends boolean = true> {
                     quoteItem?: T;
                     id?: T;
                   };
+              showFilters?: T;
               noteBelow?: T;
               id?: T;
               blockName?: T;
@@ -9428,6 +9469,7 @@ export interface HolidayStylesSelect<T extends boolean = true> {
                   };
               heading?: T;
               packages?: T;
+              showFilters?: T;
               id?: T;
               blockName?: T;
             };
@@ -9703,6 +9745,7 @@ export interface DestinationsSelect<T extends boolean = true> {
         id?: T;
       };
   bestSeason?: T;
+  region?: T;
   price?:
     | T
     | {
@@ -9890,6 +9933,7 @@ export interface B2BServicesSelect<T extends boolean = true> {
                     quoteItem?: T;
                     id?: T;
                   };
+              showFilters?: T;
               noteBelow?: T;
               id?: T;
               blockName?: T;
@@ -9905,6 +9949,7 @@ export interface B2BServicesSelect<T extends boolean = true> {
                   };
               heading?: T;
               packages?: T;
+              showFilters?: T;
               id?: T;
               blockName?: T;
             };

@@ -1488,3 +1488,81 @@ footer .brand b span:nth-child(2) {
     transform: none;
   }
 }
+
+/* Filter bar on long listings (Phase 12D) */
+.filter-bar {
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  max-width: 100%;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.filter-label {
+  font-family: var(--mono), monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  min-width: 96px;
+  flex-shrink: 0;
+}
+
+.filter-bar .chips {
+  margin-bottom: 0;
+}
+
+.filter-count {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.filter-empty {
+  padding: 48px 0;
+  text-align: center;
+}
+
+.filter-empty p {
+  font-size: 18px;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+.filter-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.card[hidden],
+.jrow[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .filter-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .filter-bar .chips {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+  }
+
+  .filter-bar .chips button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}

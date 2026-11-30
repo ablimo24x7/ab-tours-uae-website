@@ -4,6 +4,7 @@ Decisions made by Beetrix360 and AB Tours that the build must follow. Newest fir
 
 | Date | Decision |
 |---|---|
+| 30 Nov 2026 | **No automated tests in phases 12C–12F** (first draft for AB Tours' review). Antigravity runs lint, typecheck and build only; Claude checks the pages in the browser at review. Do not write, change or run Playwright tests. The e2e suite is brought up to date and run once in phase 13. |
 | 30 Nov 2026 | Add **Attraction Ticket detail pages** (`/uae-experiences/attraction-tickets/{ticket}`) and **Destination detail pages** (`/international-holidays/{style}/{destination}`), built from existing C6 components. |
 | 30 Nov 2026 | Add **Activities** (`/uae-experiences/activities` and `/uae-experiences/activities/{activity}`), replacing the "Day trips" section on emirate pages with "Activities" (showing activities first, then day trips, up to 6 cards). |
 | 25 Nov 2026 | Rename **Multi-City Packages** to **UAE Packages** across labels, copy, and URLs (`/uae-experiences/uae-packages` and `/uae-experiences/uae-packages/{package}`), with permanent redirects from `/uae-experiences/multi-city-packages` and `/uae-experiences/multi-city-packages/{package}`. Packages support one or more emirates in `route`. |

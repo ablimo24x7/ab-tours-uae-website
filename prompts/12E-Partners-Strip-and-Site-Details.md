@@ -34,13 +34,13 @@ They are stored in the `ContactDetails` global but not rendered:
 
 The cookie notice stays an open decision (`docs/decisions.md`). Do not build a cookie banner.
 
-## Tests
-- The partner strip renders on Company Profile and About Us, and is static with reduced motion.
-- Social, office-hours and map items appear when filled and are hidden when empty.
-- The footer legal links resolve.
-- axe and the link check pass.
+## Checks
+**No Playwright or other automated tests in this phase** (decision of 30 Nov 2026). Do not write, change or run e2e tests. Claude checks these in the browser during review:
+- the partner strip on Company Profile and About Us, static with reduced motion;
+- social, office-hours and map items appear when filled and are hidden when empty;
+- the footer legal links resolve.
 
 ## Done when
 - The pages match the C6 strip and footer at 1440, 768 and 375 px.
-- Lint, typecheck, build and `pnpm test:e2e` pass.
+- `pnpm lint`, `pnpm typecheck` and `pnpm build` pass.
 - The report explains how an editor replaces a placeholder logo.

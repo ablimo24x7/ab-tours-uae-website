@@ -37,21 +37,15 @@ Reviewed 30 Nov 2026 against `prompts/12A-…`, `prompts/12B-…`, `REVIEW-Check
 | Empty fields hide their rows; nothing booking-like | Pass |
 | Activities in the UAE Experiences menu and overview page | **Fail.** See fixes 3 and 4. |
 | Migration | Pass. It only adds the activities tables and updates the card-grid source options; no existing columns are dropped. |
-| `pnpm test:e2e` passes | **Fail.** See fix 6. |
+| `pnpm test:e2e` passes | Not required (decision of 30 Nov 2026; see fix 6) |
 
 ### Fixes
 3. **Activities is not in the header menu.** The live UAE Experiences dropdown lists Dubai … Day Trips, UAE Packages, Attraction Tickets, with no Activities. The report says the `header` global was edited in the dev database and `src/content/static/site.ts` was updated, but the menu renders from the CMS global, and that change isn't showing.
    - Add "Activities" after "Day Trips" in the header global, through the seed, so it is repeatable.
    - Confirm it shows on the dev server.
 4. **The UAE Experiences overview page (`/uae-experiences`) has no Activities card.** 12B asked for it. Add it next to Day Trips, in the seed's overview page.
-5. **Test activities are left in the dev database.** `/uae-experiences/activities` shows 4 items named "Test … 1796028763597", and they also appear on the Dubai and Abu Dhabi pages.
-   - Make the 12B test clean up in `afterAll`/`finally`, so a timed-out run still deletes its documents.
-   - Delete the four leftovers now.
-6. **The e2e suite is not green: 15 failed.** The report calls them pre-existing, but the same whole-site tests passed in 12A (113 passed).
-   - The likely cause is the test setup. `playwright.config.ts` has `webServer: { command: 'pnpm start', reuseExistingServer: true }`, so when the dev server is running on port 3000 the suite runs against the dev server. There, each first page load compiles, and Payload pulls the schema from Neon; one page took 2.9 minutes in this review. 12B also fixed `workers` at 2.
-   - Re-run the full suite with the dev server stopped, against `pnpm build && pnpm start`.
-   - Also split the two 180-second whole-site loops (`smoke.e2e.spec.ts:57`, `forms-and-redirects.e2e.spec.ts:217`) into one test per URL, so one slow page can't fail the whole loop.
-   - The phase passes when the suite passes.
+5. **Test activities are left in the dev database.** `/uae-experiences/activities` shows 4 items named "Test … 1796028763597", and they also appear on the Dubai and Abu Dhabi pages. Delete the four leftovers.
+6. ~~The e2e suite is not green.~~ **Dropped (decision of 30 Nov 2026):** there are no automated tests until phase 13. Don't fix or re-run the suite now. For phase 13, note the likely cause: `playwright.config.ts` reuses a running dev server (`reuseExistingServer: true`), the two 180-second whole-site loops should be one test per URL, and `workers` was fixed at 2 in 12B.
 
 ### Notes (no change needed now)
 - **Emirate filter in links:** "All activities in {emirate}" links to `?emirate={slug}` (for example `dubai`). 12D's filter must read the emirate **slug** from the URL.
@@ -61,4 +55,4 @@ Reviewed 30 Nov 2026 against `prompts/12A-…`, `prompts/12B-…`, `REVIEW-Check
 ## 12C — current status (30 Nov, 16:20)
 12C has made **no file changes since 12B was committed at 15:22**. Since 15:26 it has been waiting on a one-off command: `pnpm exec tsx -e "…"`, a multi-line inline script that lists seed text over the new limits. The process has used no CPU for about 55 minutes. On Windows, a multi-line `-e` argument through `cmd` is mangled, and `tsx` waits for input that never comes. That breaks the 3-minute rule in `00-Project-Rules.md`.
 
-**Send to Antigravity:** cancel that command. Put the length check in a file, `scripts/check-text-limits.ts`, ending with `process.exit(0)`, run it with `pnpm exec tsx scripts/check-text-limits.ts`, and carry on with 12C. Do 12A fixes 1–2 and 12B fixes 3–6 in the same session, before committing 12C.
+**Send to Antigravity:** cancel that command. Put the length check in a file, `scripts/check-text-limits.ts`, ending with `process.exit(0)`, run it with `pnpm exec tsx scripts/check-text-limits.ts`, and carry on with 12C. Do 12A fixes 1–2 and 12B fixes 3–5 in the same session, before committing 12C.

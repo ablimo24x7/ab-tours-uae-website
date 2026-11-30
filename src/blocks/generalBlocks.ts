@@ -130,6 +130,12 @@ export const CardGridBlockConfig: Block = {
         { name: 'quoteItem', type: 'text' },
       ],
     },
+    {
+      name: 'showFilters',
+      type: 'checkbox',
+      label: 'Show filter bar when > 6 items',
+      defaultValue: true,
+    },
     { name: 'noteBelow', type: 'textarea' },
   ],
 }
@@ -146,6 +152,12 @@ export const PackageRowsBlockConfig: Block = {
       relationTo: 'packages',
       hasMany: true,
       admin: { description: 'Leave empty to show all packages.' },
+    },
+    {
+      name: 'showFilters',
+      type: 'checkbox',
+      label: 'Show filter bar when > 6 items',
+      defaultValue: true,
     },
   ],
 }

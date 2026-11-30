@@ -1,6 +1,11 @@
 # Review checklist — phases 12A–12F
 
-Use this together with "Checks for every phase" in `REVIEW-Checklist.md`. Phase 12's tests must keep passing in every phase.
+Use this together with "Checks for every phase" in `REVIEW-Checklist.md`.
+
+**Testing (decision of 30 Nov 2026):** no Playwright or other automated tests in 12C–12F.
+- Each phase passes on lint, typecheck and build.
+- The reviewer then checks every item below in the browser on the dev server, at 1440, 768 and 375 px where layout matters.
+- A phase that adds or changes e2e tests, or waits on a Playwright run, fails the "only what the prompt asked" check.
 
 **12A UAE Packages rename**
 - [ ] New URLs work. Old URLs return 301 to the new ones, both for the list and for a detail page.

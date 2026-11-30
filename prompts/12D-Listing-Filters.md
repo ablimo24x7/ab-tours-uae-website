@@ -27,15 +27,14 @@ AB Tours asked (23 Nov 2026) for a **filter bar just below the banner image** on
   - `prefers-reduced-motion` turns off the card transition.
 - Without JavaScript, every item shows and the bar is hidden.
 
-## Tests
-- Filter by emirate on the activities page and check the count and the URL.
-- Open a filtered URL directly.
-- A filter combination with no matches shows the "nothing matches" state.
-- Show more.
-- Keyboard-only use.
-- axe passes.
+## Checks
+**No Playwright or other automated tests in this phase** (decision of 30 Nov 2026). Do not write, change or run e2e tests. Claude checks these in the browser during review:
+- filtering by emirate on the activities page updates the count and the URL;
+- a filtered URL opens already filtered;
+- a combination with no matches shows "Nothing matches these filters";
+- Show more;
+- keyboard-only use.
 
 ## Done when
-- With 20 or more test items on the activities and packages pages, the filters work at 1440, 768 and 375 px. On phones the chip rows scroll sideways, with no page overflow.
-- Lint, typecheck, build and `pnpm test:e2e` pass.
-- Remove the extra test items before committing, or keep them out of the seed.
+- The filters work at 1440, 768 and 375 px. On phones the chip rows scroll sideways, with no page overflow. To see them, add 20 or more temporary items in the dev database, and delete them before committing; keep them out of the seed.
+- `pnpm lint`, `pnpm typecheck` and `pnpm build` pass.

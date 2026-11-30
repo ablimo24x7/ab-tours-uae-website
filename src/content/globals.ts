@@ -7,6 +7,7 @@ import type {
   NavGroup,
 } from '@/components/types'
 import { buildTravelAgencyJsonLd } from '@/lib/jsonLd'
+import { buildPageUrl } from '@/lib/urlResolver'
 import type { SiteData } from './types'
 import { siteData } from './static/site'
 
@@ -41,6 +42,7 @@ export interface CMSSiteShell {
   analyticsId?: string
   defaultSeoDescription?: string
   shareImageUrl?: string
+  faviconUrl?: string
   travelAgencyJsonLd: Record<string, unknown>
 }
 
@@ -85,6 +87,7 @@ export async function getCMSSiteShell(): Promise<CMSSiteShell> {
 
     const fullColourLogo = resolveMedia(branding?.fullColourLogo, 'AB Tours UAE')
     const whiteLogo = resolveMedia(branding?.whiteLogo, 'AB Tours UAE')
+    const favicon = resolveMedia(branding?.favicon, 'AB Tours UAE')
 
     const navGroups: NavGroup[] =
       headerDoc?.mainMenu && headerDoc.mainMenu.length > 0
@@ -132,6 +135,33 @@ export async function getCMSSiteShell(): Promise<CMSSiteShell> {
       logoWhiteImage: whiteLogo,
     }
 
+    const rawLegalLinks =
+      footerDoc?.legalLinks && footerDoc.legalLinks.length > 0
+        ? footerDoc.legalLinks.map((l) => ({
+            label: l.label,
+            href: resolveLinkHref(l.link, '#'),
+          }))
+        : siteData.footer.legalLinks
+
+    const publishedPagesRes = await payload.find({
+      collection: 'pages',
+      where: { _status: { equals: 'published' } },
+      limit: 500,
+      depth: 1,
+      overrideAccess: true,
+    })
+    const publishedPaths = new Set(publishedPagesRes.docs.map((p) => buildPageUrl(p)))
+    const filteredLegalLinks = rawLegalLinks.filter(
+      (l) => !l.href.startsWith('/') || publishedPaths.has(l.href),
+    )
+
+    const rawSocials = (contactDoc?.socialLinks || [])
+      .map((s) => ({
+        platform: (s.platform || '').trim(),
+        url: (s.url || '').trim(),
+      }))
+      .filter((s) => s.platform && s.url)
+
     const footer: FooterProps = {
       ...siteData.footer,
       description: footerDoc?.description || siteData.footer.description,
@@ -150,20 +180,13 @@ export async function getCMSSiteShell(): Promise<CMSSiteShell> {
             }))
           : siteData.footer.columns,
       copyright: footerDoc?.bottomText || siteData.footer.copyright,
-      legalLinks:
-        footerDoc?.legalLinks && footerDoc.legalLinks.length > 0
-          ? footerDoc.legalLinks.map((l) => ({
-              label: l.label,
-              href: resolveLinkHref(l.link, '#'),
-            }))
-          : siteData.footer.legalLinks,
+      legalLinks: filteredLegalLinks,
+      socialLinks: rawSocials,
       logoImage: whiteLogo || fullColourLogo,
     }
 
     const shareImage = resolveMedia(branding?.defaultSocialImage, 'AB Tours UAE')
-    const socialLinks = (contactDoc?.socialLinks || [])
-      .map((s) => s.url)
-      .filter((u): u is string => Boolean(u))
+    const socialLinks = rawSocials.map((s) => s.url)
 
     return {
       header,
@@ -174,6 +197,7 @@ export async function getCMSSiteShell(): Promise<CMSSiteShell> {
       analyticsId: siteDoc?.analyticsId || undefined,
       defaultSeoDescription: siteDoc?.defaultSeoDescription || undefined,
       shareImageUrl: shareImage?.url,
+      faviconUrl: favicon?.url,
       travelAgencyJsonLd: buildTravelAgencyJsonLd({
         name: siteDoc?.siteName || 'AB Tours UAE',
         url: baseUrl,
@@ -220,6 +244,8 @@ export async function getCMSSiteData(): Promise<SiteData> {
         phone: contactDoc?.phone || siteData.contactDetails.phone,
         whatsapp: contactDoc?.whatsappNumber || siteData.contactDetails.whatsapp,
         email: contactDoc?.email || siteData.contactDetails.email,
+        officeHours: contactDoc?.officeHours?.trim() || undefined,
+        mapLink: contactDoc?.mapLink?.trim() || undefined,
       },
       quotePlannerOptions: quoteOptions,
       consultationFormOptions: {

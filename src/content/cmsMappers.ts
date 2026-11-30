@@ -484,6 +484,8 @@ export function mapPartner(doc: Partner): PartnerItem {
     name: doc.name,
     category: doc.group,
     showOnHomepage: Boolean(doc.showOnHomepage),
+    logo: doc.logo ? mediaToAsset(doc.logo, doc.name) : undefined,
+    website: doc.website || undefined,
   }
 }
 

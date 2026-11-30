@@ -333,12 +333,26 @@ export const PartnersStripBlockConfig: Block = {
   fields: [
     blockSettingsField(),
     { name: 'label', type: 'text', defaultValue: 'Strategic Partners' },
+    { name: 'heading', type: 'text', label: 'Optional heading' },
+    {
+      name: 'filterGroup',
+      type: 'select',
+      dbName: 'ps_grp',
+      label: 'Filter partners by',
+      defaultValue: 'homepage',
+      options: [
+        { label: 'Show on homepage', value: 'homepage' },
+        { label: 'Hotels & resorts', value: 'Hotels & resorts' },
+        { label: 'Attractions', value: 'Attractions' },
+        { label: 'Airlines & cruise lines', value: 'Airlines & cruise lines' },
+      ],
+    },
     {
       name: 'partners',
       type: 'relationship',
       relationTo: 'partners',
       hasMany: true,
-      admin: { description: 'Leave empty to show partners marked "show on homepage".' },
+      admin: { description: 'Leave empty to use the filter above.' },
     },
   ],
 }

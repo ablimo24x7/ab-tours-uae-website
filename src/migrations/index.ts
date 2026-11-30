@@ -9,6 +9,7 @@ import * as migration_20261121_200833_phase_10_drafts_seo_redirects from './2026
 import * as migration_20261130_083615_phase_12b_activities from './20261130_083615_phase_12b_activities';
 import * as migration_20261130_115040_phase_12c_tickets_destinations_details from './20261130_115040_phase_12c_tickets_destinations_details';
 import * as migration_20261130_130654_phase_12d_filter_bar from './20261130_130654_phase_12d_filter_bar';
+import * as migration_20261130_132749_phase_12e_partners_strip_site_details from './20261130_132749_phase_12e_partners_strip_site_details';
 
 export const migrations = [
   {
@@ -64,6 +65,11 @@ export const migrations = [
   {
     up: migration_20261130_130654_phase_12d_filter_bar.up,
     down: migration_20261130_130654_phase_12d_filter_bar.down,
-    name: '20261130_130654_phase_12d_filter_bar'
+    name: '20261130_130654_phase_12d_filter_bar',
+  },
+  {
+    up: migration_20261130_132749_phase_12e_partners_strip_site_details.up,
+    down: migration_20261130_132749_phase_12e_partners_strip_site_details.down,
+    name: '20261130_132749_phase_12e_partners_strip_site_details'
   },
 ];

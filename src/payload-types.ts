@@ -561,8 +561,10 @@ export interface Page {
               anchorId?: string | null;
             };
             label?: string | null;
+            heading?: string | null;
+            filterGroup?: ('homepage' | 'Hotels & resorts' | 'Attractions' | 'Airlines & cruise lines') | null;
             /**
-             * Leave empty to show partners marked "show on homepage".
+             * Leave empty to use the filter above.
              */
             partners?: (number | Partner)[] | null;
             id?: string | null;
@@ -5220,7 +5222,7 @@ export interface Partner {
   id: number;
   name: string;
   /**
-   * Logo as SVG or transparent PNG, at least 600 px wide.
+   * Logo as SVG or transparent PNG, at least 600 px wide. Placeholder — replace with real logo.
    */
   logo?: (number | null) | Media;
   group: 'Hotels & resorts' | 'Attractions' | 'Airlines & cruise lines';
@@ -6922,6 +6924,8 @@ export interface PagesSelect<T extends boolean = true> {
                     anchorId?: T;
                   };
               label?: T;
+              heading?: T;
+              filterGroup?: T;
               partners?: T;
               id?: T;
               blockName?: T;

@@ -412,7 +412,67 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     })
   }
 
-  // 12. Partners (6 per group)
+  // 12. Partners (6 per group + 6 placeholder logo records)
+  const existingPlaceholderLogo = await payload.find({
+    collection: 'media',
+    where: { filename: { equals: 'partner-logo-placeholder.svg' } },
+    limit: 1,
+    overrideAccess: true,
+  })
+  let placeholderLogoId = existingPlaceholderLogo.docs[0]?.id
+  if (!placeholderLogoId) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="80" viewBox="0 0 240 80" role="img" aria-label="Partner logo"><rect width="240" height="80" rx="12" fill="#E5E7EB"/><text x="120" y="45" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#6B7280">Partner logo</text></svg>`
+    const createdSvg = await payload.create({
+      collection: 'media',
+      data: {
+        alt: 'Partner logo',
+        caption: 'Placeholder — replace with real logo',
+        credit: 'Placeholder — replace with real logo',
+      },
+      file: {
+        data: Buffer.from(svg, 'utf-8'),
+        mimetype: 'image/svg+xml',
+        name: 'partner-logo-placeholder.svg',
+        size: Buffer.byteLength(svg, 'utf-8'),
+      },
+      overrideAccess: true,
+    })
+    placeholderLogoId = createdSvg.id
+  }
+
+  for (let i = 1; i <= 6; i++) {
+    const name = `Partner logo ${i}`
+    const existing = await payload.find({
+      collection: 'partners',
+      where: { name: { equals: name } },
+      limit: 1,
+      overrideAccess: true,
+    })
+    const data = {
+      name,
+      logo: placeholderLogoId,
+      group: 'Hotels & resorts' as const,
+      website: '',
+      showOnHomepage: true,
+      permissionConfirmed: false,
+      _status: 'published' as const,
+    }
+    if (existing.docs[0]) {
+      await payload.update({
+        collection: 'partners',
+        id: existing.docs[0].id,
+        data,
+        overrideAccess: true,
+      })
+    } else {
+      await payload.create({
+        collection: 'partners',
+        data,
+        overrideAccess: true,
+      })
+    }
+  }
+
   for (const p of partners) {
     const existing = await payload.find({
       collection: 'partners',
@@ -427,7 +487,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
         collection: 'partners',
         id: existing.docs[0].id,
         data: {
-          showOnHomepage: Boolean(p.showOnHomepage),
+          showOnHomepage: false,
           permissionConfirmed: true,
           _status: 'published',
         },
@@ -439,7 +499,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
         data: {
           name: p.name,
           group: p.category,
-          showOnHomepage: Boolean(p.showOnHomepage),
+          showOnHomepage: false,
           permissionConfirmed: true,
           _status: 'published',
         },

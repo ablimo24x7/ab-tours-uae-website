@@ -31,7 +31,8 @@ export const Partners: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       admin: {
-        description: 'Logo as SVG or transparent PNG, at least 600 px wide.',
+        description:
+          'Logo as SVG or transparent PNG, at least 600 px wide. Placeholder — replace with real logo.',
       },
     },
     {

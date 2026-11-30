@@ -527,7 +527,7 @@ export async function getPartners(isDraft = false): Promise<PartnerItem[]> {
 
 export async function getHomepagePartners(
   isDraft = false,
-): Promise<Array<{ id: string; label: string }>> {
+): Promise<Array<{ id: string; label: string; logoUrl?: string; logoAlt?: string; website?: string }>> {
   const payload = await getPayload({ config })
   const res = await payload.find({
     collection: 'partners',
@@ -537,10 +537,16 @@ export async function getHomepagePartners(
     draft: isDraft,
     overrideAccess: true,
   })
-  return res.docs.map((p) => ({
-    id: String(p.id),
-    label: p.name,
-  }))
+  return res.docs.map((p) => {
+    const mapped = mapPartner(p)
+    return {
+      id: mapped.id,
+      label: mapped.name,
+      logoUrl: mapped.logo?.url || undefined,
+      logoAlt: mapped.logo?.alt || mapped.name,
+      website: mapped.website,
+    }
+  })
 }
 
 export async function getTestimonials(isDraft = false): Promise<TestimonialItem[]> {

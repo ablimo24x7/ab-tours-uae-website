@@ -19,6 +19,7 @@ import { PackageRows } from '@/components/PackageRows'
 import { PageHero } from '@/components/PageHero'
 import { PlainHero } from '@/components/PlainHero'
 import { PriceDisplay } from '@/components/PriceDisplay'
+import { PartnersStripBlock } from '@/components/blocks/PartnersStripBlock'
 import {
   buildActivityFilters,
   buildDayTripFilters,
@@ -460,17 +461,50 @@ export function GeneralBlockRenderer({
     }
 
     case 'keyFacts': {
-      const facts = Array.isArray(block.facts) ? block.facts : []
+      const rawFacts = Array.isArray(block.facts) ? block.facts : []
+      const cd = data.siteData.contactDetails
+      const isContactFacts = rawFacts.some(
+        (f: Record<string, unknown>) =>
+          String(f.label || '').toLowerCase() === 'office',
+      )
+      const hasHoursRow = rawFacts.some(
+        (f: Record<string, unknown>) =>
+          String(f.label || '').toLowerCase() === 'office hours',
+      )
+      const facts: Array<Record<string, unknown>> =
+        isContactFacts && cd.officeHours && !hasHoursRow
+          ? [...rawFacts, { label: 'Office hours', value: cd.officeHours }]
+          : rawFacts
+
       return wrapWithAnchor(
         <section className="pad-s">
           <div className="wrap">
             <div className="facts rv">
-              {facts.map((f: Record<string, unknown>, idx: number) => (
-                <div key={idx}>
-                  <span>{String(f.label || '')}</span>
-                  <b>{String(f.value || '')}</b>
-                </div>
-              ))}
+              {facts.map((f: Record<string, unknown>, idx: number) => {
+                const label = String(f.label || '')
+                const isOffice = label.toLowerCase() === 'office'
+                const value =
+                  isContactFacts && isOffice && cd.office
+                    ? cd.office
+                    : String(f.value || '')
+                return (
+                  <div key={idx}>
+                    <span>{label}</span>
+                    <b>{value}</b>
+                    {isContactFacts && isOffice && cd.mapLink ? (
+                      <a
+                        href={cd.mapLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link"
+                        style={{ marginTop: '8px', display: 'inline-flex' }}
+                      >
+                        View on map <ArrowIcon />
+                      </a>
+                    ) : null}
+                  </div>
+                )
+              })}
             </div>
           </div>
         </section>,
@@ -511,9 +545,30 @@ export function GeneralBlockRenderer({
                 <div className="logos">
                   {data.partners
                     .filter((p) => p.category === g)
-                    .map((p) => (
-                      <span key={p.id}>{p.name}</span>
-                    ))}
+                    .map((p) => {
+                      const inner = p.logo?.url ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img src={p.logo.url} alt={p.logo.alt || p.name} loading="lazy" />
+                      ) : (
+                        p.name
+                      )
+                      return p.website ? (
+                        <a
+                          key={p.id}
+                          href={p.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="logo-tile"
+                          aria-label={p.name}
+                        >
+                          {inner}
+                        </a>
+                      ) : (
+                        <span key={p.id} className="logo-tile">
+                          {inner}
+                        </span>
+                      )
+                    })}
                 </div>
               </div>
             ))}
@@ -527,6 +582,48 @@ export function GeneralBlockRenderer({
             ) : null}
           </div>
         </section>,
+      )
+    }
+
+    case 'partnersStrip': {
+      const selected = Array.isArray(block.partners)
+        ? block.partners.filter(
+            (p): p is { id: number; name: string; logo?: { url?: string; alt?: string } | number | null; website?: string | null } =>
+              typeof p === 'object' && p !== null && 'name' in p,
+          )
+        : []
+      const filterGroup = typeof block.filterGroup === 'string' ? block.filterGroup : 'homepage'
+      const items =
+        selected.length > 0
+          ? selected.map((p) => {
+              const logoObj = typeof p.logo === 'object' && p.logo ? p.logo : null
+              return {
+                id: String(p.id),
+                label: p.name,
+                logoUrl: logoObj?.url || undefined,
+                logoAlt: logoObj?.alt || p.name,
+                website: p.website || undefined,
+              }
+            })
+          : data.partners
+              .filter((p) =>
+                filterGroup && filterGroup !== 'homepage'
+                  ? p.category === filterGroup
+                  : p.showOnHomepage,
+              )
+              .map((p) => ({
+                id: p.id,
+                label: p.name,
+                logoUrl: p.logo?.url || undefined,
+                logoAlt: p.logo?.alt || p.name,
+                website: p.website,
+              }))
+      return wrapWithAnchor(
+        <PartnersStripBlock
+          label={typeof block.label === 'string' && block.label ? block.label : 'Strategic Partners'}
+          heading={typeof block.heading === 'string' && block.heading ? block.heading : undefined}
+          items={items}
+        />,
       )
     }
 

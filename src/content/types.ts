@@ -228,6 +228,8 @@ export interface PartnerItem {
   name: string
   category: 'Hotels & resorts' | 'Attractions' | 'Airlines & cruise lines'
   showOnHomepage?: boolean
+  logo?: MediaAsset
+  website?: string
 }
 
 export interface TestimonialItem {
@@ -415,6 +417,8 @@ export interface SiteData {
     phone: string
     whatsapp: string
     email: string
+    officeHours?: string
+    mapLink?: string
   }
   quotePlannerOptions: Array<{
     label: string

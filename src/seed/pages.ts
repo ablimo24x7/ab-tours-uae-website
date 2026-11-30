@@ -361,21 +361,31 @@ export async function seedPages(
           lead: ov.lead,
         }
 
+    const layout: unknown[] = [
+      heroBlock,
+      {
+        blockType: 'linkCards',
+        cards: ov.cards.map((c) => ({
+          eyebrow: c.eyebrow,
+          title: c.title,
+          description: c.description,
+          link: link(c.href),
+        })),
+      },
+    ]
+    if (slug === 'about') {
+      layout.push({
+        blockType: 'partnersStrip',
+        label: 'Strategic Partners',
+        heading: 'Our partners',
+        filterGroup: 'homepage',
+      })
+    }
+
     return upsertPage(payload, {
       title: ov.title,
       slug,
-      layout: [
-        heroBlock,
-        {
-          blockType: 'linkCards',
-          cards: ov.cards.map((c) => ({
-            eyebrow: c.eyebrow,
-            title: c.title,
-            description: c.description,
-            link: link(c.href),
-          })),
-        },
-      ],
+      layout,
     })
   }
 
@@ -553,6 +563,12 @@ export async function seedPages(
             { label: 'Team', value: '[Size]' },
             { label: 'Group', value: 'AB Group' },
           ],
+        },
+        {
+          blockType: 'partnersStrip',
+          label: 'Strategic Partners',
+          heading: 'Our partners',
+          filterGroup: 'homepage',
         },
         {
           blockType: 'linkCards',

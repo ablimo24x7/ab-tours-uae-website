@@ -1541,6 +1541,26 @@ footer .brand b span:nth-child(2) {
   margin-top: 40px;
 }
 
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible {
+  opacity: 1;
+}
+
 .card[hidden],
 .jrow[hidden] {
   display: none !important;

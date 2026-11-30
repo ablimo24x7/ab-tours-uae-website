@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { DM_Mono, Instrument_Serif, Inter_Tight } from 'next/font/google'
 import { draftMode } from 'next/headers'
 import Script from 'next/script'
@@ -38,9 +39,14 @@ const dmMono = DM_Mono({
   display: 'swap',
 })
 
-export const metadata = {
-  title: 'AB Tours UAE',
-  description: 'AB Tours UAE — Destination Management Company',
+export async function generateMetadata(): Promise<Metadata> {
+  const shell = await getCMSSiteShell()
+  return {
+    title: 'AB Tours UAE',
+    description:
+      shell.defaultSeoDescription || 'AB Tours UAE — Destination Management Company',
+    icons: shell.faviconUrl ? { icon: shell.faviconUrl } : undefined,
+  }
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {

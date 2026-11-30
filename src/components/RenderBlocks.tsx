@@ -62,7 +62,13 @@ export interface RenderBlocksContextData {
   destinations: DestinationItem[]
   emirates: EmirateItem[]
   b2bServices: B2BServiceItem[]
-  partners: Array<{ id: string; label: string }>
+  partners: Array<{
+    id: string
+    label: string
+    logoUrl?: string
+    logoAlt?: string
+    website?: string
+  }>
   guides: GuideItem[]
   general?: GeneralBlockContextData
 }
@@ -663,16 +669,37 @@ export function RenderBlocks({
           case 'partnersStrip': {
             const def = getDefaultBlock('partnersStrip')
             const selectedPartners = asObjects<Partner>(raw.partners)
+            const filterGroup = typeof raw.filterGroup === 'string' ? raw.filterGroup : 'homepage'
             const items =
               selectedPartners.length > 0
-                ? selectedPartners.map((p) => ({ id: String(p.id), label: p.name }))
-                : data.partners
+                ? selectedPartners.map((p) => {
+                    const logoObj = typeof p.logo === 'object' && p.logo ? p.logo : null
+                    return {
+                      id: String(p.id),
+                      label: p.name,
+                      logoUrl: logoObj?.url || undefined,
+                      logoAlt: logoObj?.alt || p.name,
+                      website: p.website || undefined,
+                    }
+                  })
+                : filterGroup && filterGroup !== 'homepage' && data.general?.partners
+                  ? data.general.partners
+                      .filter((p) => p.category === filterGroup)
+                      .map((p) => ({
+                        id: p.id,
+                        label: p.name,
+                        logoUrl: p.logo?.url || undefined,
+                        logoAlt: p.logo?.alt || p.name,
+                        website: p.website,
+                      }))
+                  : data.partners
             return (
               <PartnersStripBlock
                 key={key}
                 label={
                   typeof raw.label === 'string' && raw.label ? raw.label : def.label
                 }
+                heading={typeof raw.heading === 'string' && raw.heading ? raw.heading : undefined}
                 items={items}
               />
             )

@@ -68,6 +68,7 @@ export interface FooterProps {
   copyright: string
   licenceNumbers: string
   legalLinks: FooterLink[]
+  socialLinks?: Array<{ platform: string; url: string }>
 }
 
 export interface FloatingWhatsAppProps {

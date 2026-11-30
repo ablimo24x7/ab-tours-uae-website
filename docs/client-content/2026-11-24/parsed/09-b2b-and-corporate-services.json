@@ -1,0 +1,393 @@
+{
+  "file": "09 B2B and Corporate Services.docx",
+  "sections": [
+    {
+      "type": "paragraph",
+      "text": "AB Tours UAE website"
+    },
+    {
+      "type": "paragraph",
+      "text": "B2B and corporate services"
+    },
+    {
+      "type": "paragraph",
+      "text": "One page per B2B service."
+    },
+    {
+      "type": "paragraph",
+      "text": "How to fill this form"
+    },
+    {
+      "type": "paragraph",
+      "text": "Write in the yellow column. Where the prototype text is shown as “Now”, write “Keep” if it is fine, or give your new text."
+    },
+    {
+      "type": "paragraph",
+      "text": "For photos and videos, write the file name in the yellow column and send the files in one folder named after this form (for example “02 Homepage”)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sizes are recommended minimums. Larger originals are better; we resize and compress them for the website."
+    },
+    {
+      "type": "paragraph",
+      "text": "Only send photos and videos you own or have permission to use. Please add the photographer’s name if a credit is needed."
+    },
+    {
+      "type": "paragraph",
+      "text": "If something is not ready, leave it blank and tell us when it will be available."
+    },
+    {
+      "type": "paragraph",
+      "text": "Please return by: 27 November 2026"
+    },
+    {
+      "type": "paragraph",
+      "text": "DMC Services"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /b2b-corporate/dmc-services"
+    },
+    {
+      "type": "table",
+      "tableIndex": 0,
+      "precedingText": "Page: /b2b-corporate/dmc-services",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          "Keep"
+        ],
+        [
+          "Page title",
+          "Text",
+          "Now: “DMC Services”",
+          "DMC Services"
+        ],
+        [
+          "Intro",
+          "Text",
+          "Now: “Ground handling in the UAE for travel agencies and tour operators.”",
+          "Ground Handling Solutions for Travel Partners"
+        ],
+        [
+          "Service description",
+          "Text",
+          "1–2 paragraphs.\nNow: “[Service description from the CMS.]”",
+          "AB.TOURS UAE delivers comprehensive destination management and ground handling across the UAE, Saudi Arabia,and Qatar for global travel agencies, tour operators, and corporate planners. Grounded in regional expertise and direct hospitality partnerships, our team manages contracted hotel inventory, airport meet-and-greet, private fleet transfers,licensed guides, and bespoke excursions for FIT, group, and MICE programs—backed by 24/7 on-ground operational support under your brand."
+        ],
+        [
+          "What we handle",
+          "List",
+          "4–6 points.\nNow: “Hotel contracting and rates · Guides and excursions · Transfers and transport · 24/7 local support”",
+          "Contracted Hotels: Preferential rates across UAE, KSA, and Qatar.\nAirport Assistance: VIP meet-and-greet and fast-track clearance.\nPrivate Fleet: Executive sedans, SUVs, and group coaches.\nFIT & Group Tours: Tailored itineraries, desert safaris, and attractions.\nVIP Concierge: Yacht charters, fine dining, and private access.\nMICE Logistics: Conferences, incentives, exhibitions, and gala events.\n24/7 Local Support: Multilingual guides, UAE visas."
+        ],
+        [
+          "Section photo",
+          "Image",
+          "Portrait photo, at least 1200 × 1600 px (3:4), JPG.",
+          "Keep"
+        ],
+        [
+          "Enquiry band heading",
+          "Text",
+          "Now: “Talk to us about DMC Services”",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Transportation Services"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /b2b-corporate/transportation-services"
+    },
+    {
+      "type": "table",
+      "tableIndex": 1,
+      "precedingText": "Page: /b2b-corporate/transportation-services",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          "Image: Generated thru Gemini AI\nGemini_Generated_Transportation and Chaffeur Service_Image.jpg"
+        ],
+        [
+          "Page title",
+          "Text",
+          "Now: “Transportation Services”",
+          "Transportation & Chauffeur Services"
+        ],
+        [
+          "Intro",
+          "Text",
+          "Now: “Chauffeur, airport and group transport, delivered with our sister company AB Transport.”",
+          "Private chauffeur transfers, airport meet-and-greet, and group coaches across the UAE—delivered with our sister company, AB Transport."
+        ],
+        [
+          "Service description",
+          "Text",
+          "1–2 paragraphs.\nNow: “[Service description from the CMS.]”",
+          "AB.TOURS UAE provides reliable ground transportation across Dubai, Abu Dhabi, and all seven emirates in collaboration with our sister mobility division, AB Transport. Whether arranging seamless airport arrivals, executive point-to-point transfers, or full-day private charters, our modern fleet and uniformed, professionally trained chauffeurs ensure comfort, safety, and discretion at every stage of the journey.\nDesigned for leisure travelers, VIP guests, corporate delegations, and B2B trade partners, our transport operations scale effortlessly from individual standard sedan to  luxury sedans and SUVs to high-capacity coaches for group series and MICE events—supported by real-time flight tracking and 24/7 dispatch coordination."
+        ],
+        [
+          "What we handle",
+          "List",
+          "4–6 points.\nNow: “Airport meet and greet · Chauffeur and VIP cars · Coaches for groups · Event shuttles”",
+          "Airport Transfers & Meet-and-Greet: Seamless terminal pickups and drop-offs with real-time flight tracking.\nBespoke Transport Solutions: Custom routing, multi-stop schedules, and tailored fleet planning.\nVIP Chauffeur Fleet: Late-model executive sedans and luxury SUVs.\nPrivate Inter-Emirate Charters: Flexible hourly or full-day chauffeur hire.\nGroup Coaches & Event Shuttles: Modern buses and dedicated logistics for delegations."
+        ],
+        [
+          "Section photo",
+          "Image",
+          "Portrait photo, at least 1200 × 1600 px (3:4), JPG.",
+          "change"
+        ],
+        [
+          "Enquiry band heading",
+          "Text",
+          "Now: “Talk to us about Transportation Services”",
+          ""
+        ],
+        [
+          "Link to AB Transport",
+          "Text",
+          "Confirm the button and link.\nNow: “Visit AB Transport · ab.limo”",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "MICE"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /b2b-corporate/mice"
+    },
+    {
+      "type": "table",
+      "tableIndex": 2,
+      "precedingText": "Page: /b2b-corporate/mice",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          "Keep"
+        ],
+        [
+          "Page title",
+          "Text",
+          "Now: “MICE”",
+          "Keep"
+        ],
+        [
+          "Intro",
+          "Text",
+          "Now: “Meetings, incentives, conferences and exhibitions across the UAE.”",
+          "Bespoke meetings, incentive programs, conferences, and exhibitions across the UAE and international destinations."
+        ],
+        [
+          "Service description",
+          "Text",
+          "1–2 paragraphs.\nNow: “[Service description from the CMS.]”",
+          "AB.TOURS UAE delivers end-to-end MICE management across Dubai, Abu Dhabi, and global business hubs for corporate planners, international associations, and B2B travel partners. From executive retreats and high-impact incentive trips to international conferences and exhibitions, our specialists manage venue sourcing, contracted hotel blocks, gala dinners, and tailored group itineraries built around your goals.\nSupported in the UAE by our sister mobility division, AB Transport, and backed by trusted global hospitality partners abroad, we coordinate seamless flight bookings, airport arrivals, delegation transfers, and dedicated on-site event teams from initial planning through final departure."
+        ],
+        [
+          "What we handle",
+          "List",
+          "4–6 points.\nNow: “Venue sourcing · Incentive programmes · Delegate transport · On-site event team”",
+          "Venue Sourcing: Local and global hotels.\nIncentive Programs: Custom group travel itineraries and galas.\nConference Logistics: Scheduling, registration, and production.\nDelegate Mobility: Group flights and fleet shuttles.\nOn-Site Team: Dedicated event coordinators."
+        ],
+        [
+          "Section photo",
+          "Image",
+          "Portrait photo, at least 1200 × 1600 px (3:4), JPG.",
+          "Keep"
+        ],
+        [
+          "Enquiry band heading",
+          "Text",
+          "Now: “Talk to us about MICE”",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Visa Services"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /b2b-corporate/visa-services"
+    },
+    {
+      "type": "table",
+      "tableIndex": 3,
+      "precedingText": "Page: /b2b-corporate/visa-services",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          "Keep"
+        ],
+        [
+          "Page title",
+          "Text",
+          "Now: “Visa Services”",
+          "Keep"
+        ],
+        [
+          "Intro",
+          "Text",
+          "Now: “UAE visa support for tourists, groups and business visitors.”",
+          "Keep"
+        ],
+        [
+          "Service description",
+          "Text",
+          "1–2 paragraphs.\nNow: “[Service description from the CMS.]”",
+          "AB.TOURS UAE provides end-to-end UAE visa assistance for leisure guests, corporate delegates, and global travel agencies. Whether arranging 30-day or 60-day single and multiple-entry tourist visas, transit permits, or business visit authorizations, our dedicated visa desk manages every application with precision, speed, and full regulatory compliance."
+        ],
+        [
+          "What we handle",
+          "List",
+          "4–6 points.\nNow: “Tourist visas · Group visas · Business visit visas · Document checks”",
+          "Tourist Visas: 30- and 60-day permits.\nGroup Visas: Bulk tour and MICE filings.\nBusiness Visas: Corporate and trade entry permits.\nDocument Checks: Pre-submission compliance review.\nTransit Visas: Short-stay stopover permits."
+        ],
+        [
+          "Section photo",
+          "Image",
+          "Portrait photo, at least 1200 × 1600 px (3:4), JPG.",
+          "Keep"
+        ],
+        [
+          "Enquiry band heading",
+          "Text",
+          "Now: “Talk to us about Visa Services”",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Corporate Travel"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /b2b-corporate/corporate-travel"
+    },
+    {
+      "type": "table",
+      "tableIndex": 4,
+      "precedingText": "Page: /b2b-corporate/corporate-travel",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          "Keep"
+        ],
+        [
+          "Page title",
+          "Text",
+          "Now: “Corporate Travel”",
+          "Keep"
+        ],
+        [
+          "Intro",
+          "Text",
+          "Now: “Business trips to and within the UAE, handled end to end.”",
+          "Seamless business travel across the UAE and international destinations, managed end to end with dedicated support."
+        ],
+        [
+          "Service description",
+          "Text",
+          "1–2 paragraphs.\nNow: “[Service description from the CMS.]”",
+          "AB.TOURS UAE manages corporate travel programs for regional enterprises, visiting executives, and international business delegations across Dubai, Abu Dhabi, and global business hubs. From flexible airfare and contracted business hotels to entry permits and local ground transport with our sister company, AB Transport, our specialists coordinate every detail around your schedule."
+        ],
+        [
+          "What we handle",
+          "List",
+          "4–6 points.\nNow: “Flights and hotels · Transport and meetings · Travel policies · Account management”",
+          "Flights & Hotels: Global corporate fares and rates.\nChauffeur & Transfers: Airport meet-and-greet via AB Transport.\nMeeting Logistics: Boardroom venues and roadshow coordination.\nBusiness Visas: UAE and international entry permits.\nAccount Support: Single-point, 24/7 itinerary care."
+        ],
+        [
+          "Section photo",
+          "Image",
+          "Portrait photo, at least 1200 × 1600 px (3:4), JPG.",
+          "change"
+        ],
+        [
+          "Enquiry band heading",
+          "Text",
+          "Now: “Talk to us about Corporate Travel”",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "How we work"
+    },
+    {
+      "type": "paragraph",
+      "text": "Same four steps on every B2B page."
+    },
+    {
+      "type": "table",
+      "tableIndex": 5,
+      "precedingText": "Same four steps on every B2B page.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Steps",
+          "List",
+          "Step name and one line each.\nNow: “Brief — Your requirements, dates and volumes. · Proposal — Rates, options and timeline. · Delivery — Our team on the ground. · Review — Reporting and feedback.”",
+          "Keep"
+        ]
+      ]
+    }
+  ]
+}

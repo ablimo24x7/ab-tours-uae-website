@@ -1,0 +1,735 @@
+{
+  "file": "05 Day Trips.docx",
+  "sections": [
+    {
+      "type": "paragraph",
+      "text": "AB Tours UAE website"
+    },
+    {
+      "type": "paragraph",
+      "text": "Day trips"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Day Trips page and each day trip. Day trips also appear on emirate pages and in “Top things to do” on the homepage."
+    },
+    {
+      "type": "paragraph",
+      "text": "How to fill this form"
+    },
+    {
+      "type": "paragraph",
+      "text": "Write in the yellow column. Where the prototype text is shown as “Now”, write “Keep” if it is fine, or give your new text."
+    },
+    {
+      "type": "paragraph",
+      "text": "For photos and videos, write the file name in the yellow column and send the files in one folder named after this form (for example “02 Homepage”)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sizes are recommended minimums. Larger originals are better; we resize and compress them for the website."
+    },
+    {
+      "type": "paragraph",
+      "text": "Only send photos and videos you own or have permission to use. Please add the photographer’s name if a credit is needed."
+    },
+    {
+      "type": "paragraph",
+      "text": "If something is not ready, leave it blank and tell us when it will be available."
+    },
+    {
+      "type": "paragraph",
+      "text": "Please return by: 27 November 2026"
+    },
+    {
+      "type": "paragraph",
+      "text": "Day Trips page"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /uae-experiences/day-trips"
+    },
+    {
+      "type": "table",
+      "tableIndex": 0,
+      "precedingText": "Page: /uae-experiences/day-trips",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Cover video",
+          "Video",
+          "Optional MP4 video, 10–20 seconds, 1920 × 1080, sound not needed, under 15 MB. If there is no video, the photo is shown.",
+          ""
+        ],
+        [
+          "Page title",
+          "Text",
+          "Now: “Day Trips”",
+          "Day Trips"
+        ],
+        [
+          "Intro",
+          "Text",
+          "Now: “Full days out from Dubai with a guide and private transport — the easiest way to see more of the Emirates.”",
+          "Day trips from Dubai with a guide and private transport — the easiest way to see more of the Emirates."
+        ],
+        [
+          "Enquiry band",
+          "Text",
+          "Heading and one line.\nNow: “Planning several days out? — We can link day trips into one smooth plan.”",
+          "Planning day trips? — We can link them into one smooth plan."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Day trip 1: Abu Dhabi in a day"
+    },
+    {
+      "type": "table",
+      "tableIndex": 1,
+      "precedingText": "Day trip 1: Abu Dhabi in a day",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Title",
+          "Text",
+          "Now: “Abu Dhabi in a day”",
+          "Keep"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Abu Dhabi”",
+          "Keep"
+        ],
+        [
+          "Short description",
+          "Text",
+          "One line for the card.\nNow: “Sheikh Zayed Grand Mosque, the Corniche and Saadiyat.”",
+          "Keep"
+        ],
+        [
+          "Card photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Keep"
+        ],
+        [
+          "Duration and transport",
+          "Text",
+          "Now: “Full day · private transport”",
+          "Keep"
+        ],
+        [
+          "Pickup",
+          "Text",
+          "Where and when guests are collected.",
+          "Dubai, morning"
+        ],
+        [
+          "Highlights",
+          "List",
+          "3–6 points.",
+          "Grand Mosque: Sheikh Zayed Grand Mosque guided visit\nWaterfront & Palaces: Abu Dhabi Corniche, Emirates Palace & Qasr Al Watan drive-by\nLocal Heritage: Heritage Village & Dates Market\nYas Island: Scenic drive & Ferrari World photo stop"
+        ],
+        [
+          "Included",
+          "List",
+          "What the price includes.",
+          "*Private Dubai hotel pickup & drop-off in an A/C vehicle\n*Licensed English-speaking tour guide (10 hrs)\n*Sheikh Zayed Grand Mosque guided tour\n*Abu Dhabi Corniche scenic drive & photo stop\n*Emirates Palace Hotel photo stop\n*Heritage Village & Dates Market visit\n*Qasr Al Watan external drive-by\n*Yas Island drive-through & Ferrari World photo stop"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” per person, or “Price on request”.",
+          "AED 1450 per vehicle (up to 3 guest)"
+        ],
+        [
+          "Gallery",
+          "Image",
+          "3–6 more photos. Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Day trip 2: Dubai in a day"
+    },
+    {
+      "type": "table",
+      "tableIndex": 2,
+      "precedingText": "Day trip 2: Dubai in a day",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Title",
+          "Text",
+          "Now: “Desert evening”",
+          "Dubai in a day"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Dubai”",
+          "Dubai"
+        ],
+        [
+          "Short description",
+          "Text",
+          "One line for the card.\nNow: “Dune drive, sunset and dinner at a desert camp.”",
+          "Historic souqs, Dubai Creek, and Al Fahidi to Burj Khalifa, and Atlantis The Palm."
+        ],
+        [
+          "Card photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru Gemini AI\nGemini_Dubai in a Day Tour_Generated_Image.jpg"
+        ],
+        [
+          "Duration and transport",
+          "Text",
+          "Now: “Full day · private transport”",
+          "Keep"
+        ],
+        [
+          "Pickup",
+          "Text",
+          "Where and when guests are collected.",
+          "Dubai, morning"
+        ],
+        [
+          "Highlights",
+          "List",
+          "3–6 points.",
+          "Old Dubai: Spice & Gold Souqs, Creek Abra & Al Fahidi\nCultural Icons: Dubai Frame, Zabeel Palace, Jumeirah Mosque & Etihad Museum\nDowntown Dubai: Burj Khalifa & Dubai Mall\nPalm Jumeirah: Scenic drive & Atlantis views\nDubai Marina: Waterfront skyline & promenade"
+        ],
+        [
+          "Included",
+          "List",
+          "What the price includes.",
+          "*Private Dubai hotel pickup & A/C transfers\n*Licensed English-speaking guide (10 hrs)\n*Deira Spice & Gold Souqs shopping\n*Dubai Creek Abra ride to Bur Dubai\n*Al Fahidi (Bastakiya) & heritage house visit\n*Dubai Frame & Zabeel Palace photo stops\n*Jumeirah Mosque & Etihad Museum drive-by\n*Islamic Art Centre visit\n*Burj Khalifa photo stops\n*Palm Jumeirah crescent & Atlantis views"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” per person, or “Price on request”.",
+          "AED 1350 per vehicle (up to 3 guests)"
+        ],
+        [
+          "Gallery",
+          "Image",
+          "3–6 more photos. Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Day trip 3: Hatta mountains"
+    },
+    {
+      "type": "table",
+      "tableIndex": 3,
+      "precedingText": "Day trip 3: Hatta mountains",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Title",
+          "Text",
+          "Now: “Hatta mountains”",
+          "Keep"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Dubai”",
+          "Keep"
+        ],
+        [
+          "Short description",
+          "Text",
+          "One line for the card.\nNow: “Turquoise water and kayaking in the Hajar Mountains.”",
+          "Keep"
+        ],
+        [
+          "Card photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru Gemini AI\nGemini_Hatta Day Trip_Generated_Image.jpg"
+        ],
+        [
+          "Duration and transport",
+          "Text",
+          "Now: “Full day · private transport”",
+          ""
+        ],
+        [
+          "Pickup",
+          "Text",
+          "Where and when guests are collected.",
+          ""
+        ],
+        [
+          "Highlights",
+          "List",
+          "3–6 points.",
+          ""
+        ],
+        [
+          "Included",
+          "List",
+          "What the price includes.",
+          ""
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” per person, or “Price on request”.",
+          ""
+        ],
+        [
+          "Gallery",
+          "Image",
+          "3–6 more photos. Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Day trip 4: Al Ain oasis"
+    },
+    {
+      "type": "table",
+      "tableIndex": 4,
+      "precedingText": "Day trip 4: Al Ain oasis",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Title",
+          "Text",
+          "Now: “Al Ain oasis”",
+          "Al Ain in day"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Abu Dhabi”",
+          "Al Ain"
+        ],
+        [
+          "Short description",
+          "Text",
+          "One line for the card.\nNow: “Date palms, old forts and the garden city.”",
+          "Al Ain’s heritage sites, mountain views, and Emirati traditions."
+        ],
+        [
+          "Card photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Keep"
+        ],
+        [
+          "Duration and transport",
+          "Text",
+          "Now: “Full day · private transport”",
+          "Keep"
+        ],
+        [
+          "Pickup",
+          "Text",
+          "Where and when guests are collected.",
+          "Dubai, Morning"
+        ],
+        [
+          "Highlights",
+          "List",
+          "3–6 points.",
+          "Oasis & Heritage: UNESCO Al Ain Oasis & historic Al Jahili Fort\nLocal Culture: Traditional Camel Market experience\nJebel Hafeet: Scenic mountain drive & summit views\nGreen Mubazzarah: Natural hot springs & gardens\nTailored Stop: Sheikh Zayed Palace Museum, Qasr Al Muwaiji, or Al Ain Zoo"
+        ],
+        [
+          "Included",
+          "List",
+          "What the price includes.",
+          "Private Dubai hotel pickup & drop-off (Dubai or Abu Dhabi) in an A/C vehicle\nLicensed English-speaking tour guide (10 hrs)\nUNESCO-listed Al Ain Oasis walk\nAl Ain National Museum & Al Jahili Fort visit\nTraditional Camel Market walk (subject to operating hours)\nJebel Hafeet mountain drive & summit views\nGreen Mubazzarah hot springs stop\nOptional Sheikh Zayed Palace Museum visit\nOptional lunch at a local Emirati restaurant\nChoice of Al Ain Zoo or Qasr Al Muwaiji"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” per person, or “Price on request”.",
+          "AED 1520 per vehicle (up to 3 guests)"
+        ],
+        [
+          "Gallery",
+          "Image",
+          "3–6 more photos. Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Day trip 5: Sharjah heritage"
+    },
+    {
+      "type": "table",
+      "tableIndex": 5,
+      "precedingText": "Day trip 5: Sharjah heritage",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Title",
+          "Text",
+          "Now: “Sharjah heritage”",
+          "Keep"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Sharjah”",
+          "Keep"
+        ],
+        [
+          "Short description",
+          "Text",
+          "One line for the card.\nNow: “Heritage area, museums and the waterfront.”",
+          "Uncover Sharjah’s rich Islamic heritage, vibrant souqs, and iconic landmarks."
+        ],
+        [
+          "Card photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Keep"
+        ],
+        [
+          "Duration and transport",
+          "Text",
+          "Now: “Full day · private transport”",
+          "Half day * Private Transport"
+        ],
+        [
+          "Pickup",
+          "Text",
+          "Where and when guests are collected.",
+          "Dubai, Morning"
+        ],
+        [
+          "Highlights",
+          "List",
+          "3–6 points.",
+          "Islamic Heritage: Museum of Islamic Civilization & King Faisal Mosque\nCultural Landmarks: Quran Roundabout & Sharjah Heritage Museum\nTraditional Souqs: Souk Al Arsah & Blue Souk"
+        ],
+        [
+          "Included",
+          "List",
+          "What the price includes.",
+          "*Private Dubai hotel pickup & drop-off in an A/C vehicle\n*Licensed English-speaking tour guide (5 hrs)\n*Sharjah Museum of Islamic Civilization visit\n*Quran Roundabout photo stop\n*Sharjah Heritage Museum visit\n*Souk Al Arsah traditional market walk\n*King Faisal Mosque photo stop\n*Blue Souk drive-by"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” per person, or “Price on request”.",
+          "AED 950 per vehicle (up to 3 guests)"
+        ],
+        [
+          "Gallery",
+          "Image",
+          "3–6 more photos. Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Day trip 6: Ras Al Khaimah day"
+    },
+    {
+      "type": "table",
+      "tableIndex": 6,
+      "precedingText": "Day trip 6: Ras Al Khaimah day",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Title",
+          "Text",
+          "Now: “Jebel Jais day”",
+          "Ras Al Khaimah in a day"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Ras Al Khaimah”",
+          "Ras Al Khaimah"
+        ],
+        [
+          "Short description",
+          "Text",
+          "One line for the card.\nNow: “Mountain roads, viewpoints and fresh air.”",
+          "Uncover Ras Al Khaimah’s heritage, historic forts, and scenic coastline."
+        ],
+        [
+          "Card photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Keep"
+        ],
+        [
+          "Duration and transport",
+          "Text",
+          "Now: “Full day · private transport”",
+          "Keep"
+        ],
+        [
+          "Pickup",
+          "Text",
+          "Where and when guests are collected.",
+          "Dubai Morning"
+        ],
+        [
+          "Highlights",
+          "List",
+          "3–6 points.",
+          "Historic Landmarks: Dhayah Fort & panoramic hilltop views\nCoastal & Local Heritage: Al Rams Fishing Village drive & optional Suwaidi Pearls Farm\nArabian Gulf Views: Scenic coastal drive & photo stops"
+        ],
+        [
+          "Included",
+          "List",
+          "What the price includes.",
+          "*Private Dubai hotel pickup & drop-off in an A/C vehicle\n*Licensed English-speaking guide (10 hrs)\n*Optional Suwaidi Pearls Farm guided tour\n*Dhayah Fort visit & panoramic hilltop views\n*Al Rams fishing village & scenic coastline drive\n*Optional lunch at The Farmhouse (Ritz-Carlton Al Wadi) or 1484 by Puro"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” per person, or “Price on request”.",
+          "AED 1450 per vehicle (up to 3 guests)"
+        ],
+        [
+          "Gallery",
+          "Image",
+          "3–6 more photos. Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Day trip 7: East coast & Fujairah"
+    },
+    {
+      "type": "table",
+      "tableIndex": 7,
+      "precedingText": "Day trip 7: East coast & Fujairah",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Title",
+          "Text",
+          "Now: “East coast & Fujairah”",
+          "Keep"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Fujairah”",
+          "Keep"
+        ],
+        [
+          "Short description",
+          "Text",
+          "One line for the card.\nNow: “Beaches, snorkelling and mountain views.”",
+          "Keep"
+        ],
+        [
+          "Card photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru Gemini AI\nGemini_East Coast and Fujairah_Generated_Image.jpg"
+        ],
+        [
+          "Duration and transport",
+          "Text",
+          "Now: “Full day · private transport”",
+          "Keep"
+        ],
+        [
+          "Pickup",
+          "Text",
+          "Where and when guests are collected.",
+          "Dubai, Morning"
+        ],
+        [
+          "Highlights",
+          "List",
+          "3–6 points.",
+          "Historic Landmarks: Fujairah Fort & Al Badiyah Mosque\nHajar Mountains: Scenic drive & photo stops\nLocal Culture: Friday Market & Fujairah Museum\nEast Coast Beaches: Sandy Beach & Al Aqah Beach relaxation"
+        ],
+        [
+          "Included",
+          "List",
+          "What the price includes.",
+          "*Private Dubai hotel pickup & drop-off in an A/C vehicle\n*Licensed English-speaking guide (10 hrs)\n*Scenic drive from Dubai to Fujairah via Sheikh Mohammed Bin Zayed Road\n*Fujairah Fort photo stop\n*Al Badiyah Mosque visit\n*Hajar Mountains scenic drive & viewpoint photo stops\n*Friday Market browse (local fruits, pottery & carpets)\n*Lunch at a local restaurant or beach resort\n*Fujairah Museum visit"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” per person, or “Price on request”.",
+          "AED 1450 per vehicle (up to 3 guests)"
+        ],
+        [
+          "Gallery",
+          "Image",
+          "3–6 more photos. Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Day trip 8: Mangroves by kayak"
+    },
+    {
+      "type": "table",
+      "tableIndex": 8,
+      "precedingText": "Day trip 8: Mangroves by kayak",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Title",
+          "Text",
+          "Now: “Mangroves by kayak”",
+          ""
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Umm Al Quwain”",
+          ""
+        ],
+        [
+          "Short description",
+          "Text",
+          "One line for the card.\nNow: “Quiet lagoons and birdlife.”",
+          ""
+        ],
+        [
+          "Card photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ],
+        [
+          "Duration and transport",
+          "Text",
+          "Now: “Full day · private transport”",
+          ""
+        ],
+        [
+          "Pickup",
+          "Text",
+          "Where and when guests are collected.",
+          ""
+        ],
+        [
+          "Highlights",
+          "List",
+          "3–6 points.",
+          ""
+        ],
+        [
+          "Included",
+          "List",
+          "What the price includes.",
+          ""
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” per person, or “Price on request”.",
+          ""
+        ],
+        [
+          "Gallery",
+          "Image",
+          "3–6 more photos. Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "More day trips"
+    },
+    {
+      "type": "table",
+      "tableIndex": 9,
+      "precedingText": "More day trips",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Additional day trips",
+          "Note",
+          "Copy the rows above for any day trip that is not listed.",
+          ""
+        ]
+      ]
+    }
+  ]
+}

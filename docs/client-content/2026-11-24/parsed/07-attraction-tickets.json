@@ -1,0 +1,1222 @@
+{
+  "file": "07 Attraction Tickets.docx",
+  "sections": [
+    {
+      "type": "paragraph",
+      "text": "AB Tours UAE website"
+    },
+    {
+      "type": "paragraph",
+      "text": "Attraction tickets"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Attraction Tickets page. Tickets are arranged on request; there is no online checkout."
+    },
+    {
+      "type": "paragraph",
+      "text": "How to fill this form"
+    },
+    {
+      "type": "paragraph",
+      "text": "Write in the yellow column. Where the prototype text is shown as “Now”, write “Keep” if it is fine, or give your new text."
+    },
+    {
+      "type": "paragraph",
+      "text": "For photos and videos, write the file name in the yellow column and send the files in one folder named after this form (for example “02 Homepage”)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sizes are recommended minimums. Larger originals are better; we resize and compress them for the website."
+    },
+    {
+      "type": "paragraph",
+      "text": "Only send photos and videos you own or have permission to use. Please add the photographer’s name if a credit is needed."
+    },
+    {
+      "type": "paragraph",
+      "text": "If something is not ready, leave it blank and tell us when it will be available."
+    },
+    {
+      "type": "paragraph",
+      "text": "Please return by: 27 November 2026"
+    },
+    {
+      "type": "paragraph",
+      "text": "Attraction Tickets page"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /uae-experiences/attraction-tickets"
+    },
+    {
+      "type": "table",
+      "tableIndex": 0,
+      "precedingText": "Page: /uae-experiences/attraction-tickets",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          "Keep"
+        ],
+        [
+          "Page title",
+          "Text",
+          "Now: “Attraction Tickets”",
+          "Keep"
+        ],
+        [
+          "Intro",
+          "Text",
+          "Now: “Tickets for the UAE’s best-known attractions, arranged by our team — on their own or as part of your trip.”",
+          "Access to the UAE’s most iconic attractions, personally arranged by our team as a standalone experience or part of your complete journey."
+        ],
+        [
+          "Note under the cards",
+          "Text",
+          "Now: “Ticket requests are confirmed by our team with dates, times and the best combination for your group.”",
+          "Our team confirms every ticket request, matching the ideal dates, time slots, and ticket combinations to your itinerary."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Burj Khalifa observation deck"
+    },
+    {
+      "type": "table",
+      "tableIndex": 1,
+      "precedingText": "Burj Khalifa observation deck",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Burj Khalifa observation deck”",
+          "Keep"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Dubai”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_Burj Khalifa observation deck_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "·       Access to Burj Khalifa observation decks 124-125 floor."
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Non Prime"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 180 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Dubai Frame"
+    },
+    {
+      "type": "table",
+      "tableIndex": 2,
+      "precedingText": "Dubai Frame",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Dubai Frame”",
+          "Keep"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Dubai”",
+          "keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Keep"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "·       Dubai Frame Entrance Tickets\n·       Step back in time at Dubai Past Gallery\n·       Enjoy 360-degree views of Old and New Dubai from a 150-meter high Sky Deck\n·       Walk over the breathtaking Glass Bridge\n·       Glance into Dubai’s imposing future with a Virtual Metropolis experience"
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Standard"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 50 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Dubai Aquarium"
+    },
+    {
+      "type": "table",
+      "tableIndex": 3,
+      "precedingText": "Dubai Aquarium",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Dubai Aquarium”",
+          "Dubai Aquarium Underwater Zoo and Penguin Cove"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Dubai”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Keep"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "Aquarium Tunnel\nUnderwater Zoo\nGuided Behind the Scenes tour\nPenguin Cove"
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Standard"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 142 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Dubai Miracle Garden"
+    },
+    {
+      "type": "table",
+      "tableIndex": 4,
+      "precedingText": "Dubai Miracle Garden",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Dubai Miracle Garden”",
+          "Keep"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Dubai”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Keep"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "Access to the garden with its stunning floral displays.\nThe opportunity to explore themed gardens and admire floral sculptures.\nWell-maintained walking paths and seating areas for relaxation.\nPhoto opportunities among the vibrant blooms.\nAccess to facilities such as restrooms, food outlets, and souvenir shops."
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Standard"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 80 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Butterfly Garden - Dubai"
+    },
+    {
+      "type": "table",
+      "tableIndex": 5,
+      "precedingText": "Butterfly Garden - Dubai",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Dubai Miracle Garden”",
+          "Butterfly Garden - Dubai"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Dubai”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_Dubai Butterfly Garden_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "Access to the butterfly garden to observe a variety of butterfly species.\nSpecially designed enclosures that provide a natural habitat for butterflies.\nEducational exhibits providing insights into butterfly life cycles and behavior.\nWell-maintained walking paths and seating areas for relaxation.\nOpportunities for capturing memorable photographs.\nAccess to facilities such as restrooms, food outlets, and souvenir shops."
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Standard"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 39 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Global Village"
+    },
+    {
+      "type": "table",
+      "tableIndex": 6,
+      "precedingText": "Global Village",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Louvre Abu Dhabi”",
+          "Global Village"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Dubai”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_Dubai Global Village_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "Admission to Global Village\nExperience the Cultural Entertainment with unlimited fun"
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Standard"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 23 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "IMG Worlds of Adventure"
+    },
+    {
+      "type": "table",
+      "tableIndex": 7,
+      "precedingText": "IMG Worlds of Adventure",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Louvre Abu Dhabi”",
+          "IMG Worlds of Adventure"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Dubai”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_IMG Dubai_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "Access to the theme park\n3D rides with hulk, spider man, avengers, etc.\n5D ride with Ben 10.\nRide through Elmore with Gambal and Darwin.\nDinosaur themed carousel.\nIMG Tickets include access to Marvel / Lost Valley / Cartoon Network / IMG Boulevard / The Hunted Town.\nEnjoyment of rides and entertainment options\nAttendance at live shows and performances\nUse of park facilities such as restrooms and first aid stations"
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Standard"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 163 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Ski Dubai Tickets"
+    },
+    {
+      "type": "table",
+      "tableIndex": 8,
+      "precedingText": "Ski Dubai Tickets",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Louvre Abu Dhabi”",
+          "Ski Dubai Tickets"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Dubai”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_Ski Dubai_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "Single entry including unlimited Snow Cavern, Tobogganing, Giant Zorb Ball, Bob Sleigh, Tube Run and Bumper Cars\nOne-time Chairlift Ride\nOne-time Mountain Thriller Ride\nWinter Gear: jacket, trousers, disposable socks and snow boots. Complimentary fleece gloves\nNote: Helmets are compulsory for children under 13 years old."
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Snow Classic Pass"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 205 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Dubai Safari Park"
+    },
+    {
+      "type": "table",
+      "tableIndex": 9,
+      "precedingText": "Dubai Safari Park",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Louvre Abu Dhabi”",
+          "Dubai Safari Park"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Dubai”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_Dubai Safari Park_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "All-day access to Dubai Safari Park.\nAccess to 6 zones (African Village, Asian Village, Explorer Village, Arabian Desert, Kids Farm and Alwadi).\n15 mins Safari Tour at Arabian Desert Zone.\nA wide choice of dining and retail options at additional cost.\nComplimentary parking.\nAccess to 3 live animal presentations as per announced schedule.\nAccess to animal feeding & encounters as per announced schedule\nAccess to wildlife talks as per announced schedule\nAccess to Young Explorer Workshops as per announced schedule"
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Dubai Safari Park Pass"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 43 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Atlantis Aquaventure Waterpark"
+    },
+    {
+      "type": "table",
+      "tableIndex": 10,
+      "precedingText": "Atlantis Aquaventure Waterpark",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Louvre Abu Dhabi”",
+          "Atlantis Aquaventure Waterpark"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Dubai”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_Atlantis Aquaventure_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "·       Access To Atlantis Aquaventure\nEnjoyment of rides and entertainment options\nUse of park facilities such as restrooms and first aid stations"
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Aquaventure Day Pass - All Days"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 215 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Louvre Abu Dhabi"
+    },
+    {
+      "type": "table",
+      "tableIndex": 11,
+      "precedingText": "Louvre Abu Dhabi",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Louvre Abu Dhabi”",
+          "Keep"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Abu Dhabi”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Keep: Generated thru AI\nGemini_Louvre Museum Abu dhabi_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "Entry ticket to Louvre Museum"
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Standard"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 58 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Ferrari World Abu Dhabi"
+    },
+    {
+      "type": "table",
+      "tableIndex": 12,
+      "precedingText": "Ferrari World Abu Dhabi",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Ferrari World Abu Dhabi”",
+          "Keep"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Abu Dhabi”",
+          "keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_Ferrari World Abu Dhabi_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "Admission to Ferrairworld.\nNote: these rides are not included in Ferrari day pass 1) Electric karting  2) Advanced Scuderia Challenge."
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Ferrari World - Day Pass"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 295 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Warner Bros. Yas Island"
+    },
+    {
+      "type": "table",
+      "tableIndex": 13,
+      "precedingText": "Warner Bros. Yas Island",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Ferrari World Abu Dhabi”",
+          "Warner Bros. World - Day Pass"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Abu Dhabi”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_Warner Bros World Abu Dhabi_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "Admission to Warner Bro\nPlease note that the ticket is for single park entry only"
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Warner Bros. World - Day Pass"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 300 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Sea World – Yas Island"
+    },
+    {
+      "type": "table",
+      "tableIndex": 14,
+      "precedingText": "Sea World – Yas Island",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Ferrari World Abu Dhabi”",
+          "Sea World – Yas Island"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Abu Dhabi”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_SeaWorld Abu Dhabi_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "Admission to SeaWorld Abu Dhabi\nAccess to rides and attractions."
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "SeaWorld Day Pass"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 330 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Qasr Al Watan Abu Dhabi"
+    },
+    {
+      "type": "table",
+      "tableIndex": 15,
+      "precedingText": "Qasr Al Watan Abu Dhabi",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Ferrari World Abu Dhabi”",
+          "Qasr Al Watan Abu Dhabi"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Abu Dhabi”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_Qasr Al Watan Abu Dhabi_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "Access to the Qasr Al Watan Palace\nPalace in motion (light show)\nGarden Access\nExhibition Halls\nPresidential Gifts Exhibition"
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Standard"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 42 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Natural History Museum Abu Dhabi"
+    },
+    {
+      "type": "table",
+      "tableIndex": 16,
+      "precedingText": "Natural History Museum Abu Dhabi",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Ferrari World Abu Dhabi”",
+          "Natural History Museum Abu Dhabi"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Abu Dhabi”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_National Museum Abu Dhabi_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "Admission Tickets"
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Standard"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 63 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "TeamLab Phenomena"
+    },
+    {
+      "type": "table",
+      "tableIndex": 17,
+      "precedingText": "TeamLab Phenomena",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Ferrari World Abu Dhabi”",
+          "TeamLab Phenomena"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Abu Dhabi”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_Team Lab Phenomena Abu dhabi_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "Team Lab Phenomena admission ticket"
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Standard"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 133 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The National Aquarium Abu Dhabi"
+    },
+    {
+      "type": "table",
+      "tableIndex": 18,
+      "precedingText": "The National Aquarium Abu Dhabi",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Ferrari World Abu Dhabi”",
+          "The National Aquarium Abu Dhabi"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Abu Dhabi”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_National Aquarium Abu dhabi_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "General Admission Ticket\nA beautiful journey through the Aquarium, whilst exploring all sorts of aquatic life."
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Standard"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 115 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Snow Abu Dhabi"
+    },
+    {
+      "type": "table",
+      "tableIndex": 19,
+      "precedingText": "Snow Abu Dhabi",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Ferrari World Abu Dhabi”",
+          "Snow Abu Dhabi"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Abu Dhabi”",
+          "Keep"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_Snow Abu Dhabi_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "Entry to the Snow Park.\nFleece gloves, jacket, and boots included.\nLocker for personal storage.\nEnjoy unlimited access to any 9 rides"
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Snow Park - Day Pass"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 126 per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Pearls Kingdom Water Park"
+    },
+    {
+      "type": "table",
+      "tableIndex": 20,
+      "precedingText": "Pearls Kingdom Water Park",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Ferrari World Abu Dhabi”",
+          "Pearls Kingdom Water Park"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Abu Dhabi”",
+          "Sharjah"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_Pearls Kingdom Water Park_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "Entry to Pearls Kingdom Water Park\nAccess to all slides and attractions\nLife jackets and other safety equipment"
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Standard"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 152  per person"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Al Ain Zoo"
+    },
+    {
+      "type": "table",
+      "tableIndex": 21,
+      "precedingText": "Al Ain Zoo",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Name",
+          "Text",
+          "Now: “Ferrari World Abu Dhabi”",
+          "Al Ain Zoo Abu"
+        ],
+        [
+          "Emirate",
+          "Text",
+          "Now: “Abu Dhabi”",
+          "Al Ain"
+        ],
+        [
+          "Photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          "Image: Generated thru AI\nGemini_Al Ain Zoo_Generated_Image.jpg"
+        ],
+        [
+          "What’s included",
+          "List",
+          "",
+          "Ticket of  Al Ain Zoo general admission includes:\nAccess to all the exhibits, zones, and attractions within Al Ain Zoo and an opportunity to observe a diverse range of animal species from around the world, including mammals,birds, reptiles, and more."
+        ],
+        [
+          "Ticket types",
+          "List",
+          "For example standard, prime time, combo.",
+          "Standard"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” or “Price on request”.",
+          "From AED 30  per person"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "tableIndex": 22,
+      "precedingText": "Al Ain Zoo",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Additional attractions",
+          "Note",
+          "Copy the rows above for each extra attraction.",
+          ""
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,775 @@
+{
+  "file": "06 Multi-City Packages.docx",
+  "sections": [
+    {
+      "type": "paragraph",
+      "text": "AB Tours UAE website"
+    },
+    {
+      "type": "paragraph",
+      "text": "Multi-city packages"
+    },
+    {
+      "type": "paragraph",
+      "text": "The packages list page and each package detail page with its day-by-day itinerary."
+    },
+    {
+      "type": "paragraph",
+      "text": "How to fill this form"
+    },
+    {
+      "type": "paragraph",
+      "text": "Write in the yellow column. Where the prototype text is shown as “Now”, write “Keep” if it is fine, or give your new text."
+    },
+    {
+      "type": "paragraph",
+      "text": "For photos and videos, write the file name in the yellow column and send the files in one folder named after this form (for example “02 Homepage”)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sizes are recommended minimums. Larger originals are better; we resize and compress them for the website."
+    },
+    {
+      "type": "paragraph",
+      "text": "Only send photos and videos you own or have permission to use. Please add the photographer’s name if a credit is needed."
+    },
+    {
+      "type": "paragraph",
+      "text": "If something is not ready, leave it blank and tell us when it will be available."
+    },
+    {
+      "type": "paragraph",
+      "text": "Please return by: 27 November 2026"
+    },
+    {
+      "type": "paragraph",
+      "text": "Multi-City Packages page"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /uae-experiences/multi-city-packages"
+    },
+    {
+      "type": "table",
+      "tableIndex": 0,
+      "precedingText": "Page: /uae-experiences/multi-city-packages",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Page title",
+          "Text",
+          "Now: “Multi-City Packages”",
+          "UAE Packages"
+        ],
+        [
+          "Intro",
+          "Text",
+          "Now: “Routes across two or more emirates, tailored to your dates, pace and budget.”",
+          "Seamless UAE packages connecting iconic cities, desert escapes, and coastal retreats—personalized to your schedule,pace, and budget."
+        ],
+        [
+          "Enquiry band",
+          "Text",
+          "Heading and one line.\nNow: “Prefer a route made from scratch? — Tell us the emirates you want to see and we’ll design it.”",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "1. 7-Day UAE Highlights"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /uae-experiences/multi-city-packages/7-day-uae-highlights"
+    },
+    {
+      "type": "table",
+      "tableIndex": 1,
+      "precedingText": "Page: /uae-experiences/multi-city-packages/7-day-uae-highlights",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Title",
+          "Text",
+          "Now: “7-Day UAE Highlights”",
+          "Dubai Shopping Escape"
+        ],
+        [
+          "Days and style",
+          "Text",
+          "Now: “7 days · Culture”",
+          "5 days * Shopping"
+        ],
+        [
+          "Route",
+          "List",
+          "Emirates in order.\nNow: “Dubai · Abu Dhabi · Sharjah · Ras Al Khaimah”",
+          "Dubai"
+        ],
+        [
+          "Intro",
+          "Text",
+          "One or two sentences.\nNow: “Four emirates in a week: city, capital, culture and mountains, at a comfortable pace.”",
+          "Immerse yourself in Dubai’s world-class retail scene—from luxury fashion and outlet bargains to curated mall experiences and VAT refund support."
+        ],
+        [
+          "Main photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          "Image: Generated thru Gemini AI\nGemini_Dubai Shopping Escape_Generated_Image.jpg"
+        ],
+        [
+          "Summary",
+          "Text",
+          "Who it suits, what it covers, how it can be adjusted.\nNow: “[Short summary: who this package suits, what it covers and how our team adjusts it.]”",
+          "Ideal for style-conscious travelers and families, this 5-day Dubai luxury shopping getaway pairs VIP airport transfers,express check-in, and VAT refund assistance with curated access to Fashion Avenue, Mall of the Emirates, Ski Dubai, and Global Village. Our local Dubai specialists can tailor every detail—from private chauffeurs and fine dining to Burj Khalifa tickets—to suit your style, budget, and travel dates."
+        ],
+        [
+          "Day 1",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Arrive and settle in · Met at the airport by AB Transport and taken to your hotel.”",
+          "Arrival in Dubai\nUpon arrival at Dubai International Airport, guests are greeted by a dedicated representative and transferred via private vehicle to their selected hotel. Express check-in is arranged to ensure a smooth and efficient arrival experience. The remainder of the day is at leisure, with the option to visit Dubai Mall for an introductory retail immersion and a first glimpse of the city’s luxury landscape. Overnight stay in Dubai."
+        ],
+        [
+          "Day 2",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Old Dubai and the creek · Wind-tower houses, an abra crossing and the souks with a local guide.”",
+          "Mall of the Emirates & Luxury Retail\nGuests begin the day with entry to Ski Dubai, choosing between the Snow Park or Slope Pass for a refreshing indoor adventure. This is followed by a curated walkthrough of high-end designer boutiques including Chanel, Gucci, and Louis Vuitton, enhanced by a pre-arranged personal shopper session. For those seeking a refined culinary break, lunch can be arranged at Emporio Armani Caffè. Overnight stay in Dubai.\nImage: Generated thru Gemii AI\nGemini_Dubai Shopping Escape Day 2_Generated_Image.jpg"
+        ],
+        [
+          "Day 3",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Into the desert · Afternoon dune drive, sunset and dinner at a desert camp.”",
+          "Premium Mall Circuit\nThe itinerary continues with a full-day exploration of Dubai Mall, featuring Fashion Avenue, Galeries Lafayette, and Bloomingdale’s—offering a comprehensive luxury retail experience. Optional enhancements include access to Dubai Aquarium or the At The Top observation deck at Burj Khalifa. In the evening, guests may unwind at City Walk, known for its boutique shopping, upscale dining, and vibrant atmosphere. Overnight stay in Dubai.\nImage: Photo credit Pixabay\nDubai Shopping Escape Day 3-12019-dubai-82438_1920.jpg"
+        ],
+        [
+          "Day 4",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Abu Dhabi · The capital · Sheikh Zayed Grand Mosque and the Saadiyat cultural district.”",
+          "Outlet & Global Retail Experience\nMorning free for leisure or Shopping. In the evening, the itinerary shifts to Global Village, showcasing international retail pavilions, cultural exhibits, and diverse culinary offerings. Alternatively, guests may revisit Mall of the Emirates or explore Dubai Festival City for additional shopping and entertainment options. Overnight stay in Dubai.\nImage: Photo credit Image by Wian Juanico from Pixabay\nDubai Shopping Escape Day 4 - wian-dubai-1235953_1920.jpg"
+        ],
+        [
+          "Day 5",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Sharjah · Heritage and museums · Sharjah’s heritage area and museums at an easy pace.”",
+          "Departure from Dubai\nFollowing breakfast at the hotel, guests receive VAT refund assistance before being transferred privately to Dubai International Airport for their onward journey."
+        ],
+        [
+          "Included",
+          "List",
+          "Now: “[Hotel nights] · Transfers by AB Transport · [Guided visits] · [Meals]”",
+          "INCLUSIONS\n- Hotel accommodation\n- Daily breakfast\n- Private airport transfers (arrival & departure)\n- Sightseeing tours (SIC basis unless stated):\no   Ski Dubai entry.\no   Dubai Mall\no   Global Village\no   VAT refund assistance.\n- Travel Insurance"
+        ],
+        [
+          "Shaped around you",
+          "List",
+          "Now: “Change dates or pace · Choose hotel level · Add an emirate · Private or small group”",
+          "Keep"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” per person, or “Price on request”.\nNow: “From AED [price] per person, or price on request”",
+          "From USD 434*  per person on twin sharing basis"
+        ],
+        [
+          "Itinerary PDF",
+          "File",
+          "Optional downloadable itinerary.",
+          ""
+        ],
+        [
+          "FAQ 1",
+          "Text",
+          "Now: “Can I change the dates or hotels?”",
+          "Yes. All AB Tours packages are fully flexible—you can customize your travel dates, extend your stay, or upgrade and swap hotels across our partner properties in Dubai to match your budget and preferred location."
+        ],
+        [
+          "FAQ 2",
+          "Text",
+          "Now: “Is it private or shared?”",
+          "This itinerary includes private airport transfers and personalized retail arrangements for your group, while select attraction entries (such as Ski Dubai and Global Village) are shared public venues. Private chauffeur standby and exclusive guided tours can also be added upon request."
+        ],
+        [
+          "FAQ 3",
+          "Text",
+          "Now: “Do you help with the UAE visa?”",
+          "Yes. Our Dubai team provides full UAE tourist visa processing and assistance—just share your passport copy and travel dates, and we will handle the application and requirements smoothly ahead of your trip."
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2. Dubai & Abu Dhabi for Families"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /uae-experiences/multi-city-packages/5-day-dubai-abu-dhabi-family"
+    },
+    {
+      "type": "table",
+      "tableIndex": 2,
+      "precedingText": "Page: /uae-experiences/multi-city-packages/5-day-dubai-abu-dhabi-family",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Title",
+          "Text",
+          "Now: “Dubai & Abu Dhabi for Families”",
+          "Dubai Shopping & Heritage Experience"
+        ],
+        [
+          "Days and style",
+          "Text",
+          "Now: “5 days · Family”",
+          "5 days * Family * Couples"
+        ],
+        [
+          "Route",
+          "List",
+          "Emirates in order.\nNow: “Dubai · Abu Dhabi”",
+          "Dubai"
+        ],
+        [
+          "Intro",
+          "Text",
+          "One or two sentences.\nNow: “Beaches, theme parks and short, easy days built around children.”",
+          "Uncover Dubai’s irresistible mix of world-class shopping, rich cultural heritage, and thrilling experiences—all seamlessly packaged into a high-impact itinerary designed to captivate, convert, and deliver exceptional value."
+        ],
+        [
+          "Main photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          "Keep"
+        ],
+        [
+          "Summary",
+          "Text",
+          "Who it suits, what it covers, how it can be adjusted.\nNow: “[Short summary: who this package suits, what it covers and how our team adjusts it.]”",
+          "Ideal for first-time visitors, couples, and families wanting a balanced Dubai trip, this 5-day package covers private airport transfers, Al Seef tastings, a dhow cruise dinner, Ski Dubai, personal luxury shopping, a city tour, a desert safari, outlet and mall visits, Global Village, and VAT refund support. Our Dubai specialists can tailor hotels, pacing, and add-ons—including Burj Khalifa and Sky Views—to suit your dates and budget."
+        ],
+        [
+          "Day 1",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Arrive and settle in · Met at the airport by AB Transport and taken to your hotel.”",
+          "Arrival & Cultural Immersion\nUpon arrival at Dubai International Airport, guests are welcomed and transferred via private vehicle to their selected hotel for check-in and leisure time.\nIn the evening, guests visit the Al Seef heritage district, featuring Emirati street food tastings and cultural storytelling. The experience continues with a traditional dhow cruise dinner, offering panoramic nighttime views of Dubai’s skyline.\nOvernight stay in Dubai.\nImage: Downloaded from Canva\nAl Seef Dubai Day 1.jpg"
+        ],
+        [
+          "Day 2",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Old Dubai and the creek · Wind-tower houses, an abra crossing and the souks with a local guide.”",
+          "Indoor Adventure & Luxury Retail\nThe day begins with an immersive visit to Ski Dubai, where guests may choose between the Snow Park or Slope Pass experience.\nThis is followed by a curated luxury retail walkthrough led by a personal shopper, highlighting flagship boutiques including Chanel, Gucci, and Louis Vuitton. Overnight stay in Dubai.\nImage: Downloaded from Dubai Economy & Tourism\nDET_Ski Dubai_1.jpg"
+        ],
+        [
+          "Day 3",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Into the desert · Afternoon dune drive, sunset and dinner at a desert camp.”",
+          "Heritage Discovery & Desert Safari\nGuests embark on a half-day guided city tour, including visits to the Dubai Gold Souk and other historic landmarks.\nIn the evening, a premium desert safari experience awaits—featuring dune bashing, sandboarding, camel rides, and a traditional BBQ dinner under the stars in a Bedouin-style camp. Overnight stay in Dubai.\nImage: Keep"
+        ],
+        [
+          "Day 4",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Abu Dhabi · The capital · Sheikh Zayed Grand Mosque and the Saadiyat cultural district.”",
+          "Value Shopping & Global Village Showcase\nThe morning is dedicated to outlet shopping at The Outlet Village, offering premium brands at attractive rates.\nOptional visits to Sky Views Observatory is  available for added experiential depth Or  In the afternoon, guests explore Dubai Mall’s Fashion Avenue, Dubai Aquarium, and may opt for the At The Top experience at Burj Khalifa.\nThe day concludes with a visit to Global Village, featuring international retail, cultural pavilions, and live entertainment. Overnight stay in Dubai.\nImage: Generated thru Gemini AI\nGemini_Dubai Global Village_Generated_Image.jpg"
+        ],
+        [
+          "Day 5",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Departure · Transfer to the airport with AB Transport.”",
+          "Departure & VAT Refund Support\nFollowing breakfast at the hotel, guests receive assistance with VAT refund procedures before being transferred privately to Dubai International Airport for onward travel."
+        ],
+        [
+          "Included",
+          "List",
+          "Now: “[Hotel nights] · Transfers by AB Transport · [Guided visits] · [Meals]”",
+          "INCLUSIONS\n- Hotel accommodation\n- Daily breakfast\n- Private airport transfers\n- Sightseeing tours (SIC basis unless stated)\no   Dhow Cruise Dinner at Al Seef\no   Ski Dubai entry\no   Desert Safari with BBQ Dinner\no   Dubai Half-day City Tour with Visit to Dubai Gold Souk\no   Global Village entry\n- Travel Insurance"
+        ],
+        [
+          "Shaped around you",
+          "List",
+          "Now: “Change dates or pace · Choose hotel level · Add an emirate · Private or small group”",
+          "Keep"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” per person, or “Price on request”.\nNow: “From AED [price] per person, or price on request”",
+          "From USD 443* per person on twin sharing basis"
+        ],
+        [
+          "Itinerary PDF",
+          "File",
+          "Optional downloadable itinerary.",
+          ""
+        ],
+        [
+          "FAQ 1",
+          "Text",
+          "Now: “Can I change the dates or hotels?”",
+          "Yes. All AB Tours packages are fully customizable—you can adjust your travel dates, extend your stay, or upgrade and switch hotels across our partner properties in Dubai to match your budget and preferred location."
+        ],
+        [
+          "FAQ 2",
+          "Text",
+          "Now: “Is it private or shared?”",
+          "This package combines private airport transfers, a private city tour, and personalized shopping arrangements with shared public venues and group experiences (such as Ski Dubai, the dhow cruise dinner, desert safari, and Global Village).Private vehicles and exclusive guides for all activities can be arranged upon request."
+        ],
+        [
+          "FAQ 3",
+          "Text",
+          "Now: “Do you help with the UAE visa?”",
+          "Yes. Our Dubai team provides full UAE tourist visa processing and assistance—just share your passport copy and travel dates, and we will handle the application and requirements smoothly ahead of your trip."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "3. Desert & Heritage Escape"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /uae-experiences/multi-city-packages/4-day-desert-and-heritage"
+    },
+    {
+      "type": "table",
+      "tableIndex": 3,
+      "precedingText": "Page: /uae-experiences/multi-city-packages/4-day-desert-and-heritage",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Title",
+          "Text",
+          "Now: “Desert & Heritage Escape”",
+          "Family Fun in the Emirate"
+        ],
+        [
+          "Days and style",
+          "Text",
+          "Now: “4 days · Desert”",
+          "5 days * Family"
+        ],
+        [
+          "Route",
+          "List",
+          "Emirates in order.\nNow: “Dubai · Al Ain”",
+          "Dubai * Abu Dhabi"
+        ],
+        [
+          "Intro",
+          "Text",
+          "One or two sentences.\nNow: “Dunes, a desert camp and the oasis town of Al Ain.”",
+          "A playful, memory-making itinerary designed for families with children—blending interactive attractions, wildlife encounters, and cultural touchpoints across Dubai and Abu Dhabi."
+        ],
+        [
+          "Main photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          "Keep"
+        ],
+        [
+          "Summary",
+          "Text",
+          "Who it suits, what it covers, how it can be adjusted.\nNow: “[Short summary: who this package suits, what it covers and how our team adjusts it.]”",
+          "Ideal for families with children and multi-generational groups, this 5-day UAE trip covers private airport transfers, Dubai Parks and Resorts (Motiongate or LEGOLAND), Dubai Miracle Garden, an Abu Dhabi day trip to Louvre Abu Dhabi and Emirates Park Zoo, and VAT refund support. Our Dubai specialists can adjust hotels, pacing, and add-ons—like Dubai Safari Park or Warner Bros. World—to fit your dates and budget."
+        ],
+        [
+          "Day 1",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Arrive and settle in · Met at the airport by AB Transport and taken to your hotel.”",
+          "Arrival & Leisure\nUpon arrival at Dubai International airport, guests will be welcomed with a private airport transfer followed by hotel check-in. In the evening, an optional visit to Dubai Festival City offers waterfront dining and the captivating IMAGINE light and water show. Overnight stay in Dubai.\nImage: Generated thru Gemini AI\nGemini_Imagine Dubai Festival City_Generated_Image.jpg"
+        ],
+        [
+          "Day 2",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Old Dubai and the creek · Wind-tower houses, an abra crossing and the souks with a local guide.”",
+          "Dubai Parks & Resorts Adventure\nEnjoy full-day access to either Motiongate Dubai or LEGOLAND Dubai, offering immersive entertainment for all ages. Overnight stay in Dubai.\nImage: Generated thru Gemini AI\nGemini_Dubai Parks Resorts_Generated_Image.jpg"
+        ],
+        [
+          "Day 3",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Into the desert · Afternoon dune drive, sunset and dinner at a desert camp.”",
+          "Wildlife & Wonder\n Begin the day with an optional guided tram tour at Dubai Safari Park. In the afternoon, explore the vibrant displays at Dubai Miracle Garden. Overnight stay in Dubai.\nImage: Keep"
+        ],
+        [
+          "Day 4",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Departure · Transfer to the airport with AB Transport.”",
+          "Abu Dhabi Excursion\n Embark on a day trip to Abu Dhabi, featuring visits to the Louvre Abu Dhabi and Emirates Park Zoo. Guests may opt to upgrade their experience with entry to Warner Bros. World. Overnight stay in Dubai.\nImage: Keep"
+        ],
+        [
+          "Day 5",
+          "Text + Image",
+          "",
+          "Departure\nFollowing breakfast, guests will receive assistance with VAT refund procedures before their private airport transfer."
+        ],
+        [
+          "Included",
+          "List",
+          "Now: “[Hotel nights] · Transfers by AB Transport · [Guided visits] · [Meals]”",
+          "INCLUSIONS\n- 4 nights hotel accommodation with breakfast\n- Private airport transfers (arrival & departure)\n-  Full-day Dubai Parks & Resorts entry with private transfers\n- Miracle Garden entry with private transfers\n- Abu Dhabi day trip with Louvre & Emirates Park Zoo\n-  Travel Insurance\n-  VAT refund assistance"
+        ],
+        [
+          "Shaped around you",
+          "List",
+          "Now: “Change dates or pace · Choose hotel level · Add an emirate · Private or small group”",
+          "Keep"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” per person, or “Price on request”.\nNow: “From AED [price] per person, or price on request”",
+          "From USD 586* per person on twin sharing basis"
+        ],
+        [
+          "Itinerary PDF",
+          "File",
+          "Optional downloadable itinerary.",
+          ""
+        ],
+        [
+          "FAQ 1",
+          "Text",
+          "Now: “Can I change the dates or hotels?”",
+          "Yes. All AB Tours family packages are flexible—you can adjust your travel dates, extend your stay, or upgrade to family suites and connecting rooms across our partner hotels in Dubai to suit your schedule and budget."
+        ],
+        [
+          "FAQ 2",
+          "Text",
+          "Now: “Is it private or shared?”",
+          "All airport transfers and your full-day Abu Dhabi excursion are private for your family, while theme parks, gardens, and attractions (Motiongate, LEGOLAND, Miracle Garden, Louvre Abu Dhabi, and Emirates Park Zoo) are shared public venues. Private round-trip transfers for all Dubai attractions can also be added upon request."
+        ],
+        [
+          "FAQ 3",
+          "Text",
+          "Now: “Do you help with the UAE visa?”",
+          "Yes. Our Dubai team provides full UAE tourist visa processing and assistance—just share your passport copy and travel dates, and we will handle the application and requirements smoothly ahead of your trip."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "4. East Coast & Mountains"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /uae-experiences/multi-city-packages/6-day-east-coast-and-mountains"
+    },
+    {
+      "type": "table",
+      "tableIndex": 4,
+      "precedingText": "Page: /uae-experiences/multi-city-packages/6-day-east-coast-and-mountains",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Title",
+          "Text",
+          "Now: “East Coast & Mountains”",
+          "Heritage Trails of the Emirates"
+        ],
+        [
+          "Days and style",
+          "Text",
+          "Now: “6 days · Adventure”",
+          "6 days * Culture * Heritage"
+        ],
+        [
+          "Route",
+          "List",
+          "Emirates in order.\nNow: “Dubai · Ras Al Khaimah · Fujairah”",
+          "Dubai * Sharjah * Al Ain"
+        ],
+        [
+          "Intro",
+          "Text",
+          "One or two sentences.\nNow: “Mountain drives, quiet beaches and clear water on the east coast.”",
+          "A curated journey through the UAE’s cultural heartlands—featuring Emirati traditions, historic architecture, and UNESCO-recognized sites across Dubai, Sharjah, and Al Ain."
+        ],
+        [
+          "Main photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          "Keep"
+        ],
+        [
+          "Summary",
+          "Text",
+          "Who it suits, what it covers, how it can be adjusted.\nNow: “[Short summary: who this package suits, what it covers and how our team adjusts it.]”",
+          "Ideal for culture and history enthusiasts, this 6-day UAE heritage itinerary covers private airport transfers, Al Seef street food tastings, an Old Dubai tour (including the newly restored Al Fahidi Fort Museum), full-day cultural excursions to Sharjah and Al Ain, a traditional desert safari, and VAT refund support. Our Dubai specialists can adjust hotels, pacing,and add-ons—like Dubai Frame tickets or private guides—to suit your dates and budget."
+        ],
+        [
+          "Day 1",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Arrive and settle in · Met at the airport by AB Transport and taken to your hotel.”",
+          "Arrival & Creekside Welcome\nUpon arrival at Dubai International airport, guests will be met with a private transfer and assisted with hotel check-in. In the evening, enjoy a leisurely walk through Al Seef, featuring authentic Emirati street food tastings. Overnight stay in Dubai.\nImage: Generated thru Gemini AI\nGemini_Al Seef Dubai_Generated_Image.jpg"
+        ],
+        [
+          "Day 2",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Old Dubai and the creek · Wind-tower houses, an abra crossing and the souks with a local guide.”",
+          "Dubai Heritage Circuit\nEmbark on a guided cultural tour including Dubai Museum, Al Fahidi Historical District, and the Gold Souk. An optional visit to Dubai Frame is available for panoramic city views. Overnight stay in Dubai.\nImage: Generated thru Gemini AI\nGemini_Al Fahidi Dubai_Generated_Image.jpg"
+        ],
+        [
+          "Day 3",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Into the desert · Afternoon dune drive, sunset and dinner at a desert camp.”",
+          "Sharjah Cultural Capital\nFull-day excursion to Sharjah with visits to the Museum of Islamic Civilization, Heart of Sharjah heritage area, and Souq Al Arsah. Overnight stay in Dubai.\nImage: Generated thru Gemini AI\nGemini_Souq Al Arsah Sharjah_Generated_Image.jpg"
+        ],
+        [
+          "Day 4",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Abu Dhabi · The capital · Sheikh Zayed Grand Mosque and the Saadiyat cultural district.”",
+          "Al Ain Oasis & Forts\nDiscover the heritage of Al Ain with stops at Al Jahili Fort, the lush Al Ain Oasis, and the traditional camel market. Overnight stay in Dubai.\nImage: Generated thru Gemini AI\nGemini_Al Jahili Fort Al Ain_Generated_Image.jpg"
+        ],
+        [
+          "Day 5",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Sharjah · Heritage and museums · Sharjah’s heritage area and museums at an easy pace.”",
+          "Desert Traditions\nExperience an evening desert safari featuring falconry demonstrations, henna art, and a traditional BBQ dinner in a Bedouin-style camp. Overnight stay in Dubai.\nImage: Generated thru Gemini AI\nGemini_Dubai Desert Safari_Generated_Image.jpg"
+        ],
+        [
+          "Day 6",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Departure · Transfer to the airport with AB Transport.”",
+          "Departure \nEnjoy breakfast followed by VAT refund assistance prior to private airport transfer."
+        ],
+        [
+          "Included",
+          "List",
+          "Now: “[Hotel nights] · Transfers by AB Transport · [Guided visits] · [Meals]”",
+          "INCLUSIONS\n- 5 nights hotel accommodation with breakfast\n-  Private airport transfers (arrival & departure)\n- Heritage tours with private transfers in Dubai, Sharjah, and Al Ain as mentioned in the itinerary\n- Desert safari with cultural activities\n- Travel Insurance\n- VAT refund assistance"
+        ],
+        [
+          "Shaped around you",
+          "List",
+          "Now: “Change dates or pace · Choose hotel level · Add an emirate · Private or small group”",
+          "Keep"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” per person, or “Price on request”.\nNow: “From AED [price] per person, or price on request”",
+          "From USD 566* per person on twin sharing basis"
+        ],
+        [
+          "Itinerary PDF",
+          "File",
+          "Optional downloadable itinerary.",
+          ""
+        ],
+        [
+          "FAQ 1",
+          "Text",
+          "Now: “Can I change the dates or hotels?”",
+          "Yes. All AB Tours packages are fully customizable—you can adjust your travel dates, extend your stay, or upgrade and switch hotels across our partner properties in Dubai to match your budget and preferred location."
+        ],
+        [
+          "FAQ 2",
+          "Text",
+          "Now: “Is it private or shared?”",
+          "All airport transfers and your cultural excursions across Dubai, Sharjah, and Al Ain are private for your group, while museums, heritage districts, and the evening desert safari camp are shared public or group experiences. Exclusive private desert safari vehicles and dedicated licensed guides can also be arranged upon request."
+        ],
+        [
+          "FAQ 3",
+          "Text",
+          "Now: “Do you help with the UAE visa?”",
+          "Yes. Our Dubai team provides full UAE tourist visa processing and assistance—just share your passport copy and travel dates, and we will handle the application and requirements smoothly ahead of your trip."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "4. Urban Icons & Culture"
+    },
+    {
+      "type": "paragraph",
+      "text": "New"
+    },
+    {
+      "type": "table",
+      "tableIndex": 5,
+      "precedingText": "New",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Title",
+          "Text",
+          "Now: “East Coast & Mountains”",
+          "Urban Icon & Culture"
+        ],
+        [
+          "Days and style",
+          "Text",
+          "Now: “6 days · Adventure”",
+          "7 days * Culture * Heritage"
+        ],
+        [
+          "Route",
+          "List",
+          "Emirates in order.\nNow: “Dubai · Ras Al Khaimah · Fujairah”",
+          "Dubai * Abu Dhabi"
+        ],
+        [
+          "Intro",
+          "Text",
+          "One or two sentences.\nNow: “Mountain drives, quiet beaches and clear water on the east coast.”",
+          "A seamless twin-city experience that showcases the UAE’s modern marvels and cultural depth. Ideal for first-time visitors, leisure groups, and FITs seeking a balanced mix of architecture, entertainment, and heritage."
+        ],
+        [
+          "Main photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          "Keep"
+        ],
+        [
+          "Summary",
+          "Text",
+          "Who it suits, what it covers, how it can be adjusted.\nNow: “[Short summary: who this package suits, what it covers and how our team adjusts it.]”",
+          "Ideal for first-time visitors, couples, and families, this 7-day UAE trip covers private airport transfers, a Dubai city tour, a desert safari, an Abu Dhabi tour with an overnight stay near Yas Island, a free day in Dubai, and VAT refund support. Our Dubai specialists can easily tailor hotels, pacing, and add-ons—like Burj Khalifa or Yas Island theme parks—to suit your dates and budget."
+        ],
+        [
+          "Day 1",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Arrive and settle in · Met at the airport by AB Transport and taken to your hotel.”",
+          "Arrival in Dubai\nMeet & greet at DXB airport. Private transfer to hotel. Evening leisure at Dubai Marina or optional Dhow Cruise Dinner. Overnight in Dubai.\nImage: Generated thru Gemini AI\nGemini_Dubai Marina_Generated_Image.jpg"
+        ],
+        [
+          "Day 2",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Old Dubai and the creek · Wind-tower houses, an abra crossing and the souks with a local guide.”",
+          "Dubai Highlights\nHalf-day city tour: Jumeirah Mosque (photo stop), Burj Al Arab, Atlantis The Palm, and Souk Madinat. Afternoon optional visit to Dubai Mall & Burj Khalifa At The Top (non-prime hours). Overnight in Dubai.\nImage: Generated thru Gemini AI\nGemini_Atlantis the Palm Dubai_Generated_Image.jpg"
+        ],
+        [
+          "Day 3",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Into the desert · Afternoon dune drive, sunset and dinner at a desert camp.”",
+          "Desert Safari Experience\nLate afternoon desert safari with dune bashing, camel ride, henna, and BBQ dinner with live entertainment. Overnight in Dubai.\nImage: Generated thru Gemini AI\nGemini_Dubai Desert Safari1_Generated_Image.jpg"
+        ],
+        [
+          "Day 4",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Abu Dhabi · The capital · Sheikh Zayed Grand Mosque and the Saadiyat cultural district.”",
+          "Abu Dhabi Excursion\nTransfer to Abu Dhabi. Visit Sheikh Zayed Grand Mosque, and Corniche. Optional upgrade to Ferrari World or Louvre Abu Dhabi. Overnight in Abu Dhabi.\nImage: Generated thru Gemini AI\nGemini_Grand Mosque Abu Dhabi_Generated_Image.jpg"
+        ],
+        [
+          "Day 5",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Sharjah · Heritage and museums · Sharjah’s heritage area and museums at an easy pace.”",
+          "Yas Island Leisure\nFree day for optional theme park access (Warner Bros., Yas Waterworld, or SeaWorld). Evening return to Dubai. Overnight in Dubai.\nImage: Generated thru Gemini AI\nGemini_Yas WaterWorld Abu Dhabi_Generated_Image.jpg"
+        ],
+        [
+          "Day 6",
+          "Text + Image",
+          "Place, title, 1–2 sentences, and one photo (optional). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai · Departure · Transfer to the airport with AB Transport.”",
+          "Free at Leisure\nBreakfast at the hotel. Free at leisure or explore the city on your own. Overnight in Dubai.\nImage: Generated thru Gemini AI\nGemini_Dubai_Generated_Image.jpg"
+        ],
+        [
+          "Day 6",
+          "Text + Image",
+          "",
+          "Departure\nBreakfast and VAT refund assistance. Private transfer to DXB."
+        ],
+        [
+          "Included",
+          "List",
+          "Now: “[Hotel nights] · Transfers by AB Transport · [Guided visits] · [Meals]”",
+          "- 6 nights hotel accommodation with breakfast (3N Dubai + 1N Abu Dhabi + 2N Dubai)\n- Private airport transfers (arrival & departure)\n- Dubai half day city tour\n- Desert safari with BBQ dinner and entertainment\n- Abu Dhabi excursion with mosque, palace, and Corniche\n- Inter-city Transfers\n- Travel Insurance\n-  VAT refund assistance"
+        ],
+        [
+          "Shaped around you",
+          "List",
+          "Now: “Change dates or pace · Choose hotel level · Add an emirate · Private or small group”",
+          "Keep"
+        ],
+        [
+          "Price",
+          "Text",
+          "“From AED …” per person, or “Price on request”.\nNow: “From AED [price] per person, or price on request”",
+          "From USD 610* per person on twin sharing basis"
+        ],
+        [
+          "Itinerary PDF",
+          "File",
+          "Optional downloadable itinerary.",
+          ""
+        ],
+        [
+          "FAQ 1",
+          "Text",
+          "Now: “Can I change the dates or hotels?”",
+          "Yes. All AB Tours packages are flexible—you can adjust your travel dates, extend your stay, or upgrade and swap hotels across our partner properties in Dubai and Abu Dhabi (such as Yas Island hotels) to match your schedule and budget."
+        ],
+        [
+          "FAQ 2",
+          "Text",
+          "Now: “Is it private or shared?”",
+          "All airport transfers, inter-emirate transfers between Dubai and Abu Dhabi, and city tours are private for your group. The evening desert safari camp and optional public attractions (such as Burj Khalifa, Louvre Abu Dhabi, and Yas Island theme parks) are shared experiences, with private desert safari vehicles and dedicated licensed guides available upon request."
+        ],
+        [
+          "FAQ 3",
+          "Text",
+          "Now: “Do you help with the UAE visa?”",
+          "Yes. Our Dubai team provides full UAE tourist visa processing and assistance—just share your passport copy and travel dates, and we will handle the application and requirements smoothly ahead of your trip."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "5. Adrenaline Emirates"
+    },
+    {
+      "type": "paragraph",
+      "text": "New"
+    },
+    {
+      "type": "paragraph",
+      "text": "6. Adrenaline Northern Emirates"
+    },
+    {
+      "type": "paragraph",
+      "text": "New"
+    }
+  ]
+}

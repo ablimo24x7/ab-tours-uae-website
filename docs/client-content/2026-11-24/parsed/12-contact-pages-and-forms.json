@@ -1,0 +1,306 @@
+{
+  "file": "12 Contact Pages and Forms.docx",
+  "sections": [
+    {
+      "type": "paragraph",
+      "text": "AB Tours UAE website"
+    },
+    {
+      "type": "paragraph",
+      "text": "Contact pages and forms"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Contact page and the three enquiry forms. Where each form is sent is set in form 01."
+    },
+    {
+      "type": "paragraph",
+      "text": "How to fill this form"
+    },
+    {
+      "type": "paragraph",
+      "text": "Write in the yellow column. Where the prototype text is shown as “Now”, write “Keep” if it is fine, or give your new text."
+    },
+    {
+      "type": "paragraph",
+      "text": "For photos and videos, write the file name in the yellow column and send the files in one folder named after this form (for example “02 Homepage”)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sizes are recommended minimums. Larger originals are better; we resize and compress them for the website."
+    },
+    {
+      "type": "paragraph",
+      "text": "Only send photos and videos you own or have permission to use. Please add the photographer’s name if a credit is needed."
+    },
+    {
+      "type": "paragraph",
+      "text": "If something is not ready, leave it blank and tell us when it will be available."
+    },
+    {
+      "type": "paragraph",
+      "text": "Please return by: 27 November 2026"
+    },
+    {
+      "type": "paragraph",
+      "text": "Contact page"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /contact"
+    },
+    {
+      "type": "table",
+      "tableIndex": 0,
+      "precedingText": "Page: /contact",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Page title",
+          "Text",
+          "Now: “Let’s talk”",
+          "Keep"
+        ],
+        [
+          "Intro",
+          "Text",
+          "Now: “Choose the best way to start. Every request reaches a real person on our UAE team.”",
+          "Keep"
+        ],
+        [
+          "Card: Request a Quote",
+          "Text",
+          "Now: “Tell us your plans and get a proposal.”",
+          "Keep"
+        ],
+        [
+          "Card: Book a Consultation",
+          "Text",
+          "Now: “Speak to a travel designer.”",
+          "Keep"
+        ],
+        [
+          "Card: Partner Enquiries",
+          "Text",
+          "Now: “Agencies, suppliers and companies.”",
+          "Keep"
+        ],
+        [
+          "Office, phone, WhatsApp and email",
+          "Note",
+          "Taken from form 01.",
+          ""
+        ],
+        [
+          "Map link",
+          "Text",
+          "Google Maps link to the office (optional).",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Request a Quote"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /contact/request-a-quote. Three steps."
+    },
+    {
+      "type": "table",
+      "tableIndex": 1,
+      "precedingText": "Page: /contact/request-a-quote. Three steps.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Intro",
+          "Text",
+          "Now: “Three short steps. A travel designer replies with a tailored proposal.”",
+          "Keep"
+        ],
+        [
+          "Step headings",
+          "List",
+          "Now: “What are you planning? · When and who? · Where should we reply?”",
+          "What are you planning? · When and where? · Where should we reply?"
+        ],
+        [
+          "Option photo: UAE experience",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ],
+        [
+          "Option photo: Multi-city package",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ],
+        [
+          "Option photo: Attraction tickets",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ],
+        [
+          "Option photo: International holiday",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ],
+        [
+          "Option photo: Cruise",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ],
+        [
+          "Option photo: Corporate or MICE",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ],
+        [
+          "Budget levels",
+          "List",
+          "Now: “Budget · Midrange · Premium”",
+          ""
+        ],
+        [
+          "Preferred contact options",
+          "List",
+          "Now: “WhatsApp · Email · Phone call”",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Book a Consultation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /contact/consultation-request"
+    },
+    {
+      "type": "table",
+      "tableIndex": 2,
+      "precedingText": "Page: /contact/consultation-request",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Intro",
+          "Text",
+          "Now: “A 20-minute conversation with a travel designer — by phone, WhatsApp or video.”",
+          "Keep"
+        ],
+        [
+          "Topics",
+          "List",
+          "Now: “UAE experience · International holiday · Bespoke itinerary · Corporate / MICE”",
+          "Keep"
+        ],
+        [
+          "How to talk",
+          "List",
+          "Now: “WhatsApp call · Phone call · Video call”",
+          "Keep"
+        ],
+        [
+          "Time slots (UAE time)",
+          "List",
+          "Now: “Morning · Afternoon · Evening”",
+          "Keep"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Partner Enquiries"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /contact/partner-enquiries"
+    },
+    {
+      "type": "table",
+      "tableIndex": 3,
+      "precedingText": "Page: /contact/partner-enquiries",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Intro",
+          "Text",
+          "Now: “For travel agencies, tour operators, suppliers and corporate partners.”",
+          "Keep"
+        ],
+        [
+          "“I am a…” options",
+          "List",
+          "Now: “Travel agency / tour operator · Hotel or attraction · Corporate client · Other supplier”",
+          "Keep"
+        ],
+        [
+          "“Interested in” options",
+          "List",
+          "Now: “DMC services · Transportation · MICE · Visa services · Corporate travel”",
+          "Keep"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "After a form is sent"
+    },
+    {
+      "type": "paragraph",
+      "text": "Message shown in the quote panel."
+    },
+    {
+      "type": "table",
+      "tableIndex": 4,
+      "precedingText": "Message shown in the quote panel.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Thank-you heading",
+          "Text",
+          "Now: “Your trip is in good hands”",
+          "Keep"
+        ],
+        [
+          "Thank-you line",
+          "Text",
+          "Now: “Our team will reply within [response time].”",
+          "Our team will review your request and connect with you shortly."
+        ]
+      ]
+    }
+  ]
+}

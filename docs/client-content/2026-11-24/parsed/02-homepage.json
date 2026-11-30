@@ -1,0 +1,1257 @@
+{
+  "file": "02 Homepage.docx",
+  "sections": [
+    {
+      "type": "paragraph",
+      "text": "AB Tours UAE website"
+    },
+    {
+      "type": "paragraph",
+      "text": "Homepage"
+    },
+    {
+      "type": "paragraph",
+      "text": "Every section of the homepage, in the order it appears on the page."
+    },
+    {
+      "type": "paragraph",
+      "text": "How to fill this form"
+    },
+    {
+      "type": "paragraph",
+      "text": "Write in the yellow column. Where the prototype text is shown as “Now”, write “Keep” if it is fine, or give your new text."
+    },
+    {
+      "type": "paragraph",
+      "text": "For photos and videos, write the file name in the yellow column and send the files in one folder named after this form (for example “02 Homepage”)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sizes are recommended minimums. Larger originals are better; we resize and compress them for the website."
+    },
+    {
+      "type": "paragraph",
+      "text": "Only send photos and videos you own or have permission to use. Please add the photographer’s name if a credit is needed."
+    },
+    {
+      "type": "paragraph",
+      "text": "If something is not ready, leave it blank and tell us when it will be available."
+    },
+    {
+      "type": "paragraph",
+      "text": "Please return by: 27 November 2026"
+    },
+    {
+      "type": "paragraph",
+      "text": "1. Video cover"
+    },
+    {
+      "type": "paragraph",
+      "text": "Full-screen slider at the top of the page; slides change every 8 seconds."
+    },
+    {
+      "type": "table",
+      "tableIndex": 0,
+      "precedingText": "Full-screen slider at the top of the page; slides change every 8 seconds.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Slide 1 — location label",
+          "Text",
+          "Short label above the headline.\nNow: “Dubai · The desert”",
+          "Dubai Heritage Express"
+        ],
+        [
+          "Slide 1 — headline",
+          "Text",
+          "2–4 words.\nNow: “Feel the dunes”",
+          "Discover Dubai's Living Heritage."
+        ],
+        [
+          "Slide 1 — video",
+          "Video",
+          "Optional MP4 video, 10–20 seconds, 1920 × 1080, sound not needed, under 15 MB. If there is no video, the photo is shown.",
+          "Video: from Dubai Heritage Express\nDubai Heritage Express Video.mp4"
+        ],
+        [
+          "Slide 1 — photo",
+          "Image",
+          "Shown while the video loads and on slow connections. Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Slide 2 — location label",
+          "Text",
+          "Short label above the headline.\nNow: “Dubai · The desert”",
+          "Keep"
+        ],
+        [
+          "Slide 2 — headline",
+          "Text",
+          "2–4 words.\nNow: “Feel the dunes”",
+          "Keep"
+        ],
+        [
+          "Slide 2 — video",
+          "Video",
+          "Optional MP4 video, 10–20 seconds, 1920 × 1080, sound not needed, under 15 MB. If there is no video, the photo is shown.",
+          ""
+        ],
+        [
+          "Slide 2 — photo",
+          "Image",
+          "Shown while the video loads and on slow connections. Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Slide 3 — location label",
+          "Text",
+          "Short label above the headline.\nNow: “Abu Dhabi · Grand Mosque”",
+          "Keep"
+        ],
+        [
+          "Slide 3 — headline",
+          "Text",
+          "2–4 words.\nNow: “Stand in awe”",
+          "Keep"
+        ],
+        [
+          "Slide 3 — video",
+          "Video",
+          "Optional MP4 video, 10–20 seconds, 1920 × 1080, sound not needed, under 15 MB. If there is no video, the photo is shown.",
+          ""
+        ],
+        [
+          "Slide 3 — photo",
+          "Image",
+          "Shown while the video loads and on slow connections. Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Slide 4 — location label",
+          "Text",
+          "Short label above the headline.\nNow: “Dubai Marina · After dark”",
+          "Keep"
+        ],
+        [
+          "Slide 4 — headline",
+          "Text",
+          "2–4 words.\nNow: “Light up the night”",
+          "Keep"
+        ],
+        [
+          "Slide 4 — video",
+          "Video",
+          "Optional MP4 video, 10–20 seconds, 1920 × 1080, sound not needed, under 15 MB. If there is no video, the photo is shown.",
+          ""
+        ],
+        [
+          "Slide 4 — photo",
+          "Image",
+          "Shown while the video loads and on slow connections. Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Slide 5 — location label",
+          "Text",
+          "Short label above the headline.\nNow: “Near Dubai · Camel trek”",
+          "Keep"
+        ],
+        [
+          "Slide 5 — headline",
+          "Text",
+          "2–4 words.\nNow: “Ride into gold”",
+          "Keep"
+        ],
+        [
+          "Slide 5 — video",
+          "Video",
+          "Optional MP4 video, 10–20 seconds, 1920 × 1080, sound not needed, under 15 MB. If there is no video, the photo is shown.",
+          ""
+        ],
+        [
+          "Slide 5 — photo",
+          "Image",
+          "Shown while the video loads and on slow connections. Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Slide 6 — location label",
+          "Text",
+          "Short label above the headline.\nNow: “Dubai Marina · On the water”",
+          "Keep"
+        ],
+        [
+          "Slide 6 — headline",
+          "Text",
+          "2–4 words.\nNow: “Sail the skyline”",
+          "Keep"
+        ],
+        [
+          "Slide 6 — video",
+          "Video",
+          "Optional MP4 video, 10–20 seconds, 1920 × 1080, sound not needed, under 15 MB. If there is no video, the photo is shown.",
+          "Video: Generated thru Gemini AI\ngemini_dubai marina sail_video.mp4"
+        ],
+        [
+          "Slide 6 — photo",
+          "Image",
+          "Shown while the video loads and on slow connections. Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Button",
+          "Text",
+          "Button label; it scrolls to the films.\nNow: “Watch the film”",
+          "Keep"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2. Start planning bar"
+    },
+    {
+      "type": "paragraph",
+      "text": "Sits on the bottom of the cover. “Explore” options are taken from the pages automatically."
+    },
+    {
+      "type": "table",
+      "tableIndex": 1,
+      "precedingText": "Sits on the bottom of the cover. “Explore” options are taken from the pages automatically.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Labels",
+          "Text",
+          "Confirm or change.\nNow: “Explore · Travel dates · Start planning”",
+          "keep"
+        ],
+        [
+          "Travel date options",
+          "List",
+          "Confirm or change.\nNow: “Flexible · This month · In the next 3 months · Later this year”",
+          "Keep"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "3. Top things to do"
+    },
+    {
+      "type": "paragraph",
+      "text": "“All day trips” shows the day trips from form 05. The other filters show four ideas each."
+    },
+    {
+      "type": "table",
+      "tableIndex": 2,
+      "precedingText": "“All day trips” shows the day trips from form 05. The other filters show four ideas each.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Small label",
+          "Text",
+          "Now: “Day trips & tickets”",
+          "Day trips, activities, & tickets"
+        ],
+        [
+          "Heading",
+          "Text",
+          "Now: “Top things to do”",
+          "Keep\nReplace the caption “View all Day Trips” to “VIEW ALL”"
+        ],
+        [
+          "Intro",
+          "Text",
+          "1–2 sentences.\nNow: “What’s your travel mood? Pick one — every idea is arranged by our UAE team.”",
+          "Pick your travel mood. Our UAE team handles the rest."
+        ],
+        [
+          "Thrill — filter name",
+          "Text",
+          "One or two words.\nNow: “Thrill”",
+          "Keep"
+        ],
+        [
+          "Thrill 1",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Skydive over the Palm (Dubai)”",
+          "Keep"
+        ],
+        [
+          "Thrill 2",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dune buggy adventure (Dubai)”",
+          "Hot Air Balloon adventure (Dubai)\nImage: Generated thru Gemini AI\nGemini_Dubai Hot Air Balloon_Generated_Image.jpg"
+        ],
+        [
+          "Thrill 3",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Zipline on Jebel Jais (Ras Al Khaimah)”",
+          "Action Flight (Ras Al Khaimah)\nImage: Generated thru Gemini AI\nGemini_ActionFLight_RAK_Generated_Image.jpg"
+        ],
+        [
+          "Thrill 4",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Jet ski by the skyline (Dubai)”",
+          "Desert Safari (Dubai or Abu Dhabi)\nImage: Generated thru Gemini AI\nGemini_Dubai Desert Safari_Generated_Image.jpg"
+        ],
+        [
+          "Culture — filter name",
+          "Text",
+          "One or two words.\nNow: “Culture”",
+          "Keep"
+        ],
+        [
+          "Culture 1",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Sheikh Zayed Grand Mosque (Abu Dhabi)”",
+          "Keep"
+        ],
+        [
+          "Culture 2",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Al Ain oasis (Abu Dhabi)”",
+          "Keep"
+        ],
+        [
+          "Culture 3",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Sharjah heritage (Sharjah)”",
+          "Keep"
+        ],
+        [
+          "Culture 4",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Louvre Abu Dhabi (Abu Dhabi)”",
+          "Heritage Express Tour (Dubai)\nImage: Provided by Dubai Heritage Express\nDubai Heritage Express HX Bus.png"
+        ],
+        [
+          "Relax — filter name",
+          "Text",
+          "One or two words.\nNow: “Relax”",
+          "Keep"
+        ],
+        [
+          "Relax 1",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Sunset yacht cruise (Dubai)”",
+          "Image: Generated thru Gemini AI\nGemini_Dubai Sunset Yacht Cruise_Generated_Image.jpg"
+        ],
+        [
+          "Relax 2",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “East-coast beaches (Fujairah)”",
+          "Image: Generated thru Gemini AI\nGemini_Fujairah East Coast Beaches_Generated_Image.jpg"
+        ],
+        [
+          "Relax 3",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Night in a desert camp (Dubai)”",
+          "Keep"
+        ],
+        [
+          "Relax 4",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Mangroves by kayak (Umm Al Quwain)”",
+          "Dhow Cruise Dinner (Dubai)\nImage: Provided by the supplier\nAl Seef Dhow Cruise Dubai Creek.jpg"
+        ],
+        [
+          "Family — filter name",
+          "Text",
+          "One or two words.\nNow: “Family”",
+          "Keep"
+        ],
+        [
+          "Family 1",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Beach days together (Dubai)”",
+          "Dubai Parks Resort (Dubai)\nImage: Generated thru Gemini AI\nGemini_Dubai Parks Resort_Generated_Image.jpg"
+        ],
+        [
+          "Family 2",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai Aquarium (Dubai)”",
+          "Keep"
+        ],
+        [
+          "Family 3",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Ferrari World Abu Dhabi (Abu Dhabi)”",
+          "Keep"
+        ],
+        [
+          "Family 4",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Camel ride in the dunes (Dubai)”",
+          "SeaWorld Abu Dhabi ( Abu Dhabi)\nImage: Generated thru Gemini AI\nGemini_Seaworld Abu Dhabi_Generated_Image.jpg"
+        ],
+        [
+          "City lights — filter name",
+          "Text",
+          "One or two words.\nNow: “City lights”",
+          "Attractions"
+        ],
+        [
+          "City lights 1",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Burj Khalifa at night (Dubai)”",
+          "Burj Khalifa (Dubai)\nImage: Generated thru Gemini AI\nGemini_Burj Khalifa_Generated_Image.jpg"
+        ],
+        [
+          "City lights 2",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Downtown fountains (Dubai)”",
+          "Museum of the Future (Dubai)\nImage: Photo credit Image by Alexandru Manole from Pixabay\nDubai Museum of the Future-alexman89-museum-7137749_1920.jpg"
+        ],
+        [
+          "City lights 3",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Dubai Frame (Dubai)”",
+          "Warner Bros. World (Abu Dhabi)\nImage: Generated thru Gemini AI\nGemini_Warner Bros World Abu Dhabi_Generated_Image.jpg"
+        ],
+        [
+          "City lights 4",
+          "Text + Image",
+          "Title, emirate and one photo. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Evening on the water (Dubai)”",
+          "Louvre Abu Dhabi (Abu Dhabi)\nImage: Photo credit Image by Tasos Lekkas from Pixabay\nLouvre Abu Dhabi-tasos_lekkas-architecture-3321261_1920.jpg"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "4. Journeys across the Emirates"
+    },
+    {
+      "type": "paragraph",
+      "text": "Shows the multi-city packages from form 06."
+    },
+    {
+      "type": "table",
+      "tableIndex": 3,
+      "precedingText": "Shows the multi-city packages from form 06.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Small label",
+          "Text",
+          "Now: “Multi-City Packages”",
+          "Keep"
+        ],
+        [
+          "Heading",
+          "Text",
+          "Now: “Journeys across the Emirates”",
+          "Keep"
+        ],
+        [
+          "Intro",
+          "Text",
+          "Now: “Ready-made routes our travel designers adjust to your dates, pace and budget.”",
+          "Keep"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "5. Go big. The UAE does."
+    },
+    {
+      "type": "paragraph",
+      "text": "Bucket-list adventure cards. The same cards appear on emirate pages, Day Trips and Attraction Tickets, and feed “Spin for an adventure”."
+    },
+    {
+      "type": "table",
+      "tableIndex": 4,
+      "precedingText": "Bucket-list adventure cards. The same cards appear on emirate pages, Day Trips and Attraction Tickets, and feed “Spin for an adventure”.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Small label",
+          "Text",
+          "Now: “Bucket-list adventures”",
+          "Bucket-list activities"
+        ],
+        [
+          "Heading",
+          "Text",
+          "Now: “Go big. The UAE does.”",
+          "Keep"
+        ],
+        [
+          "Intro",
+          "Text",
+          "Now: “Skies, dunes, mountains and sea — the experiences guests talk about for years.”",
+          "Skies, dunes, mountains, and sea — curated UAE experiences that leave a lasting impression."
+        ],
+        [
+          "Adventure 1 — title, emirate, badge",
+          "Text",
+          "Title, the emirate it is in, and a 1–2 word badge.\nNow: “Skydive over the Palm · Dubai · Bucket list”",
+          "Keep"
+        ],
+        [
+          "Adventure 1 — description",
+          "Text",
+          "One short line.\nNow: “Freefall with the coastline far below.”",
+          "Keep"
+        ],
+        [
+          "Adventure 1 — photo",
+          "Image",
+          "Portrait photo, at least 1200 × 1600 px (3:4), JPG.",
+          "Keep"
+        ],
+        [
+          "Adventure 1 — video",
+          "Video",
+          "Optional. Plays when the card is hovered. MP4, 10–15 seconds, under 10 MB.",
+          ""
+        ],
+        [
+          "Adventure 2 — title, emirate, badge",
+          "Text",
+          "Title, the emirate it is in, and a 1–2 word badge.\nNow: “Hot-air balloon at sunrise · Dubai · Sunrise”",
+          "Keep"
+        ],
+        [
+          "Adventure 2 — description",
+          "Text",
+          "One short line.\nNow: “Drift over the dunes as the desert wakes up.”",
+          "Keep"
+        ],
+        [
+          "Adventure 2 — photo",
+          "Image",
+          "Portrait photo, at least 1200 × 1600 px (3:4), JPG.",
+          "Keep"
+        ],
+        [
+          "Adventure 2 — video",
+          "Video",
+          "Optional. Plays when the card is hovered. MP4, 10–15 seconds, under 10 MB.",
+          ""
+        ],
+        [
+          "Adventure 3 — title, emirate, badge",
+          "Text",
+          "Title, the emirate it is in, and a 1–2 word badge.\nNow: “Dune buggy adventure · Dubai · Thrill”",
+          "Keep"
+        ],
+        [
+          "Adventure 3 — description",
+          "Text",
+          "One short line.\nNow: “Take the wheel on the red dunes.”",
+          "Keep"
+        ],
+        [
+          "Adventure 3 — photo",
+          "Image",
+          "Portrait photo, at least 1200 × 1600 px (3:4), JPG.",
+          "Keep"
+        ],
+        [
+          "Adventure 3 — video",
+          "Video",
+          "Optional. Plays when the card is hovered. MP4, 10–15 seconds, under 10 MB.",
+          ""
+        ],
+        [
+          "Adventure 4 — title, emirate, badge",
+          "Text",
+          "Title, the emirate it is in, and a 1–2 word badge.\nNow: “Zipline on Jebel Jais · Ras Al Khaimah · Bucket list”",
+          "Keep"
+        ],
+        [
+          "Adventure 4 — description",
+          "Text",
+          "One short line.\nNow: “Fly along the mountains of Ras Al Khaimah.”",
+          "Keep"
+        ],
+        [
+          "Adventure 4 — photo",
+          "Image",
+          "Portrait photo, at least 1200 × 1600 px (3:4), JPG.",
+          "Keep"
+        ],
+        [
+          "Adventure 4 — video",
+          "Video",
+          "Optional. Plays when the card is hovered. MP4, 10–15 seconds, under 10 MB.",
+          ""
+        ],
+        [
+          "Adventure 5 — title, emirate, badge",
+          "Text",
+          "Title, the emirate it is in, and a 1–2 word badge.\nNow: “Jet ski by the skyline · Dubai · Thrill”",
+          "Keep"
+        ],
+        [
+          "Adventure 5 — description",
+          "Text",
+          "One short line.\nNow: “Ride the coast with the city behind you.”",
+          "Keep"
+        ],
+        [
+          "Adventure 5 — photo",
+          "Image",
+          "Portrait photo, at least 1200 × 1600 px (3:4), JPG.",
+          "Keep"
+        ],
+        [
+          "Adventure 5 — video",
+          "Video",
+          "Optional. Plays when the card is hovered. MP4, 10–15 seconds, under 10 MB.",
+          ""
+        ],
+        [
+          "Adventure 6 — title, emirate, badge",
+          "Text",
+          "Title, the emirate it is in, and a 1–2 word badge.\nNow: “Sunset yacht cruise · Dubai · Golden hour”",
+          "Keep"
+        ],
+        [
+          "Adventure 6 — description",
+          "Text",
+          "One short line.\nNow: “The skyline glowing from the deck.”",
+          "Keep"
+        ],
+        [
+          "Adventure 6 — photo",
+          "Image",
+          "Portrait photo, at least 1200 × 1600 px (3:4), JPG.",
+          "Keep"
+        ],
+        [
+          "Adventure 6 — video",
+          "Video",
+          "Optional. Plays when the card is hovered. MP4, 10–15 seconds, under 10 MB.",
+          ""
+        ],
+        [
+          "Adventure 7 — title, emirate, badge",
+          "Text",
+          "Title, the emirate it is in, and a 1–2 word badge.\nNow: “Diving on the east coast · Fujairah · Underwater”",
+          "Keep"
+        ],
+        [
+          "Adventure 7 — description",
+          "Text",
+          "One short line.\nNow: “Reefs and clear water off Fujairah.”",
+          "Keep"
+        ],
+        [
+          "Adventure 7 — photo",
+          "Image",
+          "Portrait photo, at least 1200 × 1600 px (3:4), JPG.",
+          "Keep"
+        ],
+        [
+          "Adventure 7 — video",
+          "Video",
+          "Optional. Plays when the card is hovered. MP4, 10–15 seconds, under 10 MB.",
+          ""
+        ],
+        [
+          "Adventure 8 — title, emirate, badge",
+          "Text",
+          "Title, the emirate it is in, and a 1–2 word badge.\nNow: “Night in a desert camp · Dubai · Under the stars”",
+          "Keep"
+        ],
+        [
+          "Adventure 8 — description",
+          "Text",
+          "One short line.\nNow: “Dinner, music and a sky full of stars.”",
+          "Keep"
+        ],
+        [
+          "Adventure 8 — photo",
+          "Image",
+          "Portrait photo, at least 1200 × 1600 px (3:4), JPG.",
+          "Keep"
+        ],
+        [
+          "Adventure 8 — video",
+          "Video",
+          "Optional. Plays when the card is hovered. MP4, 10–15 seconds, under 10 MB.",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "6. Beyond the UAE"
+    },
+    {
+      "type": "paragraph",
+      "text": "Holiday style cards and filters, from form 09."
+    },
+    {
+      "type": "table",
+      "tableIndex": 5,
+      "precedingText": "Holiday style cards and filters, from form 09.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Small label",
+          "Text",
+          "Now: “International Outbound Holidays”",
+          "International Holiday Packages"
+        ],
+        [
+          "Heading",
+          "Text",
+          "Now: “Beyond the UAE”",
+          "Keep"
+        ],
+        [
+          "Intro",
+          "Text",
+          "Now: “Holidays for UAE residents, from easy-visa escapes to premium journeys — planned by the same team.”",
+          "Bespoke holidays, from effortless visa-friendly escapes to luxury journeys — all thoughtfully crafted by our dedicated team."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "7. See it before you go"
+    },
+    {
+      "type": "paragraph",
+      "text": "Dark film section with five chapters."
+    },
+    {
+      "type": "table",
+      "tableIndex": 6,
+      "precedingText": "Dark film section with five chapters.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Small label",
+          "Text",
+          "Now: “Watch the UAE”",
+          "Keep"
+        ],
+        [
+          "Heading",
+          "Text",
+          "Now: “See it before you go”",
+          "Keep"
+        ],
+        [
+          "Intro",
+          "Text",
+          "Now: “Five short films from the places our guests love most.”",
+          "Keep"
+        ],
+        [
+          "Film 1 — name and place",
+          "Text",
+          "Chapter name and a short place label.\nNow: “The desert · Dubai”",
+          "Keep"
+        ],
+        [
+          "Film 1 — video",
+          "Video",
+          "MP4 video, 10–30 seconds, 1920 × 1080, under 25 MB.",
+          "Keep"
+        ],
+        [
+          "Film 1 — cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Film 2 — name and place",
+          "Text",
+          "Chapter name and a short place label.\nNow: “The capital · Abu Dhabi”",
+          "Keep"
+        ],
+        [
+          "Film 2 — video",
+          "Video",
+          "MP4 video, 10–30 seconds, 1920 × 1080, under 25 MB.",
+          "Keep"
+        ],
+        [
+          "Film 2 — cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Film 3 — name and place",
+          "Text",
+          "Chapter name and a short place label.\nNow: “On the water · Dubai”",
+          "Keep"
+        ],
+        [
+          "Film 3 — video",
+          "Video",
+          "MP4 video, 10–30 seconds, 1920 × 1080, under 25 MB.",
+          "Keep"
+        ],
+        [
+          "Film 3 — cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Film 4 — name and place",
+          "Text",
+          "Chapter name and a short place label.\nNow: “Thrills · Desert safari”",
+          ""
+        ],
+        [
+          "Film 4 — video",
+          "Video",
+          "MP4 video, 10–30 seconds, 1920 × 1080, under 25 MB.",
+          ""
+        ],
+        [
+          "Film 4 — cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Film 5 — name and place",
+          "Text",
+          "Chapter name and a short place label.\nNow: “The coast · Jet ski”",
+          "Keep"
+        ],
+        [
+          "Film 5 — video",
+          "Video",
+          "MP4 video, 10–30 seconds, 1920 × 1080, under 25 MB.",
+          "Keep"
+        ],
+        [
+          "Film 5 — cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "8. Statement"
+    },
+    {
+      "type": "paragraph",
+      "text": "Large sentence that lights up as visitors scroll."
+    },
+    {
+      "type": "table",
+      "tableIndex": 7,
+      "precedingText": "Large sentence that lights up as visitors scroll.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Small label",
+          "Text",
+          "Now: “AB Tours UAE”",
+          "Keep"
+        ],
+        [
+          "Statement",
+          "Text",
+          "One or two sentences.\nNow: “Desert, mountains, sea and city. Every journey planned by locals — and every request answered by a real person.”",
+          "From desert dunes and rugged mountains to vibrant cities and tranquil seas — Every journey is curated by local experts, and every detail is handled by a dedicated specialist."
+        ],
+        [
+          "Highlighted words",
+          "Text",
+          "The words shown in blue italics.\nNow: “Every journey planned by locals”",
+          "Every journey is curated by local experts"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "9. Discover the Emirates"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cards for each emirate, with photo, name and one line from form 04."
+    },
+    {
+      "type": "table",
+      "tableIndex": 8,
+      "precedingText": "Cards for each emirate, with photo, name and one line from form 04.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Small label",
+          "Text",
+          "Now: “UAE Experiences”",
+          "Keep"
+        ],
+        [
+          "Heading",
+          "Text",
+          "Now: “Discover the Emirates”",
+          "Keep"
+        ],
+        [
+          "Intro",
+          "Text",
+          "Now: “Each emirate has its own character. Most guests combine two or three. Tap the heart to save one to your trip.”",
+          "Every emirate offers a distinct character, and most travelers combine two or three in a single journey. Tap the heart icon to save your favorites to your trip."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "10. Spin for an adventure"
+    },
+    {
+      "type": "paragraph",
+      "text": "Picks a random adventure from section 5."
+    },
+    {
+      "type": "table",
+      "tableIndex": 9,
+      "precedingText": "Picks a random adventure from section 5.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Small label",
+          "Text",
+          "Now: “Can’t decide?”",
+          "Keep"
+        ],
+        [
+          "Heading",
+          "Text",
+          "Now: “Spin for an adventure”",
+          "Keep"
+        ],
+        [
+          "Line",
+          "Text",
+          "Now: “Let the compass choose your next UAE experience.”",
+          "Keep"
+        ],
+        [
+          "Button",
+          "Text",
+          "Now: “Spin the compass”",
+          "Keep"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "11. Seasonal campaign"
+    },
+    {
+      "type": "paragraph",
+      "text": "Large card that can be changed for each season or offer."
+    },
+    {
+      "type": "table",
+      "tableIndex": 10,
+      "precedingText": "Large card that can be changed for each season or offer.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Tag",
+          "Text",
+          "Now: “This season”",
+          "Keep"
+        ],
+        [
+          "Headline",
+          "Text",
+          "The last word is highlighted in yellow.\nNow: “Winter in the UAE is on”",
+          "Keep"
+        ],
+        [
+          "Text",
+          "Text",
+          "1–2 sentences.\nNow: “Desert camps under the stars, sunrise balloon flights, mountain trails and beach days — the best months to be outside.”",
+          "Keep"
+        ],
+        [
+          "Quick links",
+          "List",
+          "Up to four labels, each with the page it should open.\nNow: “Desert camps · Hot-air balloons · Mountain trails · East-coast beaches”",
+          "Keep"
+        ],
+        [
+          "Button",
+          "Text",
+          "Now: “Plan my winter escape”",
+          "Keep"
+        ],
+        [
+          "Background photo",
+          "Image",
+          "Landscape photo, at least 2000 × 1200 px, JPG.",
+          "Keep"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "12. A partner on the ground"
+    },
+    {
+      "type": "paragraph",
+      "text": "Expandable B2B service rows, from form 10."
+    },
+    {
+      "type": "table",
+      "tableIndex": 11,
+      "precedingText": "Expandable B2B service rows, from form 10.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Small label",
+          "Text",
+          "Now: “B2B & Corporate Solutions”",
+          "Keep"
+        ],
+        [
+          "Heading",
+          "Text",
+          "Now: “A partner on the ground”",
+          "Keep"
+        ],
+        [
+          "Intro",
+          "Text",
+          "Now: “For travel agencies, companies and event organisers working in the UAE.”",
+          "Tailored solutions for travel agencies, corporate partners, and event organizers."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "13. Strategic Partners"
+    },
+    {
+      "type": "paragraph",
+      "text": "Logo row inside the B2B section. Logos come from form 11."
+    },
+    {
+      "type": "table",
+      "tableIndex": 12,
+      "precedingText": "Logo row inside the B2B section. Logos come from form 11.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Label",
+          "Text",
+          "Now: “Strategic Partners”",
+          ""
+        ],
+        [
+          "Logos to show on the homepage",
+          "List",
+          "Up to six partner names from form 11.",
+          "Global Passenger Network (GPN), Global DMC Alliance (GDA), Dubai Travel & Tour Agents Group (DTTAG), Tabby, Tamara,"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "14. Moments from our travellers"
+    },
+    {
+      "type": "paragraph",
+      "text": "Two moving rows of photos."
+    },
+    {
+      "type": "table",
+      "tableIndex": 13,
+      "precedingText": "Two moving rows of photos.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Hashtag label",
+          "Text",
+          "Now: “#ABToursUAE”",
+          ""
+        ],
+        [
+          "Heading",
+          "Text",
+          "Now: “Moments from our travellers”",
+          ""
+        ],
+        [
+          "Intro",
+          "Text",
+          "Now: “Share yours with #ABToursUAE — the best ones end up here.”",
+          ""
+        ],
+        [
+          "Photos (14)",
+          "Image",
+          "Real guest or tour photos, each with a 2–3 word caption. Photo, at least 1000 px on the short side (portrait or landscape).\nNow: “Dubai desert · Sunrise flight · Family beach day · Golden hour · Jebel Jais · Spice souk · Above it all · City lights · Dune buggy · Grand Mosque · East coast reef · Desert camp · Tbilisi trip · Jet ski”",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "15. Travel guides"
+    },
+    {
+      "type": "paragraph",
+      "text": "Shows the latest four guides from form 12."
+    },
+    {
+      "type": "table",
+      "tableIndex": 14,
+      "precedingText": "Shows the latest four guides from form 12.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Small label",
+          "Text",
+          "Now: “Resources”",
+          "Keep"
+        ],
+        [
+          "Heading",
+          "Text",
+          "Now: “Travel guides”",
+          "Keep"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "16. Three ways to start"
+    },
+    {
+      "type": "paragraph",
+      "text": "Closing section with links to the three contact forms."
+    },
+    {
+      "type": "table",
+      "tableIndex": 15,
+      "precedingText": "Closing section with links to the three contact forms.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Small label",
+          "Text",
+          "Now: “Contact & Enquiries”",
+          "Keep"
+        ],
+        [
+          "Heading",
+          "Text",
+          "Now: “Three ways to start.”",
+          "Keep"
+        ],
+        [
+          "Row 1",
+          "Text",
+          "Title and one line.\nNow: “Request a Quote — Tell us your plans and get a tailored proposal.”",
+          "Keep"
+        ],
+        [
+          "Row 2",
+          "Text",
+          "Now: “Book a Consultation — A call with a travel designer, at a time that suits you.”",
+          "Keep"
+        ],
+        [
+          "Row 3",
+          "Text",
+          "Now: “Partner Enquiries — Agencies, suppliers and corporate partners.”",
+          "Keep"
+        ]
+      ]
+    }
+  ]
+}

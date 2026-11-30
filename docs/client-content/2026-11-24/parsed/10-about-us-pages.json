@@ -1,0 +1,285 @@
+{
+  "file": "10 About Us Pages.docx",
+  "sections": [
+    {
+      "type": "paragraph",
+      "text": "AB Tours UAE website"
+    },
+    {
+      "type": "paragraph",
+      "text": "About Us pages"
+    },
+    {
+      "type": "paragraph",
+      "text": "Company Profile, Why AB Tours, Strategic Partners and Testimonials."
+    },
+    {
+      "type": "paragraph",
+      "text": "How to fill this form"
+    },
+    {
+      "type": "paragraph",
+      "text": "Write in the yellow column. Where the prototype text is shown as “Now”, write “Keep” if it is fine, or give your new text."
+    },
+    {
+      "type": "paragraph",
+      "text": "For photos and videos, write the file name in the yellow column and send the files in one folder named after this form (for example “02 Homepage”)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sizes are recommended minimums. Larger originals are better; we resize and compress them for the website."
+    },
+    {
+      "type": "paragraph",
+      "text": "Only send photos and videos you own or have permission to use. Please add the photographer’s name if a credit is needed."
+    },
+    {
+      "type": "paragraph",
+      "text": "If something is not ready, leave it blank and tell us when it will be available."
+    },
+    {
+      "type": "paragraph",
+      "text": "Please return by: 27 November 2026"
+    },
+    {
+      "type": "paragraph",
+      "text": "Company Profile"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /about/company-profile"
+    },
+    {
+      "type": "table",
+      "tableIndex": 0,
+      "precedingText": "Page: /about/company-profile",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Intro line",
+          "Text",
+          "Now: “The destination management company of AB Group, based in the UAE.”",
+          "The licensed destination management company of AB Group, based in Dubai and operating across all seven emirates."
+        ],
+        [
+          "Who we are — paragraph 1",
+          "Text",
+          "Founding, team, licences and what you do.\nNow: “[Company story from the CMS: founding, team, licences and what we do.]”",
+          "Operating under ABT Travel and Tourism LLC, AB.TOURS UAE is a fully licensed destination management company and tour operator led by seasoned travel-trade specialists. We manage bespoke UAE inbound itineraries, curated outbound holiday packages, contracted hotel programs, MICE events, corporate travel, and visa services for global trade partners and travelers."
+        ],
+        [
+          "Who we are — paragraph 2",
+          "Text",
+          "Your place in AB Group.\nNow: “[Second paragraph: our place in AB Group alongside AB Transport.]”",
+          "As the dedicated tourism division of AB Group, we work alongside our sister mobility company, AB Transport, and regional group offices in Saudi Arabia and Qatar. This integrated structure pairs local destination expertise with owned fleet logistics and global supplier partnerships for reliable, end-to-end travel management."
+        ],
+        [
+          "Section photo",
+          "Image",
+          "Portrait photo, at least 1200 × 1600 px (3:4), JPG.",
+          ""
+        ],
+        [
+          "Company profile PDF",
+          "File",
+          "For the download button.",
+          "Remove this option"
+        ],
+        [
+          "Founded",
+          "Text",
+          "Now: “[Year]”",
+          "2026"
+        ],
+        [
+          "Licences",
+          "Text",
+          "Now: “[UAE licences]”",
+          "1069637"
+        ],
+        [
+          "Team size",
+          "Text",
+          "Now: “[Size]”",
+          "Remove team size and replace with Location: Dubai, UAE"
+        ],
+        [
+          "AB Group card",
+          "Text",
+          "Short description of AB Group.\nNow: “[Group description]”",
+          "AB Group is a leading regional mobility enterprise operating across the UAE, Saudi Arabia, and Qatar. Combining owned passenger fleets—from bespoke VIP chauffeurs to 50-seater event coaches—with licensed tour and travel operations, the group delivers integrated ground logistics, executive mobility, and travel management across the Gulf and beyond."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Why AB Tours"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /about/why-ab-tours"
+    },
+    {
+      "type": "table",
+      "tableIndex": 1,
+      "precedingText": "Page: /about/why-ab-tours",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Intro line",
+          "Text",
+          "Now: “Six reasons guests and partners choose us.”",
+          "Keep"
+        ],
+        [
+          "Reason 1",
+          "Text",
+          "Title and one line.\nNow: “A local team — Planned and guided by people based in the UAE.”",
+          "UAE-Based Local Specialists — Dubai-based travel experts."
+        ],
+        [
+          "Reason 2",
+          "Text",
+          "Title and one line.\nNow: “Licensed DMC — [UAE tourism licences].”",
+          "Fully Licensed UAE DMC — DET-accredited tour operations."
+        ],
+        [
+          "Reason 3",
+          "Text",
+          "Title and one line.\nNow: “Own transport — Transfers by our sister company AB Transport.”",
+          "Owned Fleet Synergy — Mobility via AB Transport."
+        ],
+        [
+          "Reason 4",
+          "Text",
+          "Title and one line.\nNow: “One contact — A travel designer from first message to last transfer.”",
+          "Single Point of Contact — One specialist, start to finish"
+        ],
+        [
+          "Reason 5",
+          "Text",
+          "Title and one line.\nNow: “Tailored, not off a shelf — Every package adjusted to you.”",
+          "Bespoke, Never Off-the-Shelf — Tailored to your goals."
+        ],
+        [
+          "Reason 6",
+          "Text",
+          "Title and one line.\nNow: “Business ready — DMC, MICE, visa and corporate support.”",
+          "Full-Spectrum B2B Capabilities — DMC, MICE, corporate, visas."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Strategic Partners"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /about/strategic-partners. Logos are grouped."
+    },
+    {
+      "type": "table",
+      "tableIndex": 2,
+      "precedingText": "Page: /about/strategic-partners. Logos are grouped.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Hotels & resorts — logos",
+          "Logo",
+          "For each partner: name, logo file and website link. Logo as SVG or transparent PNG, at least 600 px wide. Please confirm you may show each logo.",
+          ""
+        ],
+        [
+          "Attractions — logos",
+          "Logo",
+          "For each partner: name, logo file and website link. Logo as SVG or transparent PNG, at least 600 px wide. Please confirm you may show each logo.",
+          ""
+        ],
+        [
+          "Airlines & cruise lines — logos",
+          "Logo",
+          "For each partner: name, logo file and website link. Logo as SVG or transparent PNG, at least 600 px wide. Please confirm you may show each logo.",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Testimonials"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /about/testimonials"
+    },
+    {
+      "type": "table",
+      "tableIndex": 3,
+      "precedingText": "Page: /about/testimonials",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Testimonial 1",
+          "Text",
+          "Quote, name, and country or company. Please confirm the person agreed to be quoted.\nNow: “[Testimonial text], [Name], [Country or company]”",
+          ""
+        ],
+        [
+          "Testimonial 2",
+          "Text",
+          "Quote, name, and country or company. Please confirm the person agreed to be quoted.\nNow: “[Testimonial text], [Name], [Country or company]”",
+          ""
+        ],
+        [
+          "Testimonial 3",
+          "Text",
+          "Quote, name, and country or company. Please confirm the person agreed to be quoted.\nNow: “[Testimonial text], [Name], [Country or company]”",
+          ""
+        ],
+        [
+          "Testimonial 4",
+          "Text",
+          "Quote, name, and country or company. Please confirm the person agreed to be quoted.\nNow: “[Testimonial text], [Name], [Country or company]”",
+          ""
+        ],
+        [
+          "Testimonial 5",
+          "Text",
+          "Quote, name, and country or company. Please confirm the person agreed to be quoted.\nNow: “[Testimonial text], [Name], [Country or company]”",
+          ""
+        ],
+        [
+          "Testimonial 6",
+          "Text",
+          "Quote, name, and country or company. Please confirm the person agreed to be quoted.\nNow: “[Testimonial text], [Name], [Country or company]”",
+          ""
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "file": "01 Header, Footer and Site-wide Details.docx",
+  "sections": [
+    {
+      "type": "paragraph",
+      "text": "AB Tours UAE website"
+    },
+    {
+      "type": "paragraph",
+      "text": "Header, footer and site-wide details"
+    },
+    {
+      "type": "paragraph",
+      "text": "Details that appear on every page: header, menus, footer, contact details, enquiry routing and legal pages."
+    },
+    {
+      "type": "paragraph",
+      "text": "How to fill this form"
+    },
+    {
+      "type": "paragraph",
+      "text": "Write in the yellow column. Where the prototype text is shown as “Now”, write “Keep” if it is fine, or give your new text."
+    },
+    {
+      "type": "paragraph",
+      "text": "For photos and videos, write the file name in the yellow column and send the files in one folder named after this form (for example “02 Homepage”)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sizes are recommended minimums. Larger originals are better; we resize and compress them for the website."
+    },
+    {
+      "type": "paragraph",
+      "text": "Only send photos and videos you own or have permission to use. Please add the photographer’s name if a credit is needed."
+    },
+    {
+      "type": "paragraph",
+      "text": "If something is not ready, leave it blank and tell us when it will be available."
+    },
+    {
+      "type": "paragraph",
+      "text": "Please return by: 27 November 2026"
+    },
+    {
+      "type": "paragraph",
+      "text": "Logo and brand"
+    },
+    {
+      "type": "paragraph",
+      "text": "Header, footer and browser tab."
+    },
+    {
+      "type": "table",
+      "tableIndex": 0,
+      "precedingText": "Header, footer and browser tab.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Logo — full colour",
+          "Image",
+          "Logo as SVG or transparent PNG, at least 600 px wide.",
+          "Replace the current logo with AB.Tours logo and keep the caption UAE below the logo"
+        ],
+        [
+          "Logo — white version",
+          "Image",
+          "For use on photos and dark backgrounds. Logo as SVG or transparent PNG, at least 600 px wide.",
+          ""
+        ],
+        [
+          "Small icon (favicon)",
+          "Image",
+          "Square logo mark, at least 512 × 512 px, PNG.",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Top bar"
+    },
+    {
+      "type": "paragraph",
+      "text": "Thin strip above the main menu."
+    },
+    {
+      "type": "table",
+      "tableIndex": 1,
+      "precedingText": "Thin strip above the main menu.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Tagline",
+          "Text",
+          "One short line.\nNow: “A UAE destination management company · Part of AB Group”",
+          "A UAE Destination Management Company · Part of AB Group"
+        ],
+        [
+          "Link labels",
+          "Text",
+          "Confirm or change the labels.\nNow: “Partner Enquiries · Book a Consultation · WhatsApp [number] · العربية”",
+          "Keep"
+        ],
+        [
+          "WhatsApp number",
+          "Text",
+          "Number used by every WhatsApp button and the “Chat with us” button.\nNow: “WhatsApp [number]”",
+          "+971 4 585 7184"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Main menu"
+    },
+    {
+      "type": "paragraph",
+      "text": "Header menu with three dropdowns. Each dropdown shows an intro, links and one photo."
+    },
+    {
+      "type": "table",
+      "tableIndex": 2,
+      "precedingText": "Header menu with three dropdowns. Each dropdown shows an intro, links and one photo.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "UAE Experiences — intro",
+          "Text",
+          "1–2 sentences.\nNow: “Emirates, day trips, multi-city packages and attraction tickets — all arranged by our UAE team.”",
+          "Discover the UAE through handpicked experiences, day tours, multi-city itineraries, and attraction tickets, all managed by our dedicated UAE team."
+        ],
+        [
+          "UAE Experiences — links",
+          "List",
+          "Each link has a name and a short line. Confirm or change.\nNow: “Dubai (City, souks and desert) · Abu Dhabi (Capital, culture, Al Ain) · Sharjah (Heritage and museums) · Ras Al Khaimah (Mountains and coast) · Fujairah (The east coast) · Umm Al Quwain (Lagoons and mangroves) · Day Trips (Full days from Dubai) · Multi-City Packages (Two or more emirates) · Attraction Tickets (Arranged by our team)”",
+          "Dubai\nIconic City, Souks, & Desert Experiences\nAbu Dhabi\nCulture, Heritage & Capital Highlights\nSharjah\nArts, Heritage & Museums\nRas Al Khaimah\nMountains, Adventure & Coastline\nFujairah\nEast Coast Escapes & Marine Adventures\nUmm Al Quwain\nNature, Lagoons & Mangrove Trails\nDay Trips\nFull days from Dubai\nUAE Packages\nExplore more of the UAE\nAttraction Tickets\nUAE Attractions, Seamlessly Arranged"
+        ],
+        [
+          "UAE Experiences — dropdown photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ],
+        [
+          "International Holidays — intro",
+          "Text",
+          "1–2 sentences.\nNow: “Holidays beyond the UAE for residents and families — from easy-visa escapes to premium journeys.”",
+          "Discover international holiday packages, curated tours, and unforgettable travel experiences to destinations around the world."
+        ],
+        [
+          "International Holidays — links",
+          "List",
+          "Each link has a name and a short line. Confirm or change.\nNow: “Easy Visa Destinations (Simple trips from the UAE) · Budget Packages (Great value) · Midrange Packages (Comfort and value) · Premium Packages (Luxury, end to end) · Cruises (At sea, in style) · Bespoke Itineraries (Designed from scratch)”",
+          "Visa-Friendly Getaways\nTravel Made Easy\nValue Escapes\nExceptional Experiences, Great Value\nComfort Holidays\nComfort & Convenience Combined\nLuxury Journeys\nPremium Travel, Expertly Arranged\nCruise Experiences\nDiscover More at Sea\nBespoke Itineraries\nTailor-Made Around Your Travel Style"
+        ],
+        [
+          "International Holidays — dropdown photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ],
+        [
+          "B2B & Corporate — intro",
+          "Text",
+          "1–2 sentences.\nNow: “A local partner for agencies, companies and event organisers working in the UAE.”",
+          "A leading UAE Destination Management Company (DMC) providing corporate travel, MICE, group tours, incentive travel, and event management solutions across the UAE."
+        ],
+        [
+          "B2B & Corporate — links",
+          "List",
+          "Each link has a name and a short line. Confirm or change.\nNow: “DMC Services (Ground handling for agencies) · Transportation Services (With AB Transport) · MICE (Meetings, incentives, events) · Visa Services (UAE visa support) · Corporate Travel (Business trips handled)”",
+          "Destination Management\nTrusted Local Partner\nTransportation\nSeamless Mobility Solutions\nMICE & Events\nExceptional Business Experiences\nVisa Services\nExpert Visa Assistance\nCorporate Travel\nTravel Smarter, Work Better"
+        ],
+        [
+          "B2B & Corporate — dropdown photo",
+          "Image",
+          "Landscape photo, at least 1600 × 1200 px (4:3), JPG.",
+          ""
+        ],
+        [
+          "Header button",
+          "Text",
+          "Button label.\nNow: “Request a Quote”",
+          "keep"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Footer"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bottom of every page."
+    },
+    {
+      "type": "table",
+      "tableIndex": 3,
+      "precedingText": "Bottom of every page.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Company description",
+          "Text",
+          "1–2 sentences.\nNow: “A destination management company in the UAE. Part of AB Group.”",
+          "A UAE Destination Management Company · Part of AB Group"
+        ],
+        [
+          "Office address",
+          "Text",
+          "Full address as it should appear.\nNow: “[Office address]”",
+          "216 DBC Building, Al Khabaisi, Deira, Dubai, United Arab Emirates"
+        ],
+        [
+          "Phone",
+          "Text",
+          "Now: “[Phone]”",
+          "+971 4 585 7184"
+        ],
+        [
+          "Email",
+          "Text",
+          "Main public email address.\nNow: “[Email]”",
+          "uae@ab.tours"
+        ],
+        [
+          "Licence numbers",
+          "Text",
+          "UAE tourism licence numbers to show in the footer.\nNow: “[UAE tourism licence numbers]”",
+          "1069637"
+        ],
+        [
+          "Footer columns",
+          "List",
+          "Confirm the columns: B2B & Corporate, About Us, Resources, Contact (links are taken from the pages automatically).\nNow: “B2B & Corporate · About Us · Resources · Contact”",
+          "About Us · B2B & Corporate · Resources · Contact"
+        ],
+        [
+          "Social media links",
+          "List",
+          "Full links to each account (Instagram, Facebook, TikTok, YouTube, LinkedIn or others).",
+          "keep"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Enquiries"
+    },
+    {
+      "type": "paragraph",
+      "text": "Used by every form on the website."
+    },
+    {
+      "type": "table",
+      "tableIndex": 4,
+      "precedingText": "Used by every form on the website.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Reply time promise",
+          "Text",
+          "Shown after a form is sent, for example “within 24 hours”.\nNow: “Our team will reply within [response time].”",
+          "Thank you for your enquiry. Our team will review your request and contact you shortly."
+        ],
+        [
+          "Leisure UAE enquiries — send to",
+          "Text",
+          "Email address(es) that receive UAE Experiences requests.",
+          "uae@ab.tours"
+        ],
+        [
+          "International holidays — send to",
+          "Text",
+          "Email address(es) for outbound holiday requests.",
+          "uae@ab.tours"
+        ],
+        [
+          "B2B & corporate — send to",
+          "Text",
+          "Email address(es) for partner and B2B requests.",
+          "uae@ab.tours"
+        ],
+        [
+          "Office hours",
+          "Text",
+          "Shown on the Contact page.",
+          "Where is the contact page?"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Legal pages and search"
+    },
+    {
+      "type": "table",
+      "tableIndex": 5,
+      "precedingText": "Legal pages and search",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Privacy policy",
+          "File",
+          "Full text (Word or PDF).",
+          "Pls suggest a standard norm website privacy policy"
+        ],
+        [
+          "Terms and conditions",
+          "File",
+          "Full text (Word or PDF).",
+          "Pls suggest a standard norm website terms & conditions"
+        ],
+        [
+          "Cookie notice",
+          "File",
+          "Short text, if your legal team has one.",
+          "Pls suggest a standard norm cookie notice as we dont have any from our end"
+        ],
+        [
+          "Default social sharing image",
+          "Image",
+          "Shown when a page is shared on WhatsApp or social media. 1200 × 630 px, JPG.",
+          ""
+        ],
+        [
+          "Google Analytics / Tag Manager ID",
+          "Text",
+          "If you already have one.",
+          ""
+        ]
+      ]
+    }
+  ]
+}

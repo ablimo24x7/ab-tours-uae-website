@@ -1,0 +1,234 @@
+{
+  "file": "11 Resources.docx",
+  "sections": [
+    {
+      "type": "paragraph",
+      "text": "AB Tours UAE website"
+    },
+    {
+      "type": "paragraph",
+      "text": "Resources"
+    },
+    {
+      "type": "paragraph",
+      "text": "Travel Guides, Blog and FAQs."
+    },
+    {
+      "type": "paragraph",
+      "text": "How to fill this form"
+    },
+    {
+      "type": "paragraph",
+      "text": "Write in the yellow column. Where the prototype text is shown as “Now”, write “Keep” if it is fine, or give your new text."
+    },
+    {
+      "type": "paragraph",
+      "text": "For photos and videos, write the file name in the yellow column and send the files in one folder named after this form (for example “02 Homepage”)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sizes are recommended minimums. Larger originals are better; we resize and compress them for the website."
+    },
+    {
+      "type": "paragraph",
+      "text": "Only send photos and videos you own or have permission to use. Please add the photographer’s name if a credit is needed."
+    },
+    {
+      "type": "paragraph",
+      "text": "If something is not ready, leave it blank and tell us when it will be available."
+    },
+    {
+      "type": "paragraph",
+      "text": "Please return by: 27 November 2026"
+    },
+    {
+      "type": "paragraph",
+      "text": "Travel Guides"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /resources/travel-guides. Each guide also gets its own article page."
+    },
+    {
+      "type": "table",
+      "tableIndex": 0,
+      "precedingText": "Page: /resources/travel-guides. Each guide also gets its own article page.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Intro line",
+          "Text",
+          "Now: “Practical guides to plan with confidence.”",
+          ""
+        ],
+        [
+          "Guide: Best time to visit the UAE",
+          "Text + Image",
+          "Title, tag, cover photo, and the article text (about 600–1,200 words). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Best time to visit the UAE · Planning”",
+          ""
+        ],
+        [
+          "Guide: What to wear in the UAE",
+          "Text + Image",
+          "Title, tag, cover photo, and the article text (about 600–1,200 words). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “What to wear in the UAE · Culture”",
+          ""
+        ],
+        [
+          "Guide: A first-timer’s Dubai",
+          "Text + Image",
+          "Title, tag, cover photo, and the article text (about 600–1,200 words). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “A first-timer’s Dubai · Dubai”",
+          ""
+        ],
+        [
+          "Guide: Abu Dhabi with children",
+          "Text + Image",
+          "Title, tag, cover photo, and the article text (about 600–1,200 words). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Abu Dhabi with children · Family”",
+          ""
+        ],
+        [
+          "Guide: Three days in the mountains",
+          "Text + Image",
+          "Title, tag, cover photo, and the article text (about 600–1,200 words). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Three days in the mountains · Adventure”",
+          ""
+        ],
+        [
+          "Guide: Easy-visa trips from the UAE",
+          "Text + Image",
+          "Title, tag, cover photo, and the article text (about 600–1,200 words). Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “Easy-visa trips from the UAE · Outbound”",
+          ""
+        ],
+        [
+          "More guides",
+          "Note",
+          "Add rows for any other guides.",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Blog"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /resources/blog"
+    },
+    {
+      "type": "table",
+      "tableIndex": 1,
+      "precedingText": "Page: /resources/blog",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Intro line",
+          "Text",
+          "Now: “Stories and news from the AB Tours UAE team.”",
+          ""
+        ],
+        [
+          "Post 1",
+          "Text + Image",
+          "Title, date, category, cover photo, short summary and full text. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “[Post title] · [Date] · [Category]”",
+          ""
+        ],
+        [
+          "Post 2",
+          "Text + Image",
+          "Title, date, category, cover photo, short summary and full text. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “[Post title] · [Date] · [Category]”",
+          ""
+        ],
+        [
+          "Post 3",
+          "Text + Image",
+          "Title, date, category, cover photo, short summary and full text. Landscape photo, at least 1600 × 1200 px (4:3), JPG.\nNow: “[Post title] · [Date] · [Category]”",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "FAQs"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /resources/faqs. Answers can also be reused on other pages."
+    },
+    {
+      "type": "table",
+      "tableIndex": 2,
+      "precedingText": "Page: /resources/faqs. Answers can also be reused on other pages.",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "UAE experiences: question",
+          "Text",
+          "Write the answer (1–3 sentences). Add more questions if needed.\nNow: “Can you tailor a package to my dates?”",
+          ""
+        ],
+        [
+          "UAE experiences: question",
+          "Text",
+          "Write the answer (1–3 sentences). Add more questions if needed.\nNow: “Are day trips private?”",
+          ""
+        ],
+        [
+          "UAE experiences: question",
+          "Text",
+          "Write the answer (1–3 sentences). Add more questions if needed.\nNow: “How do attraction tickets work?”",
+          ""
+        ],
+        [
+          "International holidays: question",
+          "Text",
+          "Write the answer (1–3 sentences). Add more questions if needed.\nNow: “Which destinations are easy for UAE residents?”",
+          ""
+        ],
+        [
+          "International holidays: question",
+          "Text",
+          "Write the answer (1–3 sentences). Add more questions if needed.\nNow: “Do you arrange visas for outbound trips?”",
+          ""
+        ],
+        [
+          "International holidays: question",
+          "Text",
+          "Write the answer (1–3 sentences). Add more questions if needed.\nNow: “Can you book cruises?”",
+          ""
+        ],
+        [
+          "B2B & corporate: question",
+          "Text",
+          "Write the answer (1–3 sentences). Add more questions if needed.\nNow: “Do you work with overseas agencies?”",
+          ""
+        ],
+        [
+          "B2B & corporate: question",
+          "Text",
+          "Write the answer (1–3 sentences). Add more questions if needed.\nNow: “Can you handle large groups and events?”",
+          ""
+        ],
+        [
+          "B2B & corporate: question",
+          "Text",
+          "Write the answer (1–3 sentences). Add more questions if needed.\nNow: “How do I request net rates?”",
+          ""
+        ]
+      ]
+    }
+  ]
+}

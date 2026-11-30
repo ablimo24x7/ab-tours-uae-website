@@ -1,0 +1,414 @@
+{
+  "file": "03 Section Overview Pages.docx",
+  "sections": [
+    {
+      "type": "paragraph",
+      "text": "AB Tours UAE website"
+    },
+    {
+      "type": "paragraph",
+      "text": "Section overview pages"
+    },
+    {
+      "type": "paragraph",
+      "text": "The overview page of each main section: UAE Experiences, International Holidays, B2B & Corporate, About Us and Resources (Contact has its own form)."
+    },
+    {
+      "type": "paragraph",
+      "text": "How to fill this form"
+    },
+    {
+      "type": "paragraph",
+      "text": "Write in the yellow column. Where the prototype text is shown as “Now”, write “Keep” if it is fine, or give your new text."
+    },
+    {
+      "type": "paragraph",
+      "text": "For photos and videos, write the file name in the yellow column and send the files in one folder named after this form (for example “02 Homepage”)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sizes are recommended minimums. Larger originals are better; we resize and compress them for the website."
+    },
+    {
+      "type": "paragraph",
+      "text": "Only send photos and videos you own or have permission to use. Please add the photographer’s name if a credit is needed."
+    },
+    {
+      "type": "paragraph",
+      "text": "If something is not ready, leave it blank and tell us when it will be available."
+    },
+    {
+      "type": "paragraph",
+      "text": "Please return by: 27 November 2026"
+    },
+    {
+      "type": "paragraph",
+      "text": "UAE Experiences"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /uae-experiences"
+    },
+    {
+      "type": "table",
+      "tableIndex": 0,
+      "precedingText": "Page: /uae-experiences",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Cover video",
+          "Video",
+          "Optional MP4 video, 10–20 seconds, 1920 × 1080, sound not needed, under 15 MB. If there is no video, the photo is shown.",
+          ""
+        ],
+        [
+          "Page title",
+          "Text",
+          "Now: “UAE Experiences”",
+          "Keep"
+        ],
+        [
+          "Intro",
+          "Text",
+          "1–2 sentences.\nNow: “Emirates, day trips, multi-city packages and attraction tickets — all arranged by our UAE team.”",
+          "Discover the UAE through handpicked experiences, day tours, multi-city itineraries, and attraction tickets, all managed by our dedicated UAE team."
+        ],
+        [
+          "Card: Dubai",
+          "Text",
+          "Card title and one short line.\nNow: “Dubai — City, souks and desert”",
+          "Dubai - Iconic City, Souks, & Desert Experiences"
+        ],
+        [
+          "Card: Abu Dhabi",
+          "Text",
+          "Card title and one short line.\nNow: “Abu Dhabi — Capital, culture, Al Ain”",
+          "Abu Dhabi - Culture, Heritage & Capital Highlights"
+        ],
+        [
+          "Card: Sharjah",
+          "Text",
+          "Card title and one short line.\nNow: “Sharjah — Heritage and museums”",
+          "Sharjah - Arts, Heritage & Museums"
+        ],
+        [
+          "Card: Ras Al Khaimah",
+          "Text",
+          "Card title and one short line.\nNow: “Ras Al Khaimah — Mountains and coast”",
+          "Ras Al Khaimah - Mountains, Adventure & Coastline"
+        ],
+        [
+          "Card: Fujairah",
+          "Text",
+          "Card title and one short line.\nNow: “Fujairah — The east coast”",
+          "Fujairah - East Coast Escapes & Marine Adventures"
+        ],
+        [
+          "Card: Umm Al Quwain",
+          "Text",
+          "Card title and one short line.\nNow: “Umm Al Quwain — Lagoons and mangroves”",
+          "Umm Al Quwain - Nature, Lagoons & Mangrove Trails"
+        ],
+        [
+          "Card: Day Trips",
+          "Text",
+          "Card title and one short line.\nNow: “Day Trips — Full days from Dubai”",
+          "Day Trips - Curated UAE Experiences"
+        ],
+        [
+          "Card: Multi-City Packages",
+          "Text",
+          "Card title and one short line.\nNow: “Multi-City Packages — Two or more emirates”",
+          "Multi-City Packages - Discover More Than One Emirate"
+        ],
+        [
+          "Card: Attraction Tickets",
+          "Text",
+          "Card title and one short line.\nNow: “Attraction Tickets — Arranged by our team”",
+          "Attraction Tickets - UAE Attractions, Seamlessly Arranged"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "International Holidays"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /international-holidays"
+    },
+    {
+      "type": "table",
+      "tableIndex": 1,
+      "precedingText": "Page: /international-holidays",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Cover video",
+          "Video",
+          "Optional MP4 video, 10–20 seconds, 1920 × 1080, sound not needed, under 15 MB. If there is no video, the photo is shown.",
+          ""
+        ],
+        [
+          "Page title",
+          "Text",
+          "Now: “International Holidays”",
+          "Keep"
+        ],
+        [
+          "Intro",
+          "Text",
+          "1–2 sentences.\nNow: “Holidays beyond the UAE for residents and families — from easy-visa escapes to premium journeys.”",
+          "Discover international holiday packages, curated tours, and unforgettable travel experiences to destinations around the world."
+        ],
+        [
+          "Card: Easy Visa Destinations",
+          "Text",
+          "Card title and one short line.\nNow: “Easy Visa Destinations — Simple trips from the UAE”",
+          "Easy Visa Getaways -Travel Made Easy"
+        ],
+        [
+          "Card: Budget Packages",
+          "Text",
+          "Card title and one short line.\nNow: “Budget Packages — Great value”",
+          "Value Escapes - Affordable Experiences"
+        ],
+        [
+          "Card: Midrange Packages",
+          "Text",
+          "Card title and one short line.\nNow: “Midrange Packages — Comfort and value”",
+          "Comfort Holidays – Seamless Getaways"
+        ],
+        [
+          "Card: Premium Packages",
+          "Text",
+          "Card title and one short line.\nNow: “Premium Packages — Luxury, end to end”",
+          "Premium Journeys -  Exclusively Curated"
+        ],
+        [
+          "Card: Cruises",
+          "Text",
+          "Card title and one short line.\nNow: “Cruises — At sea, in style”",
+          "Cruise Experiences - Discover More at Sea"
+        ],
+        [
+          "Card: Bespoke Itineraries",
+          "Text",
+          "Card title and one short line.\nNow: “Bespoke Itineraries — Designed from scratch”",
+          "Bespoke Itineraries - Tailor-Made Around Your Travel Style"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "B2B & Corporate"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /b2b-corporate"
+    },
+    {
+      "type": "table",
+      "tableIndex": 2,
+      "precedingText": "Page: /b2b-corporate",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Page title",
+          "Text",
+          "Now: “B2B & Corporate”",
+          "Keep"
+        ],
+        [
+          "Intro",
+          "Text",
+          "1–2 sentences.\nNow: “A local partner for agencies, companies and event organisers working in the UAE.”",
+          "A leading UAE Destination Management Company (DMC) providing corporate travel, MICE, group tours, incentive travel, and event management solutions across the UAE."
+        ],
+        [
+          "Card: DMC Services",
+          "Text",
+          "Card title and one short line.\nNow: “DMC Services — Ground handling for agencies”",
+          "DMC Services — Ground Handling Solutions for Travel Partners"
+        ],
+        [
+          "Card: Transportation Services",
+          "Text",
+          "Card title and one short line.\nNow: “Transportation Services — With AB Transport”",
+          "Transportation & Chauffeur Services - Seamless Mobility Solutions"
+        ],
+        [
+          "Card: MICE",
+          "Text",
+          "Card title and one short line.\nNow: “MICE — Meetings, incentives, events”",
+          "MICE - Meetings, Incentives, Conferences, & Events"
+        ],
+        [
+          "Card: Visa Services",
+          "Text",
+          "Card title and one short line.\nNow: “Visa Services — UAE visa support”",
+          "Visa Services - \nExpert Visa Assistance"
+        ],
+        [
+          "Card: Corporate Travel",
+          "Text",
+          "Card title and one short line.\nNow: “Corporate Travel — Business trips handled”",
+          "Corporate Travel - End-to-end business travel"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "About Us"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /about"
+    },
+    {
+      "type": "table",
+      "tableIndex": 3,
+      "precedingText": "Page: /about",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Page title",
+          "Text",
+          "Now: “About Us”",
+          "Keep"
+        ],
+        [
+          "Intro",
+          "Text",
+          "1–2 sentences.\nNow: “AB Tours UAE is the destination management company of AB Group.”",
+          ""
+        ],
+        [
+          "Card: Company Profile",
+          "Text",
+          "Card title and one short line.\nNow: “Company Profile — Who we are”",
+          ""
+        ],
+        [
+          "Card: Why AB Tours",
+          "Text",
+          "Card title and one short line.\nNow: “Why AB Tours — What makes us different”",
+          ""
+        ],
+        [
+          "Card: Strategic Partners",
+          "Text",
+          "Card title and one short line.\nNow: “Strategic Partners — Who we work with”",
+          ""
+        ],
+        [
+          "Card: Testimonials",
+          "Text",
+          "Card title and one short line.\nNow: “Testimonials — What guests say”",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Resources"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page: /resources"
+    },
+    {
+      "type": "table",
+      "tableIndex": 4,
+      "precedingText": "Page: /resources",
+      "headers": [
+        "Item",
+        "Type",
+        "What we need",
+        "Your content / file name"
+      ],
+      "rows": [
+        [
+          "Cover photo",
+          "Image",
+          "Landscape photo, at least 2400 × 1350 px (16:9), JPG.",
+          ""
+        ],
+        [
+          "Page title",
+          "Text",
+          "Now: “Resources”",
+          ""
+        ],
+        [
+          "Intro",
+          "Text",
+          "1–2 sentences.\nNow: “Guides, stories and answers to help you plan.”",
+          ""
+        ],
+        [
+          "Card: Travel Guides",
+          "Text",
+          "Card title and one short line.\nNow: “Travel Guides — Plan with confidence”",
+          ""
+        ],
+        [
+          "Card: Blog",
+          "Text",
+          "Card title and one short line.\nNow: “Blog — Stories from the team”",
+          ""
+        ],
+        [
+          "Card: FAQs",
+          "Text",
+          "Card title and one short line.\nNow: “FAQs — Quick answers”",
+          ""
+        ]
+      ]
+    }
+  ]
+}

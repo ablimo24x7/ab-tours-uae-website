@@ -32,8 +32,8 @@
    pnpm lint
    pnpm typecheck
    pnpm build
-   pnpm test:e2e
    ```
+   *(Automated Playwright E2E tests in `tests/e2e/` are currently not maintained per the 30 Nov 2026 decision.)*
 4. If any Payload schema changed, create a migration (`pnpm payload migrate:create <name>`) before merging to `main`.
 
 ## 4. Known Limitations & Future Items

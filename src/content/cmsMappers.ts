@@ -356,6 +356,7 @@ export function mapDestination(
     longDescription: doc.longDescription || undefined,
     included: (doc.included || []).map((i) => i.text),
     bestSeason: doc.bestSeason || undefined,
+    tripLength: doc.tripLength || undefined,
     region: doc.region || undefined,
     visaNote: doc.visaNote || undefined,
     price,

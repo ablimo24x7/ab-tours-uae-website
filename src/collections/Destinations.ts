@@ -81,6 +81,15 @@ export const Destinations: CollectionConfig = {
       },
     },
     {
+      name: 'tripLength',
+      type: 'text',
+      label: 'Trip length',
+      maxLength: 40,
+      admin: {
+        description: 'e.g. 5 Days, 7 nights (up to 40 characters). Used for the Length filter.',
+      },
+    },
+    {
       name: 'region',
       type: 'select',
       label: 'Region',

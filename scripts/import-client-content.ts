@@ -5,9 +5,12 @@ import config from '@payload-config'
 import { getPayload, type Payload } from 'payload'
 import { paragraphsToLexical } from '../src/seed/richText'
 import {
+  importAboutAndContact,
   importDestinations,
+  importHeaderMenus,
   importHomepage,
   importPackages,
+  importSectionOverviews,
   importTickets,
 } from './import-client-helpers'
 
@@ -90,15 +93,47 @@ function cleanText(val: string): string {
     .trim()
 }
 
+const TRAILING_STOPWORDS = new Set([
+  'and',
+  'or',
+  'with',
+  'across',
+  'for',
+  'of',
+  'in',
+  'to',
+  'by',
+  'the',
+  'a',
+  'an',
+  'from',
+  'over',
+  'into',
+  'including',
+  'featuring',
+])
+
 function shorten(field: string, val: string, limit: number): string {
   const cleaned = val.replace(/\s+/g, ' ').trim()
   if (cleaned.length <= limit) return cleaned
-  let cut = cleaned.slice(0, limit - 1)
-  const lastSpace = cut.lastIndexOf(' ')
-  if (lastSpace > limit * 0.6) {
-    cut = cut.slice(0, lastSpace)
+
+  const candidate = cleaned.slice(0, limit)
+  // Prefer complete sentence end if >= 45% of limit
+  const periodIdx = candidate.lastIndexOf('. ')
+  let cut = periodIdx >= limit * 0.45 ? candidate.slice(0, periodIdx + 1) : ''
+
+  if (!cut) {
+    const lastSpace = candidate.lastIndexOf(' ')
+    cut = lastSpace > limit * 0.4 ? candidate.slice(0, lastSpace) : candidate
+    cut = cut.replace(/[.,;:\s\-–—]+$/, '')
+    const words = cut.split(/\s+/)
+    while (words.length > 2 && TRAILING_STOPWORDS.has(words[words.length - 1].toLowerCase())) {
+      words.pop()
+    }
+    cut = words.join(' ').replace(/[.,;:\s\-–—]+$/, '')
   }
-  const shortened = `${cut.replace(/[.,;:\s-]+$/, '')}…`
+
+  const shortened = cut.trim()
   overflows.push({ field, limit, original: cleaned, shortened })
   return shortened
 }
@@ -205,7 +240,6 @@ async function importGlobals(payload: Payload, form01: ParsedDoc) {
     return v
   }
 
-  // Header global
   const header = await payload.findGlobal({ slug: 'header', depth: 0, overrideAccess: true })
   const newTagline = rowVal(1, 'Tagline')
   if (newTagline && logChange('global:header / header / tagline', header.tagline, newTagline)) {
@@ -218,7 +252,6 @@ async function importGlobals(payload: Payload, form01: ParsedDoc) {
     }
   }
 
-  // Footer global
   const footer = await payload.findGlobal({ slug: 'footer', depth: 0, overrideAccess: true })
   const newDesc = rowVal(3, 'Company description')
   if (newDesc && logChange('global:footer / footer / description', footer.description, newDesc)) {
@@ -231,7 +264,6 @@ async function importGlobals(payload: Payload, form01: ParsedDoc) {
     }
   }
 
-  // ContactDetails global
   const contact = await payload.findGlobal({ slug: 'contact-details', depth: 0, overrideAccess: true })
   const contactUpdates: Record<string, string> = {}
   const wa = rowVal(1, 'WhatsApp number')
@@ -262,7 +294,6 @@ async function importGlobals(payload: Payload, form01: ParsedDoc) {
     })
   }
 
-  // FormSettings global
   const formSettings = await payload.findGlobal({ slug: 'form-settings', depth: 0, overrideAccess: true })
   const formUpdates: Record<string, unknown> = {}
   const reply = rowVal(4, 'Reply time promise')
@@ -300,21 +331,29 @@ async function importGlobals(payload: Payload, form01: ParsedDoc) {
 }
 
 async function importEmirates(payload: Payload, form04: ParsedDoc) {
-  const slugOrder = ['dubai', 'abu-dhabi', 'sharjah', 'ras-al-khaimah', 'fujairah', 'umm-al-quwain']
+  const tableConfigs: Array<{ slug: string; tableIdx: number; name: string }> = [
+    { slug: 'dubai', tableIdx: 0, name: 'Dubai' },
+    { slug: 'abu-dhabi', tableIdx: 1, name: 'Abu Dhabi' },
+    { slug: 'sharjah', tableIdx: 2, name: 'Sharjah' },
+    { slug: 'ras-al-khaimah', tableIdx: 3, name: 'Ras Al Khaimah' },
+    { slug: 'fujairah', tableIdx: 4, name: 'Fujairah' },
+    { slug: 'umm-al-quwain', tableIdx: 5, name: 'Umm Al Quwain' },
+    { slug: 'ajman', tableIdx: 7, name: 'Ajman' },
+  ]
   const tables = getTables(form04)
-  for (let i = 0; i < slugOrder.length; i++) {
-    const slug = slugOrder[i]
-    const t = tables[i]
+
+  for (const cfg of tableConfigs) {
+    const t = tables[cfg.tableIdx]
     if (!t) continue
     const res = await payload.find({
       collection: 'emirates',
-      where: { slug: { equals: slug } },
+      where: { slug: { equals: cfg.slug } },
       limit: 1,
+      depth: 1,
       draft: true,
       overrideAccess: true,
     })
     const doc = res.docs[0]
-    if (!doc) continue
 
     const valIdx = t.headers.length - 1
     const getVal = (prefix: string) => {
@@ -328,8 +367,17 @@ async function importEmirates(payload: Payload, form04: ParsedDoc) {
     const updates: Record<string, unknown> = {}
     const intro = getVal('One-line intro')
     if (intro) {
-      const s = shorten(`Emirate(${slug}).intro`, intro, 90)
-      if (logChange(`emirates / ${slug} / intro`, doc.intro, s)) updates.intro = s
+      const s = shorten(`Emirate(${cfg.slug}).intro`, intro, 90)
+      if (!doc || logChange(`emirates / ${cfg.slug} / intro`, doc.intro, s)) updates.intro = s
+    }
+
+    const storyHead = getVal('Story heading')
+    if (storyHead && (!doc || logChange(`emirates / ${cfg.slug} / storyHeading`, doc.storyHeading, storyHead))) {
+      updates.storyHeading = storyHead
+    }
+    const storyText = getVal('Story text')
+    if (storyText && (!doc || logChange(`emirates / ${cfg.slug} / story`, 'existing', storyText.slice(0, 60)))) {
+      updates.story = paragraphsToLexical(storyText.split(/\n+/).filter(Boolean))
     }
 
     const factPairs: Array<[string, 'bestTime' | 'gettingThere' | 'visaNote' | 'transfers', 'bestTimeDetails' | 'gettingThereDetails' | 'visaNoteDetails' | 'transfersDetails']> = [
@@ -342,11 +390,11 @@ async function importEmirates(payload: Payload, form04: ParsedDoc) {
       const raw = getVal(label)
       if (!raw) continue
       const { short, details } = splitParenthetical(raw)
-      const s = shorten(`Emirate(${slug}).${shortKey}`, short, 40)
-      if (logChange(`emirates / ${slug} / ${shortKey}`, doc[shortKey], s)) {
+      const s = shorten(`Emirate(${cfg.slug}).${shortKey}`, short, 40)
+      if (!doc || logChange(`emirates / ${cfg.slug} / ${shortKey}`, doc[shortKey], s)) {
         updates[shortKey] = s
       }
-      if (details && logChange(`emirates / ${slug} / ${detailsKey}`, doc[detailsKey], details)) {
+      if (details && (!doc || logChange(`emirates / ${cfg.slug} / ${detailsKey}`, doc[detailsKey], details))) {
         updates[detailsKey] = details
       }
     }
@@ -354,19 +402,104 @@ async function importEmirates(payload: Payload, form04: ParsedDoc) {
     const eb = getVal('Enquiry band heading')
     if (eb) {
       const firstLine = eb.split('|')[0].trim()
-      if (firstLine && logChange(`emirates / ${slug} / enquiryBandHeading`, doc.enquiryBandHeading, firstLine)) {
+      if (firstLine && (!doc || logChange(`emirates / ${cfg.slug} / enquiryBandHeading`, doc.enquiryBandHeading, firstLine))) {
         updates.enquiryBandHeading = firstLine
       }
     }
 
-    if (!DRY_RUN && Object.keys(updates).length > 0) {
-      await payload.update({
-        collection: 'emirates',
-        id: doc.id,
-        data: { ...updates, _status: 'draft' },
-        draft: true,
-        overrideAccess: true,
-      })
+    // Emirate FAQs (including Dubai's extra FAQs and Ajman's FAQs)
+    const faqRows = t.rows.filter((r) => /^FAQ \d+/i.test(r[0] || ''))
+    const existingFaqs = Array.isArray(doc?.faqs) ? doc.faqs : []
+    const faqIds: number[] = []
+    let faqsChanged = false
+
+    for (let fIdx = 0; fIdx < faqRows.length; fIdx++) {
+      const r = faqRows[fIdx]
+      const ans = (r[valIdx] || '').trim()
+      const qRaw = (r[2] || '').replace(/^Now:\s*/i, '').trim()
+      const existingFaqItem = existingFaqs[fIdx]
+      const existingFaqObj = typeof existingFaqItem === 'object' && existingFaqItem !== null ? existingFaqItem : null
+      if (isKeepOrBlank(ans) || isMediaOrInstruction(ans)) {
+        const curId = existingFaqObj ? existingFaqObj.id : existingFaqItem
+        if (typeof curId === 'number') faqIds.push(curId)
+        continue
+      }
+      if (existingFaqObj) {
+        faqIds.push(existingFaqObj.id)
+        if (logChange(`faqs / ${cfg.slug}-faq-${fIdx + 1} / answer`, 'existing', ans.slice(0, 60))) {
+          if (!DRY_RUN) {
+            await payload.update({
+              collection: 'faqs',
+              id: existingFaqObj.id,
+              data: { answer: paragraphsToLexical([ans]) },
+              draft: true,
+              overrideAccess: true,
+            })
+          }
+        }
+      } else {
+        const question = qRaw || `${cfg.name} question ${fIdx + 1}`
+        if (logChange(`faqs / ${cfg.slug}-faq-${fIdx + 1} / create`, 'none', question)) {
+          faqsChanged = true
+          if (!DRY_RUN) {
+            const createdFaq = await payload.create({
+              collection: 'faqs',
+              data: {
+                question,
+                answer: paragraphsToLexical([ans]),
+                group: 'UAE experiences',
+                _status: 'draft',
+              },
+              draft: true,
+              overrideAccess: true,
+            })
+            faqIds.push(createdFaq.id)
+          }
+        }
+      }
+    }
+    if (faqsChanged && faqIds.length > 0) {
+      updates.faqs = faqIds
+    }
+
+    if (doc) {
+      if (!DRY_RUN && Object.keys(updates).length > 0) {
+        await payload.update({
+          collection: 'emirates',
+          id: doc.id,
+          data: updates,
+          draft: true,
+          overrideAccess: true,
+        })
+      }
+    } else if (cfg.slug === 'ajman') {
+      logChange('emirates / ajman / create', 'none', 'Ajman')
+      if (!DRY_RUN) {
+        await payload.create({
+          collection: 'emirates',
+          data: {
+            name: 'Ajman',
+            slug: 'ajman',
+            intro: (updates.intro as string) || 'Beaches, lagoons and old forts',
+            storyHeading: (updates.storyHeading as string) || 'Ajman, our way',
+            story: (updates.story as ReturnType<typeof paragraphsToLexical>) || paragraphsToLexical(['Ajman is a breezy coastal escape.']),
+            bestTime: (updates.bestTime as string) || 'November – March',
+            bestTimeDetails: updates.bestTimeDetails as string | undefined,
+            gettingThere: (updates.gettingThere as string) || 'From Dubai: ~35 to 50 minutes',
+            gettingThereDetails: updates.gettingThereDetails as string | undefined,
+            visaNote: (updates.visaNote as string) || 'Depends on passport',
+            visaNoteDetails: updates.visaNoteDetails as string | undefined,
+            transfers: (updates.transfers as string) || 'Private Chauffeur by AB Transport',
+            transfersDetails: updates.transfersDetails as string | undefined,
+            faqs: faqIds,
+            enquiryBandHeading: (updates.enquiryBandHeading as string) || 'Plan your Ajman experience',
+            sortOrder: 7,
+            _status: 'draft',
+          },
+          draft: true,
+          overrideAccess: true,
+        })
+      }
     }
   }
 }
@@ -385,8 +518,19 @@ async function importDayTrips(payload: Payload, form05: ParsedDoc) {
     overrideAccess: true,
   })
   const emirateMap = new Map(emiratesRes.docs.map((e) => [e.name.toLowerCase(), e.id]))
+  const dubaiId = emirateMap.get('dubai')
 
-  // Tables 1..N are individual day trips (Table 0 is list page)
+  const headingSlugMap: Record<string, string> = {
+    'abu dhabi in a day': 'abu-dhabi-in-a-day',
+    'dubai in a day': 'dubai-in-a-day',
+    'hatta mountains': 'hatta-mountains',
+    'al ain oasis': 'al-ain-oasis',
+    'sharjah heritage': 'sharjah-heritage',
+    'ras al khaimah day': 'ras-al-khaimah-day',
+    'east coast & fujairah': 'east-coast-and-fujairah',
+    'mangroves by kayak': 'mangroves-by-kayak',
+  }
+
   for (let i = 1; i < tables.length; i++) {
     const t = tables[i]
     const valIdx = t.headers.length - 1
@@ -399,76 +543,94 @@ async function importDayTrips(payload: Payload, form05: ParsedDoc) {
     }
 
     const headingTitle = t.precedingText.replace(/^Day trip \d+:\s*/i, '').trim()
-    const rawTitle = getVal('Title') || headingTitle
-    const doc =
-      existingAll.docs[i - 1] ||
-      existingAll.docs.find((d) => d.title.toLowerCase() === rawTitle.toLowerCase())
-    if (!doc) continue
+    const mappedSlug = headingSlugMap[headingTitle.toLowerCase()] || slugify(headingTitle)
+    const doc = existingAll.docs.find(
+      (d) => d.slug === mappedSlug || d.title.toLowerCase() === headingTitle.toLowerCase(),
+    )
 
-    const updates: Record<string, unknown> = {}
     const titleVal = getVal('Title')
-    if (titleVal) {
-      const s = shorten(`DayTrip(${doc.slug}).title`, titleVal, 50)
-      if (logChange(`dayTrips / ${doc.slug} / title`, doc.title, s)) updates.title = s
-    }
     const shortDesc = getVal('Short description')
-    if (shortDesc) {
-      const s = shorten(`DayTrip(${doc.slug}).shortDescription`, shortDesc, 90)
-      if (logChange(`dayTrips / ${doc.slug} / shortDescription`, doc.shortDescription, s)) {
-        updates.shortDescription = s
-      }
-    }
     const dur = getVal('Duration and transport')
-    if (dur) {
-      const s = shorten(`DayTrip(${doc.slug}).durationAndTransport`, dur.replace(/\*/g, '·'), 40)
-      if (logChange(`dayTrips / ${doc.slug} / durationAndTransport`, doc.durationAndTransport, s)) {
-        updates.durationAndTransport = s
-      }
-    }
     const pickup = getVal('Pickup')
-    if (pickup) {
-      const s = shorten(`DayTrip(${doc.slug}).pickup`, pickup, 40)
-      if (logChange(`dayTrips / ${doc.slug} / pickup`, doc.pickup, s)) updates.pickup = s
-    }
     const highlights = getVal('Highlights')
-    if (highlights) {
-      const items = splitListItems(highlights, `DayTrip(${doc.slug}).highlights`, 80)
-      if (items.length > 0 && logChange(`dayTrips / ${doc.slug} / highlights`, doc.highlights?.length, items.length)) {
-        updates.highlights = items
-      }
-    }
     const included = getVal('Included')
-    if (included) {
-      const items = splitListItems(included, `DayTrip(${doc.slug}).included`, 80)
-      if (items.length > 0 && logChange(`dayTrips / ${doc.slug} / included`, doc.included?.length, items.length)) {
-        updates.included = items
-      }
-    }
     const priceRaw = getVal('Price')
-    if (priceRaw) {
-      const p = parsePrice(priceRaw)
-      if (logChange(`dayTrips / ${doc.slug} / price`, doc.price, p)) {
-        updates.price = p
-      }
-    }
     const emirateRaw = getVal('Emirate')
-    if (emirateRaw) {
-      const emId = emirateMap.get(emirateRaw.toLowerCase())
-      if (emId && emId !== (typeof doc.emirate === 'object' ? doc.emirate?.id : doc.emirate)) {
-        if (logChange(`dayTrips / ${doc.slug} / emirate`, doc.emirate, emirateRaw)) {
-          updates.emirate = emId
+    const emId = (emirateRaw && emirateMap.get(emirateRaw.toLowerCase())) || undefined
+
+    if (doc) {
+      const updates: Record<string, unknown> = {}
+      if (titleVal) {
+        const s = shorten(`DayTrip(${doc.slug}).title`, titleVal, 50)
+        if (logChange(`dayTrips / ${doc.slug} / title`, doc.title, s)) updates.title = s
+      }
+      if (shortDesc) {
+        const s = shorten(`DayTrip(${doc.slug}).shortDescription`, shortDesc, 90)
+        if (logChange(`dayTrips / ${doc.slug} / shortDescription`, doc.shortDescription, s)) {
+          updates.shortDescription = s
         }
       }
-    }
+      if (dur) {
+        const s = shorten(`DayTrip(${doc.slug}).durationAndTransport`, dur.replace(/\*/g, '·'), 40)
+        if (logChange(`dayTrips / ${doc.slug} / durationAndTransport`, doc.durationAndTransport, s)) {
+          updates.durationAndTransport = s
+        }
+      }
+      if (pickup) {
+        const s = shorten(`DayTrip(${doc.slug}).pickup`, pickup, 40)
+        if (logChange(`dayTrips / ${doc.slug} / pickup`, doc.pickup, s)) updates.pickup = s
+      }
+      if (highlights) {
+        const items = splitListItems(highlights, `DayTrip(${doc.slug}).highlights`, 80)
+        if (items.length > 0 && logChange(`dayTrips / ${doc.slug} / highlights`, doc.highlights?.length, items.length)) {
+          updates.highlights = items
+        }
+      }
+      if (included) {
+        const items = splitListItems(included, `DayTrip(${doc.slug}).included`, 80)
+        if (items.length > 0 && logChange(`dayTrips / ${doc.slug} / included`, doc.included?.length, items.length)) {
+          updates.included = items
+        }
+      }
+      if (priceRaw) {
+        const p = parsePrice(priceRaw)
+        if (logChange(`dayTrips / ${doc.slug} / price`, doc.price, p)) updates.price = p
+      }
+      if (emId && emId !== (typeof doc.emirate === 'object' ? doc.emirate?.id : doc.emirate)) {
+        if (logChange(`dayTrips / ${doc.slug} / emirate`, doc.emirate, emirateRaw)) updates.emirate = emId
+      }
 
-    if (!DRY_RUN && Object.keys(updates).length > 0) {
-      await payload.update({
-        collection: 'dayTrips',
-        id: doc.id,
-        data: { ...updates, _status: 'draft' },
-        draft: true,
-        overrideAccess: true,
-      })
+      if (!DRY_RUN && Object.keys(updates).length > 0) {
+        await payload.update({
+          collection: 'dayTrips',
+          id: doc.id,
+          data: updates,
+          draft: true,
+          overrideAccess: true,
+        })
+      }
+    } else if ((titleVal || headingTitle) && dubaiId) {
+      const newTitle = shorten(`DayTrip(${mappedSlug}).title`, titleVal || headingTitle, 50)
+      logChange(`dayTrips / ${mappedSlug} / create`, 'none', newTitle)
+      if (!DRY_RUN) {
+        await payload.create({
+          collection: 'dayTrips',
+          data: {
+            title: newTitle,
+            slug: mappedSlug,
+            emirate: emId || dubaiId,
+            shortDescription: shorten(`DayTrip(${mappedSlug}).shortDescription`, shortDesc || newTitle, 90),
+            durationAndTransport: dur ? shorten(`DayTrip(${mappedSlug}).durationAndTransport`, dur.replace(/\*/g, '·'), 40) : undefined,
+            pickup: pickup ? shorten(`DayTrip(${mappedSlug}).pickup`, pickup, 40) : undefined,
+            highlights: highlights ? splitListItems(highlights, `DayTrip(${mappedSlug}).highlights`, 80) : [],
+            included: included ? splitListItems(included, `DayTrip(${mappedSlug}).included`, 80) : [],
+            price: priceRaw ? parsePrice(priceRaw) : { priceType: 'onRequest' },
+            _status: 'draft',
+          },
+          draft: true,
+          overrideAccess: true,
+        })
+      }
     }
   }
 }
@@ -548,7 +710,7 @@ async function importActivities(payload: Payload, form071: ParsedDoc) {
         await payload.update({
           collection: 'activities',
           id: existing.id,
-          data: { ...updates, _status: 'draft' },
+          data: updates,
           draft: true,
           overrideAccess: true,
         })
@@ -586,10 +748,8 @@ async function importB2BServices(payload: Payload, form09: ParsedDoc) {
     'corporate-travel',
   ]
   const tables = getTables(form09)
-  // Table 0 is overview, tables 1..5 are the 5 services
-  for (let i = 0; i < slugOrder.length; i++) {
-    const slug = slugOrder[i]
-    const t = tables[i + 1]
+  for (const slug of slugOrder) {
+    const t = tables.find((tbl) => tbl.precedingText.toLowerCase().includes(slug))
     if (!t) continue
     const res = await payload.find({
       collection: 'b2bServices',
@@ -640,79 +800,10 @@ async function importB2BServices(payload: Payload, form09: ParsedDoc) {
       await payload.update({
         collection: 'b2bServices',
         id: doc.id,
-        data: { ...updates, _status: 'draft' },
+        data: updates,
         draft: true,
         overrideAccess: true,
       })
-    }
-  }
-}
-
-async function importAboutPages(payload: Payload, form10: ParsedDoc) {
-  const tables = getTables(form10)
-  // Table 0: company-profile, Table 1: why-ab-tours
-  const cpTable = tables[0]
-  if (cpTable) {
-    const res = await payload.find({
-      collection: 'pages',
-      where: { slug: { equals: 'company-profile' } },
-      limit: 1,
-      draft: true,
-      overrideAccess: true,
-    })
-    const doc = res.docs[0]
-    if (doc) {
-      const valIdx = cpTable.headers.length - 1
-      const getVal = (prefix: string) => {
-        const row = cpTable.rows.find((r) => (r[0] || '').toLowerCase().startsWith(prefix.toLowerCase()))
-        if (!row || row.length <= valIdx) return undefined
-        const v = row[valIdx].trim()
-        if (isKeepOrBlank(v) || isMediaOrInstruction(v)) return undefined
-        return v
-      }
-      const introLine = getVal('Intro line')
-      const p1 = getVal('Who we are — paragraph 1')
-      const p2 = getVal('Who we are — paragraph 2')
-      const founded = getVal('Founded')
-      const licences = getVal('Licences')
-
-      let changed = false
-      const nextLayout = (doc.layout || []).map((blk) => {
-        if (blk.blockType === 'plainHero' && introLine && blk.lead !== introLine) {
-          if (logChange('pages / company-profile / plainHero.lead', blk.lead, introLine)) changed = true
-          return { ...blk, lead: introLine }
-        }
-        if (blk.blockType === 'editorialTextImage' && (p1 || p2)) {
-          const paras = [p1, p2].filter((x): x is string => Boolean(x))
-          if (logChange('pages / company-profile / editorialTextImage.body', 'existing', paras[0])) changed = true
-          return { ...blk, body: paragraphsToLexical(paras) }
-        }
-        if (blk.blockType === 'keyFacts' && (founded || licences)) {
-          const nextFacts = (blk.facts || []).map((f) => {
-            if (f.label === 'Founded' && founded && f.value !== founded) {
-              if (logChange('pages / company-profile / keyFacts.Founded', f.value, founded)) changed = true
-              return { ...f, value: founded }
-            }
-            if (f.label === 'Licences' && licences && f.value !== licences) {
-              if (logChange('pages / company-profile / keyFacts.Licences', f.value, licences)) changed = true
-              return { ...f, value: licences }
-            }
-            return f
-          })
-          return { ...blk, facts: nextFacts }
-        }
-        return blk
-      })
-
-      if (!DRY_RUN && changed) {
-        await payload.update({
-          collection: 'pages',
-          id: doc.id,
-          data: { layout: nextLayout, _status: 'draft' },
-          draft: true,
-          overrideAccess: true,
-        })
-      }
     }
   }
 }
@@ -744,13 +835,6 @@ async function main() {
 
   const payload = await getPayload({ config })
 
-  await importGlobals(payload, docs.f01)
-  await importEmirates(payload, docs.f04)
-  await importDayTrips(payload, docs.f05)
-  await importActivities(payload, docs.f071)
-  await importB2BServices(payload, docs.f09)
-  await importAboutPages(payload, docs.f10)
-
   const helperDeps = {
     loadParsed,
     isKeepOrBlank,
@@ -763,10 +847,19 @@ async function main() {
     logChange,
     dryRun: DRY_RUN,
   }
-  await importHomepage(payload, helperDeps)
+
+  await importGlobals(payload, docs.f01)
+  await importHeaderMenus(payload, helperDeps)
+  await importSectionOverviews(payload, helperDeps)
+  await importEmirates(payload, docs.f04)
+  await importDayTrips(payload, docs.f05)
   await importPackages(payload, helperDeps)
   await importTickets(payload, helperDeps)
+  await importActivities(payload, docs.f071)
   await importDestinations(payload, helperDeps)
+  await importB2BServices(payload, docs.f09)
+  await importAboutAndContact(payload, helperDeps)
+  await importHomepage(payload, helperDeps)
 
   fs.writeFileSync(
     path.join(PARSED_DIR, 'overflow.json'),
@@ -780,6 +873,7 @@ async function main() {
         dryRun: DRY_RUN,
         changesCount: changeLog.length,
         overflowCount: overflows.length,
+        changes: changeLog,
         mediaNotes,
         decisionNotes,
       },

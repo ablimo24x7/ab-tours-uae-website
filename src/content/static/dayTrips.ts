@@ -175,7 +175,7 @@ export const dayTrips: DayTripItem[] = [
     availabilityLabel: 'Full day · private transport',
     cardImage: img(IMG.uaq, 'Mangroves by kayak', 900),
     durationAndTransport: 'Half or full day · private transport',
-    pickupNote: 'Hotel pickup in Dubai or Northern Emirates',
+    pickupNote: 'Dubai or Northern Emirates hotel pickup',
     price: { priceType: 'on_request' },
     highlights: ['Mangrove lagoons', 'Kayaking', 'Birdlife'],
     included: ['Private vehicle with AB Transport', 'Kayak session'],

@@ -4305,6 +4305,10 @@ export interface Destination {
    */
   bestSeason?: string | null;
   /**
+   * e.g. 5 Days, 7 nights (up to 40 characters). Used for the Length filter.
+   */
+  tripLength?: string | null;
+  /**
    * Optional region used for filtering on holiday style pages.
    */
   region?:
@@ -9749,6 +9753,7 @@ export interface DestinationsSelect<T extends boolean = true> {
         id?: T;
       };
   bestSeason?: T;
+  tripLength?: T;
   region?: T;
   price?:
     | T

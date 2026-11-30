@@ -16,6 +16,7 @@ export function DestinationDetailTemplate({
   const included = destination.included || []
   const gallery = destination.gallery || []
   const hasFacts =
+    Boolean(destination.tripLength) ||
     Boolean(destination.bestSeason) ||
     Boolean(destination.visaNote) ||
     Boolean(destination.price)
@@ -43,6 +44,12 @@ export function DestinationDetailTemplate({
           ) : null}
           {hasFacts ? (
             <div className="facts rv">
+              {destination.tripLength ? (
+                <div>
+                  <span>Duration</span>
+                  <b>{destination.tripLength}</b>
+                </div>
+              ) : null}
               {destination.bestSeason ? (
                 <div>
                   <span>Best season</span>

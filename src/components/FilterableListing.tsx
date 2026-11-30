@@ -213,9 +213,13 @@ export function FilterableListing({
         </div>
       ) : null}
 
-      <div ref={listRef} className={layout === 'cards' ? 'cards' : undefined}>
-        {children}
-      </div>
+      {items.length === 0 ? (
+        <p style={{ color: 'var(--muted)' }}>No items available yet.</p>
+      ) : (
+        <div ref={listRef} className={layout === 'cards' ? 'cards' : undefined}>
+          {children}
+        </div>
+      )}
 
       {mounted && shouldShowBar && matchingCount > visibleLimit ? (
         <div className="filter-more">

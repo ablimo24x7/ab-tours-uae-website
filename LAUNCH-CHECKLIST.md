@@ -21,8 +21,10 @@ Complete every item before pointing the live `.ae` domain to production.
 - [ ] **Settings -> Contact Details** verified: office address, phone, WhatsApp number, email, office hours, map link, social links, licence number (`1069637`).
 - [ ] **Settings -> Branding** verified: full-colour logo, white logo (for dark heroes), favicon, and default social share image uploaded.
 
-## 4. Content & Media Review
-- [ ] Review and publish all Phase 12F draft updates in `/admin` (Homepage, Emirates, Activities, Day Trips, UAE Packages, Tickets, Destinations, B2B Services, Company Profile).
+## 4. Content & Media Review (Launch Blockers)
+- [ ] Re-run the corrected 12F import (`pnpm import:client-content`) if needed and publish all approved draft content in `/admin` (Homepage, Emirates, Activities, Day Trips, UAE Packages, Tickets, Destinations, B2B Services, Company Profile).
+- [ ] Review and publish the **Ajman** emirate page (`/uae-experiences/ajman`) and add it to the navigation/overview if desired.
+- [ ] Draft and publish the **legal pages** (`/privacy-policy`, `/terms`) so their links appear in the footer (AB Tours asked Beetrix360 to draft standard versions).
 - [ ] Approve or adjust the 81 shortened text fields listed in `docs/client-content/2026-11-24/parsed/overflow.json` and `reports/phase-12F.md`.
 - [ ] Replace all placeholder media (`credit: "Placeholder — Unsplash"`, `"Placeholder — Pexels"`, and `partner-logo-placeholder.svg`) with AB Tours' approved photos/videos (see the 155 media rows in `reports/phase-12F.md`).
 - [ ] Replace `"Partner logo 1"`–`"Partner logo 6"` in **Partners** with real partner names, logos, websites, and `Permission confirmed` checked (or delete unused placeholders).

@@ -173,6 +173,7 @@ export interface DestinationItem {
   longDescription?: string
   included?: string[]
   bestSeason?: string
+  tripLength?: string
   region?: string
   visaNote?: string
   price?: PriceInfo

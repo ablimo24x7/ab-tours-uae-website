@@ -163,6 +163,15 @@ export function buildDestinationFilters(items: DestinationItem[]): {
       ),
     },
     {
+      key: 'length',
+      label: 'Length',
+      options: uniqueOptions(
+        items.map((d) =>
+          d.tripLength ? { value: toFilterValue(d.tripLength), label: d.tripLength } : null,
+        ),
+      ),
+    },
+    {
       key: 'season',
       label: 'Best season',
       options: uniqueOptions(
@@ -176,6 +185,7 @@ export function buildDestinationFilters(items: DestinationItem[]): {
     id: d.slug,
     values: {
       region: d.region ? toFilterValue(d.region) : '',
+      length: d.tripLength ? toFilterValue(d.tripLength) : '',
       season: d.bestSeason ? toFilterValue(d.bestSeason) : '',
     },
   }))

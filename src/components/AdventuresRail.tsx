@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import React, { useEffect, useRef } from 'react'
 import type { AdventureItem } from '@/content/types'
 import { ArrowIcon } from './ArrowIcon'
@@ -96,11 +97,28 @@ function AdventureCard({ item, index }: { item: AdventureItem; index: number }) 
       <span className="badge">{item.badge}</span>
       <div className="t">
         <small>{item.emirateName}</small>
-        <b>{item.title}</b>
+        <b>
+          {item.activityHref ? (
+            <Link
+              href={item.activityHref}
+              style={{ color: 'inherit', textDecoration: 'none' }}
+            >
+              {item.title}
+            </Link>
+          ) : (
+            item.title
+          )}
+        </b>
         <p>{item.shortDescription}</p>
-        <button type="button" className="go" data-quote={item.title}>
-          Add to my trip <ArrowIcon />
-        </button>
+        {item.activityHref ? (
+          <Link className="go" href={item.activityHref}>
+            Explore activity <ArrowIcon />
+          </Link>
+        ) : (
+          <button type="button" className="go" data-quote={item.title}>
+            Add to my trip <ArrowIcon />
+          </button>
+        )}
       </div>
     </div>
   )

@@ -7,39 +7,62 @@ import {
 } from '@/components/GeneralBlockRenderer'
 import { PageHero } from '@/components/PageHero'
 import { PriceDisplay } from '@/components/PriceDisplay'
-import type { DayTripItem } from '@/content/types'
+import type { ActivityItem, DayTripItem } from '@/content/types'
 
 export function DayTripDetailTemplate({
   trip,
+  kind = 'dayTrip',
   generalData,
 }: {
-  trip: DayTripItem
+  trip: DayTripItem | ActivityItem
+  kind?: 'dayTrip' | 'activity'
   generalData?: GeneralBlockContextData
 }) {
+  const isActivity = kind === 'activity'
   const sc = trip.sectionControls
-  const showFacts = !sc?.keyFacts?.hidden
-  const showHighlights = !sc?.highlightsAndIncluded?.hidden
+  const hasFacts = Boolean(
+    trip.durationAndTransport ||
+      trip.pickupNote ||
+      trip.emirateName ||
+      trip.price?.amountAED ||
+      trip.price?.priceType === 'on_request',
+  )
+  const showFacts = !sc?.keyFacts?.hidden && hasFacts
+  const hasHighlights = trip.highlights.length > 0
+  const hasIncluded = trip.included.length > 0
+  const showHighlights =
+    !sc?.highlightsAndIncluded?.hidden && (hasHighlights || hasIncluded)
+  const ticketTypes = 'ticketTypes' in trip ? trip.ticketTypes : []
+  const goodToKnow = 'goodToKnow' in trip ? trip.goodToKnow : []
   const showGallery = !sc?.gallery?.hidden && trip.gallery.length > 0
   const showFaqs = !sc?.faqs?.hidden && trip.faqs.length > 0
   const showEnquiry = !sc?.enquiryBand?.hidden
+
+  const listLabel = isActivity ? 'Activities' : 'Day Trips'
+  const listHref = isActivity
+    ? '/uae-experiences/activities'
+    : '/uae-experiences/day-trips'
+  const quotePrefix = isActivity ? 'Activity' : 'Day trip'
+  const eyebrowCategory =
+    isActivity && 'category' in trip && trip.category ? ` · ${trip.category}` : ''
 
   return (
     <>
       <PageHero
         image={trip.cardImage}
-        eyebrow={`${trip.emirateName} · Day Trip`}
+        eyebrow={`${trip.emirateName}${eyebrowCategory} · ${isActivity ? 'Activity' : 'Day Trip'}`}
         title={trip.title}
-        lead={trip.shortDescription}
+        lead={trip.shortDescription || undefined}
         crumbs={[
           { label: 'Home', href: '/' },
           { label: 'UAE Experiences', href: '/uae-experiences' },
-          { label: 'Day Trips', href: '/uae-experiences/day-trips' },
+          { label: listLabel, href: listHref },
           { label: trip.title },
         ]}
         ctas={[
           {
             label: 'Request a quote',
-            quoteItem: `Day trip: ${trip.title}`,
+            quoteItem: `${quotePrefix}: ${trip.title}`,
             variant: 'green',
           },
           {
@@ -53,24 +76,32 @@ export function DayTripDetailTemplate({
         <section className="pad-s">
           <div className="wrap">
             <div className="facts rv">
-              <div>
-                <span>Duration &amp; transport</span>
-                <b>{trip.durationAndTransport}</b>
-              </div>
-              <div>
-                <span>Pickup</span>
-                <b>{trip.pickupNote}</b>
-              </div>
-              <div>
-                <span>Emirate</span>
-                <b>{trip.emirateName}</b>
-              </div>
-              <div>
-                <span>Price</span>
-                <b>
-                  <PriceDisplay price={trip.price} />
-                </b>
-              </div>
+              {trip.durationAndTransport ? (
+                <div>
+                  <span>{isActivity ? 'Duration' : 'Duration & transport'}</span>
+                  <b>{trip.durationAndTransport}</b>
+                </div>
+              ) : null}
+              {trip.pickupNote ? (
+                <div>
+                  <span>Pickup</span>
+                  <b>{trip.pickupNote}</b>
+                </div>
+              ) : null}
+              {trip.emirateName ? (
+                <div>
+                  <span>Emirate</span>
+                  <b>{trip.emirateName}</b>
+                </div>
+              ) : null}
+              {trip.price?.amountAED || trip.price?.priceType === 'on_request' ? (
+                <div>
+                  <span>Price</span>
+                  <b>
+                    <PriceDisplay price={trip.price} />
+                  </b>
+                </div>
+              ) : null}
             </div>
           </div>
         </section>
@@ -79,22 +110,57 @@ export function DayTripDetailTemplate({
         <section className="pad-s">
           <div className="wrap">
             <div className="inc rv">
-              <div style={{ background: 'var(--tint-green)' }}>
-                <b>Highlights</b>
-                <ul>
-                  {trip.highlights.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div style={{ background: 'var(--sand)' }}>
-                <b>Included</b>
-                <ul>
-                  {trip.included.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
+              {hasHighlights ? (
+                <div style={{ background: 'var(--tint-green)' }}>
+                  <b>Highlights</b>
+                  <ul>
+                    {trip.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {hasIncluded ? (
+                <div style={{ background: 'var(--sand)' }}>
+                  <b>Included</b>
+                  <ul>
+                    {trip.included.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </section>
+      ) : null}
+      {ticketTypes.length > 0 || goodToKnow.length > 0 ? (
+        <section className="pad-s">
+          <div className="wrap">
+            <div className="inc rv">
+              {ticketTypes.length > 0 ? (
+                <div style={{ background: 'var(--tint-blue)' }}>
+                  <b>Ticket / option types</b>
+                  <ul>
+                    {ticketTypes.map((t) => (
+                      <li key={t.name}>
+                        {t.name}
+                        {t.description ? ` — ${t.description}` : ''}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {goodToKnow.length > 0 ? (
+                <div style={{ background: 'var(--sand)' }}>
+                  <b>Good to know</b>
+                  <ul>
+                    {goodToKnow.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </div>
           </div>
         </section>
@@ -122,7 +188,10 @@ export function DayTripDetailTemplate({
       ) : null}
       {showFaqs ? (
         <FAQList
-          title={sc?.faqs?.heading || 'About this day trip'}
+          title={
+            sc?.faqs?.heading ||
+            (isActivity ? 'About this activity' : 'About this day trip')
+          }
           items={trip.faqs}
         />
       ) : null}
@@ -133,7 +202,7 @@ export function DayTripDetailTemplate({
             sc?.enquiryBand?.intro ||
             'A travel designer replies with availability and a tailored quote.'
           }
-          defaultInterest={`Day trip: ${trip.title}`}
+          defaultInterest={`${quotePrefix}: ${trip.title}`}
         />
       ) : null}
       {generalData && trip.extraSections?.length

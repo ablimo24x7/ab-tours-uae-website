@@ -65,6 +65,14 @@ export const Adventures: CollectionConfig = {
       },
     },
     {
+      name: 'activity',
+      type: 'relationship',
+      relationTo: 'activities',
+      admin: {
+        description: 'Optional: link this card to an activity page.',
+      },
+    },
+    {
       name: 'sortOrder',
       type: 'number',
       defaultValue: 0,

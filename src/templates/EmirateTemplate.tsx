@@ -12,6 +12,7 @@ import { Ornament } from '@/components/Ornament'
 import { PackageRows } from '@/components/PackageRows'
 import { PageHero } from '@/components/PageHero'
 import type {
+  ActivityItem,
   AdventureItem,
   DayTripItem,
   EmirateItem,
@@ -21,6 +22,7 @@ import type {
 
 interface EmirateTemplateProps {
   emirate: EmirateItem
+  activities?: ActivityItem[]
   trips: DayTripItem[]
   packages: PackageItem[]
   tickets: TicketItem[]
@@ -30,6 +32,7 @@ interface EmirateTemplateProps {
 
 export function EmirateTemplate({
   emirate,
+  activities = [],
   trips,
   packages,
   tickets,
@@ -39,7 +42,27 @@ export function EmirateTemplate({
   const sc = emirate.sectionControls
   const showStory = !sc?.story?.hidden
   const showAdventures = !sc?.adventures?.hidden && adventures.length >= 2
-  const showTrips = !sc?.dayTrips?.hidden && trips.length > 0
+  const combinedActivities = [
+    ...activities.map((a) => ({
+      slug: a.slug,
+      title: a.title,
+      shortDescription: a.shortDescription,
+      cardImage: a.cardImage,
+      tag: 'Activity',
+      href: `/uae-experiences/activities/${a.slug}`,
+      quote: `Activity: ${a.title}`,
+    })),
+    ...trips.map((t) => ({
+      slug: `trip-${t.slug}`,
+      title: t.title,
+      shortDescription: t.shortDescription,
+      cardImage: t.cardImage,
+      tag: 'Day trip',
+      href: `/uae-experiences/day-trips/${t.slug}`,
+      quote: `Day trip: ${t.title}`,
+    })),
+  ].slice(0, 6)
+  const showActivities = !sc?.dayTrips?.hidden && combinedActivities.length > 0
   const showPackages = !sc?.packages?.hidden && packages.length > 0
   const showTickets = !sc?.tickets?.hidden && tickets.length > 0
   const showKnow = !sc?.goodToKnow?.hidden
@@ -49,7 +72,7 @@ export function EmirateTemplate({
   const storyHeading =
     sc?.story?.heading || emirate.storyHeading || `${emirate.name}, our way`
   const adventuresHeading = sc?.adventures?.heading || `Thrills in ${emirate.name}`
-  const tripsHeading = sc?.dayTrips?.heading || `Day trips in ${emirate.name}`
+  const activitiesHeading = sc?.dayTrips?.heading || `Activities in ${emirate.name}`
   const packagesHeading = sc?.packages?.heading || `Packages including ${emirate.name}`
   const ticketsHeading =
     sc?.tickets?.heading || `Attraction tickets in ${emirate.name}`
@@ -90,7 +113,7 @@ export function EmirateTemplate({
       <nav className="jump" aria-label="On this page">
         <div className="wrap">
           {showStory ? <a href="#story">The story</a> : null}
-          {showTrips ? <a href="#trips">Day trips</a> : null}
+          {showActivities ? <a href="#activities">Activities</a> : null}
           {showPackages ? <a href="#packages">Packages</a> : null}
           {showTickets ? <a href="#tickets">Tickets</a> : null}
           {showKnow ? <a href="#know">Good to know</a> : null}
@@ -126,49 +149,42 @@ export function EmirateTemplate({
           items={adventures}
         />
       ) : null}
-      {showTrips ? (
-        <section className="pad-s bg-sand" id="trips" style={{ padding: '100px 0' }}>
+      {showActivities ? (
+        <section className="pad-s bg-sand" id="activities" style={{ padding: '100px 0' }}>
           <div className="wrap">
             <div className="head rv">
-              <h2>{tripsHeading}</h2>
-              <Link className="link" href="/uae-experiences/day-trips">
-                All day trips <ArrowIcon />
+              <h2>{activitiesHeading}</h2>
+              <Link
+                className="link"
+                href={`/uae-experiences/activities?emirate=${emirate.slug}`}
+              >
+                All activities in {emirate.name} <ArrowIcon />
               </Link>
             </div>
             <div className="cards">
-              {trips.map((trip) => (
-                <div key={trip.slug} className="card rv">
-                  <Link
-                    href={`/uae-experiences/day-trips/${trip.slug}`}
-                    style={{ display: 'contents' }}
-                  >
+              {combinedActivities.map((item) => (
+                <div key={item.slug} className="card rv">
+                  <Link href={item.href} style={{ display: 'contents' }}>
                     <div className="ph wide" style={{ position: 'relative' }}>
                       <Image
-                        src={trip.cardImage.url}
-                        alt={trip.cardImage.alt}
+                        src={item.cardImage.url}
+                        alt={item.cardImage.alt}
                         fill
                         sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 33vw"
                         style={{ objectFit: 'cover' }}
                       />
-                      <span className="tag">Day trip</span>
+                      <span className="tag">{item.tag}</span>
                     </div>
                   </Link>
                   <span className="meta">{emirate.name}</span>
                   <h3>
-                    <Link
-                      href={`/uae-experiences/day-trips/${trip.slug}`}
-                      style={{ textDecoration: 'none' }}
-                    >
-                      {trip.title}
+                    <Link href={item.href} style={{ textDecoration: 'none' }}>
+                      {item.title}
                     </Link>
                   </h3>
-                  <p>{trip.shortDescription}</p>
+                  {item.shortDescription ? <p>{item.shortDescription}</p> : null}
                   <div className="actions">
-                    <button
-                      type="button"
-                      className="link"
-                      data-quote={`Day trip: ${trip.title}`}
-                    >
+                    <button type="button" className="link" data-quote={item.quote}>
                       Request a quote <ArrowIcon />
                     </button>
                   </div>

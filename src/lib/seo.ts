@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import {
+  getActivity,
   getB2BService,
   getBlogPost,
   getDayTrip,
@@ -15,6 +16,11 @@ import { getCMSSiteShell } from '@/content/globals'
 import type { Media } from '@/payload-types'
 
 const STATIC_TITLES: Record<string, { title: string; description: string }> = {
+  '/uae-experiences/activities': {
+    title: 'Activities',
+    description:
+      'Iconic UAE activities, expertly arranged standalone or bundled into your trip.',
+  },
   '/uae-experiences/day-trips': {
     title: 'Day Trips',
     description:
@@ -123,7 +129,18 @@ export async function buildPageMetadata(
       if (mImg && typeof mImg === 'object' && mImg.url) imageUrl = mImg.url
     } else {
       const [a, b, c] = segments
-      if (a === 'uae-experiences' && b === 'day-trips' && c) {
+      if (a === 'uae-experiences' && b === 'activities' && c) {
+        const [item, seo] = await Promise.all([
+          getActivity(c, isDraft),
+          getSeoForCollectionDoc('activities', c, isDraft),
+        ])
+        if (item) {
+          title = seo?.title || `${item.title} | AB Tours UAE`
+          description = seo?.description || item.shortDescription || item.title
+          imageUrl = seo?.imageUrl || item.cardImage.url || imageUrl
+          noindex = Boolean(seo?.noindex)
+        }
+      } else if (a === 'uae-experiences' && b === 'day-trips' && c) {
         const [item, seo] = await Promise.all([
           getDayTrip(c, isDraft),
           getSeoForCollectionDoc('dayTrips', c, isDraft),

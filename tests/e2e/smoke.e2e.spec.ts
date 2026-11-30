@@ -9,6 +9,7 @@ const ALL_URLS = [
   '/uae-experiences/ras-al-khaimah',
   '/uae-experiences/fujairah',
   '/uae-experiences/umm-al-quwain',
+  '/uae-experiences/activities',
   '/uae-experiences/day-trips',
   '/uae-experiences/day-trips/abu-dhabi-in-a-day',
   '/uae-experiences/uae-packages',

@@ -1,5 +1,6 @@
 export const COLLECTION_URL_PREFIX: Record<string, string> = {
   emirates: '/uae-experiences',
+  activities: '/uae-experiences/activities',
   dayTrips: '/uae-experiences/day-trips',
   packages: '/uae-experiences/uae-packages',
   holidayStyles: '/international-holidays',

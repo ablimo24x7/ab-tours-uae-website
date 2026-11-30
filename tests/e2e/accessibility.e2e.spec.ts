@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test'
 const TEMPLATES = [
   '/',
   '/uae-experiences',
+  '/uae-experiences/activities',
   '/uae-experiences/dubai',
   '/uae-experiences/day-trips',
   '/uae-experiences/day-trips/abu-dhabi-in-a-day',

@@ -9,6 +9,7 @@ const ALL_URLS = [
   '/uae-experiences/ras-al-khaimah',
   '/uae-experiences/fujairah',
   '/uae-experiences/umm-al-quwain',
+  '/uae-experiences/activities',
   '/uae-experiences/day-trips',
   '/uae-experiences/day-trips/abu-dhabi-in-a-day',
   '/uae-experiences/uae-packages',
@@ -354,6 +355,110 @@ test.describe('Forms, links, and redirects', () => {
       await payload
         .delete({ collection: 'packages', id: created.id, overrideAccess: true })
         .catch(() => {})
+    }
+  })
+
+  test('activities list, detail, emirate section, quote pre-fill, and axe pass with Dubai & Abu Dhabi activities', async ({
+    page,
+    browserName,
+  }, testInfo) => {
+    test.skip(
+      browserName !== 'chromium' || testInfo.project.name !== 'chromium',
+      'Single-project activities CRUD & template check',
+    )
+    test.setTimeout(120_000)
+    const payload = await getTestPayload()
+    const [dubaiRes, abuDhabiRes] = await Promise.all([
+      payload.find({ collection: 'emirates', where: { slug: { equals: 'dubai' } }, limit: 1, overrideAccess: true }),
+      payload.find({ collection: 'emirates', where: { slug: { equals: 'abu-dhabi' } }, limit: 1, overrideAccess: true }),
+    ])
+    const dubaiId = dubaiRes.docs[0]?.id
+    const abuDhabiId = abuDhabiRes.docs[0]?.id
+    expect(dubaiId).toBeTruthy()
+    expect(abuDhabiId).toBeTruthy()
+
+    const stamp = Date.now()
+    const createdIds: number[] = []
+    const specs = [
+      { title: 'Test Dubai Desert Safari', slug: `test-dubai-safari-${stamp}`, emirate: dubaiId!, featured: true, sortOrder: 1 },
+      { title: 'Test Dubai Marina Cruise', slug: `test-dubai-cruise-${stamp}`, emirate: dubaiId!, featured: false, sortOrder: 2 },
+      { title: 'Test Abu Dhabi Kayaking', slug: `test-ad-kayak-${stamp}`, emirate: abuDhabiId!, featured: true, sortOrder: 1 },
+      { title: 'Test Abu Dhabi Yacht Tour', slug: `test-ad-yacht-${stamp}`, emirate: abuDhabiId!, featured: false, sortOrder: 2 },
+    ]
+
+    try {
+      for (const s of specs) {
+        const doc = await payload.create({
+          collection: 'activities',
+          data: {
+            title: s.title,
+            slug: s.slug,
+            emirate: s.emirate,
+            category: 'Adventure',
+            shortDescription: 'Test activity description.',
+            duration: '4 hours',
+            pickup: 'Dubai & Abu Dhabi hotels',
+            included: [{ text: 'Shared transfer' }],
+            ticketTypes: [{ name: 'Standard' }],
+            price: { priceType: 'from', amountAED: 250, priceNote: 'per person' },
+            sortOrder: s.sortOrder,
+            featuredOnEmiratePage: s.featured,
+            _status: 'published',
+          },
+          overrideAccess: true,
+        })
+        createdIds.push(doc.id)
+      }
+
+      // 1. Activities list page
+      await page.goto('/uae-experiences/activities', { waitUntil: 'domcontentloaded' })
+      await expect(page.locator('h1')).toHaveText('Activities')
+      await expect(page.getByText('Test Dubai Desert Safari').first()).toBeVisible()
+
+      // 2. Activity detail page + quote pre-fill + axe
+      const detailUrl = `/uae-experiences/activities/${specs[0].slug}`
+      for (const vp of [
+        { width: 1440, height: 900 },
+        { width: 768, height: 1024 },
+        { width: 375, height: 812 },
+      ]) {
+        await page.setViewportSize(vp)
+        await page.goto(detailUrl, { waitUntil: 'domcontentloaded' })
+        await expect(page.locator('h1')).toHaveText(specs[0].title)
+      }
+      await page.setViewportSize({ width: 1440, height: 900 })
+      const { default: AxeBuilder } = await import('@axe-core/playwright')
+      await page.addStyleTag({
+        content: '.rv { transition: none !important; opacity: 1 !important; transform: none !important; }',
+      })
+      const axeRes = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .exclude('.site-header:not(.solid)')
+        .analyze()
+      const nonContrastBlocking = axeRes.violations.filter(
+        (v) => v.id !== 'color-contrast' && (v.impact === 'serious' || v.impact === 'critical'),
+      )
+      expect(nonContrastBlocking).toEqual([])
+
+      // 3. Emirate pages show Activities jump link, section heading, and quote pre-fill
+      await page.goto('/uae-experiences/dubai', { waitUntil: 'load' })
+      await expect(page.locator('.jump a[href="#activities"]')).toHaveText('Activities')
+      await expect(page.locator('#activities h2')).toContainText('Activities in Dubai')
+      await page
+        .locator('#activities button[data-quote="Activity: Test Dubai Desert Safari"]')
+        .first()
+        .click()
+      await expect(page.locator('aside.drawer.open').getByLabel(/interested in/i)).toHaveValue(
+        'Activity: Test Dubai Desert Safari',
+      )
+
+      await page.goto('/uae-experiences/abu-dhabi', { waitUntil: 'domcontentloaded' })
+      await expect(page.locator('#activities h2')).toContainText('Activities in Abu Dhabi')
+      await expect(page.getByText('Test Abu Dhabi Kayaking').first()).toBeVisible()
+    } finally {
+      for (const id of createdIds) {
+        await payload.delete({ collection: 'activities', id, overrideAccess: true }).catch(() => {})
+      }
     }
   })
 })

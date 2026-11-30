@@ -12,6 +12,7 @@ import { fileURLToPath } from 'url'
 import { isAdmin, isAdminOrEditor } from './access'
 import { buildCollectionUrl, buildPageUrl } from './lib/urlResolver'
 
+import { Activities } from './collections/Activities'
 import { Adventures } from './collections/Adventures'
 import { B2BServices } from './collections/B2BServices'
 import { BlogPosts } from './collections/BlogPosts'
@@ -47,6 +48,7 @@ const smtpPort = Number(process.env.SMTP_PORT || 587)
 const ROUTED_COLLECTIONS = [
   'pages',
   'emirates',
+  'activities',
   'dayTrips',
   'packages',
   'holidayStyles',
@@ -101,6 +103,7 @@ export default buildConfig({
     Media,
     Pages,
     Emirates,
+    Activities,
     DayTrips,
     Packages,
     Tickets,

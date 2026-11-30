@@ -6,6 +6,7 @@ import { buildCollectionUrl, buildPageUrl } from '@/lib/urlResolver'
 const STATIC_ROUTES = [
   '/',
   '/uae-experiences',
+  '/uae-experiences/activities',
   '/uae-experiences/day-trips',
   '/uae-experiences/uae-packages',
   '/uae-experiences/attraction-tickets',
@@ -49,6 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const [
       pages,
       emirates,
+      activities,
       dayTrips,
       packages,
       holidayStyles,
@@ -58,6 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ] = await Promise.all([
       payload.find({ collection: 'pages', where: publishedWhere, limit: 500, depth: 1, overrideAccess: true }),
       payload.find({ collection: 'emirates', where: publishedWhere, limit: 100, depth: 0, overrideAccess: true }),
+      payload.find({ collection: 'activities', where: publishedWhere, limit: 200, depth: 0, overrideAccess: true }),
       payload.find({ collection: 'dayTrips', where: publishedWhere, limit: 200, depth: 0, overrideAccess: true }),
       payload.find({ collection: 'packages', where: publishedWhere, limit: 200, depth: 0, overrideAccess: true }),
       payload.find({ collection: 'holidayStyles', where: publishedWhere, limit: 100, depth: 0, overrideAccess: true }),
@@ -83,6 +86,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const routedGroups: Array<[string, Array<{ slug: string; updatedAt: string; meta?: { noindex?: boolean | null } }>]> = [
       ['emirates', emirates.docs],
+      ['activities', activities.docs],
       ['dayTrips', dayTrips.docs],
       ['packages', packages.docs],
       ['holidayStyles', holidayStyles.docs],

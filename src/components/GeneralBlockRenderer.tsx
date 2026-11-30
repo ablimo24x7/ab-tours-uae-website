@@ -15,6 +15,7 @@ import { PageHero } from '@/components/PageHero'
 import { PlainHero } from '@/components/PlainHero'
 import type { MediaAsset } from '@/components/types'
 import type {
+  ActivityItem,
   AdventureItem,
   BlogPostItem,
   DayTripItem,
@@ -29,6 +30,8 @@ import type {
 } from '@/content/types'
 
 export interface GeneralBlockContextData {
+  activities?: ActivityItem[]
+  searchEmirate?: string
   dayTrips: DayTripItem[]
   packages: PackageItem[]
   tickets: TicketItem[]
@@ -178,8 +181,21 @@ export function GeneralBlockRenderer({
           ? String((block.emirateFilter as { name?: string }).name || '')
           : ''
 
+      const activeEmirate = emirateFilter || data.searchEmirate || ''
       const items =
-        source === 'tickets'
+        source === 'activities'
+          ? (data.activities || [])
+              .filter((a) => !activeEmirate || a.emirate === activeEmirate)
+              .map((a) => ({
+                title: a.title,
+                tag: a.category || a.emirateName,
+                meta: a.emirateName || a.durationAndTransport,
+                text: a.shortDescription,
+                image: a.cardImage,
+                href: `/uae-experiences/activities/${a.slug}`,
+                quote: `Activity: ${a.title}`,
+              }))
+          : source === 'tickets'
           ? data.tickets
               .filter((t) => !emirateFilterName || t.emirate === emirateFilterName)
               .map((t) => ({

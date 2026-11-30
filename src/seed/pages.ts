@@ -386,6 +386,34 @@ export async function seedPages(
   const resourcesId = await seedOverview('resources', 'resources')
 
   // 3. UAE Experiences list pages
+  const activitiesImg = await media.ensureImage(
+    img(IMG.desert, 'Activities', 1800).url,
+    'Activities',
+  )
+  if (activitiesImg) {
+    await upsertPage(payload, {
+      title: 'Activities',
+      slug: 'activities',
+      parent: uaeId,
+      layout: [
+        {
+          blockType: 'pageHero',
+          image: activitiesImg,
+          eyebrow: 'UAE Experiences',
+          title: 'Activities',
+          lead: 'Iconic UAE activities, expertly arranged standalone or bundled into your trip.',
+        },
+        { blockType: 'cardGrid', source: 'activities' },
+        {
+          blockType: 'enquiryBand',
+          heading: 'Not sure which activities fit?',
+          text: 'Activity requests are confirmed by our team with dates, times and the best combinations to match your plans.',
+          defaultInterest: 'UAE Activities',
+        },
+      ],
+    })
+  }
+
   const buggyImg = await media.ensureImage(
     img(IMG.buggy, 'UAE Day Trips', 1800).url,
     'UAE Day Trips',

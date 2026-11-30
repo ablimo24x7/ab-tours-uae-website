@@ -92,6 +92,7 @@ export const CardGridBlockConfig: Block = {
       required: true,
       defaultValue: 'dayTrips',
       options: [
+        { label: 'Activities', value: 'activities' },
         { label: 'Day trips', value: 'dayTrips' },
         { label: 'Attraction tickets', value: 'tickets' },
         { label: 'Travel guides', value: 'guides' },

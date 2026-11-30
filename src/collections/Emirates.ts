@@ -135,7 +135,7 @@ export const Emirates: CollectionConfig = {
     sectionControlsField([
       { key: 'story', label: 'The story', heading: true, intro: false },
       { key: 'adventures', label: 'Adventures', heading: true, intro: true },
-      { key: 'dayTrips', label: 'Day trips', heading: true, intro: false },
+      { key: 'dayTrips', label: 'Activities (formerly Day trips)', heading: true, intro: false },
       { key: 'packages', label: 'Packages', heading: true, intro: false },
       { key: 'tickets', label: 'Tickets', heading: true, intro: false },
       { key: 'goodToKnow', label: 'Good to know', heading: false, intro: false },

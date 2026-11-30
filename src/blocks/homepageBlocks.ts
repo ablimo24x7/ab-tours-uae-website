@@ -79,6 +79,7 @@ export const ThingsToDoBlockConfig: Block = {
           fields: [
             { name: 'title', type: 'text', required: true },
             { name: 'emirate', type: 'relationship', relationTo: 'emirates' },
+            { name: 'activity', type: 'relationship', relationTo: 'activities' },
             { name: 'image', type: 'upload', relationTo: 'media' },
             { name: 'link', type: 'text' },
           ],

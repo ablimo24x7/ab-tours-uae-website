@@ -64,6 +64,11 @@ export const siteData: SiteData = {
             href: '/uae-experiences/umm-al-quwain',
           },
           {
+            title: 'Activities',
+            description: 'Desert, water, culture and thrills',
+            href: '/uae-experiences/activities',
+          },
+          {
             title: 'Day Trips',
             description: 'Full days from Dubai',
             href: '/uae-experiences/day-trips',

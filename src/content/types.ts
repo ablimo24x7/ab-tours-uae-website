@@ -67,6 +67,29 @@ export interface DayTripItem {
   extraSections?: ExtraSectionBlock[]
 }
 
+export interface ActivityItem {
+  slug: string
+  title: string
+  emirate: string
+  emirateName: string
+  category?: string
+  shortDescription: string
+  cardImage: MediaAsset
+  durationAndTransport: string
+  pickupNote: string
+  price: PriceInfo
+  highlights: string[]
+  included: string[]
+  ticketTypes: Array<{ name: string; description?: string }>
+  goodToKnow: string[]
+  gallery: MediaAsset[]
+  faqs: FAQItem[]
+  sortOrder: number
+  featuredOnEmiratePage: boolean
+  sectionControls?: Record<string, SectionControlItem>
+  extraSections?: ExtraSectionBlock[]
+}
+
 export interface PackageDayItem {
   place: string
   title: string
@@ -111,6 +134,7 @@ export interface AdventureItem {
   shortDescription: string
   cardImage: MediaAsset
   videoUrl?: string
+  activityHref?: string
 }
 
 export interface HolidayStyleItem {

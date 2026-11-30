@@ -3,6 +3,7 @@ import { getPayload, type Where } from 'payload'
 import type { Media, Page } from '@/payload-types'
 import { buildPageUrl } from '@/lib/urlResolver'
 import {
+  mapActivity,
   mapAdventure,
   mapB2BService,
   mapBlogPost,
@@ -18,6 +19,7 @@ import {
   mapTicket,
 } from './cmsMappers'
 import type {
+  ActivityItem,
   AdventureItem,
   B2BServiceItem,
   BlogPostItem,
@@ -134,6 +136,7 @@ export interface CMSSeoDoc {
 export async function getSeoForCollectionDoc(
   collection:
     | 'emirates'
+    | 'activities'
     | 'dayTrips'
     | 'packages'
     | 'holidayStyles'
@@ -195,6 +198,40 @@ export async function getEmirate(
 ): Promise<EmirateItem | undefined> {
   const items = await getEmirates(isDraft)
   return items.find((e) => e.slug === slug)
+}
+
+export async function getActivities(
+  filter?: { emirate?: string },
+  isDraft = false,
+): Promise<ActivityItem[]> {
+  const payload = await getPayload({ config })
+  const res = await payload.find({
+    collection: 'activities',
+    where: publishedWhere(isDraft),
+    limit: 200,
+    depth: 2,
+    draft: isDraft,
+    overrideAccess: true,
+  })
+  const items = res.docs
+    .map(mapActivity)
+    .sort((a, b) => {
+      if (a.featuredOnEmiratePage !== b.featuredOnEmiratePage) {
+        return a.featuredOnEmiratePage ? -1 : 1
+      }
+      if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder
+      return a.title.localeCompare(b.title)
+    })
+  if (!filter?.emirate) return items
+  return items.filter((a) => a.emirate === filter.emirate)
+}
+
+export async function getActivity(
+  slug: string,
+  isDraft = false,
+): Promise<ActivityItem | undefined> {
+  const items = await getActivities(undefined, isDraft)
+  return items.find((a) => a.slug === slug)
 }
 
 export async function getDayTrips(

@@ -230,6 +230,12 @@ export function RenderBlocks({
                                 typeof it.emirate === 'object' && it.emirate
                                   ? (it.emirate as Emirate)
                                   : null
+                              const actObj =
+                                typeof it.activity === 'object' &&
+                                it.activity &&
+                                'slug' in it.activity
+                                  ? (it.activity as { slug?: string })
+                                  : null
                               return {
                                 title:
                                   typeof it.title === 'string' ? it.title : defItem.title,
@@ -250,8 +256,9 @@ export function RenderBlocks({
                                         String(it.title || defItem.title),
                                       )
                                     : defItem.image,
-                                href:
-                                  typeof it.href === 'string'
+                                href: actObj?.slug
+                                  ? `/uae-experiences/activities/${actObj.slug}`
+                                  : typeof it.href === 'string'
                                     ? it.href
                                     : typeof it.link === 'string' && it.link
                                       ? it.link

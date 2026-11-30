@@ -5,6 +5,8 @@ import { JsonLd } from '@/components/JsonLd'
 import { type AnyBlock, RenderBlocks } from '@/components/RenderBlocks'
 import type { CrumbItem } from '@/components/types'
 import {
+  getActivities,
+  getActivity,
   getAdventures,
   getAllCMSPageSegments,
   getB2BService,
@@ -88,10 +90,11 @@ export async function generateStaticParams() {
     [],
     ['uae-experiences'],
     ...emirates.map((e) => ['uae-experiences', e.slug]),
+    ['uae-experiences', 'activities'],
     ['uae-experiences', 'day-trips'],
     ...dayTrips.map((t) => ['uae-experiences', 'day-trips', t.slug]),
-    ['uae-experiences', 'multi-city-packages'],
-    ...packages.map((p) => ['uae-experiences', 'multi-city-packages', p.slug]),
+    ['uae-experiences', 'uae-packages'],
+    ...packages.map((p) => ['uae-experiences', 'uae-packages', p.slug]),
     ['uae-experiences', 'attraction-tickets'],
     ['international-holidays'],
     ...holidayStyles.map((s) => ['international-holidays', s.slug]),
@@ -129,8 +132,9 @@ export async function generateStaticParams() {
   return combined
 }
 
-async function getRenderData(isDraft = false) {
+async function getRenderData(isDraft = false, searchEmirate?: string) {
   const [
+    activities,
     dayTrips,
     packages,
     adventures,
@@ -147,6 +151,7 @@ async function getRenderData(isDraft = false) {
     faqGroups,
     siteData,
   ] = await Promise.all([
+    getActivities(undefined, isDraft),
     getDayTrips(undefined, isDraft),
     getPackages(undefined, isDraft),
     getAdventures(undefined, isDraft),
@@ -175,6 +180,8 @@ async function getRenderData(isDraft = false) {
     partners: homepagePartners,
     guides,
     general: {
+      activities,
+      searchEmirate,
       dayTrips,
       packages,
       tickets,
@@ -215,13 +222,18 @@ function defaultCrumbsFromSegments(segments: string[]): CrumbItem[] {
 
 export default async function CatchAllPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ segments?: string[] }>
+  searchParams?: Promise<{ emirate?: string }>
 }) {
-  const [{ segments = [] }, { isEnabled: isDraft }] = await Promise.all([
-    params,
-    draftMode(),
-  ])
+  const [{ segments = [] }, resolvedSearch, { isEnabled: isDraft }] =
+    await Promise.all([
+      params,
+      searchParams ?? Promise.resolve({} as { emirate?: string }),
+      draftMode(),
+    ])
+  const searchEmirate = resolvedSearch?.emirate || undefined
   const baseUrl = getBaseUrl()
   const currentPath = segments.length === 0 ? '/' : `/${segments.join('/')}`
 
@@ -245,7 +257,7 @@ export default async function CatchAllPage({
   // 2. CMS Page by full nested path
   const cmsPage = await getPageByPathFromCMS(segments, isDraft)
   if (cmsPage && Array.isArray(cmsPage.layout) && cmsPage.layout.length > 0) {
-    const renderData = await getRenderData(isDraft)
+    const renderData = await getRenderData(isDraft, searchEmirate)
     const crumbs = defaultCrumbsFromSegments(segments)
     return (
       <>
@@ -268,6 +280,27 @@ export default async function CatchAllPage({
   )
 
   if (a === 'uae-experiences' && b) {
+    if (b === 'activities' && c) {
+      const activity = await getActivity(c, isDraft)
+      if (activity) {
+        const generalData = activity.extraSections?.length
+          ? (await getRenderData(isDraft)).general
+          : undefined
+        return (
+          <>
+            {defaultBreadcrumbLd}
+            {activity.faqs.length > 0 ? (
+              <JsonLd data={buildFaqPageJsonLd(activity.faqs)} />
+            ) : null}
+            <DayTripDetailTemplate
+              trip={activity}
+              kind="activity"
+              generalData={generalData}
+            />
+          </>
+        )
+      }
+    }
     if (b === 'day-trips' && c) {
       const trip = await getDayTrip(c, isDraft)
       if (trip) {
@@ -304,13 +337,15 @@ export default async function CatchAllPage({
     }
     if (
       !c &&
+      b !== 'activities' &&
       b !== 'day-trips' &&
       b !== 'uae-packages' &&
       b !== 'attraction-tickets'
     ) {
       const emirate = await getEmirate(b, isDraft)
       if (emirate) {
-        const [trips, pkgs, tks, adventures] = await Promise.all([
+        const [activities, trips, pkgs, tks, adventures] = await Promise.all([
+          getActivities({ emirate: b }, isDraft),
           getDayTrips({ emirate: b }, isDraft),
           getPackages({ emirateName: emirate.name }, isDraft),
           getTickets({ emirateName: emirate.name }, isDraft),
@@ -327,6 +362,7 @@ export default async function CatchAllPage({
             ) : null}
             <EmirateTemplate
               emirate={emirate}
+              activities={activities}
               trips={trips}
               packages={pkgs}
               tickets={tks}

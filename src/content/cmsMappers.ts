@@ -1,5 +1,6 @@
 import type { FAQItem, MediaAsset } from '@/components/types'
 import type {
+  Activity,
   Adventure,
   B2BService,
   BlogPost,
@@ -16,6 +17,7 @@ import type {
   Ticket,
 } from '@/payload-types'
 import type {
+  ActivityItem,
   AdventureItem,
   B2BServiceItem,
   BlogPostItem,
@@ -199,6 +201,38 @@ export function mapDayTrip(doc: DayTrip): DayTripItem {
   }
 }
 
+export function mapActivity(doc: Activity): ActivityItem {
+  const emirateObj = typeof doc.emirate === 'object' && doc.emirate ? doc.emirate : null
+  const emirateSlug = emirateObj?.slug || ''
+  const emirateName = emirateObj?.name || ''
+  const price = mapPrice(doc.price)
+  return {
+    slug: doc.slug,
+    title: doc.title,
+    emirate: emirateSlug,
+    emirateName,
+    category: doc.category || undefined,
+    shortDescription: doc.shortDescription || '',
+    cardImage: mediaToAsset(doc.cardImage, doc.title),
+    durationAndTransport: doc.duration || '',
+    pickupNote: doc.pickup || '',
+    price,
+    highlights: (doc.highlights || []).map((h) => h.text),
+    included: (doc.included || []).map((i) => i.text),
+    ticketTypes: (doc.ticketTypes || []).map((t) => ({
+      name: t.name,
+      description: t.description || undefined,
+    })),
+    goodToKnow: (doc.goodToKnow || []).map((g) => g.text),
+    gallery: (doc.gallery || []).map((g) => mediaToAsset(g.image, doc.title)),
+    faqs: (doc.faqs || []).map(mapFaq).filter((f): f is FAQItem => f !== null),
+    sortOrder: typeof doc.sortOrder === 'number' ? doc.sortOrder : 0,
+    featuredOnEmiratePage: Boolean(doc.featuredOnEmiratePage),
+    sectionControls: mapSectionControls(doc.sectionControls as Record<string, unknown> | undefined),
+    extraSections: mapExtraSections(doc.extraSections),
+  }
+}
+
 export function mapPackage(doc: Package): PackageItem {
   const route = (doc.route || [])
     .map((r) => (typeof r === 'object' && r ? r.name : null))
@@ -252,6 +286,10 @@ export function mapAdventure(doc: Adventure): AdventureItem {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
+  const activityObj =
+    typeof doc.activity === 'object' && doc.activity && 'slug' in doc.activity
+      ? doc.activity
+      : null
   return {
     slug,
     title: doc.title,
@@ -261,6 +299,9 @@ export function mapAdventure(doc: Adventure): AdventureItem {
     shortDescription: doc.description,
     cardImage: mediaToAsset(doc.portraitImage, doc.title),
     videoUrl: mediaToUrl(doc.hoverVideo),
+    activityHref: activityObj?.slug
+      ? `/uae-experiences/activities/${activityObj.slug}`
+      : undefined,
   }
 }
 

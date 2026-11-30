@@ -54,14 +54,13 @@ test.describe('Smoke & URL coverage', () => {
     await expect(page.locator('body')).toBeVisible()
   })
 
-  test('every URL returns 200 and has a single h1', async ({ page }) => {
-    test.setTimeout(180_000)
-    for (const url of ALL_URLS) {
-      const res = await page.goto(url)
+  for (const url of ALL_URLS) {
+    test(`${url} returns 200 and has a single h1`, async ({ page }) => {
+      const res = await page.goto(url, { waitUntil: 'domcontentloaded' })
       expect(res?.status(), `${url} status`).toBe(200)
       await expect(page.locator('h1'), `${url} h1 count`).toHaveCount(1)
-    }
-  })
+    })
+  }
 
   test('unknown URL returns 404 page', async ({ page }) => {
     const res = await page.goto('/unknown-page-phase-12-check')

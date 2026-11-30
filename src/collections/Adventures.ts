@@ -25,6 +25,10 @@ export const Adventures: CollectionConfig = {
       name: 'title',
       type: 'text',
       required: true,
+      maxLength: 50,
+      admin: {
+        description: 'Card title (up to 50 characters).',
+      },
     },
     {
       name: 'emirate',
@@ -45,6 +49,10 @@ export const Adventures: CollectionConfig = {
       type: 'text',
       label: 'One-line description',
       required: true,
+      maxLength: 90,
+      admin: {
+        description: 'Up to 90 characters.',
+      },
     },
     {
       name: 'portraitImage',

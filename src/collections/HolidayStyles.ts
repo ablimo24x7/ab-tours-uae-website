@@ -31,6 +31,10 @@ export const HolidayStyles: CollectionConfig = {
       name: 'title',
       type: 'text',
       required: true,
+      maxLength: 50,
+      admin: {
+        description: 'Card & page title (up to 50 characters).',
+      },
     },
     slugField('title'),
     {
@@ -56,6 +60,10 @@ export const HolidayStyles: CollectionConfig = {
       name: 'intro',
       type: 'textarea',
       required: true,
+      maxLength: 90,
+      admin: {
+        description: 'One-line intro (up to 90 characters).',
+      },
     },
     {
       name: 'cardNote',

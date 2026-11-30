@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { ArrowIcon } from '@/components/ArrowIcon'
 import { EnquiryBand } from '@/components/EnquiryBand'
 import {
@@ -6,6 +7,7 @@ import {
   GeneralBlockRenderer,
 } from '@/components/GeneralBlockRenderer'
 import { PageHero } from '@/components/PageHero'
+import { PriceDisplay } from '@/components/PriceDisplay'
 import type { DestinationItem, HolidayStyleItem } from '@/content/types'
 
 interface HolidayStyleTemplateProps {
@@ -52,32 +54,47 @@ export function HolidayStyleTemplate({
               </div>
             ) : null}
             <div className="cards">
-              {destinations.map((dest) => (
-                <div key={dest.slug} className="card rv">
-                  <div className="ph wide" style={{ position: 'relative' }}>
-                    <Image
-                      src={dest.cardImage.url}
-                      alt={dest.cardImage.alt}
-                      fill
-                      sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 33vw"
-                      style={{ objectFit: 'cover' }}
-                    />
-                    <span className="tag">{style.title}</span>
+              {destinations.map((dest) => {
+                const href = `/international-holidays/${style.slug}/${dest.slug}`
+                return (
+                  <div key={dest.slug} className="card rv">
+                    <Link href={href} style={{ display: 'contents' }}>
+                      <div className="ph wide" style={{ position: 'relative' }}>
+                        <Image
+                          src={dest.cardImage.url}
+                          alt={dest.cardImage.alt}
+                          fill
+                          sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 33vw"
+                          style={{ objectFit: 'cover' }}
+                        />
+                        <span className="tag">{style.title}</span>
+                      </div>
+                    </Link>
+                    <span className="meta">
+                      {dest.hasPrice && dest.price ? (
+                        <PriceDisplay price={dest.price} />
+                      ) : (
+                        style.cardNote || dest.cardNote
+                      )}
+                    </span>
+                    <h3>
+                      <Link href={href} style={{ textDecoration: 'none' }}>
+                        {dest.name}
+                      </Link>
+                    </h3>
+                    <p>{dest.shortDescription}</p>
+                    <div className="actions">
+                      <button
+                        type="button"
+                        className="link"
+                        data-quote={`${style.title}: ${dest.name}`}
+                      >
+                        Request a quote <ArrowIcon />
+                      </button>
+                    </div>
                   </div>
-                  <span className="meta">{style.cardNote || dest.cardNote}</span>
-                  <h3>{dest.name}</h3>
-                  <p>{dest.shortDescription}</p>
-                  <div className="actions">
-                    <button
-                      type="button"
-                      className="link"
-                      data-quote={`${style.title}: ${dest.name}`}
-                    >
-                      Request a quote <ArrowIcon />
-                    </button>
-                  </div>
-                </div>
-              ))}
+                )
+              })}
             </div>
             <p className="rv" style={{ color: 'var(--muted)', marginTop: '40px' }}>
               {style.disclaimerNote}

@@ -30,6 +30,10 @@ export const BlogPosts: CollectionConfig = {
       name: 'title',
       type: 'text',
       required: true,
+      maxLength: 50,
+      admin: {
+        description: 'Card & page title (up to 50 characters).',
+      },
     },
     slugField('title'),
     {
@@ -50,8 +54,9 @@ export const BlogPosts: CollectionConfig = {
       name: 'summary',
       type: 'textarea',
       required: true,
+      maxLength: 90,
       admin: {
-        description: 'Short summary for the blog list.',
+        description: 'Short summary for the blog list (up to 90 characters).',
       },
     },
     {

@@ -1280,13 +1280,16 @@ export interface Page {
  */
 export interface Emirate {
   id: number;
+  /**
+   * Up to 50 characters.
+   */
   name: string;
   /**
    * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
    */
   slug: string;
   /**
-   * Also used on the homepage card.
+   * Also used on the homepage card (up to 90 characters).
    */
   intro: string;
   /**
@@ -1327,13 +1330,38 @@ export interface Emirate {
    * Portrait photo, at least 1200 × 1600 px (3:4).
    */
   storyImage?: (number | null) | Media;
+  /**
+   * Short value for the tile, up to 40 characters. Put longer text in Details.
+   */
   bestTime?: string | null;
   /**
-   * Travel time from Dubai.
+   * Optional longer paragraph shown under the Good to know tiles.
+   */
+  bestTimeDetails?: string | null;
+  /**
+   * Short value for the tile, up to 40 characters. Put longer text in Details.
    */
   gettingThere?: string | null;
+  /**
+   * Optional longer paragraph shown under the Good to know tiles.
+   */
+  gettingThereDetails?: string | null;
+  /**
+   * Short value for the tile, up to 40 characters. Put longer text in Details.
+   */
   visaNote?: string | null;
+  /**
+   * Optional longer paragraph shown under the Good to know tiles.
+   */
+  visaNoteDetails?: string | null;
+  /**
+   * Short value for the tile, up to 40 characters. Put longer text in Details.
+   */
   transfers?: string | null;
+  /**
+   * Optional longer paragraph shown under the Good to know tiles.
+   */
+  transfersDetails?: string | null;
   /**
    * Select reusable FAQs to display on this page.
    */
@@ -2058,6 +2086,9 @@ export interface Faq {
  */
 export interface DayTrip {
   id: number;
+  /**
+   * Card & page title (up to 50 characters).
+   */
   title: string;
   /**
    * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
@@ -2065,16 +2096,19 @@ export interface DayTrip {
   slug: string;
   emirate: number | Emirate;
   /**
-   * One line for the card.
+   * One line for the card (up to 90 characters).
    */
   shortDescription: string;
   /**
    * Landscape photo, at least 1600 × 1200 px (4:3).
    */
   cardImage?: (number | null) | Media;
+  /**
+   * Fact tile value (up to 40 characters).
+   */
   durationAndTransport?: string | null;
   /**
-   * Where and when guests are collected.
+   * Where and when guests are collected (up to 40 characters).
    */
   pickup?: string | null;
   /**
@@ -2082,6 +2116,9 @@ export interface DayTrip {
    */
   highlights?:
     | {
+        /**
+         * Up to 80 characters.
+         */
         text: string;
         id?: string | null;
       }[]
@@ -2091,6 +2128,9 @@ export interface DayTrip {
    */
   included?:
     | {
+        /**
+         * Up to 80 characters.
+         */
         text: string;
         id?: string | null;
       }[]
@@ -2787,6 +2827,9 @@ export interface DayTrip {
  */
 export interface Package {
   id: number;
+  /**
+   * Card & page title (up to 50 characters).
+   */
   title: string;
   /**
    * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
@@ -2799,7 +2842,7 @@ export interface Package {
    */
   route?: (number | Emirate)[] | null;
   /**
-   * One or two sentences.
+   * One-line intro for cards (up to 90 characters).
    */
   intro: string;
   /**
@@ -2824,12 +2867,18 @@ export interface Package {
     | null;
   included?:
     | {
+        /**
+         * Up to 80 characters.
+         */
         text: string;
         id?: string | null;
       }[]
     | null;
   shapedAroundYou?:
     | {
+        /**
+         * Up to 80 characters.
+         */
         text: string;
         id?: string | null;
       }[]
@@ -3516,6 +3565,9 @@ export interface Package {
  */
 export interface HolidayStyle {
   id: number;
+  /**
+   * Card & page title (up to 50 characters).
+   */
   title: string;
   /**
    * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
@@ -3526,6 +3578,9 @@ export interface HolidayStyle {
    * Landscape photo, at least 2400 × 1350 px (16:9).
    */
   coverImage?: (number | null) | Media;
+  /**
+   * One-line intro (up to 90 characters).
+   */
   intro: string;
   /**
    * Shown on each destination card.
@@ -4203,21 +4258,38 @@ export interface HolidayStyle {
  */
 export interface Destination {
   id: number;
+  /**
+   * Card & page title (up to 50 characters).
+   */
   name: string;
+  /**
+   * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
+   */
+  slug: string;
   /**
    * Landscape photo, at least 1600 × 1200 px (4:3).
    */
   image?: (number | null) | Media;
   /**
-   * 2–3 line description.
+   * 2–3 line description (up to 90 characters).
    */
   shortDescription?: string | null;
+  /**
+   * Optional longer description shown on the destination detail page.
+   */
+  longDescription?: string | null;
   included?:
     | {
+        /**
+         * Up to 80 characters.
+         */
         text: string;
         id?: string | null;
       }[]
     | null;
+  /**
+   * Fact tile value (up to 40 characters).
+   */
   bestSeason?: string | null;
   /**
    * Renders as "From AED …" or "Price on request".
@@ -4230,7 +4302,19 @@ export interface Destination {
      */
     priceNote?: string | null;
   };
+  /**
+   * Fact tile value (up to 40 characters).
+   */
   visaNote?: string | null;
+  /**
+   * Optional landscape photos (at least 1600 × 1200 px).
+   */
+  gallery?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * Read-only reverse view of holiday styles that include this destination. Edit the ordered list on each Holiday Style.
    */
@@ -4250,6 +4334,9 @@ export interface Destination {
  */
 export interface B2BService {
   id: number;
+  /**
+   * Card & page title (up to 50 characters).
+   */
   title: string;
   /**
    * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
@@ -4283,6 +4370,9 @@ export interface B2BService {
    */
   whatWeHandle?:
     | {
+        /**
+         * Up to 80 characters.
+         */
         text: string;
         id?: string | null;
       }[]
@@ -4967,6 +5057,9 @@ export interface B2BService {
  */
 export interface Guide {
   id: number;
+  /**
+   * Card & page title (up to 50 characters).
+   */
   title: string;
   /**
    * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
@@ -4980,6 +5073,9 @@ export interface Guide {
    * Landscape photo, at least 1600 × 1200 px (4:3).
    */
   coverImage?: (number | null) | Media;
+  /**
+   * One-line intro for cards (up to 90 characters).
+   */
   intro: string;
   /**
    * Article text (about 600–1,200 words).
@@ -5041,6 +5137,9 @@ export interface Guide {
  */
 export interface BlogPost {
   id: number;
+  /**
+   * Card & page title (up to 50 characters).
+   */
   title: string;
   /**
    * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
@@ -5052,7 +5151,7 @@ export interface BlogPost {
    */
   coverImage?: (number | null) | Media;
   /**
-   * Short summary for the blog list.
+   * Short summary for the blog list (up to 90 characters).
    */
   summary: string;
   body?: {
@@ -5157,6 +5256,9 @@ export interface Testimonial {
  */
 export interface Activity {
   id: number;
+  /**
+   * Card & page title (up to 50 characters).
+   */
   title: string;
   /**
    * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
@@ -5165,16 +5267,19 @@ export interface Activity {
   emirate: number | Emirate;
   category?: ('Adventure' | 'Desert' | 'Water' | 'Culture' | 'Family' | 'Attractions' | 'Food') | null;
   /**
-   * One line for the card.
+   * One line for the card (up to 90 characters).
    */
   shortDescription?: string | null;
   /**
    * Landscape photo, at least 1600 × 1200 px (4:3).
    */
   cardImage?: (number | null) | Media;
+  /**
+   * Fact tile value (up to 40 characters).
+   */
   duration?: string | null;
   /**
-   * Where and when guests are collected.
+   * Where and when guests are collected (up to 40 characters).
    */
   pickup?: string | null;
   /**
@@ -5182,6 +5287,9 @@ export interface Activity {
    */
   highlights?:
     | {
+        /**
+         * Up to 80 characters.
+         */
         text: string;
         id?: string | null;
       }[]
@@ -5191,6 +5299,9 @@ export interface Activity {
    */
   included?:
     | {
+        /**
+         * Up to 80 characters.
+         */
         text: string;
         id?: string | null;
       }[]
@@ -5200,6 +5311,9 @@ export interface Activity {
    */
   ticketTypes?:
     | {
+        /**
+         * Up to 50 characters.
+         */
         name: string;
         description?: string | null;
         id?: string | null;
@@ -5207,6 +5321,9 @@ export interface Activity {
     | null;
   goodToKnow?:
     | {
+        /**
+         * Up to 80 characters.
+         */
         text: string;
         id?: string | null;
       }[]
@@ -5905,12 +6022,18 @@ export interface Activity {
  */
 export interface Adventure {
   id: number;
+  /**
+   * Card title (up to 50 characters).
+   */
   title: string;
   emirate: number | Emirate;
   /**
    * e.g. Bucket list, Sunrise, Thrill, Golden hour, Underwater.
    */
   badge: string;
+  /**
+   * Up to 90 characters.
+   */
   description: string;
   /**
    * Portrait photo, at least 1200 × 1600 px (3:4).
@@ -5936,7 +6059,14 @@ export interface Adventure {
  */
 export interface Ticket {
   id: number;
+  /**
+   * Card & page title (up to 50 characters).
+   */
   name: string;
+  /**
+   * Lower-case, hyphenated URL slug. Suggested from the title; changing it after publish creates a redirect (Phase 10).
+   */
+  slug: string;
   emirate: number | Emirate;
   /**
    * Landscape photo, at least 1600 × 1200 px (4:3).
@@ -5944,6 +6074,9 @@ export interface Ticket {
   image?: (number | null) | Media;
   whatsIncluded?:
     | {
+        /**
+         * Up to 80 characters.
+         */
         text: string;
         id?: string | null;
       }[]
@@ -5953,6 +6086,9 @@ export interface Ticket {
    */
   ticketTypes?:
     | {
+        /**
+         * Up to 50 characters.
+         */
         name: string;
         description?: string | null;
         id?: string | null;
@@ -5969,6 +6105,10 @@ export interface Ticket {
      */
     priceNote?: string | null;
   };
+  /**
+   * Select reusable FAQs to display on this page.
+   */
+  faqs?: (number | Faq)[] | null;
   market?: 'UAE' | null;
   updatedAt: string;
   createdAt: string;
@@ -7231,9 +7371,13 @@ export interface EmiratesSelect<T extends boolean = true> {
   story?: T;
   storyImage?: T;
   bestTime?: T;
+  bestTimeDetails?: T;
   gettingThere?: T;
+  gettingThereDetails?: T;
   visaNote?: T;
+  visaNoteDetails?: T;
   transfers?: T;
+  transfersDetails?: T;
   faqs?: T;
   enquiryBandHeading?: T;
   sectionControls?:
@@ -9084,6 +9228,7 @@ export interface PackagesSelect<T extends boolean = true> {
  */
 export interface TicketsSelect<T extends boolean = true> {
   name?: T;
+  slug?: T;
   emirate?: T;
   image?: T;
   whatsIncluded?:
@@ -9106,6 +9251,7 @@ export interface TicketsSelect<T extends boolean = true> {
         amountAED?: T;
         priceNote?: T;
       };
+  faqs?: T;
   market?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -9546,8 +9692,10 @@ export interface HolidayStylesSelect<T extends boolean = true> {
  */
 export interface DestinationsSelect<T extends boolean = true> {
   name?: T;
+  slug?: T;
   image?: T;
   shortDescription?: T;
+  longDescription?: T;
   included?:
     | T
     | {
@@ -9563,6 +9711,12 @@ export interface DestinationsSelect<T extends boolean = true> {
         priceNote?: T;
       };
   visaNote?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
   holidayStyles?: T;
   market?: T;
   updatedAt?: T;

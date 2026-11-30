@@ -33,6 +33,10 @@ export const Emirates: CollectionConfig = {
       name: 'name',
       type: 'text',
       required: true,
+      maxLength: 50,
+      admin: {
+        description: 'Up to 50 characters.',
+      },
     },
     slugField('name'),
     {
@@ -40,8 +44,9 @@ export const Emirates: CollectionConfig = {
       type: 'text',
       label: 'One-line intro',
       required: true,
+      maxLength: 90,
       admin: {
-        description: 'Also used on the homepage card.',
+        description: 'Also used on the homepage card (up to 90 characters).',
       },
     },
     {
@@ -102,14 +107,35 @@ export const Emirates: CollectionConfig = {
       type: 'text',
       label: 'Best time to visit',
       defaultValue: '[Months]',
+      maxLength: 40,
+      admin: {
+        description: 'Short value for the tile, up to 40 characters. Put longer text in Details.',
+      },
+    },
+    {
+      name: 'bestTimeDetails',
+      type: 'textarea',
+      label: 'Best time — Details',
+      admin: {
+        description: 'Optional longer paragraph shown under the Good to know tiles.',
+      },
     },
     {
       name: 'gettingThere',
       type: 'text',
       label: 'Getting there',
       defaultValue: '[From Dubai: time]',
+      maxLength: 40,
       admin: {
-        description: 'Travel time from Dubai.',
+        description: 'Short value for the tile, up to 40 characters. Put longer text in Details.',
+      },
+    },
+    {
+      name: 'gettingThereDetails',
+      type: 'textarea',
+      label: 'Getting there — Details',
+      admin: {
+        description: 'Optional longer paragraph shown under the Good to know tiles.',
       },
     },
     {
@@ -117,11 +143,35 @@ export const Emirates: CollectionConfig = {
       type: 'text',
       label: 'Visa note',
       defaultValue: 'Depends on passport',
+      maxLength: 40,
+      admin: {
+        description: 'Short value for the tile, up to 40 characters. Put longer text in Details.',
+      },
+    },
+    {
+      name: 'visaNoteDetails',
+      type: 'textarea',
+      label: 'Visa — Details',
+      admin: {
+        description: 'Optional longer paragraph shown under the Good to know tiles.',
+      },
     },
     {
       name: 'transfers',
       type: 'text',
       defaultValue: 'AB Transport',
+      maxLength: 40,
+      admin: {
+        description: 'Short value for the tile, up to 40 characters. Put longer text in Details.',
+      },
+    },
+    {
+      name: 'transfersDetails',
+      type: 'textarea',
+      label: 'Transfers — Details',
+      admin: {
+        description: 'Optional longer paragraph shown under the Good to know tiles.',
+      },
     },
     faqsField(),
     {

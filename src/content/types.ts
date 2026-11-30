@@ -39,9 +39,13 @@ export interface EmirateItem {
   storyHeading?: string
   storyParagraphs: string[]
   bestTime: string
+  bestTimeDetails?: string
   gettingThere: string
+  gettingThereDetails?: string
   visaNote: string
+  visaNoteDetails?: string
   transfersNote: string
+  transfersDetails?: string
   faqs: FAQItem[]
   enquiryBandHeading?: string
   sectionControls?: Record<string, SectionControlItem>
@@ -121,8 +125,13 @@ export interface TicketItem {
   slug: string
   title: string
   emirate: string
+  emirateSlug?: string
   cardImage: MediaAsset
   metaLabel: string
+  price?: PriceInfo
+  whatsIncluded?: string[]
+  ticketTypes?: Array<{ name: string; description?: string }>
+  faqs?: FAQItem[]
 }
 
 export interface AdventureItem {
@@ -160,6 +169,13 @@ export interface DestinationItem {
   cardImage: MediaAsset
   cardNote: string
   shortDescription: string
+  longDescription?: string
+  included?: string[]
+  bestSeason?: string
+  visaNote?: string
+  price?: PriceInfo
+  hasPrice?: boolean
+  gallery?: MediaAsset[]
 }
 
 export interface B2BServiceItem {

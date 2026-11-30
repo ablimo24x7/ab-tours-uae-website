@@ -40,7 +40,7 @@ export function PackagesStackBlock({
             key={pkg.slug}
             className="spanel"
             style={{ '--k': idx } as React.CSSProperties}
-            href={`/uae-experiences/multi-city-packages/${pkg.slug}`}
+            href={`/uae-experiences/uae-packages/${pkg.slug}`}
           >
             <Image
               src={pkg.cardImage.url}

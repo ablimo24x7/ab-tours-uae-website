@@ -30,6 +30,10 @@ export const Guides: CollectionConfig = {
       name: 'title',
       type: 'text',
       required: true,
+      maxLength: 50,
+      admin: {
+        description: 'Card & page title (up to 50 characters).',
+      },
     },
     slugField('title'),
     {
@@ -53,6 +57,10 @@ export const Guides: CollectionConfig = {
       name: 'intro',
       type: 'textarea',
       required: true,
+      maxLength: 90,
+      admin: {
+        description: 'One-line intro for cards (up to 90 characters).',
+      },
     },
     {
       name: 'body',

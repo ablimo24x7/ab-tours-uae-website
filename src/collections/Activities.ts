@@ -43,6 +43,10 @@ export const Activities: CollectionConfig = {
       name: 'title',
       type: 'text',
       required: true,
+      maxLength: 50,
+      admin: {
+        description: 'Card & page title (up to 50 characters).',
+      },
     },
     slugField('title'),
     {
@@ -67,8 +71,9 @@ export const Activities: CollectionConfig = {
     {
       name: 'shortDescription',
       type: 'text',
+      maxLength: 90,
       admin: {
-        description: 'One line for the card.',
+        description: 'One line for the card (up to 90 characters).',
       },
     },
     {
@@ -84,12 +89,17 @@ export const Activities: CollectionConfig = {
       name: 'duration',
       type: 'text',
       label: 'Duration',
+      maxLength: 40,
+      admin: {
+        description: 'Fact tile value (up to 40 characters).',
+      },
     },
     {
       name: 'pickup',
       type: 'text',
+      maxLength: 40,
       admin: {
-        description: 'Where and when guests are collected.',
+        description: 'Where and when guests are collected (up to 40 characters).',
       },
     },
     {
@@ -98,7 +108,15 @@ export const Activities: CollectionConfig = {
       admin: {
         description: '3–6 key points.',
       },
-      fields: [{ name: 'text', type: 'text', required: true }],
+      fields: [
+        {
+          name: 'text',
+          type: 'text',
+          required: true,
+          maxLength: 80,
+          admin: { description: 'Up to 80 characters.' },
+        },
+      ],
     },
     {
       name: 'included',
@@ -106,7 +124,15 @@ export const Activities: CollectionConfig = {
       admin: {
         description: 'What the price includes.',
       },
-      fields: [{ name: 'text', type: 'text', required: true }],
+      fields: [
+        {
+          name: 'text',
+          type: 'text',
+          required: true,
+          maxLength: 80,
+          admin: { description: 'Up to 80 characters.' },
+        },
+      ],
     },
     {
       name: 'ticketTypes',
@@ -116,7 +142,13 @@ export const Activities: CollectionConfig = {
         description: 'For example sharing, standard, prime time, private.',
       },
       fields: [
-        { name: 'name', type: 'text', required: true },
+        {
+          name: 'name',
+          type: 'text',
+          required: true,
+          maxLength: 50,
+          admin: { description: 'Up to 50 characters.' },
+        },
         { name: 'description', type: 'text' },
       ],
     },
@@ -124,7 +156,15 @@ export const Activities: CollectionConfig = {
       name: 'goodToKnow',
       type: 'array',
       label: 'Good to know',
-      fields: [{ name: 'text', type: 'text', required: true }],
+      fields: [
+        {
+          name: 'text',
+          type: 'text',
+          required: true,
+          maxLength: 80,
+          admin: { description: 'Up to 80 characters.' },
+        },
+      ],
     },
     priceField(),
     {

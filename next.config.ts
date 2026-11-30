@@ -39,6 +39,20 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(dirname),
   },
+  async redirects() {
+    return [
+      {
+        source: '/uae-experiences/multi-city-packages',
+        destination: '/uae-experiences/uae-packages',
+        permanent: true,
+      },
+      {
+        source: '/uae-experiences/multi-city-packages/:slug',
+        destination: '/uae-experiences/uae-packages/:slug',
+        permanent: true,
+      },
+    ]
+  },
 }
 
 export default withPayload(nextConfig, { devBundleServerPackages: false })

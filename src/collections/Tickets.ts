@@ -1,7 +1,11 @@
 import type { CollectionConfig } from 'payload'
 import { contentCollectionAccess } from '../access'
+import { faqsField } from '../fields/faqs'
 import { marketField } from '../fields/market'
 import { priceField } from '../fields/price'
+import { slugField } from '../fields/slug'
+import { checkUrlClash } from '../hooks/checkUrlClash'
+import { createAutoRedirect } from '../hooks/createAutoRedirect'
 import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const Tickets: CollectionConfig = {
@@ -18,7 +22,8 @@ export const Tickets: CollectionConfig = {
     },
   },
   hooks: {
-    afterChange: [revalidatePage],
+    beforeValidate: [checkUrlClash],
+    afterChange: [createAutoRedirect, revalidatePage],
     afterDelete: [revalidateAfterDelete],
   },
   fields: [
@@ -26,7 +31,12 @@ export const Tickets: CollectionConfig = {
       name: 'name',
       type: 'text',
       required: true,
+      maxLength: 50,
+      admin: {
+        description: 'Card & page title (up to 50 characters).',
+      },
     },
+    slugField('name'),
     {
       name: 'emirate',
       type: 'relationship',
@@ -46,7 +56,15 @@ export const Tickets: CollectionConfig = {
       name: 'whatsIncluded',
       type: 'array',
       label: 'What’s included',
-      fields: [{ name: 'text', type: 'text', required: true }],
+      fields: [
+        {
+          name: 'text',
+          type: 'text',
+          required: true,
+          maxLength: 80,
+          admin: { description: 'Up to 80 characters.' },
+        },
+      ],
     },
     {
       name: 'ticketTypes',
@@ -55,11 +73,18 @@ export const Tickets: CollectionConfig = {
         description: 'For example standard, prime time, combo.',
       },
       fields: [
-        { name: 'name', type: 'text', required: true },
+        {
+          name: 'name',
+          type: 'text',
+          required: true,
+          maxLength: 50,
+          admin: { description: 'Up to 50 characters.' },
+        },
         { name: 'description', type: 'text' },
       ],
     },
     priceField(),
+    faqsField(),
     marketField(),
   ],
 }

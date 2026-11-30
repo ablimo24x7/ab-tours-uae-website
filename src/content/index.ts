@@ -137,6 +137,8 @@ export async function getSeoForCollectionDoc(
   collection:
     | 'emirates'
     | 'activities'
+    | 'tickets'
+    | 'destinations'
     | 'dayTrips'
     | 'packages'
     | 'holidayStyles'
@@ -304,6 +306,23 @@ export async function getTickets(
   return items.filter((t) => t.emirate === filter.emirateName)
 }
 
+export async function getTicket(
+  slug: string,
+  isDraft = false,
+): Promise<TicketItem | undefined> {
+  const payload = await getPayload({ config })
+  const res = await payload.find({
+    collection: 'tickets',
+    where: publishedWhere(isDraft, { slug: { equals: slug } }),
+    limit: 1,
+    depth: 2,
+    draft: isDraft,
+    overrideAccess: true,
+  })
+  const doc = res.docs[0]
+  return doc ? mapTicket(doc) : undefined
+}
+
 export async function getAdventures(
   filter?: { emirate?: string },
   isDraft = false,
@@ -380,6 +399,36 @@ export async function getDestinations(
   const mapped = res.docs.map((d) => mapDestination(d))
   if (!filter?.styleSlug) return mapped
   return mapped.filter((d) => d.styleSlug === filter.styleSlug)
+}
+
+export async function getDestinationForStyle(
+  styleSlug: string,
+  destSlug: string,
+  isDraft = false,
+): Promise<{ style: HolidayStyleItem; destination: DestinationItem } | undefined> {
+  const payload = await getPayload({ config })
+  const styleRes = await payload.find({
+    collection: 'holidayStyles',
+    where: publishedWhere(isDraft, { slug: { equals: styleSlug } }),
+    limit: 1,
+    depth: 2,
+    draft: isDraft,
+    overrideAccess: true,
+  })
+  const styleDoc = styleRes.docs[0]
+  if (!styleDoc) return undefined
+  const match = (styleDoc.destinations || []).find(
+    (d): d is Exclude<typeof d, number> =>
+      typeof d === 'object' &&
+      d !== null &&
+      d.slug === destSlug &&
+      (isDraft || !('_status' in d) || d._status === 'published'),
+  )
+  if (!match) return undefined
+  return {
+    style: mapHolidayStyle(styleDoc),
+    destination: mapDestination(match, styleDoc.slug, styleDoc.title),
+  }
 }
 
 export async function getB2BServices(isDraft = false): Promise<B2BServiceItem[]> {

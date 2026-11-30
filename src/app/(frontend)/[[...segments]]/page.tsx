@@ -15,6 +15,7 @@ import {
   getBlogPosts,
   getDayTrip,
   getDayTrips,
+  getDestinationForStyle,
   getDestinations,
   getEmirate,
   getEmirates,
@@ -31,6 +32,7 @@ import {
   getPartners,
   getRedirectForPath,
   getTestimonials,
+  getTicket,
   getTickets,
 } from '@/content'
 import { getCMSSiteData } from '@/content/globals'
@@ -43,6 +45,7 @@ import { buildPageMetadata } from '@/lib/seo'
 import { B2BServiceTemplate } from '@/templates/B2BServiceTemplate'
 import { BespokeTemplate } from '@/templates/BespokeTemplate'
 import { DayTripDetailTemplate } from '@/templates/DayTripDetailTemplate'
+import { DestinationDetailTemplate } from '@/templates/DestinationDetailTemplate'
 import { EmirateTemplate } from '@/templates/EmirateTemplate'
 import { HolidayStyleTemplate } from '@/templates/HolidayStyleTemplate'
 import { PackageDetailTemplate } from '@/templates/PackageDetailTemplate'
@@ -50,6 +53,7 @@ import {
   BlogPostTemplate,
   GuideArticleTemplate,
 } from '@/templates/ResourcesTemplates'
+import { TicketDetailTemplate } from '@/templates/TicketDetailTemplate'
 
 export const dynamicParams = true
 
@@ -318,6 +322,20 @@ export default async function CatchAllPage({
         )
       }
     }
+    if (b === 'attraction-tickets' && c && segments.length === 3) {
+      const ticket = await getTicket(c, isDraft)
+      if (ticket) {
+        return (
+          <>
+            {defaultBreadcrumbLd}
+            {ticket.faqs && ticket.faqs.length > 0 ? (
+              <JsonLd data={buildFaqPageJsonLd(ticket.faqs)} />
+            ) : null}
+            <TicketDetailTemplate ticket={ticket} />
+          </>
+        )
+      }
+    }
     if (b === 'uae-packages' && c) {
       const pkg = await getPackage(c, isDraft)
       if (pkg) {
@@ -372,6 +390,21 @@ export default async function CatchAllPage({
           </>
         )
       }
+    }
+  }
+
+  if (a === 'international-holidays' && b && c && segments.length === 3) {
+    const match = await getDestinationForStyle(b, c, isDraft)
+    if (match) {
+      return (
+        <>
+          {defaultBreadcrumbLd}
+          <DestinationDetailTemplate
+            style={match.style}
+            destination={match.destination}
+          />
+        </>
+      )
     }
   }
 

@@ -3,6 +3,7 @@ export const COLLECTION_URL_PREFIX: Record<string, string> = {
   activities: '/uae-experiences/activities',
   dayTrips: '/uae-experiences/day-trips',
   packages: '/uae-experiences/uae-packages',
+  tickets: '/uae-experiences/attraction-tickets',
   holidayStyles: '/international-holidays',
   b2bServices: '/b2b-corporate',
   guides: '/resources/travel-guides',

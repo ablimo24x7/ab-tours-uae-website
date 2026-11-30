@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 import { contentCollectionAccess } from '../access'
 import { marketField } from '../fields/market'
 import { priceField } from '../fields/price'
+import { slugField } from '../fields/slug'
 import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const Destinations: CollectionConfig = {
@@ -26,7 +27,12 @@ export const Destinations: CollectionConfig = {
       name: 'name',
       type: 'text',
       required: true,
+      maxLength: 50,
+      admin: {
+        description: 'Card & page title (up to 50 characters).',
+      },
     },
+    slugField('name'),
     {
       name: 'image',
       type: 'upload',
@@ -39,24 +45,64 @@ export const Destinations: CollectionConfig = {
     {
       name: 'shortDescription',
       type: 'textarea',
+      maxLength: 90,
       admin: {
-        description: '2–3 line description.',
+        description: '2–3 line description (up to 90 characters).',
+      },
+    },
+    {
+      name: 'longDescription',
+      type: 'textarea',
+      label: 'Longer description',
+      admin: {
+        description: 'Optional longer description shown on the destination detail page.',
       },
     },
     {
       name: 'included',
       type: 'array',
       label: 'What is included',
-      fields: [{ name: 'text', type: 'text', required: true }],
+      fields: [
+        {
+          name: 'text',
+          type: 'text',
+          required: true,
+          maxLength: 80,
+          admin: { description: 'Up to 80 characters.' },
+        },
+      ],
     },
     {
       name: 'bestSeason',
       type: 'text',
+      maxLength: 40,
+      admin: {
+        description: 'Fact tile value (up to 40 characters).',
+      },
     },
     priceField(),
     {
       name: 'visaNote',
       type: 'text',
+      maxLength: 40,
+      admin: {
+        description: 'Fact tile value (up to 40 characters).',
+      },
+    },
+    {
+      name: 'gallery',
+      type: 'array',
+      admin: {
+        description: 'Optional landscape photos (at least 1600 × 1200 px).',
+      },
+      fields: [
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          required: true,
+        },
+      ],
     },
     {
       name: 'holidayStyles',

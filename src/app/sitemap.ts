@@ -53,6 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       activities,
       dayTrips,
       packages,
+      tickets,
       holidayStyles,
       b2bServices,
       guides,
@@ -63,7 +64,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       payload.find({ collection: 'activities', where: publishedWhere, limit: 200, depth: 0, overrideAccess: true }),
       payload.find({ collection: 'dayTrips', where: publishedWhere, limit: 200, depth: 0, overrideAccess: true }),
       payload.find({ collection: 'packages', where: publishedWhere, limit: 200, depth: 0, overrideAccess: true }),
-      payload.find({ collection: 'holidayStyles', where: publishedWhere, limit: 100, depth: 0, overrideAccess: true }),
+      payload.find({ collection: 'tickets', where: publishedWhere, limit: 200, depth: 0, overrideAccess: true }),
+      payload.find({ collection: 'holidayStyles', where: publishedWhere, limit: 100, depth: 1, overrideAccess: true }),
       payload.find({ collection: 'b2bServices', where: publishedWhere, limit: 100, depth: 0, overrideAccess: true }),
       payload.find({ collection: 'guides', where: publishedWhere, limit: 200, depth: 0, overrideAccess: true }),
       payload.find({ collection: 'blogPosts', where: publishedWhere, limit: 200, depth: 0, overrideAccess: true }),
@@ -89,6 +91,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ['activities', activities.docs],
       ['dayTrips', dayTrips.docs],
       ['packages', packages.docs],
+      ['tickets', tickets.docs],
       ['holidayStyles', holidayStyles.docs],
       ['b2bServices', b2bServices.docs],
       ['guides', guides.docs],
@@ -98,6 +101,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const [slug, docs] of routedGroups) {
       for (const doc of docs) {
         addDoc(buildCollectionUrl(slug, doc.slug), doc.updatedAt, doc.meta?.noindex)
+      }
+    }
+
+    for (const style of holidayStyles.docs) {
+      for (const dest of style.destinations || []) {
+        if (typeof dest === 'object' && dest !== null && 'slug' in dest && dest.slug) {
+          addDoc(
+            `/international-holidays/${style.slug}/${dest.slug}`,
+            dest.updatedAt || style.updatedAt,
+          )
+        }
       }
     }
   } catch {

@@ -37,6 +37,10 @@ export const Packages: CollectionConfig = {
       name: 'title',
       type: 'text',
       required: true,
+      maxLength: 50,
+      admin: {
+        description: 'Card & page title (up to 50 characters).',
+      },
     },
     slugField('title'),
     {
@@ -69,8 +73,9 @@ export const Packages: CollectionConfig = {
       name: 'intro',
       type: 'textarea',
       required: true,
+      maxLength: 90,
       admin: {
-        description: 'One or two sentences.',
+        description: 'One-line intro for cards (up to 90 characters).',
       },
     },
     {
@@ -110,13 +115,29 @@ export const Packages: CollectionConfig = {
     {
       name: 'included',
       type: 'array',
-      fields: [{ name: 'text', type: 'text', required: true }],
+      fields: [
+        {
+          name: 'text',
+          type: 'text',
+          required: true,
+          maxLength: 80,
+          admin: { description: 'Up to 80 characters.' },
+        },
+      ],
     },
     {
       name: 'shapedAroundYou',
       type: 'array',
       label: 'Shaped around you',
-      fields: [{ name: 'text', type: 'text', required: true }],
+      fields: [
+        {
+          name: 'text',
+          type: 'text',
+          required: true,
+          maxLength: 80,
+          admin: { description: 'Up to 80 characters.' },
+        },
+      ],
     },
     priceField(),
     {

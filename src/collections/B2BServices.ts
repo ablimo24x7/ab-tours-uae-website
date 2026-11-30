@@ -32,6 +32,10 @@ export const B2BServices: CollectionConfig = {
       name: 'title',
       type: 'text',
       required: true,
+      maxLength: 50,
+      admin: {
+        description: 'Card & page title (up to 50 characters).',
+      },
     },
     slugField('title'),
     {
@@ -63,7 +67,15 @@ export const B2BServices: CollectionConfig = {
       admin: {
         description: '4–6 points.',
       },
-      fields: [{ name: 'text', type: 'text', required: true }],
+      fields: [
+        {
+          name: 'text',
+          type: 'text',
+          required: true,
+          maxLength: 80,
+          admin: { description: 'Up to 80 characters.' },
+        },
+      ],
     },
     {
       name: 'sectionImage',

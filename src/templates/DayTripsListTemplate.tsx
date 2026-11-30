@@ -4,6 +4,7 @@ import { AdventuresRail } from '@/components/AdventuresRail'
 import { ArrowIcon } from '@/components/ArrowIcon'
 import { EnquiryBand } from '@/components/EnquiryBand'
 import { PageHero } from '@/components/PageHero'
+import { PriceDisplay } from '@/components/PriceDisplay'
 import { IMG, V, img } from '@/content/static/media'
 import type { AdventureItem, DayTripItem } from '@/content/types'
 
@@ -47,7 +48,10 @@ export function DayTripsListTemplate({ dayTrips, adventures }: DayTripsListTempl
                     <span className="tag">{trip.emirateName}</span>
                   </div>
                 </Link>
-                <span className="meta">{trip.availabilityLabel}</span>
+                <span className="meta">
+                  {trip.durationAndTransport ? `${trip.durationAndTransport} · ` : ''}
+                  <PriceDisplay price={trip.price} />
+                </span>
                 <h3>
                   <Link
                     href={`/uae-experiences/day-trips/${trip.slug}`}

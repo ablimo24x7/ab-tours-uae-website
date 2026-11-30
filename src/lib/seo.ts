@@ -4,6 +4,7 @@ import {
   getB2BService,
   getBlogPost,
   getDayTrip,
+  getDestinationForStyle,
   getEmirate,
   getGuide,
   getHolidayStyle,
@@ -11,6 +12,7 @@ import {
   getPackage,
   getPageByPathFromCMS,
   getSeoForCollectionDoc,
+  getTicket,
 } from '@/content'
 import { getCMSSiteShell } from '@/content/globals'
 import type { Media } from '@/payload-types'
@@ -151,6 +153,17 @@ export async function buildPageMetadata(
           imageUrl = seo?.imageUrl || item.cardImage.url || imageUrl
           noindex = Boolean(seo?.noindex)
         }
+      } else if (a === 'uae-experiences' && b === 'attraction-tickets' && c) {
+        const [item, seo] = await Promise.all([
+          getTicket(c, isDraft),
+          getSeoForCollectionDoc('tickets', c, isDraft),
+        ])
+        if (item) {
+          title = seo?.title || `${item.title} | AB Tours UAE`
+          description = seo?.description || `${item.title} — ${item.emirate || 'UAE'} attraction tickets`
+          imageUrl = seo?.imageUrl || item.cardImage.url || imageUrl
+          noindex = Boolean(seo?.noindex)
+        }
       } else if (a === 'uae-experiences' && b === 'uae-packages' && c) {
         const [item, seo] = await Promise.all([
           getPackage(c, isDraft),
@@ -172,6 +185,14 @@ export async function buildPageMetadata(
           description = seo?.description || item.tagline
           imageUrl = seo?.imageUrl || item.heroImage.url || imageUrl
           noindex = Boolean(seo?.noindex)
+        }
+      } else if (a === 'international-holidays' && b && c) {
+        const match = await getDestinationForStyle(b, c, isDraft)
+        if (match) {
+          title = `${match.destination.name} — ${match.style.title} | AB Tours UAE`
+          description =
+            match.destination.shortDescription || match.style.lead || description
+          imageUrl = match.destination.cardImage.url || imageUrl
         }
       } else if (a === 'international-holidays' && b && !c) {
         const [item, seo] = await Promise.all([

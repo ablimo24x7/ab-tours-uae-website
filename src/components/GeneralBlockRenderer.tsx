@@ -13,6 +13,7 @@ import { Ornament } from '@/components/Ornament'
 import { PackageRows } from '@/components/PackageRows'
 import { PageHero } from '@/components/PageHero'
 import { PlainHero } from '@/components/PlainHero'
+import { PriceDisplay } from '@/components/PriceDisplay'
 import type { MediaAsset } from '@/components/types'
 import type {
   ActivityItem,
@@ -182,62 +183,87 @@ export function GeneralBlockRenderer({
           : ''
 
       const activeEmirate = emirateFilter || data.searchEmirate || ''
-      const items =
+      const items: Array<{
+        title: string
+        tag: string
+        meta: React.ReactNode
+        text: string
+        image: MediaAsset
+        href: string
+        quote?: string
+      }> =
         source === 'activities'
           ? (data.activities || [])
               .filter((a) => !activeEmirate || a.emirate === activeEmirate)
               .map((a) => ({
                 title: a.title,
                 tag: a.category || a.emirateName,
-                meta: a.emirateName || a.durationAndTransport,
+                meta: (
+                  <>
+                    {a.durationAndTransport ? `${a.durationAndTransport} · ` : ''}
+                    <PriceDisplay price={a.price} />
+                  </>
+                ),
                 text: a.shortDescription,
                 image: a.cardImage,
                 href: `/uae-experiences/activities/${a.slug}`,
                 quote: `Activity: ${a.title}`,
               }))
           : source === 'tickets'
-          ? data.tickets
-              .filter((t) => !emirateFilterName || t.emirate === emirateFilterName)
-              .map((t) => ({
-                title: t.title,
-                tag: t.emirate,
-                meta: t.metaLabel,
-                text: '',
-                image: t.cardImage,
-                href: '',
-                quote: `Tickets: ${t.title}`,
-              }))
-          : source === 'guides'
-            ? data.guides.map((g) => ({
-                title: g.title,
-                tag: g.tag,
-                meta: '',
-                text: g.intro,
-                image: g.cardImage,
-                href: `/resources/travel-guides/${g.slug}`,
-                quote: undefined,
-              }))
-            : source === 'destinations'
-              ? data.destinations.map((d) => ({
-                  title: d.name,
-                  tag: d.styleTitle,
-                  meta: d.cardNote,
-                  text: d.shortDescription,
-                  image: d.cardImage,
-                  href: `/international-holidays/${d.styleSlug}`,
-                  quote: `${d.styleTitle}: ${d.name}`,
+            ? data.tickets
+                .filter((t) => !emirateFilterName || t.emirate === emirateFilterName)
+                .map((t) => ({
+                  title: t.title,
+                  tag: t.emirate,
+                  meta: t.price ? <PriceDisplay price={t.price} /> : t.metaLabel,
+                  text: '',
+                  image: t.cardImage,
+                  href: `/uae-experiences/attraction-tickets/${t.slug}`,
+                  quote: `Tickets: ${t.title}`,
                 }))
-              : data.dayTrips
-                  .filter((t) => !emirateFilter || t.emirate === emirateFilter)
-                  .map((t) => ({
-                    title: t.title,
-                    tag: t.emirateName,
-                    meta: t.availabilityLabel,
-                    text: t.shortDescription,
-                    image: t.cardImage,
-                    href: `/uae-experiences/day-trips/${t.slug}`,
-                    quote: `Day trip: ${t.title}`,
+            : source === 'guides'
+              ? data.guides.map((g) => ({
+                  title: g.title,
+                  tag: g.tag,
+                  meta: '',
+                  text: g.intro,
+                  image: g.cardImage,
+                  href: `/resources/travel-guides/${g.slug}`,
+                  quote: undefined,
+                }))
+              : source === 'destinations'
+                ? data.destinations.map((d) => ({
+                    title: d.name,
+                    tag: d.styleTitle,
+                    meta:
+                      d.hasPrice && d.price ? (
+                        <PriceDisplay price={d.price} />
+                      ) : (
+                        d.cardNote
+                      ),
+                    text: d.shortDescription,
+                    image: d.cardImage,
+                    href: d.styleSlug
+                      ? `/international-holidays/${d.styleSlug}/${d.slug}`
+                      : '',
+                    quote: `${d.styleTitle}: ${d.name}`,
                   }))
+                : data.dayTrips
+                    .filter((t) => !emirateFilter || t.emirate === emirateFilter)
+                    .map((t) => ({
+                      title: t.title,
+                      tag: t.emirateName,
+                      meta: (
+                        <>
+                          {t.durationAndTransport ? `${t.durationAndTransport} · ` : ''}
+                          <PriceDisplay price={t.price} />
+                        </>
+                      ),
+                      text: t.shortDescription,
+                      image: t.cardImage,
+                      href: `/uae-experiences/day-trips/${t.slug}`,
+                      quote: `Day trip: ${t.title}`,
+                    }))
 
       return wrapWithAnchor(
         <section className="pad">

@@ -11,6 +11,7 @@ import {
 import { Ornament } from '@/components/Ornament'
 import { PackageRows } from '@/components/PackageRows'
 import { PageHero } from '@/components/PageHero'
+import { PriceDisplay } from '@/components/PriceDisplay'
 import type {
   ActivityItem,
   AdventureItem,
@@ -49,6 +50,8 @@ export function EmirateTemplate({
       shortDescription: a.shortDescription,
       cardImage: a.cardImage,
       tag: 'Activity',
+      durationAndTransport: a.durationAndTransport,
+      price: a.price,
       href: `/uae-experiences/activities/${a.slug}`,
       quote: `Activity: ${a.title}`,
     })),
@@ -58,6 +61,8 @@ export function EmirateTemplate({
       shortDescription: t.shortDescription,
       cardImage: t.cardImage,
       tag: 'Day trip',
+      durationAndTransport: t.durationAndTransport,
+      price: t.price,
       href: `/uae-experiences/day-trips/${t.slug}`,
       quote: `Day trip: ${t.title}`,
     })),
@@ -176,7 +181,10 @@ export function EmirateTemplate({
                       <span className="tag">{item.tag}</span>
                     </div>
                   </Link>
-                  <span className="meta">{emirate.name}</span>
+                  <span className="meta">
+                    {item.durationAndTransport ? `${item.durationAndTransport} · ` : ''}
+                    <PriceDisplay price={item.price} />
+                  </span>
                   <h3>
                     <Link href={item.href} style={{ textDecoration: 'none' }}>
                       {item.title}
@@ -214,31 +222,46 @@ export function EmirateTemplate({
               </Link>
             </div>
             <div className="cards">
-              {tickets.slice(0, 3).map((ticket) => (
-                <div key={ticket.slug} className="card rv">
-                  <div className="ph wide" style={{ position: 'relative' }}>
-                    <Image
-                      src={ticket.cardImage.url}
-                      alt={ticket.cardImage.alt}
-                      fill
-                      sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 33vw"
-                      style={{ objectFit: 'cover' }}
-                    />
-                    <span className="tag">Tickets</span>
+              {tickets.slice(0, 3).map((ticket) => {
+                const ticketHref = `/uae-experiences/attraction-tickets/${ticket.slug}`
+                return (
+                  <div key={ticket.slug} className="card rv">
+                    <Link href={ticketHref} style={{ display: 'contents' }}>
+                      <div className="ph wide" style={{ position: 'relative' }}>
+                        <Image
+                          src={ticket.cardImage.url}
+                          alt={ticket.cardImage.alt}
+                          fill
+                          sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 33vw"
+                          style={{ objectFit: 'cover' }}
+                        />
+                        <span className="tag">Tickets</span>
+                      </div>
+                    </Link>
+                    <span className="meta">
+                      {ticket.price ? (
+                        <PriceDisplay price={ticket.price} />
+                      ) : (
+                        ticket.emirate
+                      )}
+                    </span>
+                    <h3>
+                      <Link href={ticketHref} style={{ textDecoration: 'none' }}>
+                        {ticket.title}
+                      </Link>
+                    </h3>
+                    <div className="actions">
+                      <button
+                        type="button"
+                        className="link"
+                        data-quote={`Tickets: ${ticket.title}`}
+                      >
+                        Request a quote <ArrowIcon />
+                      </button>
+                    </div>
                   </div>
-                  <span className="meta">{ticket.emirate}</span>
-                  <h3>{ticket.title}</h3>
-                  <div className="actions">
-                    <button
-                      type="button"
-                      className="link"
-                      data-quote={`Tickets: ${ticket.title}`}
-                    >
-                      Request a quote <ArrowIcon />
-                    </button>
-                  </div>
-                </div>
-              ))}
+                )
+              })}
             </div>
           </div>
         </section>
@@ -264,6 +287,38 @@ export function EmirateTemplate({
                 <b>{emirate.transfersNote}</b>
               </div>
             </div>
+            {emirate.bestTimeDetails ||
+            emirate.gettingThereDetails ||
+            emirate.visaNoteDetails ||
+            emirate.transfersDetails ? (
+              <div className="prose rv" style={{ marginTop: '48px' }}>
+                <h2>More about visiting {emirate.name}</h2>
+                {emirate.bestTimeDetails ? (
+                  <>
+                    <h3>Best time</h3>
+                    <p style={{ whiteSpace: 'pre-line' }}>{emirate.bestTimeDetails}</p>
+                  </>
+                ) : null}
+                {emirate.gettingThereDetails ? (
+                  <>
+                    <h3>Getting there</h3>
+                    <p style={{ whiteSpace: 'pre-line' }}>{emirate.gettingThereDetails}</p>
+                  </>
+                ) : null}
+                {emirate.visaNoteDetails ? (
+                  <>
+                    <h3>Visa</h3>
+                    <p style={{ whiteSpace: 'pre-line' }}>{emirate.visaNoteDetails}</p>
+                  </>
+                ) : null}
+                {emirate.transfersDetails ? (
+                  <>
+                    <h3>Transfers</h3>
+                    <p style={{ whiteSpace: 'pre-line' }}>{emirate.transfersDetails}</p>
+                  </>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         </section>
       ) : null}

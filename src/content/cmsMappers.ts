@@ -166,9 +166,13 @@ export function mapEmirate(doc: Emirate): EmirateItem {
     storyHeading: doc.storyHeading || undefined,
     storyParagraphs: lexicalToParagraphs(doc.story),
     bestTime: doc.bestTime || '',
+    bestTimeDetails: doc.bestTimeDetails || undefined,
     gettingThere: doc.gettingThere || '',
+    gettingThereDetails: doc.gettingThereDetails || undefined,
     visaNote: doc.visaNote || '',
+    visaNoteDetails: doc.visaNoteDetails || undefined,
     transfersNote: doc.transfers || '',
+    transfersDetails: doc.transfersDetails || undefined,
     faqs: (doc.faqs || []).map(mapFaq).filter((f): f is FAQItem => f !== null),
     enquiryBandHeading: doc.enquiryBandHeading || undefined,
     sectionControls: mapSectionControls(doc.sectionControls as Record<string, unknown> | undefined),
@@ -267,16 +271,20 @@ export function mapPackage(doc: Package): PackageItem {
 export function mapTicket(doc: Ticket): TicketItem {
   const emirateObj = typeof doc.emirate === 'object' && doc.emirate ? doc.emirate : null
   const price = mapPrice(doc.price)
-  const slug = doc.name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
   return {
-    slug,
+    slug: doc.slug,
     title: doc.name,
     emirate: emirateObj?.name || '',
+    emirateSlug: emirateObj?.slug || '',
     cardImage: mediaToAsset(doc.image, doc.name),
     metaLabel: formatPriceLabel(price),
+    price,
+    whatsIncluded: (doc.whatsIncluded || []).map((w) => w.text),
+    ticketTypes: (doc.ticketTypes || []).map((t) => ({
+      name: t.name,
+      description: t.description || undefined,
+    })),
+    faqs: (doc.faqs || []).map(mapFaq).filter((f): f is FAQItem => f !== null),
   }
 }
 
@@ -333,18 +341,24 @@ export function mapDestination(
   const resolvedSlug = styleSlug || joinedStyle?.slug || ''
   const resolvedTitle = styleTitle || joinedStyle?.title || ''
   const price = mapPrice(doc.price)
-  const slug = doc.name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
+  const hasPrice =
+    (doc.price?.priceType === 'from' && typeof doc.price?.amountAED === 'number') ||
+    Boolean(doc.price?.priceNote)
   return {
-    slug,
+    slug: doc.slug,
     name: doc.name,
     styleSlug: resolvedSlug,
     styleTitle: resolvedTitle,
     cardImage: mediaToAsset(doc.image, doc.name),
     cardNote: doc.bestSeason || formatPriceLabel(price),
     shortDescription: doc.shortDescription || '',
+    longDescription: doc.longDescription || undefined,
+    included: (doc.included || []).map((i) => i.text),
+    bestSeason: doc.bestSeason || undefined,
+    visaNote: doc.visaNote || undefined,
+    price,
+    hasPrice,
+    gallery: (doc.gallery || []).map((g) => mediaToAsset(g.image, doc.name)),
   }
 }
 

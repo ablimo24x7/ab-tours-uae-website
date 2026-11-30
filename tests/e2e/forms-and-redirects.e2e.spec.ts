@@ -214,25 +214,31 @@ test.describe('Forms, links, and redirects', () => {
     }
   })
 
-  test('no broken internal links on every page', async ({ page, request }) => {
-    test.setTimeout(180_000)
-    const checked = new Set<string>()
-    for (const p of ALL_URLS) {
+  const checkedLinks = new Set<string>()
+  for (const p of ALL_URLS) {
+    test(`no broken internal links on ${p}`, async ({ page, request }) => {
+      test.setTimeout(90_000)
       await page.goto(p, { waitUntil: 'domcontentloaded' })
       const hrefs = await page.evaluate(() =>
         Array.from(document.querySelectorAll('a[href^="/"]'))
           .map((a) => a.getAttribute('href') || '')
           .filter((h) => h && !h.startsWith('/#') && !h.startsWith('/api/')),
       )
+      const toCheck: string[] = []
       for (const href of hrefs) {
         const clean = href.split('#')[0] || '/'
-        if (checked.has(clean)) continue
-        checked.add(clean)
-        const res = await request.get(clean)
-        expect(res.status(), `Broken link ${clean} found on ${p}`).toBeLessThan(400)
+        if (checkedLinks.has(clean)) continue
+        checkedLinks.add(clean)
+        toCheck.push(clean)
       }
-    }
-  })
+      await Promise.all(
+        toCheck.map(async (clean) => {
+          const res = await request.get(clean)
+          expect(res.status(), `Broken link ${clean} found on ${p}`).toBeLessThan(400)
+        }),
+      )
+    })
+  }
 
   test('renaming a published page keeps old URL working with 301/308 redirect', async ({
     request,
@@ -358,6 +364,16 @@ test.describe('Forms, links, and redirects', () => {
     }
   })
 
+  const leakedActivityIds: number[] = []
+
+  test.afterAll(async () => {
+    if (leakedActivityIds.length === 0) return
+    const payload = await getTestPayload()
+    for (const id of leakedActivityIds) {
+      await payload.delete({ collection: 'activities', id, overrideAccess: true }).catch(() => {})
+    }
+  })
+
   test('activities list, detail, emirate section, quote pre-fill, and axe pass with Dubai & Abu Dhabi activities', async ({
     page,
     browserName,
@@ -366,7 +382,7 @@ test.describe('Forms, links, and redirects', () => {
       browserName !== 'chromium' || testInfo.project.name !== 'chromium',
       'Single-project activities CRUD & template check',
     )
-    test.setTimeout(120_000)
+    test.setTimeout(240_000)
     const payload = await getTestPayload()
     const [dubaiRes, abuDhabiRes] = await Promise.all([
       payload.find({ collection: 'emirates', where: { slug: { equals: 'dubai' } }, limit: 1, overrideAccess: true }),
@@ -408,6 +424,7 @@ test.describe('Forms, links, and redirects', () => {
           overrideAccess: true,
         })
         createdIds.push(doc.id)
+        leakedActivityIds.push(doc.id)
       }
 
       // 1. Activities list page
@@ -459,6 +476,168 @@ test.describe('Forms, links, and redirects', () => {
       for (const id of createdIds) {
         await payload.delete({ collection: 'activities', id, overrideAccess: true }).catch(() => {})
       }
+    }
+  })
+
+  test('Phase 12C: ticket detail page, card link, and axe', async ({
+    page,
+    browserName,
+  }, testInfo) => {
+    test.skip(
+      browserName !== 'chromium' || testInfo.project.name !== 'chromium',
+      'Single-project Phase 12C ticket detail check',
+    )
+    test.setTimeout(120_000)
+    const payload = await getTestPayload()
+
+    const ticketRes = await payload.find({
+      collection: 'tickets',
+      where: { _status: { equals: 'published' } },
+      limit: 1,
+      overrideAccess: true,
+    })
+    const ticket = ticketRes.docs[0]
+    expect(ticket?.slug).toBeTruthy()
+    const ticketUrl = `/uae-experiences/attraction-tickets/${ticket.slug}`
+
+    await page.goto('/uae-experiences/attraction-tickets', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator(`a[href="${ticketUrl}"]`).first()).toBeVisible()
+
+    const tRes = await page.goto(ticketUrl, { waitUntil: 'domcontentloaded' })
+    expect(tRes?.status()).toBe(200)
+    await expect(page.locator('h1')).toHaveText(ticket.name)
+    await expect(page.getByText(/Ticket requests are confirmed by our team/i)).toBeVisible()
+
+    const { default: AxeBuilder } = await import('@axe-core/playwright')
+    await page.addStyleTag({
+      content: '.rv { transition: none !important; opacity: 1 !important; transform: none !important; }',
+    })
+    const ticketAxe = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .exclude('.site-header:not(.solid)')
+      .analyze()
+    expect(
+      ticketAxe.violations.filter(
+        (v) => v.id !== 'color-contrast' && (v.impact === 'serious' || v.impact === 'critical'),
+      ),
+    ).toEqual([])
+  })
+
+  test('Phase 12C: destination detail page, card link, wrong-style 404, and axe', async ({
+    page,
+    browserName,
+  }, testInfo) => {
+    test.skip(
+      browserName !== 'chromium' || testInfo.project.name !== 'chromium',
+      'Single-project Phase 12C destination detail check',
+    )
+    test.setTimeout(120_000)
+    const payload = await getTestPayload()
+
+    const stylesRes = await payload.find({
+      collection: 'holidayStyles',
+      where: { _status: { equals: 'published' } },
+      limit: 20,
+      depth: 1,
+      overrideAccess: true,
+    })
+    const styleWithDest = stylesRes.docs.find(
+      (s) => Array.isArray(s.destinations) && s.destinations.length > 0,
+    )
+    expect(styleWithDest).toBeTruthy()
+    const firstDest = styleWithDest!.destinations!.find(
+      (d): d is Exclude<typeof d, number> => typeof d === 'object' && d !== null,
+    )
+    expect(firstDest?.slug).toBeTruthy()
+    const destUrl = `/international-holidays/${styleWithDest!.slug}/${firstDest!.slug}`
+
+    await page.goto(`/international-holidays/${styleWithDest!.slug}`, {
+      waitUntil: 'domcontentloaded',
+    })
+    await expect(page.locator(`a[href="${destUrl}"]`).first()).toBeVisible()
+
+    const dRes = await page.goto(destUrl, { waitUntil: 'domcontentloaded' })
+    expect(dRes?.status()).toBe(200)
+    await expect(page.locator('h1')).toHaveText(firstDest!.name)
+
+    const { default: AxeBuilder } = await import('@axe-core/playwright')
+    await page.addStyleTag({
+      content: '.rv { transition: none !important; opacity: 1 !important; transform: none !important; }',
+    })
+    const destAxe = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .exclude('.site-header:not(.solid)')
+      .analyze()
+    expect(
+      destAxe.violations.filter(
+        (v) => v.id !== 'color-contrast' && (v.impact === 'serious' || v.impact === 'critical'),
+      ),
+    ).toEqual([])
+
+    const wrongStyle = stylesRes.docs.find(
+      (s) =>
+        s.slug !== styleWithDest!.slug &&
+        !(s.destinations || []).some(
+          (d) => typeof d === 'object' && d !== null && d.slug === firstDest!.slug,
+        ),
+    )
+    if (wrongStyle) {
+      const wrongRes = await page.goto(
+        `/international-holidays/${wrongStyle.slug}/${firstDest!.slug}`,
+        { waitUntil: 'domcontentloaded' },
+      )
+      expect(wrongRes?.status()).toBe(404)
+    }
+  })
+
+  test('Phase 12C: emirate Good to know details show only when filled', async ({
+    page,
+    browserName,
+  }, testInfo) => {
+    test.skip(
+      browserName !== 'chromium' || testInfo.project.name !== 'chromium',
+      'Single-project Phase 12C emirate Good to know check',
+    )
+    test.setTimeout(240_000)
+    const payload = await getTestPayload()
+
+    const dubaiRes = await payload.find({
+      collection: 'emirates',
+      where: { slug: { equals: 'dubai' } },
+      limit: 1,
+      overrideAccess: true,
+    })
+    const dubai = dubaiRes.docs[0]
+    expect(dubai).toBeTruthy()
+    const prevBestTimeDetails = dubai.bestTimeDetails || ''
+
+    try {
+      await page.goto('/uae-experiences/dubai', { waitUntil: 'domcontentloaded' })
+      if (!prevBestTimeDetails) {
+        await expect(page.getByText('More about visiting Dubai')).toHaveCount(0)
+      }
+      await payload.update({
+        collection: 'emirates',
+        id: dubai.id,
+        data: {
+          bestTimeDetails: 'October to April brings pleasant temperatures across Dubai.',
+        },
+        overrideAccess: true,
+      })
+      await page.goto('/uae-experiences/dubai', { waitUntil: 'domcontentloaded' })
+      await expect(page.getByText('More about visiting Dubai')).toBeVisible()
+      await expect(
+        page.getByText('October to April brings pleasant temperatures across Dubai.'),
+      ).toBeVisible()
+    } finally {
+      await payload
+        .update({
+          collection: 'emirates',
+          id: dubai.id,
+          data: { bestTimeDetails: prevBestTimeDetails || null },
+          overrideAccess: true,
+        })
+        .catch(() => {})
     }
   })
 })

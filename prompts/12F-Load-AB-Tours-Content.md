@@ -47,5 +47,5 @@ AB Tours has filled in the text in the content request forms and sent a UAE acti
 ## Done when
 - `pnpm import:client-content --dry-run` and then the real run complete against the `dev` database.
 - The developer can see AB Tours' text on the dev server on every page.
-- `pnpm lint`, `pnpm typecheck` and `pnpm build` pass. **No Playwright or other automated tests** (decision of 30 Nov 2026): do not run them or update their expectations. Phase 13 brings the test suite up to date with the new content.
+- `pnpm lint`, `pnpm typecheck` and `pnpm build` pass. **No Playwright or other automated tests** (decision of 30 Nov 2026): do not run them or update their expectations. The test suite is not updated or run in phase 13 either.
 - **Never** run the import against production; production gets content through the CMS after review.

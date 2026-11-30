@@ -45,7 +45,7 @@ Reviewed 30 Nov 2026 against `prompts/12A-…`, `prompts/12B-…`, `REVIEW-Check
    - Confirm it shows on the dev server.
 4. **The UAE Experiences overview page (`/uae-experiences`) has no Activities card.** 12B asked for it. Add it next to Day Trips, in the seed's overview page.
 5. **Test activities are left in the dev database.** `/uae-experiences/activities` shows 4 items named "Test … 1796028763597", and they also appear on the Dubai and Abu Dhabi pages. Delete the four leftovers.
-6. ~~The e2e suite is not green.~~ **Dropped (decision of 30 Nov 2026):** there are no automated tests until phase 13. Don't fix or re-run the suite now. For phase 13, note the likely cause: `playwright.config.ts` reuses a running dev server (`reuseExistingServer: true`), the two 180-second whole-site loops should be one test per URL, and `workers` was fixed at 2 in 12B.
+6. ~~The e2e suite is not green.~~ **Dropped (decision of 30 Nov 2026):** there are no Playwright tests for the rest of the build, including phase 13. Don't fix or re-run the suite. If a test run is ever wanted, note the likely cause of the failures: `playwright.config.ts` reuses a running dev server (`reuseExistingServer: true`), the two 180-second whole-site loops should be one test per URL, and `workers` was fixed at 2 in 12B.
 
 ### Notes (no change needed now)
 - **Emirate filter in links:** "All activities in {emirate}" links to `?emirate={slug}` (for example `dubai`). 12D's filter must read the emirate **slug** from the URL.

@@ -1,6 +1,10 @@
 # 13 — Launch and handover
 
-Follow `00-Project-Rules.md`. The proposal commits to delivering on **7 December 2026**:
+Follow `00-Project-Rules.md`.
+
+> **No Playwright or other e2e tests in this phase** (decision of 30 Nov 2026, `docs/decisions.md`). Do not write, change or run `pnpm test:e2e` or `pnpm test`. Check your work with `pnpm lint`, `pnpm typecheck` and `pnpm build`; the reviewer checks the pages in the browser.
+
+The proposal commits to delivering on **7 December 2026**:
 - the live site on the AB Tours UAE .ae domain with SSL;
 - the CMS at `/admin` with Admin and Editor accounts;
 - all content entered;

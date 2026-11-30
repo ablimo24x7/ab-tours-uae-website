@@ -22,7 +22,7 @@ Run them in order. Claude reviews each one with `REVIEW-Checklist-12-Series.md` 
 **Testing (decision of 30 Nov 2026):** these phases are a first draft for AB Tours' review, so they include **no Playwright or other automated tests**.
 - Antigravity runs `pnpm lint`, `pnpm typecheck` and `pnpm build` only.
 - Claude checks the pages in the browser during each review.
-- The e2e suite from phase 12 is left as it is and brought up to date in phase 13.
+- The e2e suite from phase 12 stays in the repository, unused. It is not run in phase 13 either, unless Beetrix360 asks.
 
 ## Decisions these prompts rely on — approved by Beetrix360 on 25 November 2026
 

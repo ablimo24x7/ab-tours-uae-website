@@ -18,7 +18,10 @@ export const Users: CollectionConfig = {
     hidden: ({ user }) => hideFromNonAdmin({ user }),
     defaultColumns: ['name', 'email', 'role', 'active', 'lastLogin'],
   },
-  auth: true,
+  auth: {
+    maxLoginAttempts: 5,
+    lockTime: 15 * 60 * 1000,
+  },
   access: {
     admin: ({ req: { user } }) =>
       Boolean(isAdminOrEditor({ req: { user } } as Parameters<typeof isAdminOrEditor>[0])),
@@ -28,6 +31,25 @@ export const Users: CollectionConfig = {
     delete: isAdmin,
   },
   hooks: {
+    beforeValidate: [
+      ({ data }) => {
+        const pwd = data?.password
+        if (typeof pwd === 'string' && pwd.length > 0) {
+          const strong =
+            pwd.length >= 10 &&
+            /[A-Z]/.test(pwd) &&
+            /[a-z]/.test(pwd) &&
+            /[0-9!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(pwd)
+          if (!strong) {
+            throw new APIError(
+              'Password must be at least 10 characters and include uppercase, lowercase, and a number or symbol.',
+              400,
+            )
+          }
+        }
+        return data
+      },
+    ],
     beforeChange: [
       async ({ data, operation, originalDoc, req }) => {
         if (operation === 'create') {

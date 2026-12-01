@@ -8,6 +8,9 @@ import React, {
   useState,
   useSyncExternalStore,
 } from 'react'
+import { toFilterValue } from '@/lib/filterValue'
+
+export { toFilterValue }
 
 export interface FilterOption {
   value: string
@@ -31,15 +34,6 @@ interface FilterableListingProps {
   showFilters?: boolean
   layout?: 'cards' | 'rows'
   children: React.ReactNode
-}
-
-export function toFilterValue(raw: string): string {
-  return raw
-    .trim()
-    .toLowerCase()
-    .replace(/&/g, 'and')
-    .replace(/[^a-z0-9+]+/g, '-')
-    .replace(/(^-|-$)/g, '')
 }
 
 const PAGE_SIZE = 12

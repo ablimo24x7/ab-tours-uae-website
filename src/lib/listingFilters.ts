@@ -1,9 +1,9 @@
-import {
-  type FilterGroup,
-  type FilterOption,
-  type FilterableItemMeta,
-  toFilterValue,
+import type {
+  FilterGroup,
+  FilterOption,
+  FilterableItemMeta,
 } from '@/components/FilterableListing'
+import { toFilterValue } from '@/lib/filterValue'
 import type {
   ActivityItem,
   DayTripItem,

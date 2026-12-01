@@ -44,6 +44,8 @@ export function HolidayStylesFilterBlock({
     setSwapKey((k) => k + 1)
   }
 
+  const standardStyles = styles.filter((s) => s.slug !== 'bespoke-itineraries')
+
   let cards: Array<{
     key: string
     image: MediaAsset
@@ -58,7 +60,7 @@ export function HolidayStylesFilterBlock({
 
   if (selected === 'all') {
     cards = [
-      ...styles.map((s) => ({
+      ...standardStyles.map((s) => ({
         key: s.slug,
         image: s.heroImage,
         kind: 'Holiday style',
@@ -135,7 +137,7 @@ export function HolidayStylesFilterBlock({
           >
             {allLabel}
           </button>
-          {styles.map((s) => (
+          {standardStyles.map((s) => (
             <button
               key={s.slug}
               type="button"

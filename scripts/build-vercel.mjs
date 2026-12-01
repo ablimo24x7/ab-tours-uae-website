@@ -17,5 +17,10 @@ const migrationEnv = {
 console.log('[build:vercel] Running Payload migrations...')
 execSync('pnpm payload migrate', { stdio: 'inherit', env: migrationEnv })
 
+if (process.env.RUN_SEED_ONCE === 'true') {
+  console.log('[build:vercel] Running seed...')
+  execSync('pnpm seed --allow-production', { stdio: 'inherit', env: migrationEnv })
+}
+
 console.log('[build:vercel] Running Next.js production build...')
 execSync('pnpm build', { stdio: 'inherit', env: process.env })

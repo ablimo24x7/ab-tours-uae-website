@@ -561,11 +561,15 @@ async function importDayTrips(payload: Payload, form05: ParsedDoc) {
     const headingTitle = t.precedingText.replace(/^Day trip \d+:\s*/i, '').trim()
     if (headingTitle.toLowerCase() === 'more day trips' && !titleVal) continue
 
-    const mappedSlug = titleVal
-      ? slugify(titleVal)
-      : headingSlugMap[headingTitle.toLowerCase()] || slugify(headingTitle)
+    const lookupSlug = headingSlugMap[headingTitle.toLowerCase()] || slugify(headingTitle)
+    const mappedSlug = titleVal ? slugify(titleVal) : lookupSlug
     const doc = existingAll.docs.find(
-      (d) => d.slug === mappedSlug || d.title.toLowerCase() === headingTitle.toLowerCase(),
+      (d) =>
+        d.slug === lookupSlug ||
+        (titleVal
+          ? d.slug === slugify(titleVal) || d.title.toLowerCase() === titleVal.toLowerCase()
+          : false) ||
+        d.title.toLowerCase() === headingTitle.toLowerCase(),
     )
     if (!doc && !titleVal) continue
     const shortDesc = getVal('Short description')

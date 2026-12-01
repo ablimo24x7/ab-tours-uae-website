@@ -70,16 +70,55 @@ export async function importHeaderMenus(payload: Payload, deps: HelpersDeps) {
       nextGrp.introText = newIntro
       changed = true
     }
+    const linkNameToPath: Record<string, string> = {
+      dubai: '/uae-experiences/dubai',
+      'abu dhabi': '/uae-experiences/abu-dhabi',
+      sharjah: '/uae-experiences/sharjah',
+      'ras al khaimah': '/uae-experiences/ras-al-khaimah',
+      fujairah: '/uae-experiences/fujairah',
+      'umm al quwain': '/uae-experiences/umm-al-quwain',
+      'day trips': '/uae-experiences/day-trips',
+      activities: '/uae-experiences/activities',
+      'uae packages': '/uae-experiences/uae-packages',
+      'attraction tickets': '/uae-experiences/attraction-tickets',
+      'visa-friendly getaways': '/international-holidays/easy-visa-destinations',
+      'easy visa destinations': '/international-holidays/easy-visa-destinations',
+      'value escapes': '/international-holidays/budget-packages',
+      'budget packages': '/international-holidays/budget-packages',
+      'comfort holidays': '/international-holidays/midrange-packages',
+      'midrange packages': '/international-holidays/midrange-packages',
+      'luxury journeys': '/international-holidays/premium-packages',
+      'premium packages': '/international-holidays/premium-packages',
+      'cruise experiences': '/international-holidays/cruises',
+      cruises: '/international-holidays/cruises',
+      'bespoke itineraries': '/international-holidays/bespoke-itineraries',
+      'destination management': '/b2b-corporate/dmc-services',
+      'dmc services': '/b2b-corporate/dmc-services',
+      transportation: '/b2b-corporate/transportation-services',
+      'transportation services': '/b2b-corporate/transportation-services',
+      'mice & events': '/b2b-corporate/mice',
+      mice: '/b2b-corporate/mice',
+      'visa services': '/b2b-corporate/visa-services',
+      'corporate travel': '/b2b-corporate/corporate-travel',
+    }
     const linksRaw = getVal(linksKey)
     if (linksRaw && Array.isArray(grp.dropdownLinks)) {
       const parts = linksRaw.split(/\n+/).map((s) => s.trim()).filter(Boolean)
-      const parsedLinks: Array<{ name: string; shortLine: string }> = []
+      const parsedLinks: Array<{ name: string; shortLine: string; targetPath?: string }> = []
       for (let j = 0; j + 1 < parts.length; j += 2) {
-        parsedLinks.push({ name: parts[j], shortLine: parts[j + 1] })
+        const name = parts[j]
+        parsedLinks.push({
+          name,
+          shortLine: parts[j + 1],
+          targetPath: linkNameToPath[name.toLowerCase()],
+        })
       }
       if (parsedLinks.length > 0) {
         const nextLinks = grp.dropdownLinks.map((dl, j) => {
-          const upd = parsedLinks[j]
+          const dlPath = dl.link?.internalPath || ''
+          const upd =
+            parsedLinks.find((p) => p.targetPath && p.targetPath === dlPath) ||
+            parsedLinks.find((p) => p.name.toLowerCase() === (dl.name || '').toLowerCase())
           if (!upd) return dl
           let linkChanged = false
           const nextDl = { ...dl }

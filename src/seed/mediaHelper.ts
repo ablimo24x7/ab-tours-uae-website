@@ -50,13 +50,14 @@ export function createMediaSeeder(payload: Payload): MediaSeeder {
       const controller = new AbortController()
       const timer = setTimeout(() => controller.abort(), 30000)
       const res = await fetch(url, { signal: controller.signal })
-      clearTimeout(timer)
 
       if (!res.ok) {
+        clearTimeout(timer)
         throw new Error(`HTTP ${res.status}`)
       }
 
       const arrayBuffer = await res.arrayBuffer()
+      clearTimeout(timer)
       const buffer = Buffer.from(arrayBuffer)
       const mimetype = isVideo
         ? 'video/mp4'

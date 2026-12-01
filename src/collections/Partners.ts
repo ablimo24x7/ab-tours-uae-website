@@ -43,6 +43,7 @@ export const Partners: CollectionConfig = {
         { label: 'Hotels & resorts', value: 'Hotels & resorts' },
         { label: 'Attractions', value: 'Attractions' },
         { label: 'Airlines & cruise lines', value: 'Airlines & cruise lines' },
+        { label: 'Other', value: 'Other' },
       ],
     },
     {

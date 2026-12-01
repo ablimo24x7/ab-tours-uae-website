@@ -5229,7 +5229,7 @@ export interface Partner {
    * Logo as SVG or transparent PNG, at least 600 px wide. Placeholder — replace with real logo.
    */
   logo?: (number | null) | Media;
-  group: 'Hotels & resorts' | 'Attractions' | 'Airlines & cruise lines';
+  group: 'Hotels & resorts' | 'Attractions' | 'Airlines & cruise lines' | 'Other';
   website?: string | null;
   showOnHomepage?: boolean | null;
   /**

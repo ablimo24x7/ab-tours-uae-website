@@ -2,6 +2,7 @@ import 'dotenv/config'
 import { pathToFileURL } from 'node:url'
 import config from '@payload-config'
 import { getPayload, type CollectionSlug, type Payload } from 'payload'
+import { seedActivities } from '@/content/static/activities'
 import { adventures } from '@/content/static/adventures'
 import { b2bServices } from '@/content/static/b2bServices'
 import { blogPosts } from '@/content/static/blogPosts'
@@ -170,6 +171,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   }
 
   // 2. FAQs
+  console.log('[seed] 2. FAQs...')
   const uaeFaqIds: number[] = []
   let faqOrder = 1
   for (const group of faqGroups) {
@@ -186,6 +188,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   }
 
   // 3. Emirates (6)
+  console.log('[seed] 3. Emirates...')
   const emirateIdBySlug = new Map<string, number>()
   const emirateIdByName = new Map<string, number>()
   for (let i = 0; i < emirates.length; i++) {
@@ -215,6 +218,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   }
 
   // 4. Day Trips (8)
+  console.log('[seed] 4. Day Trips...')
   for (const trip of dayTrips) {
     const emirateId = emirateIdBySlug.get(trip.emirate)
     if (!emirateId) continue
@@ -241,6 +245,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   }
 
   // 5. Packages (4)
+  console.log('[seed] 5. Packages...')
   for (const pkg of packages) {
     const routeIds = pkg.route
       .map((name) => emirateIdByName.get(name))
@@ -276,6 +281,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   }
 
   // 6. Tickets (6)
+  console.log('[seed] 6. Tickets...')
   for (const tk of tickets) {
     const emirateId = emirateIdByName.get(tk.emirate)
     if (!emirateId) continue
@@ -285,6 +291,26 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
       emirate: emirateId,
       image: imgId || undefined,
       price: { priceType: 'onRequest' as const, priceNote: tk.metaLabel },
+      _status: 'published',
+    })
+  }
+
+  // 6b. Activities (24)
+  console.log('[seed] Seeding 24 activities...')
+  const dubaiFallbackId = emirateIdBySlug.get('dubai')
+  for (let i = 0; i < seedActivities.length; i++) {
+    const act = seedActivities[i]
+    const emirateId = emirateIdBySlug.get(act.emirateSlug) || dubaiFallbackId
+    if (!emirateId) continue
+    await upsertByField(payload, 'activities', 'slug', act.slug, {
+      title: act.title,
+      slug: act.slug,
+      emirate: emirateId,
+      category: act.category,
+      shortDescription: act.shortDescription,
+      price: act.price,
+      sortOrder: i + 1,
+      featuredOnEmiratePage: i < 6,
       _status: 'published',
     })
   }
@@ -413,15 +439,19 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   }
 
   // 12. Partners (6 per group + 6 placeholder records)
-  const placeholderPartnerNames = [
-    'GPN',
-    'GDA',
-    'DTTAG',
-    'Tabby',
-    'Tamara',
-    'Partner logo 6',
+  console.log('[seed] Seeding partners...')
+  const placeholderPartners: Array<{
+    name: string
+    group: 'Hotels & resorts' | 'Attractions' | 'Airlines & cruise lines' | 'Other'
+  }> = [
+    { name: 'GPN', group: 'Hotels & resorts' },
+    { name: 'GDA', group: 'Hotels & resorts' },
+    { name: 'DTTAG', group: 'Hotels & resorts' },
+    { name: 'Tabby', group: 'Other' },
+    { name: 'Tamara', group: 'Other' },
+    { name: 'Partner logo 6', group: 'Hotels & resorts' },
   ]
-  for (const name of placeholderPartnerNames) {
+  for (const { name, group } of placeholderPartners) {
     const existing = await payload.find({
       collection: 'partners',
       where: { name: { equals: name } },
@@ -430,7 +460,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     })
     const data = {
       name,
-      group: 'Hotels & resorts' as const,
+      group,
       website: '',
       showOnHomepage: true,
       permissionConfirmed: false,
@@ -621,6 +651,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   })
 
   // 15. Pages
+  console.log('[seed] Seeding pages...')
   await seedPages(payload, media, { emirateIdBySlug })
 
   // 16. Permanent redirects from Multi-City Packages to UAE Packages

@@ -72,7 +72,7 @@ export async function importHeaderMenus(payload: Payload, deps: HelpersDeps) {
     }
     const linksRaw = getVal(linksKey)
     if (linksRaw && Array.isArray(grp.dropdownLinks)) {
-      const parts = linksRaw.split('|').map((s) => s.trim()).filter(Boolean)
+      const parts = linksRaw.split(/\n+/).map((s) => s.trim()).filter(Boolean)
       const parsedLinks: Array<{ name: string; shortLine: string }> = []
       for (let j = 0; j + 1 < parts.length; j += 2) {
         parsedLinks.push({ name: parts[j], shortLine: parts[j + 1] })
@@ -129,17 +129,24 @@ export async function importSectionOverviews(payload: Payload, deps: HelpersDeps
 
     const res = await payload.find({
       collection: 'pages',
-      where: { and: [{ slug: { equals: slug } }, { parent: { exists: false } }] },
-      limit: 1,
+      where: { slug: { equals: slug } },
+      limit: 10,
       draft: true,
       overrideAccess: true,
     })
-    const page = res.docs[0]
+    const page = res.docs.find((d) => !d.parent) || res.docs[0]
     if (!page || !page.layout) continue
 
     const titleVal = getVal('Page title')
     const introVal = getVal('Intro')
-    const cardsVal = getVal('Cards') || getVal('Section cards')
+    const cardRows = t.rows
+      .filter((r) => (r[0] || '').toLowerCase().startsWith('card:') && r.length > valIdx)
+      .map((r) => {
+        const key = r[0].replace(/^Card:\s*/i, '').trim()
+        const raw = r[valIdx].trim()
+        return { key, raw }
+      })
+      .filter((x) => !deps.isKeepOrBlank(x.raw) && !deps.isMediaOrInstruction(x.raw))
     let changed = false
 
     const nextLayout = page.layout.map((blk) => {
@@ -155,14 +162,16 @@ export async function importSectionOverviews(payload: Payload, deps: HelpersDeps
         }
         return next
       }
-      if (blk.blockType === 'linkCards' && cardsVal && Array.isArray(blk.cards)) {
-        const lines = cardsVal.split(/\n+/).map((l) => deps.cleanText(l)).filter(Boolean)
+      if (blk.blockType === 'linkCards' && cardRows.length > 0 && Array.isArray(blk.cards)) {
         const nextCards = blk.cards.map((c, idx) => {
-          const line = lines[idx]
-          if (!line) return c
-          const [tPart, ...dPart] = line.split(/[|—–:]/)
-          const newTitle = tPart?.trim()
-          const newDesc = dPart.join(' ').trim()
+          const match =
+            cardRows.find((cr) => cr.key.toLowerCase() === (c.title || '').toLowerCase()) ||
+            cardRows[idx]
+          if (!match) return c
+          const cleaned = match.raw.replace(/\s*\n+\s*/g, ' ').trim()
+          const sepMatch = cleaned.match(/^(.+?)\s+[—–-]\s+(.+)$/)
+          const newTitle = sepMatch ? sepMatch[1].trim() : cleaned
+          const newDesc = sepMatch ? sepMatch[2].trim() : ''
           const nextC = { ...c }
           if (newTitle && deps.logChange(`pages / ${slug} / linkCards[${idx}].title`, c.title, newTitle)) {
             nextC.title = newTitle
@@ -203,14 +212,6 @@ export async function importPackages(payload: Payload, deps: HelpersDeps) {
   const emiratesRes = await payload.find({ collection: 'emirates', limit: 20, overrideAccess: true })
   const emirateMap = new Map(emiratesRes.docs.map((e) => [e.name.toLowerCase(), e.id]))
 
-  const headingToSlug: Record<string, string> = {
-    '1. 7-day uae highlights': '7-day-uae-highlights',
-    '2. 4-day dubai & abu dhabi': '4-day-dubai-and-abu-dhabi',
-    '3. 5-day family uae': '5-day-family-uae',
-    '4. 6-day east coast & mountains': '6-day-east-coast-and-mountains',
-    '5. urban icon & culture': 'urban-icon-and-culture',
-  }
-
   for (let i = 1; i < tables.length; i++) {
     const t = tables[i]
     const valIdx = t.headers.length - 1
@@ -222,26 +223,27 @@ export async function importPackages(payload: Payload, deps: HelpersDeps) {
       return v
     }
 
-    const headingKey = t.precedingText.trim().toLowerCase()
-    const targetSlug =
-      Object.entries(headingToSlug).find(([k]) => headingKey.startsWith(k))?.[1] ||
-      deps.slugify(t.precedingText.replace(/^\d+\.\s*/, ''))
+    const titleVal = getVal('Title')
+    const prec = t.precedingText.trim()
+    const targetSlug = prec.toLowerCase().startsWith('page:')
+      ? (prec.split('/').pop() || '').trim()
+      : deps.slugify(titleVal || 'urban-icon-and-culture')
+    if (!targetSlug) continue
 
     const pkg = existing.docs.find((p) => p.slug === targetSlug)
-    const titleVal = getVal('Title')
-    const daysRaw = getVal('Days')
-    const styleRaw = getVal('Style')
+    const daysAndStyle = getVal('Days and style')
+    const daysRaw = daysAndStyle || getVal('Days')
+    const styleRaw = daysAndStyle || getVal('Style')
     const routeRaw = getVal('Route')
     const introVal = getVal('Intro')
     const summaryVal = getVal('Summary')
     const incVal = getVal('Included')
     const shapedVal = getVal('Shaped around you')
     const priceVal = getVal('Price')
-    const itinVal = getVal('Itinerary')
 
     const parsedRoute = routeRaw
       ? routeRaw
-          .split(/[→,>|]/)
+          .split(/[*,→>|]/)
           .map((s) => emirateMap.get(s.trim().toLowerCase()))
           .filter((id): id is number => typeof id === 'number')
       : undefined
@@ -249,23 +251,81 @@ export async function importPackages(payload: Payload, deps: HelpersDeps) {
     const parsedDays = daysRaw ? Number(daysRaw.match(/\d+/)?.[0]) : undefined
     const validStyles = ['Culture', 'Family', 'Desert', 'Adventure'] as const
     const parsedStyle = styleRaw
-      ? validStyles.find((s) => s.toLowerCase() === styleRaw.trim().toLowerCase())
+      ? validStyles.find((s) => styleRaw.toLowerCase().includes(s.toLowerCase()))
       : undefined
 
-    const parsedItinerary = itinVal
-      ? itinVal
-          .split(/\n+/)
-          .map((l) => deps.cleanText(l))
-          .filter(Boolean)
-          .map((line, idx) => {
-            const parts = line.split(/[—–:]/)
-            return {
-              place: `Day ${idx + 1}`,
-              title: (parts[0] || `Day ${idx + 1}`).trim().slice(0, 80),
-              text: parts.slice(1).join(' ').trim() || line,
-            }
-          })
-      : undefined
+    const dayRows = t.rows.filter((r) => /^Day\s+\d+/i.test((r[0] || '').trim()))
+    const parsedItinerary =
+      dayRows.length > 0
+        ? dayRows
+            .map((r, idx) => {
+              const v = (r[valIdx] || '').trim()
+              if (deps.isKeepOrBlank(v)) return null
+              const lines = v.split(/\n+/).map((l) => l.trim()).filter(Boolean)
+              const dayTitle = lines[0] || `Day ${idx + 1}`
+              const dayText = lines.slice(1).join(' ') || dayTitle
+              return {
+                place: `Day ${idx + 1}`,
+                title: dayTitle.slice(0, 80),
+                text: dayText,
+              }
+            })
+            .filter((x): x is { place: string; title: string; text: string } => x !== null)
+        : undefined
+
+    const faqRows = t.rows.filter((r) => /^FAQ \d+/i.test((r[0] || '').trim()))
+    const existingFaqs = Array.isArray(pkg?.faqs) ? pkg.faqs : []
+    const faqIds: number[] = []
+    let faqsChanged = false
+    for (let fIdx = 0; fIdx < faqRows.length; fIdx++) {
+      const r = faqRows[fIdx]
+      const ans = (r[valIdx] || '').trim()
+      const qRaw = (r[2] || '')
+        .replace(/^Answer in 1[–-]3 sentences\.\s*/i, '')
+        .replace(/^Now:\s*/i, '')
+        .replace(/^[“"]|[”"]$/g, '')
+        .trim()
+      const existingFaqItem = existingFaqs[fIdx]
+      const existingFaqObj = typeof existingFaqItem === 'object' && existingFaqItem !== null ? existingFaqItem : null
+      if (deps.isKeepOrBlank(ans) || deps.isMediaOrInstruction(ans)) {
+        const curId = existingFaqObj ? existingFaqObj.id : existingFaqItem
+        if (typeof curId === 'number') faqIds.push(curId)
+        continue
+      }
+      if (existingFaqObj) {
+        faqIds.push(existingFaqObj.id)
+        if (deps.logChange(`faqs / ${targetSlug}-faq-${fIdx + 1} / answer`, 'existing', ans.slice(0, 60))) {
+          if (!deps.dryRun) {
+            await payload.update({
+              collection: 'faqs',
+              id: existingFaqObj.id,
+              data: { answer: paragraphsToLexical([ans]) },
+              draft: true,
+              overrideAccess: true,
+            })
+          }
+        }
+      } else {
+        const question = qRaw || `${titleVal || targetSlug} question ${fIdx + 1}`
+        if (deps.logChange(`faqs / ${targetSlug}-faq-${fIdx + 1} / create`, 'none', question)) {
+          faqsChanged = true
+          if (!deps.dryRun) {
+            const createdFaq = await payload.create({
+              collection: 'faqs',
+              data: {
+                question,
+                answer: paragraphsToLexical([ans]),
+                group: 'UAE experiences',
+                _status: 'draft',
+              },
+              draft: true,
+              overrideAccess: true,
+            })
+            faqIds.push(createdFaq.id)
+          }
+        }
+      }
+    }
 
     if (pkg) {
       const updates: Record<string, unknown> = {}
@@ -308,6 +368,9 @@ export async function importPackages(payload: Payload, deps: HelpersDeps) {
         const p = deps.parsePrice(priceVal)
         if (deps.logChange(`packages / ${pkg.slug} / price`, pkg.price, p)) updates.price = p
       }
+      if (faqsChanged && faqIds.length > 0) {
+        updates.faqs = faqIds
+      }
 
       if (!deps.dryRun && Object.keys(updates).length > 0) {
         await payload.update({
@@ -336,6 +399,7 @@ export async function importPackages(payload: Payload, deps: HelpersDeps) {
             included: incVal ? deps.splitListItems(incVal, `Package(${targetSlug}).included`, 80) : [],
             shapedAroundYou: shapedVal ? deps.splitListItems(shapedVal, `Package(${targetSlug}).shapedAroundYou`, 80) : [],
             price: priceVal ? deps.parsePrice(priceVal) : { priceType: 'onRequest' },
+            faqs: faqIds.length > 0 ? faqIds : undefined,
             _status: 'draft',
           },
           draft: true,
@@ -362,6 +426,9 @@ export async function importTickets(payload: Payload, deps: HelpersDeps) {
 
   for (let i = 1; i < tables.length; i++) {
     const t = tables[i]
+    if (t.rows.length === 1 && (t.rows[0][0] || '').toLowerCase().includes('additional attractions')) {
+      continue
+    }
     const valIdx = t.headers.length - 1
     const getVal = (prefix: string) => {
       const row = t.rows.find((r) => (r[0] || '').toLowerCase().startsWith(prefix.toLowerCase()))
@@ -371,12 +438,16 @@ export async function importTickets(payload: Payload, deps: HelpersDeps) {
       return v
     }
 
-    const nameVal = getVal('Name')
+    const rawNameVal = getVal('Name')
+    const nameVal = rawNameVal === 'Al Ain Zoo Abu' ? 'Al Ain Zoo' : rawNameVal
     const headingName = t.precedingText.replace(/^Ticket \d+:\s*/i, '').trim()
-    const matchName = (nameVal || headingName).toLowerCase()
+    const headingSlug = deps.slugify(headingName)
     const targetSlug = deps.slugify(nameVal || headingName)
     const ticket = existing.docs.find(
-      (d) => d.name.toLowerCase() === matchName || d.slug === targetSlug,
+      (d) =>
+        d.slug === headingSlug ||
+        d.name.toLowerCase() === headingName.toLowerCase() ||
+        (nameVal ? d.slug === targetSlug || d.name.toLowerCase() === nameVal.toLowerCase() : false),
     )
 
     const emirateRaw = getVal('Emirate')
@@ -510,19 +581,29 @@ export async function importDestinations(payload: Payload, deps: HelpersDeps) {
       const regionKey = regionMatch?.[1]?.toLowerCase() || ''
       const region = regionMap[regionKey]
 
-      const lengthMatch = val.match(/(\d+(?:\s*to\s*\d+)?\s*(?:Days|Nights))/i)
+      const cleanVal = val.replace(/\nImage:[\s\S]*$/i, '').trim()
+      const lengthMatch = cleanVal.match(/(\d+(?:\s*to\s*\d+)?\s*(?:Days|Nights))/i)
       const tripLength = lengthMatch?.[1]
         ? deps.shorten(`Destination(${slug}).tripLength`, lengthMatch[1], 40)
         : undefined
 
-      const shortMatch = val.match(/Short Description:\s*([^\n]+)/i)
-      const fullDesc = shortMatch?.[1]?.trim() || val
-      const shortDescription = deps.shorten(`Destination(${slug}).shortDescription`, fullDesc, 90)
-      const seasonMatch = val.match(/(?:Best Season|Sailing dates):\s*([^\n]+)/i)
-      const priceMatch = val.match(/(?:Price|Starting from)\s*:?\s*([^\n]+)/i)
-      const visaMatch = val.match(/Visa(?:\s*Note)?:\s*([^\n]+)/i)
-      const incMatch = val.match(/What's Included:\s*([\s\S]*?)(?:Best Season|Visa|Price|$)/i)
-      const portsMatch = val.match(/Key ports of call:\s*([^\n]+)/i)
+      const shortMatch = cleanVal.match(/Short Description:\s*([^\n]+)/i)
+      const seasonMatch = cleanVal.match(/(?:Best Season|Sailing dates):\s*([^\n]+)/i)
+      const priceMatch = cleanVal.match(/(?:Price|Starting from)\s*:?\s*([^\n]+)/i)
+      const visaMatch = cleanVal.match(/Visa(?:\s*Note)?:\s*([^\n]+)/i)
+      const incMatch = cleanVal.match(/What's Included:\s*([\s\S]*?)(?:Best Season|Visa|Price|$)/i)
+      const portsMatch = cleanVal.match(/Key ports of call:\s*([^\n]+)/i)
+
+      const isCruise = styleSlug === 'cruises'
+      const rawDesc = isCruise
+        ? portsMatch?.[1]
+          ? `${tripLength ? `${tripLength} sailing` : 'Cruise'} calling at ${portsMatch[1].trim()}.`
+          : destNameRaw
+        : shortMatch?.[1]?.trim() || cleanVal
+      const fullDesc = isCruise && portsMatch?.[1]
+        ? `Key ports of call: ${portsMatch[1].trim()}`
+        : rawDesc
+      const shortDescription = deps.shorten(`Destination(${slug}).shortDescription`, rawDesc, 90)
 
       const bestSeason = seasonMatch?.[1]
         ? deps.shorten(`Destination(${slug}).bestSeason`, seasonMatch[1].replace(/[()]/g, ''), 40)
@@ -536,9 +617,7 @@ export async function importDestinations(payload: Payload, deps: HelpersDeps) {
         : portsMatch?.[1]
           ? deps.splitListItems(portsMatch[1].replace(/,\s*/g, '\n'), `Destination(${slug}).included`, 80)
           : []
-      const longDescription = portsMatch?.[1]
-        ? `${fullDesc}\n\nKey ports of call: ${portsMatch[1].trim()}`
-        : fullDesc
+      const longDescription = fullDesc
 
       const existing = await payload.find({
         collection: 'destinations',
@@ -660,19 +739,17 @@ export async function importHomepage(payload: Payload, deps: HelpersDeps) {
     if (blk.blockType === 'heroSlider' && Array.isArray(blk.slides) && blk.slides[0]) {
       const loc = getVal(0, 'Slide 1 — location label')
       const head = getVal(0, 'Slide 1 — headline')
-      if (loc || head) {
-        const slides = [...blk.slides]
-        const s0 = { ...slides[0] }
-        if (loc && deps.logChange('pages / homepage / heroSlider.slides[0].locationLabel', s0.locationLabel, loc)) {
-          s0.locationLabel = loc
-          changed = true
+      if (loc && head && blk.slides[0].locationLabel !== loc) {
+        const newSlide = {
+          locationLabel: loc,
+          headline: head,
+          video: blk.slides[0].video,
+          fallbackImage: blk.slides[0].fallbackImage,
         }
-        if (head && deps.logChange('pages / homepage / heroSlider.slides[0].headline', s0.headline, head)) {
-          s0.headline = head
+        if (deps.logChange('pages / homepage / heroSlider.slides[0] (prepend)', blk.slides[0].locationLabel, loc)) {
           changed = true
+          return { ...blk, slides: [newSlide, ...blk.slides] }
         }
-        slides[0] = s0
-        return { ...blk, slides }
       }
     }
     if (blk.blockType === 'thingsToDo') {
@@ -806,14 +883,23 @@ export async function importAboutAndContact(payload: Payload, deps: HelpersDeps)
           return true
         })
         .map((blk) => {
-          if (blk.blockType === 'plainHero' && introLine && blk.lead !== introLine) {
-            if (deps.logChange('pages / company-profile / plainHero.lead', blk.lead, introLine)) changed = true
+          if ((blk.blockType === 'pageHero' || blk.blockType === 'plainHero') && introLine && blk.lead !== introLine) {
+            if (deps.logChange('pages / company-profile / hero.lead', blk.lead, introLine)) changed = true
             return { ...blk, lead: introLine }
           }
-          if (blk.blockType === 'editorialTextImage' && (p1 || p2)) {
-            const paras = [p1, p2].filter((x): x is string => Boolean(x))
-            if (deps.logChange('pages / company-profile / editorialTextImage.body', 'existing', paras[0])) changed = true
-            return { ...blk, body: paragraphsToLexical(paras) }
+          if (blk.blockType === 'editorialTextImage') {
+            const nextBlk = { ...blk }
+            if (p1 || p2) {
+              const paras = [p1, p2].filter((x): x is string => Boolean(x))
+              if (deps.logChange('pages / company-profile / editorialTextImage.body', 'existing', paras[0])) changed = true
+              nextBlk.body = paragraphsToLexical(paras)
+            }
+            if (blk.buttonLabel) {
+              if (deps.logChange('pages / company-profile / editorialTextImage.buttonLabel', blk.buttonLabel, 'removed')) changed = true
+              nextBlk.buttonLabel = null
+              nextBlk.buttonLink = undefined
+            }
+            return nextBlk
           }
           if (blk.blockType === 'keyFacts' && Array.isArray(blk.facts)) {
             const nextFacts = blk.facts.map((f) => {
@@ -825,8 +911,8 @@ export async function importAboutAndContact(payload: Payload, deps: HelpersDeps)
                 if (deps.logChange('pages / company-profile / keyFacts.Licences', f.value, licences)) changed = true
                 return { ...f, value: licences }
               }
-              if (f.label === 'Team size') {
-                if (deps.logChange('pages / company-profile / keyFacts.Team size', f.value, 'Dubai, UAE')) changed = true
+              if (f.label === 'Team size' || f.label === 'Team') {
+                if (deps.logChange('pages / company-profile / keyFacts.Team', `${f.label}: ${f.value}`, 'Location: Dubai, UAE')) changed = true
                 return { ...f, label: 'Location', value: 'Dubai, UAE' }
               }
               return f

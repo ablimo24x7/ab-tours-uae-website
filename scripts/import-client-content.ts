@@ -15,6 +15,10 @@ import {
 } from './import-client-helpers'
 
 const PARSED_DIR = path.resolve(process.cwd(), 'docs/client-content/2026-11-24/parsed')
+const SHORTENED_PATH = path.resolve(process.cwd(), 'docs/client-content/2026-11-24/shortened.json')
+const SHORTENED_MAP: Record<string, string> = fs.existsSync(SHORTENED_PATH)
+  ? (JSON.parse(fs.readFileSync(SHORTENED_PATH, 'utf-8')) as Record<string, string>)
+  : {}
 const DRY_RUN = process.argv.includes('--dry-run')
 
 interface ParsedTable {
@@ -117,8 +121,16 @@ function shorten(field: string, val: string, limit: number): string {
   const cleaned = val.replace(/\s+/g, ' ').trim()
   if (cleaned.length <= limit) return cleaned
 
+  const manual = SHORTENED_MAP[field]
+  if (manual) {
+    const m = manual.replace(/\s+/g, ' ').trim()
+    if (m.length <= limit) {
+      overflows.push({ field, limit, original: cleaned, shortened: m })
+      return m
+    }
+  }
+
   const candidate = cleaned.slice(0, limit)
-  // Prefer complete sentence end if >= 45% of limit
   const periodIdx = candidate.lastIndexOf('. ')
   let cut = periodIdx >= limit * 0.45 ? candidate.slice(0, periodIdx + 1) : ''
 
@@ -416,7 +428,11 @@ async function importEmirates(payload: Payload, form04: ParsedDoc) {
     for (let fIdx = 0; fIdx < faqRows.length; fIdx++) {
       const r = faqRows[fIdx]
       const ans = (r[valIdx] || '').trim()
-      const qRaw = (r[2] || '').replace(/^Now:\s*/i, '').trim()
+      const qRaw = (r[2] || '')
+        .replace(/^Answer in 1[–-]3 sentences\.\s*/i, '')
+        .replace(/^Now:\s*/i, '')
+        .replace(/^[“"]|[”"]$/g, '')
+        .trim()
       const existingFaqItem = existingFaqs[fIdx]
       const existingFaqObj = typeof existingFaqItem === 'object' && existingFaqItem !== null ? existingFaqItem : null
       if (isKeepOrBlank(ans) || isMediaOrInstruction(ans)) {
@@ -526,7 +542,6 @@ async function importDayTrips(payload: Payload, form05: ParsedDoc) {
     'hatta mountains': 'hatta-mountains',
     'al ain oasis': 'al-ain-oasis',
     'sharjah heritage': 'sharjah-heritage',
-    'ras al khaimah day': 'ras-al-khaimah-day',
     'east coast & fujairah': 'east-coast-and-fujairah',
     'mangroves by kayak': 'mangroves-by-kayak',
   }
@@ -542,13 +557,17 @@ async function importDayTrips(payload: Payload, form05: ParsedDoc) {
       return v
     }
 
+    const titleVal = getVal('Title')
     const headingTitle = t.precedingText.replace(/^Day trip \d+:\s*/i, '').trim()
-    const mappedSlug = headingSlugMap[headingTitle.toLowerCase()] || slugify(headingTitle)
+    if (headingTitle.toLowerCase() === 'more day trips' && !titleVal) continue
+
+    const mappedSlug = titleVal
+      ? slugify(titleVal)
+      : headingSlugMap[headingTitle.toLowerCase()] || slugify(headingTitle)
     const doc = existingAll.docs.find(
       (d) => d.slug === mappedSlug || d.title.toLowerCase() === headingTitle.toLowerCase(),
     )
-
-    const titleVal = getVal('Title')
+    if (!doc && !titleVal) continue
     const shortDesc = getVal('Short description')
     const dur = getVal('Duration and transport')
     const pickup = getVal('Pickup')
@@ -660,7 +679,7 @@ async function importActivities(payload: Payload, form071: ParsedDoc) {
     }
 
     const rawName = getVal('Name') || t.precedingText.trim()
-    if (!rawName) continue
+    if (!rawName || /^test\b/i.test(rawName)) continue
     const title = shorten(`Activity[${i}].title`, rawName, 50)
     const ticketTypesRaw = getVal('Ticket types')
     const ticketTypes = ticketTypesRaw
@@ -848,15 +867,24 @@ async function main() {
     dryRun: DRY_RUN,
   }
 
+  console.log('[import] 1. Globals & header...')
   await importGlobals(payload, docs.f01)
   await importHeaderMenus(payload, helperDeps)
+  console.log('[import] 2. Section overviews...')
   await importSectionOverviews(payload, helperDeps)
+  console.log('[import] 3. Emirates...')
   await importEmirates(payload, docs.f04)
+  console.log('[import] 4. Day trips...')
   await importDayTrips(payload, docs.f05)
+  console.log('[import] 5. Packages...')
   await importPackages(payload, helperDeps)
+  console.log('[import] 6. Tickets...')
   await importTickets(payload, helperDeps)
+  console.log('[import] 7. Activities...')
   await importActivities(payload, docs.f071)
+  console.log('[import] 8. Destinations...')
   await importDestinations(payload, helperDeps)
+  console.log('[import] 9. B2B, About, Contact, Homepage...')
   await importB2BServices(payload, docs.f09)
   await importAboutAndContact(payload, helperDeps)
   await importHomepage(payload, helperDeps)

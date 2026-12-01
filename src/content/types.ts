@@ -227,7 +227,7 @@ export interface FAQGroupItem {
 export interface PartnerItem {
   id: string
   name: string
-  category: 'Hotels & resorts' | 'Attractions' | 'Airlines & cruise lines'
+  category: 'Hotels & resorts' | 'Attractions' | 'Airlines & cruise lines' | 'Other'
   showOnHomepage?: boolean
   logo?: MediaAsset
   website?: string

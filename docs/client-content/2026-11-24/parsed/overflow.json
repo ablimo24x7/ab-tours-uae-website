@@ -3,259 +3,259 @@
     "field": "Emirate(dubai).gettingThere",
     "limit": 40,
     "original": "Direct flights into Dubai International Airport",
-    "shortened": "Direct flights into Dubai International"
+    "shortened": "Direct flights to Dubai (DXB)"
   },
   {
     "field": "Emirate(abu-dhabi).gettingThere",
     "limit": 40,
     "original": "Direct flights into Zayed International Airport",
-    "shortened": "Direct flights into Zayed International"
+    "shortened": "Direct flights to Abu Dhabi (AUH)"
   },
   {
     "field": "Emirate(abu-dhabi).transfers",
     "limit": 40,
     "original": "Private Chauffeur & Fleet Services by AB Transport",
-    "shortened": "Private Chauffeur & Fleet Services"
+    "shortened": "Private chauffeur & fleet services"
   },
   {
     "field": "Emirate(sharjah).gettingThere",
     "limit": 40,
     "original": "Direct flights into Sharjah International Airport",
-    "shortened": "Direct flights into Sharjah"
+    "shortened": "Direct flights to Sharjah (SHJ)"
   },
   {
     "field": "Emirate(sharjah).transfers",
     "limit": 40,
     "original": "Private Chauffeur & Fleet Services by AB Transport",
-    "shortened": "Private Chauffeur & Fleet Services"
+    "shortened": "Private chauffeur & fleet services"
   },
   {
     "field": "Emirate(ras-al-khaimah).gettingThere",
     "limit": 40,
     "original": "Direct flights into Ras Al Khaimah International Airport",
-    "shortened": "Direct flights into Ras Al Khaimah"
+    "shortened": "Direct flights to Ras Al Khaimah (RKT)"
   },
   {
     "field": "Emirate(ras-al-khaimah).transfers",
     "limit": 40,
     "original": "Private Chauffeur & Fleet Services by AB Transport",
-    "shortened": "Private Chauffeur & Fleet Services"
+    "shortened": "Private chauffeur & fleet services"
   },
   {
     "field": "Emirate(fujairah).gettingThere",
     "limit": 40,
     "original": "From Dubai: ~1 hr 15 mins to 1 hr 30 mins by road",
-    "shortened": "From Dubai: ~1 hr 15 mins to 1 hr 30"
+    "shortened": "From Dubai: ~1 hr 15–30 mins by road"
   },
   {
     "field": "Emirate(fujairah).transfers",
     "limit": 40,
     "original": "Private Chauffeur & Fleet Services by AB Transport",
-    "shortened": "Private Chauffeur & Fleet Services"
+    "shortened": "Private chauffeur & fleet services"
   },
   {
     "field": "Emirate(umm-al-quwain).transfers",
     "limit": 40,
     "original": "Private Chauffeur & Fleet Services by AB Transport",
-    "shortened": "Private Chauffeur & Fleet Services"
+    "shortened": "Private chauffeur & fleet services"
   },
   {
     "field": "Emirate(ajman).transfers",
     "limit": 40,
     "original": "Private Chauffeur & Fleet Services by AB Transport",
-    "shortened": "Private Chauffeur & Fleet Services"
+    "shortened": "Private chauffeur & fleet services"
   },
   {
     "field": "DayTrip(abu-dhabi-in-a-day).highlights[1]",
     "limit": 80,
     "original": "Waterfront & Palaces: Abu Dhabi Corniche, Emirates Palace & Qasr Al Watan drive-by",
-    "shortened": "Waterfront & Palaces: Abu Dhabi Corniche, Emirates Palace & Qasr Al Watan"
+    "shortened": "Waterfront & Palaces: Corniche, Emirates Palace & Qasr Al Watan"
   },
   {
-    "field": "DayTrip(ras-al-khaimah-day).highlights[1]",
+    "field": "DayTrip(ras-al-khaimah-in-a-day).highlights[1]",
     "limit": 80,
     "original": "Coastal & Local Heritage: Al Rams Fishing Village drive & optional Suwaidi Pearls Farm",
-    "shortened": "Coastal & Local Heritage: Al Rams Fishing Village drive & optional Suwaidi"
+    "shortened": "Coastal & Local Heritage: Al Rams Fishing Village and Suwaidi Pearls Farm."
   },
   {
-    "field": "Package(page-uae-experiences-multi-city-packages-7-day-uae-highlights).intro",
+    "field": "Package(7-day-uae-highlights).intro",
     "limit": 90,
     "original": "Immerse yourself in Dubai’s world-class retail scene—from luxury fashion and outlet bargains to curated mall experiences and VAT refund support.",
-    "shortened": "Immerse yourself in Dubai’s world-class retail scene—from luxury fashion and outlet"
+    "shortened": "Immerse yourself in Dubai’s world-class retail, outlets, and VIP shopping."
   },
   {
-    "field": "Package(page-uae-experiences-multi-city-packages-5-day-dubai-abu-dhabi-family).intro",
+    "field": "Package(5-day-dubai-abu-dhabi-family).intro",
     "limit": 90,
     "original": "Uncover Dubai’s irresistible mix of world-class shopping, rich cultural heritage, and thrilling experiences—all seamlessly packaged into a high-impact itinerary designed to captivate, convert, and deliver exceptional value.",
-    "shortened": "Uncover Dubai’s irresistible mix of world-class shopping, rich cultural heritage"
+    "shortened": "Uncover Dubai’s mix of world-class shopping, rich heritage, and thrilling experiences."
   },
   {
-    "field": "Package(page-uae-experiences-multi-city-packages-4-day-desert-and-heritage).intro",
+    "field": "Package(4-day-desert-and-heritage).intro",
     "limit": 90,
     "original": "A playful, memory-making itinerary designed for families with children—blending interactive attractions, wildlife encounters, and cultural touchpoints across Dubai and Abu Dhabi.",
-    "shortened": "A playful, memory-making itinerary designed for families with children—blending"
+    "shortened": "A memory-making family itinerary across Dubai and Abu Dhabi’s top attractions."
   },
   {
-    "field": "Package(page-uae-experiences-multi-city-packages-6-day-east-coast-and-mountains).intro",
+    "field": "Package(6-day-east-coast-and-mountains).intro",
     "limit": 90,
     "original": "A curated journey through the UAE’s cultural heartlands—featuring Emirati traditions, historic architecture, and UNESCO-recognized sites across Dubai, Sharjah, and Al Ain.",
-    "shortened": "A curated journey through the UAE’s cultural heartlands—featuring Emirati traditions"
+    "shortened": "A curated journey through the UAE’s cultural heartlands in Dubai, Sharjah, and Al Ain."
   },
   {
-    "field": "Package(page-uae-experiences-multi-city-packages-6-day-east-coast-and-mountains).included[3]",
+    "field": "Package(6-day-east-coast-and-mountains).included[3]",
     "limit": 80,
     "original": "Heritage tours with private transfers in Dubai, Sharjah, and Al Ain as mentioned in the itinerary",
-    "shortened": "Heritage tours with private transfers in Dubai, Sharjah, and Al Ain as"
+    "shortened": "Heritage tours with private transfers in Dubai, Sharjah, and Al Ain"
   },
   {
-    "field": "Package(new).intro",
+    "field": "Package(urban-icon-and-culture).intro",
     "limit": 90,
     "original": "A seamless twin-city experience that showcases the UAE’s modern marvels and cultural depth. Ideal for first-time visitors, leisure groups, and FITs seeking a balanced mix of architecture, entertainment, and heritage.",
-    "shortened": "A seamless twin-city experience that showcases the UAE’s modern marvels and cultural"
+    "shortened": "A seamless twin-city experience showcasing the UAE’s modern marvels and heritage."
   },
   {
     "field": "Ticket(img-worlds-of-adventure).whatsIncluded[5]",
     "limit": 80,
     "original": "IMG Tickets include access to Marvel / Lost Valley / Cartoon Network / IMG Boulevard / The Hunted Town.",
-    "shortened": "IMG Tickets include access to Marvel / Lost Valley / Cartoon Network / IMG"
+    "shortened": "Access to Marvel, Lost Valley, Cartoon Network, IMG Boulevard & Haunted Town."
   },
   {
     "field": "Ticket(ski-dubai-tickets).whatsIncluded[0]",
     "limit": 80,
     "original": "Single entry including unlimited Snow Cavern, Tobogganing, Giant Zorb Ball, Bob Sleigh, Tube Run and Bumper Cars",
-    "shortened": "Single entry including unlimited Snow Cavern, Tobogganing, Giant Zorb Ball, Bob"
+    "shortened": "Single entry with Snow Cavern, Tobogganing, Zorb Ball, Bob Sleigh & Tube Run."
   },
   {
     "field": "Ticket(ski-dubai-tickets).whatsIncluded[3]",
     "limit": 80,
     "original": "Winter Gear: jacket, trousers, disposable socks and snow boots. Complimentary fleece gloves",
-    "shortened": "Winter Gear: jacket, trousers, disposable socks and snow boots."
+    "shortened": "Winter gear: jacket, trousers, disposable socks, boots, and fleece gloves."
   },
   {
     "field": "Ticket(dubai-safari-park).whatsIncluded[1]",
     "limit": 80,
     "original": "Access to 6 zones (African Village, Asian Village, Explorer Village, Arabian Desert, Kids Farm and Alwadi).",
-    "shortened": "Access to 6 zones (African Village, Asian Village, Explorer Village, Arabian"
+    "shortened": "Access to 6 zones: African, Asian, Explorer, Arabian Desert, Kids Farm & Alwadi."
   },
   {
     "field": "Ticket(ferrari-world-abu-dhabi).whatsIncluded[1]",
     "limit": 80,
     "original": "Note: these rides are not included in Ferrari day pass 1) Electric karting 2) Advanced Scuderia Challenge.",
-    "shortened": "Note: these rides are not included in Ferrari day pass 1) Electric karting 2)"
+    "shortened": "Excludes Electric Karting and Advanced Scuderia Challenge."
   },
   {
     "field": "Ticket(the-national-aquarium-abu-dhabi).whatsIncluded[1]",
     "limit": 80,
     "original": "A beautiful journey through the Aquarium, whilst exploring all sorts of aquatic life.",
-    "shortened": "A beautiful journey through the Aquarium, whilst exploring all sorts of aquatic"
+    "shortened": "Explore diverse aquatic life on a guided journey through the Aquarium."
   },
   {
-    "field": "Ticket(al-ain-zoo-abu).whatsIncluded[1]",
+    "field": "Ticket(al-ain-zoo).whatsIncluded[1]",
     "limit": 80,
     "original": "Access to all the exhibits, zones, and attractions within Al Ain Zoo and an opportunity to observe a diverse range of animal species from around the world, including mammals,birds, reptiles, and more.",
-    "shortened": "Access to all the exhibits, zones, and attractions within Al Ain Zoo"
+    "shortened": "Access to all exhibits, zones, and attractions across Al Ain Zoo."
   },
   {
     "field": "Activity(dubai-half-day-city-tour).included[0]",
     "limit": 80,
     "original": "Pickup & Drop-off Service | Pick-Up & Drop-Off in an air-conditioned vehicle from Dubai hotels (8:00 - 8:30 AM to 12:30 - 1:00 PM).",
-    "shortened": "Pickup & Drop-off Service | Pick-Up & Drop-Off in an air-conditioned vehicle"
+    "shortened": "Air-conditioned pickup and drop-off from Dubai hotels (8:00 AM–1:00 PM)."
   },
   {
     "field": "Activity(dubai-half-day-city-tour).included[5]",
     "limit": 80,
     "original": "Burj Al Arab | The Sail-shaped hotel & the world’s only seven-star hotel next to Jumeirah beach (15-20 minutes stop)",
-    "shortened": "Burj Al Arab | The Sail-shaped hotel & the world’s only seven-star hotel next"
+    "shortened": "Burj Al Arab | Photo stop by Jumeirah Beach (15–20 minutes)."
   },
   {
     "field": "Activity(dubai-half-day-city-tour).included[6]",
     "limit": 80,
     "original": "The Palm Island | The Biggest man-made island on earth with incredible beaches, water sports activities, world-class accommodation (road trip)",
-    "shortened": "The Palm Island | The Biggest man-made island on earth with incredible beaches"
+    "shortened": "The Palm Island | Scenic drive across the iconic man-made island."
   },
   {
     "field": "Activity(dubai-half-day-city-tour).included[8]",
     "limit": 80,
     "original": "Mall of Emirates | Enjoy Ski Dubai & finest shopping, dining, and entertainment activities (road trip)",
-    "shortened": "Mall of Emirates | Enjoy Ski Dubai & finest shopping, dining, and entertainment"
+    "shortened": "Mall of the Emirates | Scenic pass by Ski Dubai and luxury shopping."
   },
   {
     "field": "Activity(heritage-express).included[3]",
     "limit": 80,
     "original": "Pass by key historical landmarks: Al Fahidi Neighbourhood, Al Seef, Al Fahidi Fort,",
-    "shortened": "Pass by key historical landmarks: Al Fahidi Neighbourhood, Al Seef, Al Fahidi"
+    "shortened": "Pass key landmarks: Al Fahidi Neighbourhood, Al Seef, and Al Fahidi Fort."
   },
   {
     "field": "Activity(heritage-express).included[5]",
     "limit": 80,
     "original": "Discover the UAE’s history and key Dubai landmarks through live commentary by our Emirati Cultural Ambassador.",
-    "shortened": "Discover the UAE’s history and key Dubai landmarks through live commentary"
+    "shortened": "Discover UAE history with live commentary by an Emirati Cultural Ambassador."
   },
   {
     "field": "Activity(heritage-express).included[6]",
     "limit": 80,
     "original": "Hop off at Jumeirah Mosque Majlis and the Once Upon a Time Museum for 30 minutes, where you can enjoy Arabic snacks, play indoor games, visit the souvenir shop, and explore a collection of ancient artifacts.",
-    "shortened": "Hop off at Jumeirah Mosque Majlis and the Once Upon a Time Museum for 30"
+    "shortened": "30-minute stop at Jumeirah Mosque Majlis and Once Upon a Time Museum."
   },
   {
     "field": "Activity(abu-dhabi-city-tour-full-day-sic).included[0]",
     "limit": 80,
     "original": "Guided tour of Abu Dhabi's key attractions, including Sheikh Zayed Grand Mosque, Emirates Palace and Corniche,",
-    "shortened": "Guided tour of Abu Dhabi's key attractions, including Sheikh Zayed Grand"
+    "shortened": "Guided tour of Sheikh Zayed Grand Mosque, Emirates Palace, and Corniche."
   },
   {
     "field": "Activity(desert-safari-with-bbq-dinner-premium-sic-13).included[0]",
     "limit": 80,
     "original": "Pick up and drop off by 4x4 vehicles (Land Cruiser, Toyota Sequoia, or Nissan Patrol).",
-    "shortened": "Pick up and drop off by 4x4 vehicles (Land Cruiser, Toyota Sequoia, or Nissan"
+    "shortened": "4x4 pickup and drop-off (Land Cruiser, Toyota Sequoia, or Nissan Patrol)."
   },
   {
     "field": "Activity(desert-safari-with-bbq-dinner-premium-sic-13).included[12]",
     "limit": 80,
     "original": "Belly dancing show.(Belly dance will not be available during the month of Ramadan.)",
-    "shortened": "Belly dancing show.(Belly dance will not be available during the month"
+    "shortened": "Belly dancing show (not available during Ramadan)."
   },
   {
     "field": "Activity[15].ticketTypes[0]",
     "limit": 50,
     "original": "Jet Ski 20 Minutes, Morning Ride at Abu Dhabi Corniche & Lulu Island",
-    "shortened": "Jet Ski 20 Minutes, Morning Ride at Abu Dhabi"
+    "shortened": "Jet Ski 20 Mins — Abu Dhabi Corniche & Lulu"
   },
   {
     "field": "Activity(desert-safari-with-dinner-in-ras-al-khaimah).included[10]",
     "limit": 80,
     "original": "Live entertainment, including Tanura dance, belly dance and fire show (subject to availability)",
-    "shortened": "Live entertainment, including Tanura dance, belly dance and fire show (subject"
+    "shortened": "Live entertainment: Tanura dance, belly dance, and fire show."
   },
   {
     "field": "Activity(hot-air-balloon-ras-al-khaimah).included[0]",
     "limit": 80,
     "original": "Free transportation within the UAE (excluding Abu Dhabi & Al Ain) – Pickup arranged after booking",
-    "shortened": "Free transportation within the UAE (excluding Abu Dhabi & Al Ain) – Pickup"
+    "shortened": "Complimentary UAE transfers (excluding Abu Dhabi & Al Ain)."
   },
   {
     "field": "Activity(hot-air-balloon-ras-al-khaimah).included[2]",
     "limit": 80,
     "original": "Safety briefing by your pilot prior to launch (with great photo opportunities at the inflation)",
-    "shortened": "Safety briefing by your pilot prior to launch (with great photo opportunities"
+    "shortened": "Pilot safety briefing with photo opportunities during balloon inflation."
   },
   {
     "field": "Activity(g-force-aerobatic-flight).included[2]",
     "limit": 80,
     "original": "Enjoy an exhilarating Aerobatic routine with our highly experienced pilots; featuring",
-    "shortened": "Enjoy an exhilarating Aerobatic routine with our highly experienced pilots"
+    "shortened": "Exhilarating aerobatic routine led by experienced display pilots."
   },
   {
     "field": "Activity(g-force-aerobatic-flight).included[3]",
     "limit": 80,
     "original": "staggering roll and climb rates at speeds up to 400KPH and real face-pulling G-Forces",
-    "shortened": "staggering roll and climb rates at speeds up to 400KPH and real face-pulling"
+    "shortened": "High-G rolls and climbs at speeds up to 400 km/h."
   },
   {
     "field": "Destination(georgia-easy-visa-destinations).shortDescription",
     "limit": 90,
-    "original": "Georgia (Tbilisi & Gudauri) – 5 Days Starting From: AED 980 per person Discover the best of Georgia in 5 days—from the charming streets of Old Tbilisi to the snow-capped peaks of Gudauri. Enjoy rich culture, dramatic Caucasus scenery, and great value. Display inclusions as icons: hotel accommodation, breakfast, transfers, sightseeing, travel insurance. Image: Keep",
-    "shortened": "Georgia (Tbilisi & Gudauri) – 5 Days Starting From: AED 980 per person Discover the best"
+    "original": "Georgia (Tbilisi & Gudauri) – 5 Days Starting From: AED 980 per person Discover the best of Georgia in 5 days—from the charming streets of Old Tbilisi to the snow-capped peaks of Gudauri. Enjoy rich culture, dramatic Caucasus scenery, and great value. Display inclusions as icons: hotel accommodation, breakfast, transfers, sightseeing, travel insurance.",
+    "shortened": "Discover Old Tbilisi and snow-capped Gudauri in 5 days of Caucasus scenery and culture."
   },
   {
     "field": "Destination(azerbaijan-easy-visa-destinations).shortDescription",
@@ -273,19 +273,19 @@
     "field": "Destination(kazakhstan-easy-visa-destinations).shortDescription",
     "limit": 90,
     "original": "Experience the alpine beauty and vibrant cosmopolitan charm of Almaty over five unforgettable days.From the snow-dusted peaks of Shymbulak and the dramatic vistas of Charyn Canyon to lively green parks and rich Central Asian heritage, enjoy a seamless mountain-and-city escape.",
-    "shortened": "Experience the alpine beauty and vibrant cosmopolitan charm of Almaty over five"
+    "shortened": "Experience Almaty’s alpine peaks, Charyn Canyon, and city life over five days."
   },
   {
     "field": "Destination(sri-lanka-easy-visa-destinations).shortDescription",
     "limit": 90,
     "original": "Experience the captivating contrast of misty cultural highlands and sun-drenched coastal relaxation over five unforgettable nights in Sri Lanka. From the sacred heritage and lush tea hills of Kandy to the golden beaches and tranquil river lagoons of Bentota, enjoy a seamless and enriching island getaway.",
-    "shortened": "Experience the captivating contrast of misty cultural highlands and sun-drenched coastal"
+    "shortened": "Pair Kandy’s misty tea hills with Bentota’s golden beaches over five nights."
   },
   {
     "field": "Destination(thailand-easy-visa-destinations).shortDescription",
     "limit": 90,
     "original": "Experience the vibrant energy and coastal charm of Thailand over five unforgettable days. From the golden temples, bustling markets, and world-class shopping of Bangkok to the sun-drenched beaches and island adventures of Pattaya, enjoy a seamless and exciting tropical getaway.",
-    "shortened": "Experience the vibrant energy and coastal charm of Thailand over five unforgettable days."
+    "shortened": "Experience the vibrant energy and coastal charm of Thailand over five days."
   },
   {
     "field": "Destination(azerbaijan-budget-packages).shortDescription",
@@ -297,37 +297,37 @@
     "field": "Destination(sri-lanka-budget-packages).shortDescription",
     "limit": 90,
     "original": "Immerse yourself in the tropical charm and rich heritage of Sri Lanka over four unforgettable days.From the sacred temples and misty tea hills of Kandy to the vibrant coastal capital of Colombo, enjoy a seamless and enriching island escape.",
-    "shortened": "Immerse yourself in the tropical charm and rich heritage of Sri Lanka over four"
+    "shortened": "Immerse yourself in Sri Lanka’s heritage and tropical charm over four days."
   },
   {
     "field": "Destination(georgia-budget-packages).shortDescription",
     "limit": 90,
-    "original": "Georgia (Tbilisi & Gudauri) – 5 Days Starting From: AED 980 per person Discover the best of Georgia in 5 days—from the charming streets of Old Tbilisi to the snow-capped peaks of Gudauri. Enjoy rich culture, dramatic Caucasus scenery, and great value. Display inclusions as icons: hotel accommodation, breakfast, transfers, sightseeing, travel insurance. Image: Photo credit Image by Ekaterina from Pixabay tbilisi-murrrphoto-buildings-5969549.jpg",
-    "shortened": "Georgia (Tbilisi & Gudauri) – 5 Days Starting From: AED 980 per person Discover the best"
+    "original": "Georgia (Tbilisi & Gudauri) – 5 Days Starting From: AED 980 per person Discover the best of Georgia in 5 days—from the charming streets of Old Tbilisi to the snow-capped peaks of Gudauri. Enjoy rich culture, dramatic Caucasus scenery, and great value. Display inclusions as icons: hotel accommodation, breakfast, transfers, sightseeing, travel insurance.",
+    "shortened": "Discover Old Tbilisi and snow-capped Gudauri in 5 days of Caucasus scenery and culture."
   },
   {
     "field": "Destination(thailand-budget-packages).shortDescription",
     "limit": 90,
     "original": "Experience the vibrant energy and coastal charm of Thailand over five unforgettable days. From the golden temples, bustling markets, and world-class shopping of Bangkok to the sun-drenched beaches and island adventures of Pattaya, enjoy a seamless and exciting tropical getaway.",
-    "shortened": "Experience the vibrant energy and coastal charm of Thailand over five unforgettable days."
+    "shortened": "Experience the vibrant energy and coastal charm of Thailand over five days."
   },
   {
     "field": "Destination(egypt-budget-packages).shortDescription",
     "limit": 90,
     "original": "Step into thousands of years of timeless history over four unforgettable days in Cairo and Giza. From standing in awe before the Great Pyramids and the Sphinx to exploring the vibrant alleys of Khan El Khalili Bazaar and the banks of the Nile, enjoy a seamless cultural escape.",
-    "shortened": "Step into thousands of years of timeless history over four unforgettable days in Cairo"
+    "shortened": "Explore Cairo, the Great Pyramids, and the Nile over four unforgettable days."
   },
   {
     "field": "Destination(malaysia-budget-packages).shortDescription",
     "limit": 90,
     "original": "Experience the vibrant skyline and cool mountain escapes of Malaysia over five unforgettable days.From the iconic Petronas Twin Towers, cultural landmarks, and bustling street markets of Kuala Lumpur to the misty highland resorts and entertainment of Genting Highlands, enjoy a seamless and memorable getaway.",
-    "shortened": "Experience the vibrant skyline and cool mountain escapes of Malaysia over five"
+    "shortened": "Pair Kuala Lumpur’s skyline with cool Genting Highlands over five days."
   },
   {
     "field": "Destination(vietnam-budget-packages).shortDescription",
     "limit": 90,
     "original": "Experience the dynamic energy and riverfront charm of Southern Vietnam over five unforgettable days. From the historic landmarks, bustling markets, and vibrant street cafés of Ho Chi Minh City to the lush waterways, floating markets, and tropical fruit orchards of the Mekong Delta, enjoy a seamless and enriching getaway.",
-    "shortened": "Experience the dynamic energy and riverfront charm of Southern Vietnam over five"
+    "shortened": "Explore Ho Chi Minh City and the lush Mekong Delta over five days."
   },
   {
     "field": "Destination(armenia-budget-packages).shortDescription",
@@ -339,13 +339,13 @@
     "field": "Destination(kazakhstan-budget-packages).shortDescription",
     "limit": 90,
     "original": "Experience the alpine beauty and vibrant cosmopolitan charm of Almaty over five unforgettable days.From the snow-dusted peaks of Shymbulak and the dramatic vistas of Charyn Canyon to lively green parks and rich Central Asian heritage, enjoy a seamless mountain-and-city escape.",
-    "shortened": "Experience the alpine beauty and vibrant cosmopolitan charm of Almaty over five"
+    "shortened": "Experience Almaty’s alpine peaks, Charyn Canyon, and city life over five days."
   },
   {
     "field": "Destination(sri-lanka-midrange-packages).shortDescription",
     "limit": 90,
     "original": "Experience the captivating contrast of misty cultural highlands and sun-drenched coastal relaxation over six unforgettable days in Sri Lanka. From the sacred temples and lush tea hills of Kandy to the golden beaches and tranquil river lagoons of Bentota, enjoy a seamless and enriching island getaway.",
-    "shortened": "Experience the captivating contrast of misty cultural highlands and sun-drenched coastal"
+    "shortened": "Pair Kandy’s misty tea hills with Bentota’s golden beaches over six days."
   },
   {
     "field": "Destination(thailand-midrange-packages).shortDescription",
@@ -357,67 +357,67 @@
     "field": "Destination(singapore-midrange-packages).shortDescription",
     "limit": 90,
     "original": "Experience the futuristic skyline, vibrant cultural quarters, and world-class attractions of Singapore over four unforgettable days. From iconic city landmarks and a thrilling after-dark wildlife adventure at the Night Safari to a scenic cable car ride and coastal fun on Sentosa Island, enjoy a seamless and action-packed getaway.",
-    "shortened": "Experience the futuristic skyline, vibrant cultural quarters, and world-class attractions"
+    "shortened": "Explore Singapore’s skyline, Night Safari, and Sentosa Island over four days."
   },
   {
     "field": "Destination(malaysia-midrange-packages).shortDescription",
     "limit": 90,
     "original": "Experience the vibrant energy and cultural richness of Malaysia over six unforgettable days. From the iconic skyline and bustling markets of Kuala Lumpur to the heritage streets, coastal charm, and world-renowned culinary scene of Penang, enjoy a seamless and enriching getaway.",
-    "shortened": "Experience the vibrant energy and cultural richness of Malaysia over six unforgettable"
+    "shortened": "Discover Kuala Lumpur’s skyline and Penang’s heritage over six days."
   },
   {
     "field": "Destination(indonesia-midrange-packages).shortDescription",
     "limit": 90,
     "original": "Experience the enchanting beauty and serene island charm of Bali over five unforgettable days. From the lush terraced rice fields, sacred temples, and artistic heart of Ubud to the sun-drenched beaches, dramatic cliffside sunsets, and vibrant coastal atmosphere of South Bali, enjoy a seamless and rejuvenating tropical escape.",
-    "shortened": "Experience the enchanting beauty and serene island charm of Bali over five unforgettable"
+    "shortened": "Experience Ubud’s rice terraces and South Bali’s beaches over five days."
   },
   {
     "field": "Destination(vietnam-midrange-packages).shortDescription",
     "limit": 90,
     "original": "Experience the timeless heritage and breathtaking natural wonders of Northern Vietnam over six unforgettable days. From the French-colonial charm, ancient temples, and bustling Old Quarter of Hanoi to a scenic cruise through the towering limestone karsts and emerald waters of Ha Long Bay, enjoy a seamless and enriching getaway.",
-    "shortened": "Experience the timeless heritage and breathtaking natural wonders of Northern Vietnam"
+    "shortened": "Pair Hanoi’s Old Quarter with a scenic Ha Long Bay cruise over six days."
   },
   {
     "field": "Destination(turkey-midrange-packages).shortDescription",
     "limit": 90,
     "original": "Experience the timeless splendor and surreal landscapes of Türkiye over six unforgettable days. From the historic domes, grand bazaars, and Bosphorus views of Istanbul to the fairy chimneys, ancient cave dwellings, and sunrise hot-air balloons of Cappadocia, enjoy a seamless and enriching getaway.",
-    "shortened": "Experience the timeless splendor and surreal landscapes of Türkiye over six unforgettable"
+    "shortened": "Explore Istanbul’s historic domes and Cappadocia’s valleys over six days."
   },
   {
     "field": "Destination(eastern-europe-midrange-packages).shortDescription",
     "limit": 90,
     "original": "Experience the fairytale charm and imperial grandeur of Central Europe over seven unforgettable days. From the cobblestone lanes of Prague’s Old Town and the historic Charles Bridge to the majestic Danube riverfront,thermal baths, and grand architecture of Budapest, enjoy a seamless and enriching getaway.",
-    "shortened": "Experience the fairytale charm and imperial grandeur of Central Europe over seven"
+    "shortened": "Experience Prague’s Old Town and Budapest’s Danube riverfront over seven days."
   },
   {
     "field": "Destination(jordan-midrange-packages).shortDescription",
     "limit": 90,
     "original": "Experience the timeless wonders and natural marvels of Jordan over five unforgettable days. From the ancient citadel and vibrant streets of Amman to the rose-red rock-cut city of Petra and the therapeutic, mineral-rich waters of the Dead Sea, enjoy a seamless and enriching Middle Eastern escape.",
-    "shortened": "Experience the timeless wonders and natural marvels of Jordan over five unforgettable"
+    "shortened": "Discover Amman, rose-red Petra, and the Dead Sea over five unforgettable days."
   },
   {
     "field": "Destination(morocco-midrange-packages).shortDescription",
     "limit": 90,
     "original": "Experience the vibrant colors, royal heritage, and Atlantic charm of Morocco over seven unforgettable days. From the majestic Hassan II Mosque and coastal boulevards of Casablanca to the bustling souks,historic palaces, and sunset atmosphere of Marrakech’s Jemaa el-Fnaa, enjoy a seamless and captivating cultural escape.",
-    "shortened": "Experience the vibrant colors, royal heritage, and Atlantic charm of Morocco over seven"
+    "shortened": "Explore Casablanca’s coast and Marrakech’s vibrant souks over seven days."
   },
   {
     "field": "Destination(south-korea-midrange-packages).shortDescription",
     "limit": 90,
     "original": "Experience the dynamic blend of royal heritage, futuristic cityscapes, and scenic island charm in South Korea over six unforgettable days. From the grand palaces, traditional hanok villages, and bustling shopping districts of Seoul to the picturesque tree-lined avenues of Nami Island, enjoy a seamless and enriching getaway.",
-    "shortened": "Experience the dynamic blend of royal heritage, futuristic cityscapes, and scenic island"
+    "shortened": "Discover Seoul’s palaces and Nami Island’s scenic avenues over six days."
   },
   {
     "field": "Destination(maldives-premium-packages).shortDescription",
     "limit": 90,
     "original": "Indulge in the ultimate private island luxury and crystal-clear turquoise lagoons of the Maldives. From secluded overwater sanctuaries, powder-white beaches, and vibrant coral reefs to bespoke beachfront dining and serene Indian Ocean sunsets, enjoy an effortless, first-class tropical retreat.",
-    "shortened": "Indulge in the ultimate private island luxury and crystal-clear turquoise lagoons"
+    "shortened": "Indulge in private island luxury and turquoise lagoons across the Maldives."
   },
   {
     "field": "Destination(seychelles-premium-packages).shortDescription",
     "limit": 90,
     "original": "Discover secluded tropical prestige and untouched natural splendor across the Seychelles.From private hillside villas overlooking the granite peaks and turquoise bays of Mahé to powder-white beaches, lush palm sanctuaries, and crystalline waters in Praslin, enjoy a bespoke, first-class Indian Ocean retreat.",
-    "shortened": "Discover secluded tropical prestige and untouched natural splendor"
+    "shortened": "Discover secluded tropical prestige and untouched natural splendor in Seychelles."
   },
   {
     "field": "Destination(mauritius-premium-packages).shortDescription",
@@ -429,19 +429,19 @@
     "field": "Destination(switzerland-premium-packages).shortDescription",
     "limit": 90,
     "original": "Immerse yourself in the timeless prestige and breathtaking Alpine majesty of Switzerland. From five-star lakeside sophistication, private luxury boutiques, and historic elegance in Zurich to panoramic mountain vistas,serene private lake cruises, and bespoke hospitality in Lucerne, enjoy a curated, first-class European escape.",
-    "shortened": "Immerse yourself in the timeless prestige and breathtaking Alpine majesty of Switzerland."
+    "shortened": "Immerse yourself in the timeless prestige and Alpine majesty of Switzerland."
   },
   {
     "field": "Destination(france-premium-packages).shortDescription",
     "limit": 90,
     "original": "Immerse yourself in timeless elegance, world-renowned art, and Mediterranean glamour across France. From iconic landmarks, haute couture avenues, and private Seine river cruises in Paris to sun-drenched coastal promenades and five-star seaside sophistication along the French Riviera, enjoy a curated, first-class European retreat.",
-    "shortened": "Immerse yourself in timeless elegance, world-renowned art, and Mediterranean glamour"
+    "shortened": "Experience Parisian art, haute couture, and French Riviera glamour."
   },
   {
     "field": "Destination(italy-premium-packages).shortDescription",
     "limit": 90,
     "original": "Discover timeless artistry, Renaissance splendor, and romantic coastal charm across Italy. From private historical tours and haute couture avenues in Rome to Tuscan countryside elegance in Florence and private gondola glides along the Grand Canal in Venice, enjoy a bespoke, first-class European retreat.",
-    "shortened": "Discover timeless artistry, Renaissance splendor, and romantic coastal charm"
+    "shortened": "Discover Rome’s heritage, Florence’s art, and Venice’s Grand Canal."
   },
   {
     "field": "Destination(greece-premium-packages).shortDescription",
@@ -453,156 +453,102 @@
     "field": "Destination(spain-premium-packages).shortDescription",
     "limit": 90,
     "original": "Savor royal heritage, architectural brilliance, and Mediterranean sophistication across Spain. From grand boulevards, private art gallery tours, and refined dining in Madrid to modernist masterpieces, coastal elegance, and exclusive yacht charters in Barcelona, enjoy a bespoke, first-class European retreat.",
-    "shortened": "Savor royal heritage, architectural brilliance, and Mediterranean sophistication"
+    "shortened": "Savor royal heritage in Madrid and coastal elegance in Barcelona."
   },
   {
     "field": "Destination(united-kingdom-premium-packages).shortDescription",
     "limit": 90,
     "original": "Embrace royal heritage, timeless prestige, and aristocratic elegance across the United Kingdom. From private heritage tours, Mayfair boutiques, and exclusive Thames river cruises in London to historic castles, cobblestone streets, and bespoke Scottish hospitality in Edinburgh, enjoy a curated, first-class European escape.",
-    "shortened": "Embrace royal heritage, timeless prestige, and aristocratic elegance across the United"
+    "shortened": "Embrace royal heritage and prestige across London and Edinburgh."
   },
   {
     "field": "Destination(norway-premium-packages).shortDescription",
     "limit": 90,
     "original": "Unveil dramatic coastal grandeur, serene Nordic elegance, and pristine natural beauty across Norway.From contemporary waterfront architecture, private gallery tours, and refined dining in Oslo to panoramic first-class rail journeys and private fjord cruises surrounded by towering cliffs and waterfalls, enjoy a bespoke, first-class Scandinavian escape.",
-    "shortened": "Unveil dramatic coastal grandeur, serene Nordic elegance, and pristine natural beauty"
+    "shortened": "Unveil dramatic coastal grandeur and serene Nordic fjords across Norway."
   },
   {
     "field": "Destination(finland-premium-packages).shortDescription",
     "limit": 90,
     "original": "Step into serene Nordic design, snow-covered wilderness, and celestial Arctic wonder across Finland.From waterfront elegance, private architectural tours, and Michelin-starred dining in Helsinki to heated glass-igloo sanctuaries, private husky safaris, and Northern Lights viewing in Lapland, enjoy a bespoke, first-class Scandinavian escape.",
-    "shortened": "Step into serene Nordic design, snow-covered wilderness, and celestial Arctic wonder"
+    "shortened": "Step into Nordic design, snowy wilderness, and Northern Lights in Finland."
   },
   {
     "field": "Destination(iceland-premium-packages).shortDescription",
     "limit": 90,
     "original": "Journey through dramatic volcanic landscapes, geothermal serenity, and untamed Arctic beauty across Iceland. From sleek boutique hospitality and refined Nordic gastronomy in Reykjavik to private super-jeep glacier expeditions, exclusive Blue Lagoon retreats, and Northern Lights viewing across the Golden Circle, enjoy a bespoke,first-class escape.",
-    "shortened": "Journey through dramatic volcanic landscapes, geothermal serenity, and untamed Arctic"
+    "shortened": "Journey through Iceland’s glaciers, lagoons, and Northern Lights."
   },
   {
     "field": "Destination(india-premium-packages).shortDescription",
     "limit": 90,
     "original": "Delve into royal heritage, architectural grandeur, and timeless palatial splendor across India. From private monument tours and heritage dining in New Delhi to sunrise views of the Taj Mahal in Agra and five-star former royal palace stays in Jaipur, enjoy a bespoke, first-class escape.",
-    "shortened": "Delve into royal heritage, architectural grandeur, and timeless palatial splendor"
+    "shortened": "Delve into royal heritage across New Delhi, Agra, and Jaipur’s palaces."
   },
   {
     "field": "Destination(japan-premium-packages).shortDescription",
     "limit": 90,
     "original": "Bask in refined aesthetics, centuries-old tradition, and serene natural beauty across Japan. From Michelin-starred gastronomy and Ginza boutiques in Tokyo to private open-air hot spring ryokans overlooking Mount Fuji in Hakone and tranquil tea ceremonies in Kyoto, enjoy a bespoke, first-class East Asian escape.",
-    "shortened": "Bask in refined aesthetics, centuries-old tradition, and serene natural beauty"
+    "shortened": "Bask in refined aesthetics and tradition across Tokyo, Hakone, and Kyoto."
   },
   {
     "field": "Destination(indonesia-premium-packages).shortDescription",
     "limit": 90,
     "original": "Escape tropical serenity, lush jungle artistry, and coastal prestige across Indonesia. From secluded infinity-pool villas overlooking emerald rice terraces in Ubud to cliffside oceanfront sanctuaries, holistic wellness rituals,and private yacht charters in Bali, enjoy a tailored, first-class Southeast Asian escape.",
-    "shortened": "Escape tropical serenity, lush jungle artistry, and coastal prestige across Indonesia."
+    "shortened": "Escape to tropical serenity and coastal prestige across Bali and Ubud."
   },
   {
     "field": "Destination(south-africa-premium-packages).shortDescription",
     "limit": 90,
     "original": "Delight in coastal elegance, dramatic mountain grandeur, and untamed wildlife prestige across South Africa. From secluded waterfront suites overlooking Table Mountain and private Cape Winelands estates to ultra-luxury bush lodges, sunset fine dining, and private Big Five game drives in Greater Kruger, enjoy a tailored, first-class African escape.",
-    "shortened": "Delight in coastal elegance, dramatic mountain grandeur, and untamed wildlife prestige"
+    "shortened": "Pair Cape Town’s waterfront elegance with Greater Kruger luxury safaris."
   },
   {
     "field": "Destination(kenya-premium-packages).shortDescription",
     "limit": 90,
     "original": "Delight in sweeping savannah grandeur, timeless wildlife heritage, and understated bush elegance across Kenya. From boutique manor stays and private wildlife conservation encounters in Nairobi to ultra-luxury tented camps, champagne bush breakfasts, and private Big Five game drives across the Masai Mara, enjoy a tailored, first-class East African escape.",
-    "shortened": "Delight in sweeping savannah grandeur, timeless wildlife heritage, and understated bush"
+    "shortened": "Experience Nairobi’s heritage and luxury tented safaris in the Masai Mara."
   },
   {
     "field": "Destination(tanzania-premium-packages).shortDescription",
     "limit": 90,
     "original": "Elevate your East African holiday with a seamless blend of iconic wildlife safaris and private Indian Ocean luxury across Tanzania. Pair rim-top suites overlooking the Ngorongoro Crater and exclusive tented camps in the Serengeti with beachfront pool villas in Zanzibar, supported by private bush flights, dedicated 4x4 game drives, and personalized concierge care from the UAE.",
-    "shortened": "Elevate your East African holiday with a seamless blend of iconic wildlife safaris"
-  },
-  {
-    "field": "Destination(arabian-gulf-cruises).shortDescription",
-    "limit": 90,
-    "original": "Arabian Gulf - 7 nights Starting from AED 2,399 Sailing dates: (November 2027 - April 2028) Key ports of call: Dubai, Abu Dhabi, Sir Bani Yas Island, Doha, Bahrain & Muscat Image: Generated thru Gemini AI Gemini_Generated_MSC Arabian Cruise Image.jpg",
-    "shortened": "Arabian Gulf - 7 nights Starting from AED 2,399 Sailing dates: (November 2027 - April"
-  },
-  {
-    "field": "Destination(western-mediterranean-cruises).shortDescription",
-    "limit": 90,
-    "original": "Western Mediterranean - 7 nights Starting from AED 3,850 Sailing dates: (April 2027 - October 2027) Key ports of call: Rome, Barcelona, Marseille, Genoa & Palma de Mallorca Image: Generated thru Gemini AI Gemini_Generated_Western Mediterannean_Image.jpg",
-    "shortened": "Western Mediterranean - 7 nights Starting from AED 3,850 Sailing dates: (April 2027"
-  },
-  {
-    "field": "Destination(eastern-mediterranean-and-greek-isles-cruises).shortDescription",
-    "limit": 90,
-    "original": "Eastern Mediterranean & Greek Isles - 7 nights Starting from AED 4,150 Sailing dates: (May 2027 - October 2027) Key ports of call: Athens, Santorini, Mykonos, Kusadasi & Dubrovnik Image: Generated thru Gemini AI Gemini_Generated_Eastern Mediterannean_Image.jpg",
-    "shortened": "Eastern Mediterranean & Greek Isles - 7 nights Starting from AED 4,150 Sailing dates"
-  },
-  {
-    "field": "Destination(norwegian-fjords-cruises).shortDescription",
-    "limit": 90,
-    "original": "Eastern Norwegian Fjords - 7 nights Starting from AED 4,850 Sailing dates: (May 2027 - September 2027) Key ports of call: Oslo, Flåm, Geiranger, Bergen & Stavanger Image: Generated thru Gemini AI Gemini_Generated_Eastern Norwegian Fjords_Image.jpg",
-    "shortened": "Eastern Norwegian Fjords - 7 nights Starting from AED 4,850 Sailing dates: (May 2027"
-  },
-  {
-    "field": "Destination(southeast-asia-cruises).shortDescription",
-    "limit": 90,
-    "original": "Southeast Asia (Singapore Roundtrip) - 4 to 5 nights Starting from AED 2,750 Sailing dates: Year-round Key ports of call: Singapore, Penang, Kuala Lumpur & Phuket Image: Generated thru Gemini AI Gemini_Generated_South East Asia Cruise_Image.jpg",
-    "shortened": "Southeast Asia (Singapore Roundtrip) - 4 to 5 nights Starting from AED 2,750 Sailing"
-  },
-  {
-    "field": "Destination(japan-and-east-asia-cruises).shortDescription",
-    "limit": 90,
-    "original": "Japan & East Asia - 7 to 9 nights Starting from AED 5,400 Sailing dates: (March 2027 - November 2027) Key ports of call: Tokyo (Yokohama), Kyoto (Osaka), Hiroshima & Jeju Island Image: Generated thru Gemini AI Gemini_Generated_Japan and East Asia Cruise_Image.jpg",
-    "shortened": "Japan & East Asia - 7 to 9 nights Starting from AED 5,400 Sailing dates: (March 2027"
-  },
-  {
-    "field": "Destination(alaska-and-pacific-northwest-cruises).shortDescription",
-    "limit": 90,
-    "original": "Alaska & Pacific Northwest - 7 nights Starting from AED 5,200 Sailing dates: (May 2027 - September 2027) Key ports of call: Vancouver, Seattle, Juneau, Skagway & Ketchikan Image: Generated thru Gemini AI Gemini_Generated_Alaska and Pacific Northwest Cruise_Image.jpg",
-    "shortened": "Alaska & Pacific Northwest - 7 nights Starting from AED 5,200 Sailing dates: (May 2027"
-  },
-  {
-    "field": "Destination(caribbean-and-bahamas-cruises).shortDescription",
-    "limit": 90,
-    "original": "Caribbean & Bahamas - 7 nights Starting from AED 3,450 Sailing dates: Year-round Key ports of call: Miami, Nassau, Cozumel & Private Cruise Line Islands Image: Generated thru Gemini AI Gemini_Generated_Caribbean and Bahamas Cruise_Image.jpg",
-    "shortened": "Caribbean & Bahamas - 7 nights Starting from AED 3,450 Sailing dates: Year-round Key"
-  },
-  {
-    "field": "Destination(european-river-cruises-cruises).shortDescription",
-    "limit": 90,
-    "original": "European River Cruises (Danube & Rhine) - 7 nights Starting from AED 8,900 Sailing dates: (April 2027 - December 2027) Key ports of call: Vienna, Budapest, Passau, Amsterdam & Basel Image: Generated thru Gemini AI Gemini_Generated_European River Cruise_Image.jpg",
-    "shortened": "European River Cruises (Danube & Rhine) - 7 nights Starting from AED 8,900 Sailing dates"
+    "shortened": "Pair Serengeti wildlife safaris with private Zanzibar beachfront villas."
   },
   {
     "field": "B2B(transportation-services).intro",
     "limit": 90,
     "original": "Private chauffeur transfers, airport meet-and-greet, and group coaches across the UAE—delivered with our sister company, AB Transport.",
-    "shortened": "Private chauffeur transfers, airport meet-and-greet, and group coaches"
+    "shortened": "Private chauffeur transfers, meet-and-greet, and group coaches with AB Transport."
   },
   {
     "field": "B2B(transportation-services).whatWeHandle[0]",
     "limit": 80,
     "original": "Airport Transfers & Meet-and-Greet: Seamless terminal pickups and drop-offs with real-time flight tracking.",
-    "shortened": "Airport Transfers & Meet-and-Greet: Seamless terminal pickups and drop-offs"
+    "shortened": "Airport Transfers & Meet-and-Greet: Terminal pickups with flight tracking."
   },
   {
     "field": "B2B(transportation-services).whatWeHandle[1]",
     "limit": 80,
     "original": "Bespoke Transport Solutions: Custom routing, multi-stop schedules, and tailored fleet planning.",
-    "shortened": "Bespoke Transport Solutions: Custom routing, multi-stop schedules, and tailored"
+    "shortened": "Bespoke Transport Solutions: Custom routing and tailored fleet planning."
   },
   {
     "field": "B2B(transportation-services).whatWeHandle[4]",
     "limit": 80,
     "original": "Group Coaches & Event Shuttles: Modern buses and dedicated logistics for delegations.",
-    "shortened": "Group Coaches & Event Shuttles: Modern buses and dedicated logistics"
+    "shortened": "Group Coaches & Event Shuttles: Modern buses and logistics for delegations."
   },
   {
     "field": "B2B(mice).intro",
     "limit": 90,
     "original": "Bespoke meetings, incentive programs, conferences, and exhibitions across the UAE and international destinations.",
-    "shortened": "Bespoke meetings, incentive programs, conferences, and exhibitions across the UAE"
+    "shortened": "Bespoke meetings, incentives, conferences, and exhibitions in the UAE and beyond."
   },
   {
     "field": "B2B(corporate-travel).intro",
     "limit": 90,
     "original": "Seamless business travel across the UAE and international destinations, managed end to end with dedicated support.",
-    "shortened": "Seamless business travel across the UAE and international destinations, managed end"
+    "shortened": "Seamless business travel across the UAE and beyond, managed end to end."
   }
 ]

@@ -11,6 +11,7 @@ import * as migration_20261130_115040_phase_12c_tickets_destinations_details fro
 import * as migration_20261130_130654_phase_12d_filter_bar from './20261130_130654_phase_12d_filter_bar';
 import * as migration_20261130_132749_phase_12e_partners_strip_site_details from './20261130_132749_phase_12e_partners_strip_site_details';
 import * as migration_20261130_180524_phase_13_destination_trip_length from './20261130_180524_phase_13_destination_trip_length';
+import * as migration_20261201_051229_phase_12f_partners_other_group from './20261201_051229_phase_12f_partners_other_group';
 
 export const migrations = [
   {
@@ -76,6 +77,11 @@ export const migrations = [
   {
     up: migration_20261130_180524_phase_13_destination_trip_length.up,
     down: migration_20261130_180524_phase_13_destination_trip_length.down,
-    name: '20261130_180524_phase_13_destination_trip_length'
+    name: '20261130_180524_phase_13_destination_trip_length',
+  },
+  {
+    up: migration_20261201_051229_phase_12f_partners_other_group.up,
+    down: migration_20261201_051229_phase_12f_partners_other_group.down,
+    name: '20261201_051229_phase_12f_partners_other_group'
   },
 ];

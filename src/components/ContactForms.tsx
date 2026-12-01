@@ -196,7 +196,7 @@ export function ThreeStepQuoteForm({
           </div>
 
           <div className={`pstep${step === 1 ? ' on' : ''}`}>
-            <h2>When and who?</h2>
+            <h2>When and where?</h2>
             <div className="grid2">
               <label className="field">
                 Start date

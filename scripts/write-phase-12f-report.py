@@ -61,6 +61,11 @@ for o in overflow:
     sh = o['shortened'].replace('\n', ' ').replace('|', '\\|')
     lines.append(f'| `{o["field"]}` | {o["limit"]} | {sh} | {orig} |')
 
+lines.append('\n## Notes for AB Tours & production launch')
+lines.append('- **Day trips — AB Tours to confirm removal:** The form replaced `Desert evening` (`desert-evening`) and `Jebel Jais day` (`jebel-jais-day`) with `Dubai in a day` (`dubai-in-a-day`) and `Ras Al Khaimah in a day` (`ras-al-khaimah-in-a-day`). Both old day trips remain published for now until AB Tours confirms removal. `Hatta mountains` (`hatta-mountains`) is kept as-is per form 05 ("Keep").')
+lines.append('- **Destinations — old published placeholders:** The original seeded placeholder destinations (`georgia`, `azerbaijan`, `kazakhstan`, `thailand`, `turkey`, `malaysia`, `maldives`, `mauritius`, `arabian-gulf-cruises`) remain published alongside the new style-specific destination drafts (`georgia-easy-visa-destinations`, etc.) and should be unpublished once AB Tours approves the new drafts.')
+lines.append('- **Globals (Header, Footer, Contact Details, Form Settings):** Payload globals have no draft versions, so AB Tours’ text from Forms 01 and 12 goes live immediately on `dev`; a production run would publish these globals at once.')
+
 lines.append('\n## Verification')
 lines.append(f"- `pnpm import:client-content`: passed ({audit.get('changesCount', len(changes))} changes, {len(overflow)} overflows)")
 lines.append('- `pnpm lint`, `pnpm typecheck`, `pnpm build`: verified after all review fixes')

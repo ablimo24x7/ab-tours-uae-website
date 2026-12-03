@@ -97,6 +97,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   const isProd = process.env.NODE_ENV === 'production'
   const allowProd = argv.includes('--allow-production')
   const shouldReset = argv.includes('--reset')
+  const repairMedia = argv.includes('--repair-media')
 
   if (isProd && !allowProd) {
     throw new Error('Refusing to run seed in production without --allow-production.')
@@ -104,9 +105,14 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   if (isProd && shouldReset) {
     throw new Error('Refusing --reset when NODE_ENV=production.')
   }
+  if (isProd && !process.env.BLOB_READ_WRITE_TOKEN) {
+    throw new Error(
+      'Refusing to run seed in production without BLOB_READ_WRITE_TOKEN (would write media to local disk).',
+    )
+  }
 
   const payload = await getPayload({ config })
-  const media = createMediaSeeder(payload)
+  const media = createMediaSeeder(payload, { repairMedia })
 
   if (shouldReset) {
     console.log('[seed] Resetting content collections...')
@@ -670,6 +676,11 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     })
   }
 
+  if (repairMedia) {
+    console.log(
+      `[seed:media] Repair summary: ${media.stats.repaired} repaired, ${media.stats.verified} already in storage, ${media.failures.length} failed.`,
+    )
+  }
   if (media.failures.length > 0) {
     console.warn('[seed] Failed media downloads:', media.failures)
   } else {

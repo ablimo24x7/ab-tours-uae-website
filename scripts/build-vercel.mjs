@@ -19,7 +19,10 @@ execSync('pnpm payload migrate', { stdio: 'inherit', env: migrationEnv })
 
 if (process.env.RUN_SEED_ONCE === 'true') {
   console.log('[build:vercel] Running seed...')
-  execSync('pnpm seed --allow-production', { stdio: 'inherit', env: migrationEnv })
+  execSync('pnpm seed --allow-production --repair-media', {
+    stdio: 'inherit',
+    env: migrationEnv,
+  })
 }
 
 console.log('[build:vercel] Running Next.js production build...')

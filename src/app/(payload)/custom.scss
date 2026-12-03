@@ -468,7 +468,323 @@ select:focus,
 
 @media (prefers-reduced-motion: reduce) {
   .btn,
-  .nav__link {
+  .nav__link,
+  .ab-dash__stat,
+  .ab-dash__list-link,
+  .ab-dash__quick-btn,
+  .ab-dash__banner-btn {
     transition: none;
+  }
+}
+
+/* Phase 14B — AB Tours Admin Dashboard */
+.ab-dash {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.ab-dash__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ab-navy-deep);
+}
+
+.ab-dash__subtitle {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--ab-muted);
+}
+
+.ab-dash__banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 30px;
+  border-radius: var(--ab-radius);
+  background: linear-gradient(125deg, var(--ab-blue) 0%, var(--ab-blue-deep) 68%, var(--ab-navy) 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(10, 102, 232, 0.22);
+}
+
+.ab-dash__banner-content {
+  position: relative;
+  z-index: 1;
+}
+
+.ab-dash__banner-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ab-dash__banner-title {
+  margin: 4px 0 6px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.ab-dash__banner-count {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ab-dash__banner-count strong {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ab-sun);
+}
+
+.ab-dash__banner-actions {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.ab-dash__banner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: var(--ab-navy-deep);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.ab-dash__banner-btn:hover {
+  background-color: var(--ab-tint-blue);
+}
+
+.ab-dash__banner-shape {
+  position: absolute;
+  right: -40px;
+  top: -55px;
+  width: 220px;
+  height: 220px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(248, 198, 75, 0.26) 0%, rgba(255, 255, 255, 0.08) 65%, transparent 70%);
+  pointer-events: none;
+}
+
+.ab-dash__stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ab-dash__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: var(--ab-radius);
+  background-color: #ffffff;
+  border: 1px solid var(--ab-border);
+  box-shadow: var(--ab-shadow);
+  text-decoration: none;
+  color: var(--theme-text);
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.ab-dash__stat:hover {
+  border-color: var(--ab-blue);
+  transform: translateY(-1px);
+}
+
+.ab-dash__stat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: var(--ab-tint-blue);
+  color: var(--ab-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ab-dash__stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ab-navy-deep);
+  margin-top: 4px;
+}
+
+.ab-dash__stat-label {
+  font-size: 12.5px;
+  color: var(--ab-muted);
+  line-height: 1.3;
+}
+
+.ab-dash__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ab-dash__list-card {
+  background-color: #ffffff;
+  border: 1px solid var(--ab-border);
+  border-radius: var(--ab-radius);
+  box-shadow: var(--ab-shadow);
+  padding: 20px 22px;
+}
+
+.ab-dash__list-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ab-dash__list-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ab-navy-deep);
+}
+
+.ab-dash__list-sub {
+  font-size: 12px;
+  color: var(--ab-muted);
+}
+
+.ab-dash__empty {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--ab-muted);
+}
+
+.ab-dash__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ab-dash__list-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--theme-text);
+  transition: background-color 140ms ease;
+}
+
+.ab-dash__list-link:hover {
+  background-color: var(--theme-elevation-50);
+}
+
+.ab-dash__list-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ab-dash__list-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ab-navy-deep);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ab-dash__list-time {
+  font-size: 12px;
+  color: var(--ab-muted);
+  margin-top: 2px;
+}
+
+.ab-dash__type-pill {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background-color: var(--ab-tint-blue);
+  color: var(--ab-blue-deep);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.ab-dash__quick {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.ab-dash__quick-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ab-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ab-dash__quick-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ab-dash__quick-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  border: 1px solid var(--ab-navy);
+  color: var(--ab-navy);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.ab-dash__quick-btn:hover {
+  background-color: var(--ab-blue);
+  border-color: var(--ab-blue);
+  color: #ffffff;
+}
+
+@media (max-width: 1100px) {
+  .ab-dash__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ab-dash__columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .ab-dash__banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+  .ab-dash__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

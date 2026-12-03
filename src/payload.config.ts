@@ -96,6 +96,7 @@ export default buildConfig({
       collections: ROUTED_COLLECTIONS,
     },
     components: {
+      beforeDashboard: ['/components/admin/AdminDashboard#AdminDashboard'],
       beforeNavLinks: ['/components/admin/AdminNavHeader#AdminNavHeader'],
       graphics: {
         Logo: '/components/admin/AdminLogo#AdminLogo',

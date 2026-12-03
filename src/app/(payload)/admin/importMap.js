@@ -19,6 +19,7 @@ import { EnquiryExportButton as EnquiryExportButton_f753f807600299a7f77cc4ebe7b9
 import { AdminAvatar as AdminAvatar_311c79a2d9598d68079b027d828b9bfa } from '../../../components/admin/AdminAvatar'
 import { AdminIcon as AdminIcon_7be396d0766c6c490887ef074dd0ced4 } from '../../../components/admin/AdminIcon'
 import { AdminLogo as AdminLogo_27eed1898e8caadb2fd2266b54bb4509 } from '../../../components/admin/AdminLogo'
+import { AdminDashboard as AdminDashboard_0171ae121c3d9523aafb7bdbec1300c5 } from '../../../components/admin/AdminDashboard'
 import { AdminNavHeader as AdminNavHeader_e0a05a31add9cc0001a724090303ebc0 } from '../../../components/admin/AdminNavHeader'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
@@ -46,6 +47,7 @@ export const importMap = {
   "/components/admin/AdminAvatar#AdminAvatar": AdminAvatar_311c79a2d9598d68079b027d828b9bfa,
   "/components/admin/AdminIcon#AdminIcon": AdminIcon_7be396d0766c6c490887ef074dd0ced4,
   "/components/admin/AdminLogo#AdminLogo": AdminLogo_27eed1898e8caadb2fd2266b54bb4509,
+  "/components/admin/AdminDashboard#AdminDashboard": AdminDashboard_0171ae121c3d9523aafb7bdbec1300c5,
   "/components/admin/AdminNavHeader#AdminNavHeader": AdminNavHeader_e0a05a31add9cc0001a724090303ebc0,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e

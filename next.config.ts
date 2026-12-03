@@ -61,7 +61,7 @@ const nextConfig: NextConfig = {
       "font-src 'self' data: https://fonts.gstatic.com",
       "img-src 'self' data: blob: https://images.unsplash.com https://*.public.blob.vercel-storage.com https://www.google-analytics.com https://www.googletagmanager.com",
       "media-src 'self' blob: https://videos.pexels.com https://*.public.blob.vercel-storage.com",
-      "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://*.public.blob.vercel-storage.com",
+      "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://*.public.blob.vercel-storage.com https://vercel.com",
       "frame-ancestors 'self'",
     ].join('; ')
 

@@ -20,7 +20,6 @@ import { AdminAvatar as AdminAvatar_311c79a2d9598d68079b027d828b9bfa } from '../
 import { AdminIcon as AdminIcon_7be396d0766c6c490887ef074dd0ced4 } from '../../../components/admin/AdminIcon'
 import { AdminLogo as AdminLogo_27eed1898e8caadb2fd2266b54bb4509 } from '../../../components/admin/AdminLogo'
 import { AdminNavHeader as AdminNavHeader_e0a05a31add9cc0001a724090303ebc0 } from '../../../components/admin/AdminNavHeader'
-import { AdminFontProvider as AdminFontProvider_6189d535d7636e5136c1819c5f57b81c } from '../../../components/admin/AdminFontProvider'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -47,6 +46,5 @@ export const importMap = {
   "/components/admin/AdminIcon#AdminIcon": AdminIcon_7be396d0766c6c490887ef074dd0ced4,
   "/components/admin/AdminLogo#AdminLogo": AdminLogo_27eed1898e8caadb2fd2266b54bb4509,
   "/components/admin/AdminNavHeader#AdminNavHeader": AdminNavHeader_e0a05a31add9cc0001a724090303ebc0,
-  "/components/admin/AdminFontProvider#AdminFontProvider": AdminFontProvider_6189d535d7636e5136c1819c5f57b81c,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

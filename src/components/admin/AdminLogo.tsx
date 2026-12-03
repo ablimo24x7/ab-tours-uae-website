@@ -1,6 +1,7 @@
 import React from 'react'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { AdminFonts } from './AdminFonts'
 
 export async function AdminLogo() {
   let logoUrl: string | null = null
@@ -24,31 +25,37 @@ export async function AdminLogo() {
 
   if (logoUrl) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={logoUrl}
-        alt={logoAlt}
-        style={{ maxHeight: '36px', width: 'auto' }}
-      />
+      <>
+        <AdminFonts />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={logoUrl}
+          alt={logoAlt}
+          style={{ maxHeight: '36px', width: 'auto' }}
+        />
+      </>
     )
   }
 
   return (
-    <span
-      style={{
-        display: 'inline-flex',
-        flexDirection: 'column',
-        lineHeight: 1,
-        fontFamily: 'system-ui, sans-serif',
-      }}
-    >
-      <b style={{ fontSize: '20px', fontWeight: 600, letterSpacing: '0.02em' }}>
-        <span style={{ color: '#0A66E8' }}>AB.</span>
-        <span style={{ color: '#14804A' }}>TOURS</span>
-      </b>
-      <small style={{ fontSize: '9px', letterSpacing: '0.32em', marginTop: '4px', opacity: 0.8 }}>
-        UAE
-      </small>
-    </span>
+    <>
+      <AdminFonts />
+      <span
+        style={{
+          display: 'inline-flex',
+          flexDirection: 'column',
+          lineHeight: 1,
+          fontFamily: 'var(--font-body, system-ui, sans-serif)',
+        }}
+      >
+        <b style={{ fontSize: '20px', fontWeight: 600, letterSpacing: '0.02em' }}>
+          <span style={{ color: '#0A66E8' }}>AB.</span>
+          <span style={{ color: '#14804A' }}>TOURS</span>
+        </b>
+        <small style={{ fontSize: '9px', letterSpacing: '0.32em', marginTop: '4px', opacity: 0.8 }}>
+          UAE
+        </small>
+      </span>
+    </>
   )
 }

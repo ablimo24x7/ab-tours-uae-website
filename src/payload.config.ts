@@ -96,7 +96,6 @@ export default buildConfig({
       collections: ROUTED_COLLECTIONS,
     },
     components: {
-      providers: ['/components/admin/AdminFontProvider#AdminFontProvider'],
       beforeNavLinks: ['/components/admin/AdminNavHeader#AdminNavHeader'],
       graphics: {
         Logo: '/components/admin/AdminLogo#AdminLogo',

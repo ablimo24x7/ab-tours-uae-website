@@ -854,8 +854,14 @@ select:focus,
   margin-bottom: 14px;
 }
 
+.tabs-field__tabs::before,
+.tabs-field__tabs::after {
+  display: none;
+}
+
 .tabs-field__tab-button,
 .doc-tab {
+  opacity: 1;
   border-radius: 9999px;
   padding: 7px 15px;
   background-color: var(--ab-tint-blue);
@@ -866,13 +872,30 @@ select:focus,
   transition: background-color 140ms ease, color 140ms ease;
 }
 
+.tabs-field__tab-button::after,
+.tabs-field__tab-button--active::after,
+.doc-tab::after,
+.doc-tab--active::after {
+  display: none;
+  content: none;
+}
+
+.tabs-field__tab-button > * {
+  opacity: 1;
+}
+
 .tabs-field__tab-button:hover,
 .doc-tab:hover {
+  opacity: 1;
   background-color: #d2e4fa;
+  color: var(--ab-navy-deep);
 }
 
 .tabs-field__tab-button--active,
-.doc-tab--active {
+.tabs-field__tab-button--active:hover,
+.doc-tab--active,
+.doc-tab--active:hover {
+  opacity: 1;
   background-color: var(--ab-blue);
   color: #ffffff;
 }
@@ -912,6 +935,14 @@ select:focus,
   border: 1px solid var(--ab-border);
   overflow: hidden;
   box-shadow: var(--ab-shadow);
+}
+
+.ab-logo__primary {
+  color: var(--ab-blue);
+}
+
+.ab-logo__secondary {
+  color: var(--ab-green);
 }
 
 /* Login screen split layout */
@@ -960,7 +991,12 @@ select:focus,
   }
 
   .template-minimal:has(.login__form) .login__brand small {
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .template-minimal:has(.login__form) .login__brand .ab-logo__primary,
+  .template-minimal:has(.login__form) .login__brand .ab-logo__secondary {
+    color: #ffffff;
   }
 
   .template-minimal:has(.login__form) .ab-login-tagline {

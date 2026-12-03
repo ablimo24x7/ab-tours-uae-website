@@ -41,6 +41,7 @@ export async function AdminLogo() {
     <>
       <AdminFonts />
       <span
+        className="ab-logo"
         style={{
           display: 'inline-flex',
           flexDirection: 'column',
@@ -49,10 +50,10 @@ export async function AdminLogo() {
         }}
       >
         <b style={{ fontSize: '20px', fontWeight: 600, letterSpacing: '0.02em' }}>
-          <span style={{ color: '#0A66E8' }}>AB.</span>
-          <span style={{ color: '#14804A' }}>TOURS</span>
+          <span className="ab-logo__primary">AB.</span>
+          <span className="ab-logo__secondary">TOURS</span>
         </b>
-        <small style={{ fontSize: '9px', letterSpacing: '0.32em', marginTop: '4px', opacity: 0.8 }}>
+        <small style={{ fontSize: '9px', letterSpacing: '0.32em', marginTop: '4px', opacity: 0.85 }}>
           UAE
         </small>
       </span>

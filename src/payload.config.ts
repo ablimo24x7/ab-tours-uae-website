@@ -102,6 +102,12 @@ export default buildConfig({
         Icon: '/components/admin/AdminIcon#AdminIcon',
       },
     },
+    dependencies: {
+      vercelBlobClientUploadHandler: {
+        type: 'component',
+        path: '@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler',
+      },
+    },
   },
   collections: [
     Users,

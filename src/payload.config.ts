@@ -97,6 +97,7 @@ export default buildConfig({
     },
     components: {
       beforeDashboard: ['/components/admin/AdminDashboard#AdminDashboard'],
+      beforeLogin: ['/components/admin/AdminLoginTagline#AdminLoginTagline'],
       beforeNavLinks: ['/components/admin/AdminNavHeader#AdminNavHeader'],
       graphics: {
         Logo: '/components/admin/AdminLogo#AdminLogo',

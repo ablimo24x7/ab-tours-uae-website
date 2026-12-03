@@ -1,37 +1,26 @@
 import Link from 'next/link'
-import type { CollectionSlug, Payload, TypedUser } from 'payload'
+import type { CollectionSlug, Payload, SanitizedPermissions, TypedUser } from 'payload'
 import React from 'react'
 
 interface AdminDashboardProps {
   payload: Payload
   user?: TypedUser | null
-  visibleEntities?: {
-    collections?: string[]
-    globals?: string[]
-  }
+  permissions?: SanitizedPermissions | null
 }
 
 interface ContentCollectionMeta {
   slug: CollectionSlug
   typeLabel: string
-  titleField: 'title' | 'name' | 'question'
+  titleField: 'title' | 'name'
 }
 
 const CONTENT_COLLECTIONS: ContentCollectionMeta[] = [
   { slug: 'pages', typeLabel: 'Page', titleField: 'title' },
-  { slug: 'emirates', typeLabel: 'Emirate', titleField: 'name' },
   { slug: 'dayTrips', typeLabel: 'Day trip', titleField: 'title' },
   { slug: 'packages', typeLabel: 'UAE package', titleField: 'title' },
   { slug: 'activities', typeLabel: 'Activity', titleField: 'title' },
   { slug: 'tickets', typeLabel: 'Ticket', titleField: 'name' },
   { slug: 'destinations', typeLabel: 'Destination', titleField: 'name' },
-  { slug: 'holidayStyles', typeLabel: 'Holiday style', titleField: 'title' },
-  { slug: 'b2bServices', typeLabel: 'B2B service', titleField: 'title' },
-  { slug: 'guides', typeLabel: 'Guide', titleField: 'title' },
-  { slug: 'blogPosts', typeLabel: 'Blog post', titleField: 'title' },
-  { slug: 'faqs', typeLabel: 'FAQ', titleField: 'question' },
-  { slug: 'partners', typeLabel: 'Partner', titleField: 'name' },
-  { slug: 'testimonials', typeLabel: 'Testimonial', titleField: 'name' },
 ]
 
 function getDubaiGreeting(): string {
@@ -187,19 +176,26 @@ async function safeFindRecent(
       draft: true,
       where: draftsOnly ? ({ _status: { equals: 'draft' } } as never) : undefined,
       sort: '-updatedAt',
-      limit: 8,
+      limit: 4,
       depth: 0,
+      select: {
+        [meta.titleField]: true,
+        slug: true,
+        updatedAt: true,
+      } as never,
       overrideAccess: false,
       user: user ?? undefined,
     })
     return res.docs.map((doc) => {
       const record = doc as unknown as Record<string, unknown>
+      const docId =
+        typeof record.id === 'string' || typeof record.id === 'number' ? record.id : ''
       const rawTitle =
         (typeof record[meta.titleField] === 'string' && (record[meta.titleField] as string)) ||
         (typeof record.slug === 'string' && record.slug) ||
-        `${meta.typeLabel} #${doc.id}`
+        `${meta.typeLabel} #${docId}`
       return {
-        id: doc.id,
+        id: docId,
         collection: meta.slug,
         typeLabel: meta.typeLabel,
         title: rawTitle,
@@ -211,21 +207,31 @@ async function safeFindRecent(
   }
 }
 
+function canReadCollection(permissions: SanitizedPermissions | null | undefined, slug: string): boolean {
+  return Boolean(permissions?.collections?.[slug]?.read)
+}
+
+function canCreateCollection(permissions: SanitizedPermissions | null | undefined, slug: string): boolean {
+  return Boolean(permissions?.collections?.[slug]?.create)
+}
+
+function canReadGlobal(permissions: SanitizedPermissions | null | undefined, slug: string): boolean {
+  return Boolean(permissions?.globals?.[slug]?.read)
+}
+
 async function loadDashboardData(props: AdminDashboardProps) {
-  const { payload, user, visibleEntities } = props
-  const visibleCollections = new Set(visibleEntities?.collections ?? [])
-  const visibleGlobals = new Set(visibleEntities?.globals ?? [])
+  const { payload, user, permissions } = props
 
   const nowMs = Date.now()
   const greeting = getDubaiGreeting()
   const firstName = getFirstName(user)
 
   const sevenDaysAgo = new Date(nowMs - 7 * 24 * 60 * 60 * 1000).toISOString()
-  const canViewEnquiries = visibleCollections.has('enquiries')
+  const canViewEnquiries = canReadCollection(permissions, 'enquiries')
 
-  const allowedStatCards = STAT_CARDS.filter((c) => visibleCollections.has(c.slug))
+  const allowedStatCards = STAT_CARDS.filter((c) => canReadCollection(permissions, c.slug))
   const allowedContentCollections = CONTENT_COLLECTIONS.filter((c) =>
-    visibleCollections.has(c.slug),
+    canReadCollection(permissions, c.slug),
   )
 
   const [newEnquiriesCount, statCounts, draftLists, recentLists] = await Promise.all([
@@ -269,11 +275,11 @@ async function loadDashboardData(props: AdminDashboardProps) {
     .map((item) => ({ ...item, relativeTime: formatRelativeTime(item.updatedAt, nowMs) }))
 
   const quickActions = [
-    { label: 'New page', href: '/admin/collections/pages/create', show: visibleCollections.has('pages') },
-    { label: 'New day trip', href: '/admin/collections/dayTrips/create', show: visibleCollections.has('dayTrips') },
-    { label: 'New package', href: '/admin/collections/packages/create', show: visibleCollections.has('packages') },
-    { label: 'Upload media', href: '/admin/collections/media/create', show: visibleCollections.has('media') },
-    { label: 'Site settings', href: '/admin/globals/site-settings', show: visibleGlobals.has('site-settings') },
+    { label: 'New page', href: '/admin/collections/pages/create', show: canCreateCollection(permissions, 'pages') },
+    { label: 'New day trip', href: '/admin/collections/dayTrips/create', show: canCreateCollection(permissions, 'dayTrips') },
+    { label: 'New package', href: '/admin/collections/packages/create', show: canCreateCollection(permissions, 'packages') },
+    { label: 'Upload media', href: '/admin/collections/media/create', show: canCreateCollection(permissions, 'media') },
+    { label: 'Site settings', href: '/admin/globals/site-settings', show: canReadGlobal(permissions, 'site-settings') },
   ].filter((a) => a.show)
 
   const enquiriesFilterHref = `/admin/collections/enquiries?${new URLSearchParams({

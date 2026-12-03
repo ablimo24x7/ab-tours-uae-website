@@ -16,8 +16,11 @@ import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea
 import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { EnquiryExportButton as EnquiryExportButton_f753f807600299a7f77cc4ebe7b90d77 } from '../../../components/admin/EnquiryExportButton'
+import { AdminAvatar as AdminAvatar_311c79a2d9598d68079b027d828b9bfa } from '../../../components/admin/AdminAvatar'
 import { AdminIcon as AdminIcon_7be396d0766c6c490887ef074dd0ced4 } from '../../../components/admin/AdminIcon'
 import { AdminLogo as AdminLogo_27eed1898e8caadb2fd2266b54bb4509 } from '../../../components/admin/AdminLogo'
+import { AdminNavHeader as AdminNavHeader_e0a05a31add9cc0001a724090303ebc0 } from '../../../components/admin/AdminNavHeader'
+import { AdminFontProvider as AdminFontProvider_6189d535d7636e5136c1819c5f57b81c } from '../../../components/admin/AdminFontProvider'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -40,7 +43,10 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#MetaImageComponent": MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "/components/admin/EnquiryExportButton#EnquiryExportButton": EnquiryExportButton_f753f807600299a7f77cc4ebe7b90d77,
+  "/components/admin/AdminAvatar#AdminAvatar": AdminAvatar_311c79a2d9598d68079b027d828b9bfa,
   "/components/admin/AdminIcon#AdminIcon": AdminIcon_7be396d0766c6c490887ef074dd0ced4,
   "/components/admin/AdminLogo#AdminLogo": AdminLogo_27eed1898e8caadb2fd2266b54bb4509,
+  "/components/admin/AdminNavHeader#AdminNavHeader": AdminNavHeader_e0a05a31add9cc0001a724090303ebc0,
+  "/components/admin/AdminFontProvider#AdminFontProvider": AdminFontProvider_6189d535d7636e5136c1819c5f57b81c,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

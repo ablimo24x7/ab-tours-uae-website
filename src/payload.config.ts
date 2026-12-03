@@ -70,6 +70,10 @@ function getPreviewTargetUrl(collectionSlug: string | undefined, data: Record<st
 export default buildConfig({
   admin: {
     user: Users.slug,
+    theme: 'light',
+    avatar: {
+      Component: '/components/admin/AdminAvatar#AdminAvatar',
+    },
     importMap: {
       baseDir: path.resolve(dirname),
     },
@@ -92,6 +96,8 @@ export default buildConfig({
       collections: ROUTED_COLLECTIONS,
     },
     components: {
+      providers: ['/components/admin/AdminFontProvider#AdminFontProvider'],
+      beforeNavLinks: ['/components/admin/AdminNavHeader#AdminNavHeader'],
       graphics: {
         Logo: '/components/admin/AdminLogo#AdminLogo',
         Icon: '/components/admin/AdminIcon#AdminIcon',

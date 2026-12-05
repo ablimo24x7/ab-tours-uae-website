@@ -34,6 +34,27 @@ function toCmsPrice(p: {
   }
 }
 
+async function ensureFaqs(
+  payload: Payload,
+  groupTitle: string,
+  items: Array<{ question: string; answer: string }>,
+  startOrder = 100,
+): Promise<number[]> {
+  const ids: number[] = []
+  let order = startOrder
+  for (const item of items) {
+    const id = await upsertByField(payload, 'faqs', 'question', item.question, {
+      question: item.question,
+      answer: paragraphsToLexical([item.answer]),
+      group: groupTitle,
+      sortOrder: order++,
+      _status: 'published',
+    })
+    ids.push(id)
+  }
+  return ids
+}
+
 async function upsertByField(
   payload: Payload,
   collection: CollectionSlug,
@@ -193,7 +214,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     }
   }
 
-  // 3. Emirates (6)
+  // 3. Emirates (7, including Ajman)
   console.log('[seed] 3. Emirates...')
   const emirateIdBySlug = new Map<string, number>()
   const emirateIdByName = new Map<string, number>()
@@ -202,6 +223,9 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     const coverId = await media.ensureImage(e.heroImage.url, e.heroImage.alt)
     const videoId = e.videoUrl ? await media.ensureVideo(e.videoUrl, e.name) : null
     const storyImgId = await media.ensureImage(e.secondaryImage.url, e.secondaryImage.alt)
+    const emFaqIds = e.faqs.length
+      ? await ensureFaqs(payload, 'UAE experiences', e.faqs, 200 + i * 20)
+      : uaeFaqIds.slice(0, 3)
     const id = await upsertByField(payload, 'emirates', 'slug', e.slug, {
       name: e.name,
       slug: e.slug,
@@ -209,13 +233,19 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
       coverImage: coverId || undefined,
       coverVideo: videoId || undefined,
       cardImage: storyImgId || coverId || undefined,
+      storyHeading: e.storyHeading || undefined,
       story: paragraphsToLexical(e.storyParagraphs),
       storyImage: storyImgId || undefined,
       bestTime: e.bestTime,
+      bestTimeDetails: e.bestTimeDetails || undefined,
       gettingThere: e.gettingThere,
+      gettingThereDetails: e.gettingThereDetails || undefined,
       visaNote: e.visaNote,
+      visaNoteDetails: e.visaNoteDetails || undefined,
       transfers: e.transfersNote,
-      faqs: uaeFaqIds.slice(0, 3),
+      transfersDetails: e.transfersDetails || undefined,
+      enquiryBandHeading: e.enquiryBandHeading || undefined,
+      faqs: emFaqIds,
       sortOrder: i + 1,
       _status: 'published',
     })
@@ -250,9 +280,10 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     })
   }
 
-  // 5. Packages (4)
+  // 5. Packages (5)
   console.log('[seed] 5. Packages...')
-  for (const pkg of packages) {
+  for (let i = 0; i < packages.length; i++) {
+    const pkg = packages[i]
     const routeIds = pkg.route
       .map((name) => emirateIdByName.get(name))
       .filter((id): id is number => typeof id === 'number')
@@ -267,6 +298,9 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
           : undefined,
       })),
     )
+    const pkgFaqIds = pkg.faqs.length
+      ? await ensureFaqs(payload, 'UAE experiences', pkg.faqs, 400 + i * 10)
+      : uaeFaqIds.slice(0, 3)
 
     await upsertByField(payload, 'packages', 'slug', pkg.slug, {
       title: pkg.title,
@@ -281,22 +315,27 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
       included: pkg.included.map((text) => ({ text })),
       shapedAroundYou: pkg.shapedAroundYou.map((text) => ({ text })),
       price: toCmsPrice(pkg.price),
-      faqs: uaeFaqIds.slice(0, 3),
+      faqs: pkgFaqIds,
       _status: 'published',
     })
   }
 
-  // 6. Tickets (6)
+  // 6. Tickets (21)
   console.log('[seed] 6. Tickets...')
   for (const tk of tickets) {
-    const emirateId = emirateIdByName.get(tk.emirate)
+    const emirateId = emirateIdBySlug.get(tk.emirateSlug || '') || emirateIdByName.get(tk.emirate)
     if (!emirateId) continue
     const imgId = await media.ensureImage(tk.cardImage.url, tk.cardImage.alt)
-    await upsertByField(payload, 'tickets', 'name', tk.title, {
+    await upsertByField(payload, 'tickets', 'slug', tk.slug, {
       name: tk.title,
+      slug: tk.slug,
       emirate: emirateId,
       image: imgId || undefined,
-      price: { priceType: 'onRequest' as const, priceNote: tk.metaLabel },
+      whatsIncluded: (tk.whatsIncluded || []).map((text) => ({ text })),
+      ticketTypes: (tk.ticketTypes || []).map((t) => ({ name: t.name })),
+      price: tk.price
+        ? toCmsPrice(tk.price)
+        : { priceType: 'onRequest' as const, priceNote: tk.metaLabel },
       _status: 'published',
     })
   }
@@ -308,12 +347,19 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     const act = seedActivities[i]
     const emirateId = emirateIdBySlug.get(act.emirateSlug) || dubaiFallbackId
     if (!emirateId) continue
+    const actImgId = await media.ensureImage(
+      img(IMG[act.cardImageKey], act.title, 900).url,
+      act.title,
+    )
     await upsertByField(payload, 'activities', 'slug', act.slug, {
       title: act.title,
       slug: act.slug,
       emirate: emirateId,
       category: act.category,
       shortDescription: act.shortDescription,
+      cardImage: actImgId || undefined,
+      included: act.included.map((text) => ({ text })),
+      ticketTypes: act.ticketTypes,
       price: act.price,
       sortOrder: i + 1,
       featuredOnEmiratePage: i < 6,
@@ -341,15 +387,41 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   }
 
   // 8. Destinations & Holiday Styles (5 standard + bespoke)
+  const styleIdBySlug = new Map<string, number>()
+  for (let i = 0; i < holidayStyles.length; i++) {
+    const st = holidayStyles[i]
+    const imgId = await media.ensureImage(st.heroImage.url, st.heroImage.alt)
+    const stId = await upsertByField(payload, 'holidayStyles', 'slug', st.slug, {
+      title: st.title,
+      slug: st.slug,
+      variant: 'standard',
+      coverImage: imgId || undefined,
+      intro: st.lead,
+      cardNote: st.cardNote,
+      showFilters: st.showFilters ?? true,
+      enquiryBandHeading: st.enquiryBandHeading || undefined,
+      sortOrder: i + 1,
+      _status: 'published',
+    })
+    styleIdBySlug.set(st.slug, stId)
+  }
+
   const destIdsByStyle = new Map<string, number[]>()
   for (const dest of destinations) {
     const imgId = await media.ensureImage(dest.cardImage.url, dest.cardImage.alt)
-    const destId = await upsertByField(payload, 'destinations', 'name', dest.name, {
+    const styleId = styleIdBySlug.get(dest.styleSlug)
+    const destId = await upsertByField(payload, 'destinations', 'slug', dest.slug, {
       name: dest.name,
+      slug: dest.slug,
       image: imgId || undefined,
       shortDescription: dest.shortDescription,
-      bestSeason: dest.cardNote.length <= 40 ? dest.cardNote : '[Best season]',
-      price: { priceType: 'onRequest' as const },
+      longDescription: paragraphsToLexical([dest.longDescription || dest.shortDescription]),
+      included: (dest.included || []).map((text) => ({ text })),
+      bestSeason: dest.bestSeason || (dest.cardNote.length <= 40 ? dest.cardNote : '[Best season]'),
+      tripLength: dest.tripLength || undefined,
+      region: dest.region || undefined,
+      holidayStyles: styleId ? [styleId] : undefined,
+      price: dest.price ? toCmsPrice(dest.price) : { priceType: 'onRequest' as const },
       _status: 'published',
     })
     const list = destIdsByStyle.get(dest.styleSlug) || []
@@ -357,19 +429,14 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     destIdsByStyle.set(dest.styleSlug, list)
   }
 
-  for (let i = 0; i < holidayStyles.length; i++) {
-    const st = holidayStyles[i]
-    const imgId = await media.ensureImage(st.heroImage.url, st.heroImage.alt)
-    await upsertByField(payload, 'holidayStyles', 'slug', st.slug, {
-      title: st.title,
-      slug: st.slug,
-      variant: 'standard',
-      coverImage: imgId || undefined,
-      intro: st.lead,
-      cardNote: st.cardNote,
-      destinations: destIdsByStyle.get(st.slug) || [],
-      sortOrder: i + 1,
-      _status: 'published',
+  for (const st of holidayStyles) {
+    const stId = styleIdBySlug.get(st.slug)
+    if (!stId) continue
+    await payload.update({
+      collection: 'holidayStyles',
+      id: stId,
+      data: { destinations: destIdsByStyle.get(st.slug) || [] },
+      overrideAccess: true,
     })
   }
 
@@ -444,18 +511,18 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     })
   }
 
-  // 12. Partners (6 per group + 6 placeholder records)
+  // 12. Partners (C7 homepage partners + group placeholders)
   console.log('[seed] Seeding partners...')
   const placeholderPartners: Array<{
     name: string
     group: 'Hotels & resorts' | 'Attractions' | 'Airlines & cruise lines' | 'Other'
   }> = [
-    { name: 'GPN', group: 'Hotels & resorts' },
-    { name: 'GDA', group: 'Hotels & resorts' },
-    { name: 'DTTAG', group: 'Hotels & resorts' },
+    { name: 'Global Passenger Network (GPN)', group: 'Other' },
+    { name: 'Global DMC Alliance (GDA)', group: 'Other' },
+    { name: 'Dubai Travel & Tour Agents Group (DTTAG)', group: 'Other' },
     { name: 'Tabby', group: 'Other' },
     { name: 'Tamara', group: 'Other' },
-    { name: 'Partner logo 6', group: 'Hotels & resorts' },
+    { name: '[Partner logo]', group: 'Other' },
   ]
   for (const { name, group } of placeholderPartners) {
     const existing = await payload.find({
@@ -633,6 +700,11 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   await payload.updateGlobal({
     slug: 'form-settings',
     data: {
+      recipients: {
+        leisure: 'uae@ab.tours',
+        outbound: 'uae@ab.tours',
+        b2b: 'uae@ab.tours',
+      },
       replyTimePromise: siteData.replyTimeText,
       quotePlanningOptions,
       budgetLevels: [{ label: 'Budget' }, { label: 'Midrange' }, { label: 'Premium' }],
@@ -651,7 +723,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
         label,
       })),
       thankYouHeading: 'Your trip is in good hands',
-      thankYouText: 'Our team will reply within [response time].',
+      thankYouText: 'Thank you for your enquiry. Our team will review your request and contact you shortly.',
     },
     overrideAccess: true,
   })

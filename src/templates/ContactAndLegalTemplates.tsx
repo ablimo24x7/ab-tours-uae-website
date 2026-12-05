@@ -67,6 +67,10 @@ export function ContactHubTemplate({ site }: { site: SiteData }) {
               <span>Email</span>
               <b>{site.contactDetails.email}</b>
             </div>
+            <div>
+              <span>Office hours</span>
+              <b>[Office hours]</b>
+            </div>
           </div>
         </div>
       </section>

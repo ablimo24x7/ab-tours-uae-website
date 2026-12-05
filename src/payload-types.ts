@@ -2844,7 +2844,7 @@ export interface Package {
    */
   slug: string;
   days: number;
-  style: 'Culture' | 'Family' | 'Desert' | 'Adventure';
+  style: 'Culture' | 'Culture · Heritage' | 'Family' | 'Family · Couples' | 'Shopping' | 'Desert' | 'Adventure';
   /**
    * Emirates in order.
    */
@@ -4284,7 +4284,7 @@ export interface Destination {
    */
   image?: (number | null) | Media;
   /**
-   * 2–3 line description (up to 90 characters).
+   * 2–3 line description (up to 500 characters).
    */
   shortDescription?: string | null;
   /**
@@ -4315,7 +4315,9 @@ export interface Destination {
     | (
         | 'Middle East & Gulf'
         | 'Caucasus & Central Asia'
+        | 'Europe'
         | 'Europe & Mediterranean'
+        | 'Scandinavia'
         | 'Asia'
         | 'Indian Ocean'
         | 'Africa'
@@ -4402,7 +4404,7 @@ export interface B2BService {
   whatWeHandle?:
     | {
         /**
-         * Up to 80 characters.
+         * Up to 200 characters.
          */
         text: string;
         id?: string | null;
@@ -5321,7 +5323,7 @@ export interface Activity {
   highlights?:
     | {
         /**
-         * Up to 80 characters.
+         * Up to 240 characters.
          */
         text: string;
         id?: string | null;
@@ -5333,7 +5335,7 @@ export interface Activity {
   included?:
     | {
         /**
-         * Up to 80 characters.
+         * Up to 240 characters.
          */
         text: string;
         id?: string | null;
@@ -5345,7 +5347,7 @@ export interface Activity {
   ticketTypes?:
     | {
         /**
-         * Up to 50 characters.
+         * Up to 120 characters.
          */
         name: string;
         description?: string | null;
@@ -5355,7 +5357,7 @@ export interface Activity {
   goodToKnow?:
     | {
         /**
-         * Up to 80 characters.
+         * Up to 240 characters.
          */
         text: string;
         id?: string | null;
@@ -6110,7 +6112,7 @@ export interface Ticket {
   whatsIncluded?:
     | {
         /**
-         * Up to 80 characters.
+         * Up to 240 characters.
          */
         text: string;
         id?: string | null;

@@ -2,298 +2,302 @@ export interface SeedActivity {
   slug: string
   title: string
   emirateSlug: string
+  emirateName: string
   category: 'Adventure' | 'Desert' | 'Water' | 'Culture' | 'Family' | 'Attractions' | 'Food'
   shortDescription: string
+  cardImageKey: keyof typeof import('./media').IMG
+  included: string[]
+  ticketTypes: Array<{ name: string }>
   price: { priceType: 'from' | 'onRequest'; amountAED?: number; priceNote?: string }
 }
 
 export const seedActivities: SeedActivity[] = [
   {
-    "slug": "dubai-half-day-city-tour",
-    "title": "Dubai Half Day City Tour",
-    "emirateSlug": "dubai",
-    "category": "Culture",
-    "shortDescription": "Dubai Half Day City Tour in Dubai.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 55,
-      "priceNote": "per person"
-    }
+    slug: "dubai-half-day-city-tour",
+    title: "Dubai Half Day City Tour",
+    emirateSlug: "dubai",
+    emirateName: "Dubai",
+    category: "Culture",
+    shortDescription: "Dubai Half Day City Tour in Dubai.",
+    cardImageKey: "dubai",
+    included: ["Pickup & Drop-off Service | Pick-Up & Drop-Off in an air-conditioned vehicle from Dubai hotels (8:00 - 8:30 AM to 12:30 - 1:00 PM).", "Bastakiya | Visit to the historical place of old Dubai ( 15-20 minutes stop)", "Gold Souk | The famous gold market of Dubai (25-40 minutes stop)", "Jumeirah Mosque | Road trip", "Antique shop | 10-15 minutes stop.", "Burj Al Arab | The Sail-shaped hotel & the world’s only seven-star hotel next to Jumeirah beach (15-20 minutes stop)", "The Palm Island | The Biggest man-made island on earth with incredible beaches, water sports activities, world-class accommodation (road trip)", "Atlantis Hotel | Visit the centrepiece of Palm Island (road trip)", "Mall of Emirates | Enjoy Ski Dubai & finest shopping, dining, and entertainment activities (road trip)", "Burj Khalifa | The World's tallest building, towering  (road trip)"],
+    ticketTypes: [{"name": "Sharing"}],
+    price: {"priceType": "from", "amountAED": 55, "priceNote": "per person"},
   },
   {
-    "slug": "heritage-express",
-    "title": "Heritage Express",
-    "emirateSlug": "dubai",
-    "category": "Culture",
-    "shortDescription": "Heritage Express in Dubai.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 147,
-      "priceNote": "per person"
-    }
+    slug: "heritage-express",
+    title: "Heritage Express",
+    emirateSlug: "dubai",
+    emirateName: "Dubai",
+    category: "Culture",
+    shortDescription: "Heritage Express in Dubai.",
+    cardImageKey: "souk",
+    included: ["Visit the SMCCU reception at Al Seef for guest registration", "Tour starts from Al Seef", "Tour around Old Dubai in our traditional trolley", "Pass by key historical landmarks: Al Fahidi Neighbourhood, Al Seef, Al Fahidi Fort,", "Dubai Abra, Al Shindagha, Etihad Museum - Union House", "Discover the UAE’s history and key Dubai landmarks through live commentary by our Emirati Cultural Ambassador.", "Hop off at Jumeirah Mosque Majlis and the Once Upon a Time Museum for 30 minutes, where you can enjoy Arabic snacks, play indoor games, visit the souvenir shop, and explore a collection of ancient artifacts.", "Return to the centre & the tour ends at Al Seef", "Sharing Tour with Moving Majlis – A Unique Cultural Mobility Experience"],
+    ticketTypes: [{"name": "Culture on Wheels"}],
+    price: {"priceType": "from", "amountAED": 147, "priceNote": "per person"},
   },
   {
-    "slug": "dhow-cruise-creek-al-seef",
-    "title": "Dhow Cruise – Creek / Al Seef",
-    "emirateSlug": "dubai",
-    "category": "Water",
-    "shortDescription": "Dhow Cruise – Creek / Al Seef in Dubai.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 40,
-      "priceNote": "per person"
-    }
+    slug: "dhow-cruise-creek-al-seef",
+    title: "Dhow Cruise – Creek / Al Seef",
+    emirateSlug: "dubai",
+    emirateName: "Dubai",
+    category: "Water",
+    shortDescription: "Dhow Cruise – Creek / Al Seef in Dubai.",
+    cardImageKey: "creek",
+    included: ["2 hours cruising in Dubai Creek - Al Seef area", "Welcome Drink", "International buffet dinner (Veg & non-Veg)", "Soft drinks, Tea, & Coffee", "Light background music", "Tanura Dance Show"],
+    ticketTypes: [{"name": "Direct Reporting"}],
+    price: {"priceType": "from", "amountAED": 40, "priceNote": "per person"},
   },
   {
-    "slug": "dhow-cruise-marina",
-    "title": "Dhow Cruise – Marina",
-    "emirateSlug": "dubai",
-    "category": "Water",
-    "shortDescription": "Dhow Cruise – Marina in Dubai.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 74,
-      "priceNote": "per person"
-    }
+    slug: "dhow-cruise-marina",
+    title: "Dhow Cruise – Marina",
+    emirateSlug: "dubai",
+    emirateName: "Dubai",
+    category: "Water",
+    shortDescription: "Dhow Cruise – Marina in Dubai.",
+    cardImageKey: "creek",
+    included: ["2 hours cruising in Dubai Marina Channel", "Welcome Drink", "International buffet dinner (Veg & non-Veg)", "Soft drinks, Tea, & Coffee", "Light background music", "Tanura Dance Show"],
+    ticketTypes: [{"name": "Direct Reporting"}],
+    price: {"priceType": "from", "amountAED": 74, "priceNote": "per person"},
   },
   {
-    "slug": "desert-safari-with-bbq-dinner",
-    "title": "Desert Safari with BBQ Dinner",
-    "emirateSlug": "dubai",
-    "category": "Desert",
-    "shortDescription": "Desert Safari with BBQ Dinner in Dubai.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 74,
-      "priceNote": "per person"
-    }
+    slug: "desert-safari-with-bbq-dinner-dubai-standard-sic",
+    title: "Desert Safari with BBQ Dinner",
+    emirateSlug: "dubai",
+    emirateName: "Dubai",
+    category: "Desert",
+    shortDescription: "Standard - SIC · Dubai",
+    cardImageKey: "dunes",
+    included: ["Free hotel pickup & drop-off", "4x4 dune bashing", "Sunset views / photography stop", "Camel ride", "Sandboarding", "BBQ dinner buffet (veg & non-veg)", "Belly dance show", "Fire show", "Tanura dance show", "Henna art", "Arabic coffee & dates"],
+    ticketTypes: [{"name": "Standard - SIC"}],
+    price: {"priceType": "from", "amountAED": 74, "priceNote": "per person"},
   },
   {
-    "slug": "desert-safari-with-bbq-dinner-premium-sic",
-    "title": "Desert Safari with BBQ Dinner",
-    "emirateSlug": "dubai",
-    "category": "Desert",
-    "shortDescription": "Desert Safari with BBQ Dinner in Dubai.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 135,
-      "priceNote": "per person"
-    }
+    slug: "desert-safari-with-bbq-dinner-dubai-premium-sic",
+    title: "Desert Safari with BBQ Dinner",
+    emirateSlug: "dubai",
+    emirateName: "Dubai",
+    category: "Desert",
+    shortDescription: "Premium - SIC · Dubai",
+    cardImageKey: "dunes",
+    included: ["Pick up and drop off (4x4 Wheel Drive ) Dubai.", "Dune bashing (Approx. 30 minutes)", "Sunset views with photographic opportunity.", "Camel riding.", "Henna painting.", "5*catering", "Live BBQ.", "Different items of delicious foods", "Live stations", "Freshly baked bread (Naan/Tandoori)", "Comfortable VIP Seating Area (Table & Chair)", "Cozy environment and professional staff.", "Unlimited non-alcoholic refreshments.", "Separate washroom facilities for men and women.", "ENTERTAINMENTS", "Tanura dance (Turkish traditional dance show).", "Belly dance.", "Fire show"],
+    ticketTypes: [{"name": "Premium - SIC"}],
+    price: {"priceType": "from", "amountAED": 135, "priceNote": "per person"},
   },
   {
-    "slug": "jet-ski-experience-dubai-harbour-60-minutes",
-    "title": "Jet Ski Experience Dubai Harbour - 60 Minutes",
-    "emirateSlug": "dubai",
-    "category": "Water",
-    "shortDescription": "Jet Ski Experience Dubai Harbour - 60 Minutes in Dubai.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 199,
-      "priceNote": "per person"
-    }
+    slug: "jet-ski-experience-dubai-harbour-60-minutes",
+    title: "Jet Ski Experience Dubai Harbour - 60 Minutes",
+    emirateSlug: "dubai",
+    emirateName: "Dubai",
+    category: "Water",
+    shortDescription: "Jet Ski Experience Dubai Harbour - 60 Minutes in Dubai.",
+    cardImageKey: "dubaiNight",
+    included: ["30 Minutes experience starting point Dubai Harbour Yacht Club", "High-performance Jet Ski rental (Yamaha/Sea-Doo)", "Safety gear and orientation", "Guided tour with route supervision", "Bottled water", "Access to lockers and changing area (select sites)"],
+    ticketTypes: [{"name": "Standard"}],
+    price: {"priceType": "from", "amountAED": 199, "priceNote": "per person"},
   },
   {
-    "slug": "kayaking",
-    "title": "Kayaking",
-    "emirateSlug": "dubai",
-    "category": "Water",
-    "shortDescription": "Kayaking in Dubai.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 44,
-      "priceNote": "per person"
-    }
+    slug: "kayaking",
+    title: "Kayaking",
+    emirateSlug: "dubai",
+    emirateName: "Dubai",
+    category: "Attractions",
+    shortDescription: "Kayaking in Dubai.",
+    cardImageKey: "uaq",
+    included: ["Enjoy a 30 minutes single Kayak", "Single kayak rental", "Life jacket and paddle", "Brief safety and paddling instruction", "Bottled water", "Locker access"],
+    ticketTypes: [{"name": "Kayak Single - 30 Minutes"}],
+    price: {"priceType": "from", "amountAED": 44, "priceNote": "per person"},
   },
   {
-    "slug": "helicopter-tour-dubai",
-    "title": "Helicopter Tour Dubai",
-    "emirateSlug": "dubai",
-    "category": "Adventure",
-    "shortDescription": "Helicopter Tour Dubai in Dubai.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 635,
-      "priceNote": "per person"
-    }
+    slug: "helicopter-tour-dubai",
+    title: "Helicopter Tour Dubai",
+    emirateSlug: "dubai",
+    emirateName: "Dubai",
+    category: "Adventure",
+    shortDescription: "Helicopter Tour Dubai in Dubai.",
+    cardImageKey: "paraglide",
+    included: ["Safety Briefing", "12 Minute Helicopter Tour", "Refreshment", "Live narration of the tour by the pilot (English Language)", "Kindly present original Passport upon check-in", "Passenger must arrive 45 minutes prior to flight time"],
+    ticketTypes: [{"name": "Helicopter Tour Dubai 12 Minutes (Iconic)"}],
+    price: {"priceType": "from", "amountAED": 635, "priceNote": "per person"},
   },
   {
-    "slug": "hot-air-balloon-flights-exotic-sunrise",
-    "title": "Hot Air Balloon Flights -Exotic Sunrise",
-    "emirateSlug": "dubai",
-    "category": "Desert",
-    "shortDescription": "Hot Air Balloon Flights -Exotic Sunrise in Dubai.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 685,
-      "priceNote": "per person"
-    }
+    slug: "hot-air-balloon-flights-exotic-sunrise",
+    title: "Hot Air Balloon Flights -Exotic Sunrise",
+    emirateSlug: "dubai",
+    emirateName: "Dubai",
+    category: "Adventure",
+    shortDescription: "Hot Air Balloon Flights -Exotic Sunrise in Dubai.",
+    cardImageKey: "balloon",
+    included: ["4x4 return transfers", "Access to a traditional Arabian majlis", "Pre-flight refreshments", "Up to 60-minute hot air balloon flight", "Exotic Buffet breakfast", "Archery Experience", "Camel Ride", "Pilot-signed flight certificate"],
+    ticketTypes: [{"name": "Standard"}],
+    price: {"priceType": "from", "amountAED": 685, "priceNote": "per person"},
   },
   {
-    "slug": "abu-dhabi-city-tour-full-day-sic",
-    "title": "Abu Dhabi City Tour - Full Day - SIC",
-    "emirateSlug": "abu-dhabi",
-    "category": "Culture",
-    "shortDescription": "Abu Dhabi City Tour - Full Day - SIC in Abu Dhabi.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 114,
-      "priceNote": "per person"
-    }
+    slug: "abu-dhabi-city-tour-full-day-sic",
+    title: "Abu Dhabi City Tour - Full Day - SIC",
+    emirateSlug: "abu-dhabi",
+    emirateName: "Abu Dhabi",
+    category: "Culture",
+    shortDescription: "Abu Dhabi City Tour - Full Day - SIC in Abu Dhabi.",
+    cardImageKey: "mosque2",
+    included: ["Guided tour of Abu Dhabi's key attractions, including Sheikh Zayed Grand Mosque, Emirates Palace and Corniche,", "Drive past landmarks such as Yas Island and Ferrari World", "Visit to BAPS Mandir  (CLOSED ON MONDAYS)", "Roundtrip Dubai hotel transfer"],
+    ticketTypes: [{"name": "Standard - SIC"}],
+    price: {"priceType": "from", "amountAED": 114, "priceNote": "per person"},
   },
   {
-    "slug": "desert-safari-with-bbq-dinner-standard-sic",
-    "title": "Desert Safari with BBQ Dinner",
-    "emirateSlug": "abu-dhabi",
-    "category": "Desert",
-    "shortDescription": "Desert Safari with BBQ Dinner in Abu Dhabi.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 70,
-      "priceNote": "per person"
-    }
+    slug: "desert-safari-with-bbq-dinner-abu-dhabi-standard-sic",
+    title: "Desert Safari with BBQ Dinner",
+    emirateSlug: "abu-dhabi",
+    emirateName: "Abu Dhabi",
+    category: "Desert",
+    shortDescription: "Standard - SIC · Abu Dhabi",
+    cardImageKey: "dunes",
+    included: ["Free hotel pickup & drop-off", "4x4 dune bashing", "Sunset views / photography stop", "Camel ride", "Sandboarding", "Normal floor sitting area", "BBQ dinner buffet (veg & non-veg)", "Two time slots (Starter/ Dinner)", "Belly dance show", "Fire show", "Tanura dance show", "Henna art", "Arabic coffee & dates"],
+    ticketTypes: [{"name": "Standard - SIC"}],
+    price: {"priceType": "from", "amountAED": 70, "priceNote": "per person"},
   },
   {
-    "slug": "desert-safari-with-bbq-dinner-premium-sic-13",
-    "title": "Desert Safari with BBQ Dinner",
-    "emirateSlug": "abu-dhabi",
-    "category": "Desert",
-    "shortDescription": "Desert Safari with BBQ Dinner in Abu Dhabi.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 185,
-      "priceNote": "per person"
-    }
+    slug: "desert-safari-with-bbq-dinner-abu-dhabi-premium-sic",
+    title: "Desert Safari with BBQ Dinner",
+    emirateSlug: "abu-dhabi",
+    emirateName: "Abu Dhabi",
+    category: "Desert",
+    shortDescription: "Premium - SIC · Abu Dhabi",
+    cardImageKey: "dunes",
+    included: ["Pick up and drop off by 4x4 vehicles (Land Cruiser, Toyota Sequoia, or Nissan Patrol).", "45 minutes of dune bashing.", "Visit to a camel farm.", "Photo stop in the dunes.", "Desert Camp (Shared Basis)", "Camel riding.", "Sandboarding.", "Henna painting.", "Photo opportunity with a falcon (subject to availability).", "Try out traditional Arabian attire.", "BBQ buffet dinner.", "Assorted soft drinks, water, tea, and coffee.", "Belly dancing show.(Belly dance will not be available during the month of Ramadan.)", "Sufi Dance Show. (Available during Ramadan month instead of Belly dance)", "Tanura dance performance.", "Fire Show.", "Shisha Experience.", "Star gazing."],
+    ticketTypes: [{"name": "Premium - SIC"}],
+    price: {"priceType": "from", "amountAED": 185, "priceNote": "per person"},
   },
   {
-    "slug": "yellow-boats",
-    "title": "Yellow Boats",
-    "emirateSlug": "abu-dhabi",
-    "category": "Attractions",
-    "shortDescription": "Yellow Boats in Abu Dhabi.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 157,
-      "priceNote": "per person"
-    }
+    slug: "yellow-boats",
+    title: "Yellow Boats",
+    emirateSlug: "abu-dhabi",
+    emirateName: "Abu Dhabi",
+    category: "Attractions",
+    shortDescription: "Yellow Boats in Abu Dhabi.",
+    cardImageKey: "creek",
+    included: ["Thrilling Boat Ride", "Photo Opportunity", "Life Jackets", "Water Bottle"],
+    ticketTypes: [{"name": "(60 Minutes) Corniche Tour"}],
+    price: {"priceType": "from", "amountAED": 157, "priceNote": "per person"},
   },
   {
-    "slug": "jet-ski-experience-in-abu-dhabi",
-    "title": "Jet ski Experience in Abu Dhabi",
-    "emirateSlug": "abu-dhabi",
-    "category": "Water",
-    "shortDescription": "Jet ski Experience in Abu Dhabi in Abu Dhabi.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 180,
-      "priceNote": "per person"
-    }
+    slug: "jet-ski-experience-in-abu-dhabi",
+    title: "Jet ski Experience in Abu Dhabi",
+    emirateSlug: "abu-dhabi",
+    emirateName: "Abu Dhabi",
+    category: "Water",
+    shortDescription: "Jet ski Experience in Abu Dhabi in Abu Dhabi.",
+    cardImageKey: "dubaiNight",
+    included: ["20 Min Experience", "High-performance Jet Ski rental (Yamaha/Sea-Doo)", "Safety gear and orientation", "Guided tour with route supervision", "Bottled water", "Access to lockers and changing area (select sites)"],
+    ticketTypes: [{"name": "Jet Ski 20 Minutes, Morning Ride at Abu Dhabi Corniche & Lulu Island"}],
+    price: {"priceType": "from", "amountAED": 180, "priceNote": "per person"},
   },
   {
-    "slug": "rose-royale-mega-yacht-dinner-cruise",
-    "title": "Rose Royale Mega Yacht Dinner Cruise",
-    "emirateSlug": "abu-dhabi",
-    "category": "Water",
-    "shortDescription": "Rose Royale Mega Yacht Dinner Cruise in Abu Dhabi.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 265,
-      "priceNote": "per person"
-    }
+    slug: "rose-royale-mega-yacht-dinner-cruise",
+    title: "Rose Royale Mega Yacht Dinner Cruise",
+    emirateSlug: "abu-dhabi",
+    emirateName: "Abu Dhabi",
+    category: "Water",
+    shortDescription: "Rose Royale Mega Yacht Dinner Cruise in Abu Dhabi.",
+    cardImageKey: "yacht",
+    included: ["Cruise to Yas Bay, Etihad Arena, W Hotel, and Aldar HQ.", "Food and beverages onboard", "International Buffet Menu with Live Cooking Stations", "Multiple Entertainment Decks"],
+    ticketTypes: [{"name": "Standard"}],
+    price: {"priceType": "from", "amountAED": 265, "priceNote": "per person"},
   },
   {
-    "slug": "kayaking-experience-in-abu-dhabi",
-    "title": "Kayaking Experience in Abu Dhabi",
-    "emirateSlug": "dubai",
-    "category": "Water",
-    "shortDescription": "Kayaking Experience in Abu Dhabi in Dubai.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 72,
-      "priceNote": "per person"
-    }
+    slug: "kayaking-experience-in-abu-dhabi",
+    title: "Kayaking Experience in Abu Dhabi",
+    emirateSlug: "abu-dhabi",
+    emirateName: "Abu Dhabi",
+    category: "Culture",
+    shortDescription: "Kayaking Experience in Abu Dhabi in Abu Dhabi.",
+    cardImageKey: "uaq",
+    included: ["Enjoy a 30 minute Kayak", "Life jacket and paddle", "Brief safety and paddling instruction", "Bottled water", "Locker access"],
+    ticketTypes: [{"name": "Single Kayak Experience - 30 Minutes"}],
+    price: {"priceType": "from", "amountAED": 72, "priceNote": "per person"},
   },
   {
-    "slug": "donut-ride-abu-dhabi-15min",
-    "title": "Donut Ride Abu Dhabi 15min",
-    "emirateSlug": "abu-dhabi",
-    "category": "Attractions",
-    "shortDescription": "Donut Ride Abu Dhabi 15min in Abu Dhabi.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 85,
-      "priceNote": "per person"
-    }
+    slug: "donut-ride-abu-dhabi-15min",
+    title: "Donut Ride Abu Dhabi 15min",
+    emirateSlug: "abu-dhabi",
+    emirateName: "Abu Dhabi",
+    category: "Water",
+    shortDescription: "Donut Ride Abu Dhabi 15min in Abu Dhabi.",
+    cardImageKey: "jetski",
+    included: ["15-minute Donut Ride session", "Life jackets for all participants", "Professional safety instructions before departures", "Daily operating hours from 08:00 to 18:30"],
+    ticketTypes: [{"name": "Donut Ride - 15 min (up to 2 pax)"}],
+    price: {"priceType": "from", "amountAED": 85, "priceNote": "per person (min. 02 Pax)"},
   },
   {
-    "slug": "banana-boat-abu-dhabi",
-    "title": "Banana Boat Abu Dhabi",
-    "emirateSlug": "abu-dhabi",
-    "category": "Attractions",
-    "shortDescription": "Banana Boat Abu Dhabi in Abu Dhabi.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 85,
-      "priceNote": "per person"
-    }
+    slug: "banana-boat-abu-dhabi",
+    title: "Banana Boat Abu Dhabi",
+    emirateSlug: "abu-dhabi",
+    emirateName: "Abu Dhabi",
+    category: "Water",
+    shortDescription: "Banana Boat Abu Dhabi in Abu Dhabi.",
+    cardImageKey: "jetski",
+    included: ["15-minute Banana Boat Ride", "Life jackets for all participants", "Professional safety instructions before departure", "Daily operating hours from 08:00 to 18:30"],
+    ticketTypes: [{"name": "Banana Boat Ride - 15 min (up to 2 pax)"}],
+    price: {"priceType": "from", "amountAED": 85, "priceNote": "per person (min. 02 Pax)"},
   },
   {
-    "slug": "jet-ski-abu-dhabi-corniche-30-min",
-    "title": "Jet Ski Abu Dhabi Corniche 30 min",
-    "emirateSlug": "abu-dhabi",
-    "category": "Water",
-    "shortDescription": "Jet Ski Abu Dhabi Corniche 30 min in Abu Dhabi.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 178,
-      "priceNote": "per person"
-    }
+    slug: "jet-ski-abu-dhabi-corniche-30-min",
+    title: "Jet Ski Abu Dhabi Corniche 30 min",
+    emirateSlug: "abu-dhabi",
+    emirateName: "Abu Dhabi",
+    category: "Water",
+    shortDescription: "Jet Ski Abu Dhabi Corniche 30 min in Abu Dhabi.",
+    cardImageKey: "dubaiNight",
+    included: ["30-minute guided Jet ski in Abu Dhabi experience", "High-performance Yamaha watercraft rental", "Safety gear, including mandatory life jackets", "Professional orientation and supervised route guidance", "Bottled water for refreshment", "Access to lockers and changing facilities at select a"],
+    ticketTypes: [{"name": "Jet Ski Adventures 30 Minutes Morning Ride"}],
+    price: {"priceType": "from", "amountAED": 178, "priceNote": "per person"},
   },
   {
-    "slug": "desert-safari-with-dinner-in-ras-al-khaimah",
-    "title": "Desert Safari with Dinner In Ras Al Khaimah",
-    "emirateSlug": "ras-al-khaimah",
-    "category": "Desert",
-    "shortDescription": "Desert Safari with Dinner In Ras Al Khaimah in Ras Al Khaimah.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 140,
-      "priceNote": "per person"
-    }
+    slug: "desert-safari-with-dinner-in-ras-al-khaimah",
+    title: "Desert Safari with Dinner In Ras Al Khaimah",
+    emirateSlug: "ras-al-khaimah",
+    emirateName: "Ras Al Khaimah",
+    category: "Desert",
+    shortDescription: "Desert Safari with Dinner In Ras Al Khaimah in Ras Al Khaimah.",
+    cardImageKey: "dunes",
+    included: ["Pickup and drop-off from RAK hotels on a shared basis", "Evening desert safari in a 4x4 vehicle", "Dune bashing experience with a professional safari driver", "Sunset photography stop (subject to weather conditions)", "Sandboarding", "Short camel ride", "Henna painting", "Arabic coffee, tea and dates", "Unlimited water and soft drinks at the camp", "BBQ buffet dinner with vegetarian and non-vegetarian options", "Live entertainment, including Tanura dance, belly dance and fire show (subject to availability)"],
+    ticketTypes: [{"name": "Standard - SIC"}],
+    price: {"priceType": "from", "amountAED": 140, "priceNote": "per person"},
   },
   {
-    "slug": "hot-air-balloon-ras-al-khaimah",
-    "title": "HOT AIR BALLOON RAS AL KHAIMAH",
-    "emirateSlug": "ras-al-khaimah",
-    "category": "Desert",
-    "shortDescription": "HOT AIR BALLOON RAS AL KHAIMAH in Ras Al Khaimah.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 1150,
-      "priceNote": "per person"
-    }
+    slug: "hot-air-balloon-ras-al-khaimah",
+    title: "Hot Air Balloon Ras Al Khaimah",
+    emirateSlug: "ras-al-khaimah",
+    emirateName: "Ras Al Khaimah",
+    category: "Adventure",
+    shortDescription: "Hot Air Balloon Ras Al Khaimah in Ras Al Khaimah.",
+    cardImageKey: "balloon",
+    included: ["Free transportation within the UAE (excluding Abu Dhabi & Al Ain) – Pickup arranged after booking", "Pre-flight tea, coffee & cookies", "Safety briefing by your pilot prior to launch (with great photo opportunities at the inflation)", "50~60 minute balloon flight", "Bubbles (optional) and light refreshments upon landing", "Fun, short stories about ballooning from your pilot", "Souvenir flight certificate signed by your pilot", "Group photo with your pilot (delivered post-flight)", "Short desert safari with (optional) dune bashing (~20 mins)", "We return you to your hotel, car, or original pickup point"],
+    ticketTypes: [{"name": "Standard"}],
+    price: {"priceType": "from", "amountAED": 1150, "priceNote": "per person"},
   },
   {
-    "slug": "g-force-aerobatic-flight",
-    "title": "G-force Aerobatic Flight",
-    "emirateSlug": "ras-al-khaimah",
-    "category": "Attractions",
-    "shortDescription": "G-force Aerobatic Flight in Ras Al Khaimah.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 4730,
-      "priceNote": "per person"
-    }
+    slug: "g-force-aerobatic-flight",
+    title: "G-force Aerobatic Flight",
+    emirateSlug: "ras-al-khaimah",
+    emirateName: "Ras Al Khaimah",
+    category: "Adventure",
+    shortDescription: "G-force Aerobatic Flight in Ras Al Khaimah.",
+    cardImageKey: "paraglide",
+    included: ["Thrilling 20-Minute Aerobatic Flight above the stunning Ras Al Khaimah coastline", "Comprehensive pilot briefing including flight suit and helmet fitting", "Enjoy an exhilarating Aerobatic routine with our highly experienced pilots; featuring", "staggering roll and climb rates at speeds up to 400KPH and real face-pulling G-Forces", "Take in breathtaking 360-degree panoramic views of Ras Al Khaimah's stunning", "coastline - mountains and desert; creating an unforgettable adventure", "Souvenir flight certificate"],
+    ticketTypes: [{"name": "Standard"}],
+    price: {"priceType": "from", "amountAED": 4730, "priceNote": "per person"},
   },
   {
-    "slug": "house-of-pearls",
-    "title": "House of Pearls",
-    "emirateSlug": "ras-al-khaimah",
-    "category": "Attractions",
-    "shortDescription": "House of Pearls in Ras Al Khaimah.",
-    "price": {
-      "priceType": "from",
-      "amountAED": 210,
-      "priceNote": "per person"
-    }
-  }
+    slug: "house-of-pearls",
+    title: "House of Pearls",
+    emirateSlug: "ras-al-khaimah",
+    emirateName: "Ras Al Khaimah",
+    category: "Culture",
+    shortDescription: "House of Pearls in Ras Al Khaimah.",
+    cardImageKey: "camelsBeach",
+    included: ["Entry ticket", "Scenic boat ride to the House of Pearls", "Guided tour inside the House of Pearls", "Live oyster-opening demonstration — watch pearls being extracted", "Visit to the Pearl Museum", "Discover fascinating facts about the Pearl Trader and the Captain’s Chest Box."],
+    ticketTypes: [{"name": "Standard Entry Ticket"}],
+    price: {"priceType": "from", "amountAED": 210, "priceNote": "per person (minimum 2 pax)"},
+  },
 ]

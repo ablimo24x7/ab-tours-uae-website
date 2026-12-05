@@ -1,59 +1,5 @@
-import type { PackageDayItem, PackageItem } from '../types'
+import type { PackageItem } from '../types'
 import { IMG, img } from './media'
-
-const DAYS: PackageDayItem[] = [
-  {
-    place: 'Dubai',
-    title: 'Arrive and settle in',
-    text: 'Met at the airport by AB Transport and taken to your hotel.',
-    image: img(IMG.dubaiNight, 'Dubai skyline at night', 1200),
-  },
-  {
-    place: 'Dubai',
-    title: 'Old Dubai and the creek',
-    text: 'Wind-tower houses, an abra crossing and the souks with a local guide.',
-    image: img(IMG.souk, 'Dubai spice and gold souks', 1200),
-  },
-  {
-    place: 'Dubai',
-    title: 'Into the desert',
-    text: 'Afternoon dune drive, sunset and dinner at a desert camp.',
-    image: img(IMG.dunes, 'Dubai desert dunes', 1200),
-  },
-  {
-    place: 'Abu Dhabi',
-    title: 'The capital',
-    text: 'Sheikh Zayed Grand Mosque and the Saadiyat cultural district.',
-    image: img(IMG.mosque, 'Sheikh Zayed Grand Mosque', 1200),
-  },
-  {
-    place: 'Sharjah',
-    title: 'Heritage and museums',
-    text: 'Sharjah’s heritage area and museums at an easy pace.',
-    image: img(IMG.sharjah, 'Sharjah heritage area', 1200),
-  },
-  {
-    place: 'Ras Al Khaimah',
-    title: 'Mountain day',
-    text: 'The roads and viewpoints of Jebel Jais.',
-    image: img(IMG.jais, 'Jebel Jais mountains', 1200),
-  },
-  {
-    place: 'Dubai',
-    title: 'Departure',
-    text: 'Transfer to the airport with AB Transport.',
-  },
-]
-
-const buildItinerary = (daysCount: number): PackageDayItem[] =>
-  daysCount === 7 ? DAYS : [...DAYS.slice(0, daysCount - 1), DAYS[6]]
-
-const sharedIncluded = [
-  '[Hotel nights]',
-  'Transfers by AB Transport',
-  '[Guided visits]',
-  '[Meals]',
-]
 
 const sharedShaped = [
   'Change dates or pace',
@@ -62,85 +8,113 @@ const sharedShaped = [
   'Private or small group',
 ]
 
-const sharedFaqs = [
-  {
-    question: 'Can I change the dates or hotels?',
-    answer: '[Answer from the CMS — short and clear.]',
-  },
-  {
-    question: 'Is it private or shared?',
-    answer: '[Answer from the CMS — short and clear.]',
-  },
-  {
-    question: 'Do you help with the UAE visa?',
-    answer: '[Answer from the CMS — short and clear.]',
-  },
-]
-
 export const packages: PackageItem[] = [
   {
-    slug: '7-day-uae-highlights',
-    title: '7-Day UAE Highlights',
-    days: 7,
-    style: 'Culture',
-    cardImage: img(IMG.dubai, '7-Day UAE Highlights', 1800),
-    route: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ras Al Khaimah'],
-    intro:
-      'Four emirates in a week: city, capital, culture and mountains, at a comfortable pace.',
-    summary:
-      '[Short summary: who this package suits, what it covers and how our team adjusts it.]',
-    price: { priceType: 'on_request' },
-    itinerary: buildItinerary(7),
-    included: sharedIncluded,
-    shapedAroundYou: sharedShaped,
-    faqs: sharedFaqs,
-  },
-  {
-    slug: '5-day-dubai-abu-dhabi-family',
-    title: 'Dubai & Abu Dhabi for Families',
+    slug: "dubai-shopping-escape",
+    title: "Dubai Shopping Escape",
     days: 5,
-    style: 'Family',
-    cardImage: img(IMG.burjArab, 'Dubai & Abu Dhabi for Families', 1800),
-    route: ['Dubai', 'Abu Dhabi'],
-    intro: 'Beaches, theme parks and short, easy days built around children.',
-    summary:
-      '[Short summary: who this package suits, what it covers and how our team adjusts it.]',
-    price: { priceType: 'on_request' },
-    itinerary: buildItinerary(5),
-    included: sharedIncluded,
+    style: "Shopping",
+    cardImage: img(IMG.dubaiNight, "Dubai Shopping Escape", 1800),
+    route: ["Dubai"],
+    intro: "Immerse yourself in Dubai’s world-class retail scene—from luxury fashion and outlet bargains to curated mall experiences and VAT refund support.",
+    summary: "Ideal for style-conscious travelers and families, this 5-day Dubai luxury shopping getaway pairs VIP airport transfers,express check-in, and VAT refund assistance with curated access to Fashion Avenue, Mall of the Emirates, Ski Dubai, and Global Village. Our local Dubai specialists can tailor every detail—from private chauffeurs and fine dining to Burj Khalifa tickets—to suit your style, budget, and travel dates.",
+    price: {"priceType": "on_request", "unit": "From USD 434* per person on twin sharing basis"},
+    itinerary: [
+      { place: "Dubai", title: "Arrival in Dubai", text: "Upon arrival at Dubai International Airport, guests are greeted by a dedicated representative and transferred via private vehicle to their selected hotel. Express check-in is arranged to ensure a smooth and efficient arrival experience. The remainder of the day is at leisure, with the option to visit Dubai Mall for an introductory retail immersion and a first glimpse of the city’s luxury landscape. Overnight stay in Dubai.", image: img(IMG.dubai, "Arrival in Dubai", 1200) },
+      { place: "Dubai", title: "Mall of the Emirates & Luxury Retail", text: "Guests begin the day with entry to Ski Dubai, choosing between the Snow Park or Slope Pass for a refreshing indoor adventure. This is followed by a curated walkthrough of high-end designer boutiques including Chanel, Gucci, and Louis Vuitton, enhanced by a pre-arranged personal shopper session. For those seeking a refined culinary break, lunch can be arranged at Emporio Armani Caffè. Overnight stay in Dubai.", image: img(IMG.dubaiNight, "Mall of the Emirates & Luxury Retail", 1200) },
+      { place: "Dubai", title: "Premium Mall Circuit", text: "The itinerary continues with a full-day exploration of Dubai Mall, featuring Fashion Avenue, Galeries Lafayette, and Bloomingdale’s—offering a comprehensive luxury retail experience. Optional enhancements include access to Dubai Aquarium or the At The Top observation deck at Burj Khalifa. In the evening, guests may unwind at City Walk, known for its boutique shopping, upscale dining, and vibrant atmosphere. Overnight stay in Dubai.", image: img(IMG.dubaiNight, "Premium Mall Circuit", 1200) },
+      { place: "Dubai", title: "Outlet & Global Retail Experience", text: "Morning free for leisure or Shopping. In the evening, the itinerary shifts to Global Village, showcasing international retail pavilions, cultural exhibits, and diverse culinary offerings. Alternatively, guests may revisit Mall of the Emirates or explore Dubai Festival City for additional shopping and entertainment options. Overnight stay in Dubai.", image: img(IMG.dubaiNight, "Outlet & Global Retail Experience", 1200) },
+      { place: "Dubai", title: "Departure from Dubai", text: "Following breakfast at the hotel, guests receive VAT refund assistance before being transferred privately to Dubai International Airport for their onward journey." },
+    ],
+    included: ["Hotel accommodation", "Daily breakfast", "Private airport transfers (arrival & departure)", "Sightseeing tours (SIC basis unless stated):", "Ski Dubai entry.", "Dubai Mall", "Global Village", "VAT refund assistance.", "Travel Insurance"],
     shapedAroundYou: sharedShaped,
-    faqs: sharedFaqs,
+    faqs: [{"question": "Can I change the dates or hotels?", "answer": "Yes. All AB Tours packages are fully flexible—you can customize your travel dates, extend your stay, or upgrade and swap hotels across our partner properties in Dubai to match your budget and preferred location."}, {"question": "Is it private or shared?", "answer": "This itinerary includes private airport transfers and personalized retail arrangements for your group, while select attraction entries (such as Ski Dubai and Global Village) are shared public venues. Private chauffeur standby and exclusive guided tours can also be added upon request."}, {"question": "Do you help with the UAE visa?", "answer": "Yes. Our Dubai team provides full UAE tourist visa processing and assistance—just share your passport copy and travel dates, and we will handle the application and requirements smoothly ahead of your trip."}],
   },
   {
-    slug: '4-day-desert-and-heritage',
-    title: 'Desert & Heritage Escape',
-    days: 4,
-    style: 'Desert',
-    cardImage: img(IMG.desert, 'Desert & Heritage Escape', 1800),
-    route: ['Dubai', 'Al Ain'],
-    intro: 'Dunes, a desert camp and the oasis town of Al Ain.',
-    summary:
-      '[Short summary: who this package suits, what it covers and how our team adjusts it.]',
-    price: { priceType: 'on_request' },
-    itinerary: buildItinerary(4),
-    included: sharedIncluded,
+    slug: "dubai-shopping-heritage-experience",
+    title: "Dubai Shopping & Heritage Experience",
+    days: 5,
+    style: "Family · Couples",
+    cardImage: img(IMG.souk, "Dubai Shopping & Heritage Experience", 1800),
+    route: ["Dubai"],
+    intro: "Uncover Dubai’s irresistible mix of world-class shopping, rich cultural heritage, and thrilling experiences—all seamlessly packaged into a high-impact itinerary designed to captivate, convert, and deliver exceptional value.",
+    summary: "Ideal for first-time visitors, couples, and families wanting a balanced Dubai trip, this 5-day package covers private airport transfers, Al Seef tastings, a dhow cruise dinner, Ski Dubai, personal luxury shopping, a city tour, a desert safari, outlet and mall visits, Global Village, and VAT refund support. Our Dubai specialists can tailor hotels, pacing, and add-ons—including Burj Khalifa and Sky Views—to suit your dates and budget.",
+    price: {"priceType": "on_request", "unit": "From USD 443* per person on twin sharing basis"},
+    itinerary: [
+      { place: "Dubai", title: "Arrival & Cultural Immersion", text: "Upon arrival at Dubai International Airport, guests are welcomed and transferred via private vehicle to their selected hotel for check-in and leisure time. In the evening, guests visit the Al Seef heritage district, featuring Emirati street food tastings and cultural storytelling. The experience continues with a traditional dhow cruise dinner, offering panoramic nighttime views of Dubai’s skyline. Overnight stay in Dubai.", image: img(IMG.dubai, "Arrival & Cultural Immersion", 1200) },
+      { place: "Dubai", title: "Indoor Adventure & Luxury Retail", text: "The day begins with an immersive visit to Ski Dubai, where guests may choose between the Snow Park or Slope Pass experience. This is followed by a curated luxury retail walkthrough led by a personal shopper, highlighting flagship boutiques including Chanel, Gucci, and Louis Vuitton. Overnight stay in Dubai.", image: img(IMG.dubaiNight, "Indoor Adventure & Luxury Retail", 1200) },
+      { place: "Dubai", title: "Heritage Discovery & Desert Safari", text: "Guests embark on a half-day guided city tour, including visits to the Dubai Gold Souk and other historic landmarks. In the evening, a premium desert safari experience awaits—featuring dune bashing, sandboarding, camel rides, and a traditional BBQ dinner under the stars in a Bedouin-style camp. Overnight stay in Dubai.", image: img(IMG.dunes, "Heritage Discovery & Desert Safari", 1200) },
+      { place: "Dubai", title: "Value Shopping & Global Village Showcase", text: "The morning is dedicated to outlet shopping at The Outlet Village, offering premium brands at attractive rates. Optional visits to Sky Views Observatory is  available for added experiential depth Or  In the afternoon, guests explore Dubai Mall’s Fashion Avenue, Dubai Aquarium, and may opt for the At The Top experience at Burj Khalifa. The day concludes with a visit to Global Village, featuring international retail, cultural pavilions, and live entertainment. Overnight stay in Dubai.", image: img(IMG.dubaiNight, "Value Shopping & Global Village Showcase", 1200) },
+      { place: "Dubai", title: "Departure & VAT Refund Support", text: "Following breakfast at the hotel, guests receive assistance with VAT refund procedures before being transferred privately to Dubai International Airport for onward travel." },
+    ],
+    included: ["Hotel accommodation", "Daily breakfast", "Private airport transfers", "Sightseeing tours (SIC basis unless stated)", "Dhow Cruise Dinner at Al Seef", "Ski Dubai entry", "Desert Safari with BBQ Dinner", "Dubai Half-day City Tour with Visit to Dubai Gold Souk", "Global Village entry", "Travel Insurance"],
     shapedAroundYou: sharedShaped,
-    faqs: sharedFaqs,
+    faqs: [{"question": "Can I change the dates or hotels?", "answer": "Yes. All AB Tours packages are fully customizable—you can adjust your travel dates, extend your stay, or upgrade and switch hotels across our partner properties in Dubai to match your budget and preferred location."}, {"question": "Is it private or shared?", "answer": "This package combines private airport transfers, a private city tour, and personalized shopping arrangements with shared public venues and group experiences (such as Ski Dubai, the dhow cruise dinner, desert safari, and Global Village).Private vehicles and exclusive guides for all activities can be arranged upon request."}, {"question": "Do you help with the UAE visa?", "answer": "Yes. Our Dubai team provides full UAE tourist visa processing and assistance—just share your passport copy and travel dates, and we will handle the application and requirements smoothly ahead of your trip."}],
   },
   {
-    slug: '6-day-east-coast-and-mountains',
-    title: 'East Coast & Mountains',
+    slug: "family-fun-in-the-emirate",
+    title: "Family Fun in the Emirate",
+    days: 5,
+    style: "Family",
+    cardImage: img(IMG.familyBeach, "Family Fun in the Emirate", 1800),
+    route: ["Dubai", "Abu Dhabi"],
+    intro: "A playful, memory-making itinerary designed for families with children—blending interactive attractions, wildlife encounters, and cultural touchpoints across Dubai and Abu Dhabi.",
+    summary: "Ideal for families with children and multi-generational groups, this 5-day UAE trip covers private airport transfers, Dubai Parks and Resorts (Motiongate or LEGOLAND), Dubai Miracle Garden, an Abu Dhabi day trip to Louvre Abu Dhabi and Emirates Park Zoo, and VAT refund support. Our Dubai specialists can adjust hotels, pacing, and add-ons—like Dubai Safari Park or Warner Bros. World—to fit your dates and budget.",
+    price: {"priceType": "on_request", "unit": "From USD 586* per person on twin sharing basis"},
+    itinerary: [
+      { place: "Dubai", title: "Arrival & Leisure", text: "Upon arrival at Dubai International airport, guests will be welcomed with a private airport transfer followed by hotel check-in. In the evening, an optional visit to Dubai Festival City offers waterfront dining and the captivating IMAGINE light and water show. Overnight stay in Dubai.", image: img(IMG.dubai, "Arrival & Leisure", 1200) },
+      { place: "Dubai", title: "Dubai Parks & Resorts Adventure", text: "Enjoy full-day access to either Motiongate Dubai or LEGOLAND Dubai, offering immersive entertainment for all ages. Overnight stay in Dubai.", image: img(IMG.garden, "Dubai Parks & Resorts Adventure", 1200) },
+      { place: "Dubai", title: "Wildlife & Wonder", text: "Begin the day with an optional guided tram tour at Dubai Safari Park. In the afternoon, explore the vibrant displays at Dubai Miracle Garden. Overnight stay in Dubai.", image: img(IMG.garden, "Wildlife & Wonder", 1200) },
+      { place: "Dubai", title: "Abu Dhabi Excursion", text: "Embark on a day trip to Abu Dhabi, featuring visits to the Louvre Abu Dhabi and Emirates Park Zoo. Guests may opt to upgrade their experience with entry to Warner Bros. World. Overnight stay in Dubai.", image: img(IMG.mosque, "Abu Dhabi Excursion", 1200) },
+      { place: "Dubai", title: "Departure", text: "Following breakfast, guests will receive assistance with VAT refund procedures before their private airport transfer." },
+    ],
+    included: ["4 nights hotel accommodation with breakfast", "Private airport transfers (arrival & departure)", "Full-day Dubai Parks & Resorts entry with private transfers", "Miracle Garden entry with private transfers", "Abu Dhabi day trip with Louvre & Emirates Park Zoo", "Travel Insurance", "VAT refund assistance"],
+    shapedAroundYou: sharedShaped,
+    faqs: [{"question": "Can I change the dates or hotels?", "answer": "Yes. All AB Tours family packages are flexible—you can adjust your travel dates, extend your stay, or upgrade to family suites and connecting rooms across our partner hotels in Dubai to suit your schedule and budget."}, {"question": "Is it private or shared?", "answer": "All airport transfers and your full-day Abu Dhabi excursion are private for your family, while theme parks, gardens, and attractions (Motiongate, LEGOLAND, Miracle Garden, Louvre Abu Dhabi, and Emirates Park Zoo) are shared public venues. Private round-trip transfers for all Dubai attractions can also be added upon request."}, {"question": "Do you help with the UAE visa?", "answer": "Yes. Our Dubai team provides full UAE tourist visa processing and assistance—just share your passport copy and travel dates, and we will handle the application and requirements smoothly ahead of your trip."}],
+  },
+  {
+    slug: "heritage-trails-of-the-emirates",
+    title: "Heritage Trails of the Emirates",
     days: 6,
-    style: 'Adventure',
-    cardImage: img(IMG.fujairah, 'East Coast & Mountains', 1800),
-    route: ['Dubai', 'Ras Al Khaimah', 'Fujairah'],
-    intro: 'Mountain drives, quiet beaches and clear water on the east coast.',
-    summary:
-      '[Short summary: who this package suits, what it covers and how our team adjusts it.]',
-    price: { priceType: 'on_request' },
-    itinerary: buildItinerary(6),
-    included: sharedIncluded,
+    style: "Culture · Heritage",
+    cardImage: img(IMG.sharjah, "Heritage Trails of the Emirates", 1800),
+    route: ["Dubai", "Sharjah", "Al Ain"],
+    intro: "A curated journey through the UAE’s cultural heartlands—featuring Emirati traditions, historic architecture, and UNESCO-recognized sites across Dubai, Sharjah, and Al Ain.",
+    summary: "Ideal for culture and history enthusiasts, this 6-day UAE heritage itinerary covers private airport transfers, Al Seef street food tastings, an Old Dubai tour (including the newly restored Al Fahidi Fort Museum), full-day cultural excursions to Sharjah and Al Ain, a traditional desert safari, and VAT refund support. Our Dubai specialists can adjust hotels, pacing,and add-ons—like Dubai Frame tickets or private guides—to suit your dates and budget.",
+    price: {"priceType": "on_request", "unit": "From USD 566* per person on twin sharing basis"},
+    itinerary: [
+      { place: "Dubai", title: "Arrival & Creekside Welcome", text: "Upon arrival at Dubai International airport, guests will be met with a private transfer and assisted with hotel check-in. In the evening, enjoy a leisurely walk through Al Seef, featuring authentic Emirati street food tastings. Overnight stay in Dubai.", image: img(IMG.souk, "Arrival & Creekside Welcome", 1200) },
+      { place: "Dubai", title: "Dubai Heritage Circuit", text: "Embark on a guided cultural tour including Dubai Museum, Al Fahidi Historical District, and the Gold Souk. An optional visit to Dubai Frame is available for panoramic city views. Overnight stay in Dubai.", image: img(IMG.souk, "Dubai Heritage Circuit", 1200) },
+      { place: "Dubai", title: "Sharjah Cultural Capital", text: "Full-day excursion to Sharjah with visits to the Museum of Islamic Civilization, Heart of Sharjah heritage area, and Souq Al Arsah. Overnight stay in Dubai.", image: img(IMG.sharjah, "Sharjah Cultural Capital", 1200) },
+      { place: "Dubai", title: "Al Ain Oasis & Forts", text: "Discover the heritage of Al Ain with stops at Al Jahili Fort, the lush Al Ain Oasis, and the traditional camel market. Overnight stay in Dubai.", image: img(IMG.alain, "Al Ain Oasis & Forts", 1200) },
+      { place: "Dubai", title: "Desert Traditions", text: "Experience an evening desert safari featuring falconry demonstrations, henna art, and a traditional BBQ dinner in a Bedouin-style camp. Overnight stay in Dubai.", image: img(IMG.dunes, "Desert Traditions", 1200) },
+      { place: "Dubai", title: "Departure", text: "Enjoy breakfast followed by VAT refund assistance prior to private airport transfer." },
+    ],
+    included: ["5 nights hotel accommodation with breakfast", "Private airport transfers (arrival & departure)", "Heritage tours with private transfers in Dubai, Sharjah, and Al Ain as mentioned in the itinerary", "Desert safari with cultural activities", "Travel Insurance", "VAT refund assistance"],
     shapedAroundYou: sharedShaped,
-    faqs: sharedFaqs,
+    faqs: [{"question": "Can I change the dates or hotels?", "answer": "Yes. All AB Tours packages are fully customizable—you can adjust your travel dates, extend your stay, or upgrade and switch hotels across our partner properties in Dubai to match your budget and preferred location."}, {"question": "Is it private or shared?", "answer": "All airport transfers and your cultural excursions across Dubai, Sharjah, and Al Ain are private for your group, while museums, heritage districts, and the evening desert safari camp are shared public or group experiences. Exclusive private desert safari vehicles and dedicated licensed guides can also be arranged upon request."}, {"question": "Do you help with the UAE visa?", "answer": "Yes. Our Dubai team provides full UAE tourist visa processing and assistance—just share your passport copy and travel dates, and we will handle the application and requirements smoothly ahead of your trip."}],
+  },
+  {
+    slug: "urban-icon-culture",
+    title: "Urban Icon & Culture",
+    days: 7,
+    style: "Culture · Heritage",
+    cardImage: img(IMG.mosque, "Urban Icon & Culture", 1800),
+    route: ["Dubai", "Abu Dhabi"],
+    intro: "A seamless twin-city experience that showcases the UAE’s modern marvels and cultural depth. Ideal for first-time visitors, leisure groups, and FITs seeking a balanced mix of architecture, entertainment, and heritage.",
+    summary: "Ideal for first-time visitors, couples, and families, this 7-day UAE trip covers private airport transfers, a Dubai city tour, a desert safari, an Abu Dhabi tour with an overnight stay near Yas Island, a free day in Dubai, and VAT refund support. Our Dubai specialists can easily tailor hotels, pacing, and add-ons—like Burj Khalifa or Yas Island theme parks—to suit your dates and budget.",
+    price: {"priceType": "on_request", "unit": "From USD 610* per person on twin sharing basis"},
+    itinerary: [
+      { place: "Dubai", title: "Arrival in Dubai", text: "Meet & greet at DXB airport. Private transfer to hotel. Evening leisure at Dubai Marina or optional Dhow Cruise Dinner. Overnight in Dubai.", image: img(IMG.dubai, "Arrival in Dubai", 1200) },
+      { place: "Dubai", title: "Dubai Highlights", text: "Half-day city tour: Jumeirah Mosque (photo stop), Burj Al Arab, Atlantis The Palm, and Souk Madinat. Afternoon optional visit to Dubai Mall & Burj Khalifa At The Top (non-prime hours). Overnight in Dubai." },
+      { place: "Dubai", title: "Desert Safari Experience", text: "Late afternoon desert safari with dune bashing, camel ride, henna, and BBQ dinner with live entertainment. Overnight in Dubai.", image: img(IMG.dunes, "Desert Safari Experience", 1200) },
+      { place: "Dubai", title: "Abu Dhabi Excursion", text: "Transfer to Abu Dhabi. Visit Sheikh Zayed Grand Mosque, and Corniche. Optional upgrade to Ferrari World or Louvre Abu Dhabi. Overnight in Abu Dhabi.", image: img(IMG.mosque, "Abu Dhabi Excursion", 1200) },
+      { place: "Dubai", title: "Yas Island Leisure", text: "Free day for optional theme park access (Warner Bros., Yas Waterworld, or SeaWorld). Evening return to Dubai. Overnight in Dubai.", image: img(IMG.mosque, "Yas Island Leisure", 1200) },
+      { place: "Dubai", title: "Free at Leisure", text: "Breakfast at the hotel. Free at leisure or explore the city on your own. Overnight in Dubai." },
+      { place: "Dubai", title: "Departure", text: "Breakfast and VAT refund assistance. Private transfer to DXB." },
+    ],
+    included: ["6 nights hotel accommodation with breakfast (3N Dubai + 1N Abu Dhabi + 2N Dubai)", "Private airport transfers (arrival & departure)", "Dubai half day city tour", "Desert safari with BBQ dinner and entertainment", "Abu Dhabi excursion with mosque, palace, and Corniche", "Inter-city Transfers", "Travel Insurance", "VAT refund assistance"],
+    shapedAroundYou: sharedShaped,
+    faqs: [{"question": "Can I change the dates or hotels?", "answer": "Yes. All AB Tours packages are flexible—you can adjust your travel dates, extend your stay, or upgrade and swap hotels across our partner properties in Dubai and Abu Dhabi (such as Yas Island hotels) to match your schedule and budget."}, {"question": "Is it private or shared?", "answer": "All airport transfers, inter-emirate transfers between Dubai and Abu Dhabi, and city tours are private for your group. The evening desert safari camp and optional public attractions (such as Burj Khalifa, Louvre Abu Dhabi, and Yas Island theme parks) are shared experiences, with private desert safari vehicles and dedicated licensed guides available upon request."}, {"question": "Do you help with the UAE visa?", "answer": "Yes. Our Dubai team provides full UAE tourist visa processing and assistance—just share your passport copy and travel dates, and we will handle the application and requirements smoothly ahead of your trip."}],
   },
 ]

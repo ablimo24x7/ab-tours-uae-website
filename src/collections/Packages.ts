@@ -55,7 +55,10 @@ export const Packages: CollectionConfig = {
       required: true,
       options: [
         { label: 'Culture', value: 'Culture' },
+        { label: 'Culture · Heritage', value: 'Culture · Heritage' },
         { label: 'Family', value: 'Family' },
+        { label: 'Family · Couples', value: 'Family · Couples' },
+        { label: 'Shopping', value: 'Shopping' },
         { label: 'Desert', value: 'Desert' },
         { label: 'Adventure', value: 'Adventure' },
       ],
@@ -73,7 +76,7 @@ export const Packages: CollectionConfig = {
       name: 'intro',
       type: 'textarea',
       required: true,
-      maxLength: 90,
+      maxLength: 300,
       admin: {
         description: 'One-line intro for cards (up to 90 characters).',
       },
@@ -120,7 +123,7 @@ export const Packages: CollectionConfig = {
           name: 'text',
           type: 'text',
           required: true,
-          maxLength: 80,
+          maxLength: 160,
           admin: { description: 'Up to 80 characters.' },
         },
       ],

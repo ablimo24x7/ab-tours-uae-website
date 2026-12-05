@@ -14,7 +14,7 @@ export function CompanyProfileTemplate() {
         image={img(IMG.coffee, 'Company Profile', 1800)}
         eyebrow="About AB Tours UAE"
         title="Company Profile"
-        lead="The destination management company of AB Group, based in the UAE."
+        lead="The licensed destination management company of AB Group, based in Dubai and operating across all seven emirates."
         crumbs={[
           { label: 'Home', href: '/' },
           { label: 'About Us', href: '/about' },
@@ -26,15 +26,12 @@ export function CompanyProfileTemplate() {
           <div className="rv">
             <Ornament />
             <h2>Who we are</h2>
-            <p>[Company story from the CMS: founding, team, licences and what we do.]</p>
-            <p>[Second paragraph: our place in AB Group alongside AB Transport.]</p>
-            <a
-              className="btn btn-line"
-              href="#download-company-profile"
-              data-toast="Downloads the company profile PDF."
-            >
-              Download company profile (PDF)
-            </a>
+            <p>
+              Operating under ABT Travel and Tourism LLC, AB.TOURS UAE is a fully licensed destination management company and tour operator led by seasoned travel-trade specialists. We manage bespoke UAE inbound itineraries, curated outbound holiday packages, contracted hotel programs, MICE events, corporate travel, and visa services for global trade partners and travelers.
+            </p>
+            <p>
+              As the dedicated tourism division of AB Group, we work alongside our sister mobility company, AB Transport, and regional group offices in Saudi Arabia and Qatar. This integrated structure pairs local destination expertise with owned fleet logistics and global supplier partnerships for reliable, end-to-end travel management.
+            </p>
           </div>
           <div className="img rv" style={{ position: 'relative' }}>
             <Image
@@ -52,15 +49,15 @@ export function CompanyProfileTemplate() {
           <div className="facts rv">
             <div>
               <span>Founded</span>
-              <b>[Year]</b>
+              <b>2026</b>
             </div>
             <div>
-              <span>Licences</span>
-              <b>[UAE licences]</b>
+              <span>Licence</span>
+              <b>1069637</b>
             </div>
             <div>
-              <span>Team</span>
-              <b>[Size]</b>
+              <span>Location</span>
+              <b>Dubai, UAE</b>
             </div>
             <div>
               <span>Group</span>
@@ -85,7 +82,9 @@ export function CompanyProfileTemplate() {
             </div>
             <div className="box rv">
               <h3>AB Group</h3>
-              <p>[Group description]</p>
+              <p>
+                AB Group is a leading regional mobility enterprise operating across the UAE, Saudi Arabia, and Qatar. Combining owned passenger fleets—from bespoke VIP chauffeurs to 50-seater event coaches—with licensed tour and travel operations, the group delivers integrated ground logistics, executive mobility, and travel management across the Gulf and beyond.
+              </p>
             </div>
           </div>
         </div>
@@ -96,12 +95,12 @@ export function CompanyProfileTemplate() {
 
 export function WhyABToursTemplate() {
   const reasons = [
-    { title: 'A local team', text: 'Planned and guided by people based in the UAE.' },
-    { title: 'Licensed DMC', text: '[UAE tourism licences].' },
-    { title: 'Own transport', text: 'Transfers by our sister company AB Transport.' },
-    { title: 'One contact', text: 'A travel designer from first message to last transfer.' },
-    { title: 'Tailored, not off a shelf', text: 'Every package adjusted to you.' },
-    { title: 'Business ready', text: 'DMC, MICE, visa and corporate support.' },
+    { title: 'UAE-Based Local Specialists', text: 'Dubai-based travel experts.' },
+    { title: 'Fully Licensed UAE DMC', text: 'DET-accredited tour operations.' },
+    { title: 'Owned Fleet Synergy', text: 'Mobility via AB Transport.' },
+    { title: 'Single Point of Contact', text: 'One specialist, start to finish' },
+    { title: 'Bespoke, Never Off-the-Shelf', text: 'Tailored to your goals.' },
+    { title: 'Full-Spectrum B2B Capabilities', text: 'DMC, MICE, corporate, visas.' },
   ]
   return (
     <>

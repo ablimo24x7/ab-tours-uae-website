@@ -207,7 +207,7 @@ export const KeyFactsBlockConfig: Block = {
     {
       name: 'facts',
       type: 'array',
-      maxRows: 4,
+      maxRows: 6,
       fields: [
         { name: 'label', type: 'text', required: true },
         { name: 'value', type: 'text', required: true },

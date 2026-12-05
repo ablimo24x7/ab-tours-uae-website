@@ -411,14 +411,14 @@ export async function seedPages(
           image: activitiesImg,
           eyebrow: 'UAE Experiences',
           title: 'Activities',
-          lead: 'Iconic UAE activities, expertly arranged standalone or bundled into your trip.',
+          lead: 'Iconic UAE activities,\u00a0expertly arranged standalone or bundled into your trip.',
         },
         { blockType: 'cardGrid', source: 'activities' },
         {
           blockType: 'enquiryBand',
-          heading: 'Not sure which activities fit?',
-          text: 'Activity requests are confirmed by our team with dates, times and the best combinations to match your plans.',
-          defaultInterest: 'UAE Activities',
+          heading: 'Planning day trips?',
+          text: 'We can link them into one smooth plan.',
+          defaultInterest: 'Activities',
         },
       ],
     })
@@ -444,7 +444,7 @@ export async function seedPages(
           video: buggyVid || undefined,
           eyebrow: 'UAE Experiences',
           title: 'Day Trips',
-          lead: 'Full days out from Dubai with a guide and private transport — the easiest way to see more of the Emirates.',
+          lead: 'Day trips from Dubai with a guide and private transport — the easiest way to see more of the Emirates.',
         },
         { blockType: 'cardGrid', source: 'dayTrips' },
         {
@@ -454,8 +454,8 @@ export async function seedPages(
         },
         {
           blockType: 'enquiryBand',
-          heading: 'Planning several days out?',
-          text: 'We can link day trips into one smooth plan.',
+          heading: 'Planning day trips?',
+          text: 'We can link them into one smooth plan.',
           defaultInterest: 'Day trips',
         },
       ],
@@ -477,7 +477,7 @@ export async function seedPages(
           image: dunesImg,
           eyebrow: 'UAE Experiences',
           title: 'UAE Packages',
-          lead: 'Packages in one emirate or across several, tailored to your dates, pace and budget.',
+          lead: 'Seamless UAE packages connecting iconic cities, desert escapes, and coastal retreats—personalized to your schedule,pace, and budget.',
         },
         { blockType: 'packageRows' },
         {
@@ -505,13 +505,13 @@ export async function seedPages(
           image: frameImg,
           eyebrow: 'UAE Experiences',
           title: 'Attraction Tickets',
-          lead: 'Tickets for the UAE’s best-known attractions, arranged by our team — on their own or as part of your trip.',
+          lead: 'Access to the UAE’s most iconic attractions, personally arranged by our team as a standalone experience or part of your complete journey.',
         },
         {
           blockType: 'cardGrid',
           source: 'tickets',
           noteBelow:
-            'Ticket requests are confirmed by our team with dates, times and the best combination for your group.',
+            'Our team confirms every ticket request, matching the ideal dates, time slots, and ticket combinations to your itinerary.',
         },
         {
           blockType: 'adventures',
@@ -542,25 +542,23 @@ export async function seedPages(
           image: coffeeImg,
           eyebrow: 'About AB Tours UAE',
           title: 'Company Profile',
-          lead: 'The destination management company of AB Group, based in the UAE.',
+          lead: 'The licensed destination management company of AB Group, based in Dubai and operating across all seven emirates.',
         },
         {
           blockType: 'editorialTextImage',
           heading: 'Who we are',
           body: paragraphsToLexical([
-            '[Company story from the CMS: founding, team, licences and what we do.]',
-            '[Second paragraph: our place in AB Group alongside AB Transport.]',
+            'Operating under ABT Travel and Tourism LLC, AB.TOURS UAE is a fully licensed destination management company and tour operator led by seasoned travel-trade specialists. We manage bespoke UAE inbound itineraries, curated outbound holiday packages, contracted hotel programs, MICE events, corporate travel, and visa services for global trade partners and travelers.',
+            'As the dedicated tourism division of AB Group, we work alongside our sister mobility company, AB Transport, and regional group offices in Saudi Arabia and Qatar. This integrated structure pairs local destination expertise with owned fleet logistics and global supplier partnerships for reliable, end-to-end travel management.',
           ]),
           image: creekImg || undefined,
-          buttonLabel: 'Download company profile (PDF)',
-          buttonLink: link('#download-company-profile'),
         },
         {
           blockType: 'keyFacts',
           facts: [
-            { label: 'Founded', value: '[Year]' },
-            { label: 'Licences', value: '[UAE licences]' },
-            { label: 'Team', value: '[Size]' },
+            { label: 'Founded', value: '2026' },
+            { label: 'Licence', value: '1069637' },
+            { label: 'Location', value: 'Dubai, UAE' },
             { label: 'Group', value: 'AB Group' },
           ],
         },
@@ -586,7 +584,8 @@ export async function seedPages(
             },
             {
               title: 'AB Group',
-              description: '[Group description]',
+              description:
+                'AB Group is a leading regional mobility enterprise operating across the UAE, Saudi Arabia, and Qatar. Combining owned passenger fleets—from bespoke VIP chauffeurs to 50-seater event coaches—with licensed tour and travel operations, the group delivers integrated ground logistics, executive mobility, and travel management across the Gulf and beyond.',
               link: link('/about/company-profile'),
             },
           ],
@@ -610,25 +609,28 @@ export async function seedPages(
         blockType: 'numberedCards',
         cards: [
           {
-            title: 'A local team',
-            description: 'Planned and guided by people based in the UAE.',
-          },
-          { title: 'Licensed DMC', description: '[UAE tourism licences].' },
-          {
-            title: 'Own transport',
-            description: 'Transfers by our sister company AB Transport.',
+            title: 'UAE-Based Local Specialists',
+            description: 'Dubai-based travel experts.',
           },
           {
-            title: 'One contact',
-            description: 'A travel designer from first message to last transfer.',
+            title: 'Fully Licensed UAE DMC',
+            description: 'DET-accredited tour operations.',
           },
           {
-            title: 'Tailored, not off a shelf',
-            description: 'Every package adjusted to you.',
+            title: 'Owned Fleet Synergy',
+            description: 'Mobility via AB Transport.',
           },
           {
-            title: 'Business ready',
-            description: 'DMC, MICE, visa and corporate support.',
+            title: 'Single Point of Contact',
+            description: 'One specialist, start to finish',
+          },
+          {
+            title: 'Bespoke, Never Off-the-Shelf',
+            description: 'Tailored to your goals.',
+          },
+          {
+            title: 'Full-Spectrum B2B Capabilities',
+            description: 'DMC, MICE, corporate, visas.',
           },
         ],
       },
@@ -760,6 +762,7 @@ export async function seedPages(
           { label: 'Phone', value: siteData.contactDetails.phone },
           { label: 'WhatsApp', value: siteData.contactDetails.whatsapp },
           { label: 'Email', value: siteData.contactDetails.email },
+          { label: 'Office hours', value: '[Office hours]' },
         ],
       },
     ],

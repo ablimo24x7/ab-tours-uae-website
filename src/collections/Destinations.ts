@@ -45,9 +45,9 @@ export const Destinations: CollectionConfig = {
     {
       name: 'shortDescription',
       type: 'textarea',
-      maxLength: 90,
+      maxLength: 500,
       admin: {
-        description: '2–3 line description (up to 90 characters).',
+        description: '2–3 line description (up to 500 characters).',
       },
     },
     {
@@ -96,7 +96,9 @@ export const Destinations: CollectionConfig = {
       options: [
         { label: 'Middle East & Gulf', value: 'Middle East & Gulf' },
         { label: 'Caucasus & Central Asia', value: 'Caucasus & Central Asia' },
+        { label: 'Europe', value: 'Europe' },
         { label: 'Europe & Mediterranean', value: 'Europe & Mediterranean' },
+        { label: 'Scandinavia', value: 'Scandinavia' },
         { label: 'Asia', value: 'Asia' },
         { label: 'Indian Ocean', value: 'Indian Ocean' },
         { label: 'Africa', value: 'Africa' },

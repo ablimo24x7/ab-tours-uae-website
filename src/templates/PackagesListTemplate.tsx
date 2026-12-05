@@ -11,7 +11,7 @@ export function PackagesListTemplate({ packages }: { packages: PackageItem[] }) 
         image={img(IMG.dunes, 'UAE Packages', 1800)}
         eyebrow="UAE Experiences"
         title="UAE Packages"
-        lead="Packages in one emirate or across several, tailored to your dates, pace and budget."
+        lead="Seamless UAE packages connecting iconic cities, desert escapes, and coastal retreats—personalized to your schedule,pace, and budget."
         crumbs={[
           { label: 'Home', href: '/' },
           { label: 'UAE Experiences', href: '/uae-experiences' },

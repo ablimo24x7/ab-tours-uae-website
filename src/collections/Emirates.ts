@@ -125,7 +125,7 @@ export const Emirates: CollectionConfig = {
       type: 'text',
       label: 'Getting there',
       defaultValue: '[From Dubai: time]',
-      maxLength: 40,
+      maxLength: 80,
       admin: {
         description: 'Short value for the tile, up to 40 characters. Put longer text in Details.',
       },
@@ -160,7 +160,7 @@ export const Emirates: CollectionConfig = {
       name: 'transfers',
       type: 'text',
       defaultValue: 'AB Transport',
-      maxLength: 40,
+      maxLength: 80,
       admin: {
         description: 'Short value for the tile, up to 40 characters. Put longer text in Details.',
       },

@@ -49,6 +49,7 @@ async function upsertPage(
     where,
     limit: 1,
     depth: 0,
+    select: {},
     overrideAccess: true,
   })
 

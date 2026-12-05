@@ -130,6 +130,7 @@ async function upsertByField(
     where: { [field]: { equals: value } },
     limit: 1,
     depth: 0,
+    select: {},
     overrideAccess: true,
   })
   if (existing.docs[0]) {
@@ -239,6 +240,8 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
         collection: 'users',
         where: { email: { equals: adminEmail.toLowerCase() } },
         limit: 1,
+        depth: 0,
+        select: {},
         overrideAccess: true,
       })
       if (!existingAdmin.docs[0]) {
@@ -269,6 +272,8 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
           collection: 'users',
           where: { email: { equals: editorEmail.toLowerCase() } },
           limit: 1,
+          depth: 0,
+          select: {},
           overrideAccess: true,
         })
         if (!existingEditor.docs[0]) {
@@ -803,6 +808,9 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
         limit: 500,
         depth: 0,
         draft: true,
+        select: {
+          [keyField]: true,
+        } as unknown as undefined,
         overrideAccess: true,
       })
       const stale = existing.docs.filter((doc) => {

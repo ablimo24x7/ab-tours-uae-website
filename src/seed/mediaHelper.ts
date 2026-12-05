@@ -78,8 +78,9 @@ export function createMediaSeeder(
   const stats = { repaired: 0, verified: 0 }
   const repairMedia = Boolean(options?.repairMedia)
   const dryRun = Boolean(options?.dryRun)
+  let queue: Promise<void> = Promise.resolve()
 
-  async function ensureAsset(
+  async function ensureAssetSerialized(
     url: string,
     alt: string,
     isVideo: boolean,
@@ -96,6 +97,12 @@ export function createMediaSeeder(
         where: { filename: { equals: filename } },
         limit: 1,
         depth: 0,
+        select: {
+          url: true,
+          alt: true,
+          caption: true,
+          credit: true,
+        },
         overrideAccess: true,
       })
       const existingDoc = existing.docs[0]
@@ -163,6 +170,16 @@ export function createMediaSeeder(
       cache.set(filename, null)
       return null
     }
+  }
+
+  function ensureAsset(url: string, alt: string, isVideo: boolean): Promise<number | null> {
+    if (!url || dryRun) return Promise.resolve(null)
+    const run = queue.then(() => ensureAssetSerialized(url, alt, isVideo))
+    queue = run.then(
+      () => undefined,
+      () => undefined,
+    )
+    return run
   }
 
   return {

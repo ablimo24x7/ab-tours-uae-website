@@ -21,7 +21,13 @@ async function upsertPage(
     isHomepage?: boolean
     layout: unknown[]
   },
+  ctx?: {
+    dryRun?: boolean
+    seededSlugs: Set<string>
+    onPageAction?: (action: 'create' | 'update', slug: string) => void
+  },
 ): Promise<number> {
+  ctx?.seededSlugs.add(data.slug)
   const where: Where = data.isHomepage
     ? { isHomepage: { equals: true } }
     : data.parent
@@ -47,6 +53,10 @@ async function upsertPage(
   })
 
   if (existing.docs[0]) {
+    ctx?.onPageAction?.('update', data.slug)
+    if (ctx?.dryRun) {
+      return Number(existing.docs[0].id)
+    }
     const updated = await payload.update({
       collection: 'pages',
       id: existing.docs[0].id,
@@ -61,6 +71,11 @@ async function upsertPage(
       overrideAccess: true,
     })
     return updated.id
+  }
+
+  ctx?.onPageAction?.('create', data.slug)
+  if (ctx?.dryRun) {
+    return 0
   }
 
   const created = await payload.create({
@@ -84,7 +99,18 @@ export async function seedPages(
   ids: {
     emirateIdBySlug: Map<string, number>
   },
-) {
+  options?: {
+    dryRun?: boolean
+    onPageAction?: (action: 'create' | 'update', slug: string) => void
+  },
+): Promise<string[]> {
+  const ctx = {
+    dryRun: Boolean(options?.dryRun),
+    seededSlugs: new Set<string>(),
+    onPageAction: options?.onPageAction,
+  }
+  const upsert = (data: Parameters<typeof upsertPage>[1]) => upsertPage(payload, data, ctx)
+
   // 1. Homepage (16 blocks in C6 order)
   const heroBlock = homepageBlocks.find((b) => b.blockType === 'heroSlider')
   const planBlock = homepageBlocks.find((b) => b.blockType === 'planBar')
@@ -167,7 +193,7 @@ export async function seedPages(
         )
       : []
 
-  await upsertPage(payload, {
+  await upsert({
     title: 'Home',
     slug: 'home',
     isHomepage: true,
@@ -382,7 +408,7 @@ export async function seedPages(
       })
     }
 
-    return upsertPage(payload, {
+    return upsert({
       title: ov.title,
       slug,
       layout,
@@ -400,8 +426,8 @@ export async function seedPages(
     img(IMG.desert, 'Activities', 1800).url,
     'Activities',
   )
-  if (activitiesImg) {
-    await upsertPage(payload, {
+  if (activitiesImg || ctx.dryRun) {
+    await upsert({
       title: 'Activities',
       slug: 'activities',
       parent: uaeId,
@@ -432,8 +458,8 @@ export async function seedPages(
     V('35309672/14959728_1280_720_25fps'),
     'UAE Day Trips',
   )
-  if (buggyImg) {
-    await upsertPage(payload, {
+  if (buggyImg || ctx.dryRun) {
+    await upsert({
       title: 'Day Trips',
       slug: 'day-trips',
       parent: uaeId,
@@ -466,8 +492,8 @@ export async function seedPages(
     img(IMG.dunes, 'UAE Packages', 1800).url,
     'UAE Packages',
   )
-  if (dunesImg) {
-    await upsertPage(payload, {
+  if (dunesImg || ctx.dryRun) {
+    await upsert({
       title: 'UAE Packages',
       slug: 'uae-packages',
       parent: uaeId,
@@ -494,8 +520,8 @@ export async function seedPages(
     img(IMG.frame, 'Attraction Tickets', 1800).url,
     'Attraction Tickets',
   )
-  if (frameImg) {
-    await upsertPage(payload, {
+  if (frameImg || ctx.dryRun) {
+    await upsert({
       title: 'Attraction Tickets',
       slug: 'attraction-tickets',
       parent: uaeId,
@@ -531,8 +557,8 @@ export async function seedPages(
     img(IMG.creek, 'Dubai Creek', 1100).url,
     'Dubai Creek',
   )
-  if (coffeeImg) {
-    await upsertPage(payload, {
+  if (coffeeImg || ctx.dryRun) {
+    await upsert({
       title: 'Company Profile',
       slug: 'company-profile',
       parent: aboutId,
@@ -594,7 +620,7 @@ export async function seedPages(
     })
   }
 
-  await upsertPage(payload, {
+  await upsert({
     title: 'Why AB Tours',
     slug: 'why-ab-tours',
     parent: aboutId,
@@ -637,7 +663,7 @@ export async function seedPages(
     ],
   })
 
-  await upsertPage(payload, {
+  await upsert({
     title: 'Strategic Partners',
     slug: 'strategic-partners',
     parent: aboutId,
@@ -657,7 +683,7 @@ export async function seedPages(
     ],
   })
 
-  await upsertPage(payload, {
+  await upsert({
     title: 'Testimonials',
     slug: 'testimonials',
     parent: aboutId,
@@ -673,7 +699,7 @@ export async function seedPages(
   })
 
   // 5. Resources list pages
-  await upsertPage(payload, {
+  await upsert({
     title: 'Travel Guides',
     slug: 'travel-guides',
     parent: resourcesId,
@@ -688,7 +714,7 @@ export async function seedPages(
     ],
   })
 
-  await upsertPage(payload, {
+  await upsert({
     title: 'Blog',
     slug: 'blog',
     parent: resourcesId,
@@ -703,7 +729,7 @@ export async function seedPages(
     ],
   })
 
-  await upsertPage(payload, {
+  await upsert({
     title: 'FAQs',
     slug: 'faqs',
     parent: resourcesId,
@@ -719,7 +745,7 @@ export async function seedPages(
   })
 
   // 6. Contact & 3 form pages
-  const contactId = await upsertPage(payload, {
+  const contactId = await upsert({
     title: 'Contact',
     slug: 'contact',
     layout: [
@@ -768,14 +794,14 @@ export async function seedPages(
     ],
   })
 
-  await upsertPage(payload, {
+  await upsert({
     title: 'Request a Quote',
     slug: 'request-a-quote',
     parent: contactId,
     layout: [{ blockType: 'form', formType: 'quote' }],
   })
 
-  await upsertPage(payload, {
+  await upsert({
     title: 'Book a Consultation',
     slug: 'consultation-request',
     parent: contactId,
@@ -790,7 +816,7 @@ export async function seedPages(
     ],
   })
 
-  await upsertPage(payload, {
+  await upsert({
     title: 'Partner Enquiries',
     slug: 'partner-enquiries',
     parent: contactId,
@@ -806,7 +832,7 @@ export async function seedPages(
   })
 
   // 7. Legal pages
-  await upsertPage(payload, {
+  await upsert({
     title: 'Privacy Policy',
     slug: 'privacy-policy',
     layout: [
@@ -825,7 +851,7 @@ export async function seedPages(
     ],
   })
 
-  await upsertPage(payload, {
+  await upsert({
     title: 'Terms & Conditions',
     slug: 'terms',
     layout: [
@@ -843,4 +869,5 @@ export async function seedPages(
       },
     ],
   })
+  return Array.from(ctx.seededSlugs)
 }

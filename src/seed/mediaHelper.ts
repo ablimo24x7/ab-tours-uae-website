@@ -71,19 +71,20 @@ async function downloadAsset(url: string, isVideo: boolean): Promise<{ buffer: B
 
 export function createMediaSeeder(
   payload: Payload,
-  options?: { repairMedia?: boolean },
+  options?: { repairMedia?: boolean; dryRun?: boolean },
 ): MediaSeeder {
   const cache = new Map<string, number | null>()
   const failures: string[] = []
   const stats = { repaired: 0, verified: 0 }
   const repairMedia = Boolean(options?.repairMedia)
+  const dryRun = Boolean(options?.dryRun)
 
   async function ensureAsset(
     url: string,
     alt: string,
     isVideo: boolean,
   ): Promise<number | null> {
-    if (!url) return null
+    if (!url || dryRun) return null
     const filename = filenameFromUrl(url, isVideo)
     if (cache.has(filename)) {
       return cache.get(filename) ?? null

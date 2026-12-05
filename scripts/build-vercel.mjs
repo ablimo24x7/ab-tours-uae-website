@@ -18,8 +18,12 @@ console.log('[build:vercel] Running Payload migrations...')
 execSync('pnpm payload migrate', { stdio: 'inherit', env: migrationEnv })
 
 if (process.env.RUN_SEED_ONCE === 'true') {
-  console.log('[build:vercel] Running seed...')
-  execSync('pnpm seed --allow-production --repair-media', {
+  const args = ['seed', '--allow-production', '--sync-content']
+  if (process.env.SEED_DRY_RUN === 'true') {
+    args.push('--dry-run')
+  }
+  console.log(`[build:vercel] Running ${args.join(' ')}...`)
+  execSync(`pnpm ${args.join(' ')}`, {
     stdio: 'inherit',
     env: migrationEnv,
   })

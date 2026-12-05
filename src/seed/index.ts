@@ -34,22 +34,82 @@ function toCmsPrice(p: {
   }
 }
 
+interface CollectionSyncStats {
+  create: number
+  update: number
+  delete: number
+  deleteKeys: string[]
+}
+
+interface SeedContext {
+  dryRun: boolean
+  syncContent: boolean
+  stats: Map<CollectionSlug, CollectionSyncStats>
+  seededKeys: Map<CollectionSlug, Set<string>>
+}
+
+const SYNC_COLLECTIONS: Array<{ collection: CollectionSlug; keyField: string }> = [
+  { collection: 'pages', keyField: 'slug' },
+  { collection: 'dayTrips', keyField: 'slug' },
+  { collection: 'packages', keyField: 'slug' },
+  { collection: 'activities', keyField: 'slug' },
+  { collection: 'tickets', keyField: 'slug' },
+  { collection: 'emirates', keyField: 'slug' },
+  { collection: 'holidayStyles', keyField: 'slug' },
+  { collection: 'destinations', keyField: 'slug' },
+  { collection: 'b2bServices', keyField: 'slug' },
+  { collection: 'partners', keyField: 'name' },
+  { collection: 'faqs', keyField: 'question' },
+  { collection: 'testimonials', keyField: 'quote' },
+  { collection: 'guides', keyField: 'slug' },
+  { collection: 'blogPosts', keyField: 'slug' },
+  { collection: 'adventures', keyField: 'title' },
+]
+
+function getStats(ctx: SeedContext | undefined, collection: CollectionSlug): CollectionSyncStats | null {
+  if (!ctx) return null
+  let entry = ctx.stats.get(collection)
+  if (!entry) {
+    entry = { create: 0, update: 0, delete: 0, deleteKeys: [] }
+    ctx.stats.set(collection, entry)
+  }
+  return entry
+}
+
+function recordSeededKey(ctx: SeedContext | undefined, collection: CollectionSlug, key: string) {
+  if (!ctx) return
+  let set = ctx.seededKeys.get(collection)
+  if (!set) {
+    set = new Set<string>()
+    ctx.seededKeys.set(collection, set)
+  }
+  set.add(key)
+}
+
 async function ensureFaqs(
   payload: Payload,
   groupTitle: string,
   items: Array<{ question: string; answer: string }>,
   startOrder = 100,
+  ctx?: SeedContext,
 ): Promise<number[]> {
   const ids: number[] = []
   let order = startOrder
   for (const item of items) {
-    const id = await upsertByField(payload, 'faqs', 'question', item.question, {
-      question: item.question,
-      answer: paragraphsToLexical([item.answer]),
-      group: groupTitle,
-      sortOrder: order++,
-      _status: 'published',
-    })
+    const id = await upsertByField(
+      payload,
+      'faqs',
+      'question',
+      item.question,
+      {
+        question: item.question,
+        answer: paragraphsToLexical([item.answer]),
+        group: groupTitle,
+        sortOrder: order++,
+        _status: 'published',
+      },
+      ctx,
+    )
     ids.push(id)
   }
   return ids
@@ -61,7 +121,10 @@ async function upsertByField(
   field: string,
   value: string,
   data: Record<string, unknown>,
+  ctx?: SeedContext,
 ): Promise<number> {
+  recordSeededKey(ctx, collection, value)
+  const stat = getStats(ctx, collection)
   const existing = await payload.find({
     collection,
     where: { [field]: { equals: value } },
@@ -70,6 +133,10 @@ async function upsertByField(
     overrideAccess: true,
   })
   if (existing.docs[0]) {
+    if (stat) stat.update++
+    if (ctx?.dryRun) {
+      return Number(existing.docs[0].id)
+    }
     const updated = await payload.update({
       collection,
       id: existing.docs[0].id,
@@ -77,6 +144,10 @@ async function upsertByField(
       overrideAccess: true,
     })
     return Number(updated.id)
+  }
+  if (stat) stat.create++
+  if (ctx?.dryRun) {
+    return 0
   }
   const created = await payload.create({
     collection,
@@ -119,6 +190,8 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   const allowProd = argv.includes('--allow-production')
   const shouldReset = argv.includes('--reset')
   const repairMedia = argv.includes('--repair-media')
+  const syncContent = argv.includes('--sync-content')
+  const dryRun = argv.includes('--dry-run')
 
   if (isProd && !allowProd) {
     throw new Error('Refusing to run seed in production without --allow-production.')
@@ -126,73 +199,92 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   if (isProd && shouldReset) {
     throw new Error('Refusing --reset when NODE_ENV=production.')
   }
-  if (isProd && !process.env.BLOB_READ_WRITE_TOKEN) {
+  if (isProd && !dryRun && !process.env.BLOB_READ_WRITE_TOKEN) {
     throw new Error(
       'Refusing to run seed in production without BLOB_READ_WRITE_TOKEN (would write media to local disk).',
     )
   }
 
   const payload = await getPayload({ config })
-  const media = createMediaSeeder(payload, { repairMedia })
+  const media = createMediaSeeder(payload, { repairMedia, dryRun })
+  const ctx: SeedContext = {
+    dryRun,
+    syncContent,
+    stats: new Map(
+      SYNC_COLLECTIONS.map(({ collection }) => [
+        collection,
+        { create: 0, update: 0, delete: 0, deleteKeys: [] },
+      ]),
+    ),
+    seededKeys: new Map(SYNC_COLLECTIONS.map(({ collection }) => [collection, new Set<string>()])),
+  }
+  const upsert = (
+    collection: CollectionSlug,
+    field: string,
+    value: string,
+    data: Record<string, unknown>,
+  ) => upsertByField(payload, collection, field, value, data, ctx)
 
-  if (shouldReset) {
+  if (shouldReset && !dryRun) {
     console.log('[seed] Resetting content collections...')
     await resetContent(payload)
   }
 
   // 1. Users
-  const adminEmail = process.env.SEED_ADMIN_EMAIL
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD
-  if (adminEmail && adminPassword) {
-    const existingAdmin = await payload.find({
-      collection: 'users',
-      where: { email: { equals: adminEmail.toLowerCase() } },
-      limit: 1,
-      overrideAccess: true,
-    })
-    if (!existingAdmin.docs[0]) {
-      await payload.create({
+  if (!dryRun) {
+    const adminEmail = process.env.SEED_ADMIN_EMAIL
+    const adminPassword = process.env.SEED_ADMIN_PASSWORD
+    if (adminEmail && adminPassword) {
+      const existingAdmin = await payload.find({
         collection: 'users',
-        data: {
-          name: 'AB Tours Admin',
-          email: adminEmail.toLowerCase(),
-          password: adminPassword,
-          role: 'admin',
-          active: true,
-        },
-        overrideAccess: true,
-      })
-      console.log('[seed] Created admin user.')
-    }
-  } else {
-    console.warn(
-      '[seed] SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD not set; skipping admin user creation.',
-    )
-  }
-
-  if (!isProd) {
-    const editorEmail = process.env.SEED_EDITOR_EMAIL
-    const editorPassword = process.env.SEED_EDITOR_PASSWORD
-    if (editorEmail && editorPassword) {
-      const existingEditor = await payload.find({
-        collection: 'users',
-        where: { email: { equals: editorEmail.toLowerCase() } },
+        where: { email: { equals: adminEmail.toLowerCase() } },
         limit: 1,
         overrideAccess: true,
       })
-      if (!existingEditor.docs[0]) {
+      if (!existingAdmin.docs[0]) {
         await payload.create({
           collection: 'users',
           data: {
-            name: 'AB Tours Editor',
-            email: editorEmail.toLowerCase(),
-            password: editorPassword,
-            role: 'editor',
+            name: 'AB Tours Admin',
+            email: adminEmail.toLowerCase(),
+            password: adminPassword,
+            role: 'admin',
             active: true,
           },
           overrideAccess: true,
         })
-        console.log('[seed] Created development editor user.')
+        console.log('[seed] Created admin user.')
+      }
+    } else {
+      console.warn(
+        '[seed] SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD not set; skipping admin user creation.',
+      )
+    }
+
+    if (!isProd) {
+      const editorEmail = process.env.SEED_EDITOR_EMAIL
+      const editorPassword = process.env.SEED_EDITOR_PASSWORD
+      if (editorEmail && editorPassword) {
+        const existingEditor = await payload.find({
+          collection: 'users',
+          where: { email: { equals: editorEmail.toLowerCase() } },
+          limit: 1,
+          overrideAccess: true,
+        })
+        if (!existingEditor.docs[0]) {
+          await payload.create({
+            collection: 'users',
+            data: {
+              name: 'AB Tours Editor',
+              email: editorEmail.toLowerCase(),
+              password: editorPassword,
+              role: 'editor',
+              active: true,
+            },
+            overrideAccess: true,
+          })
+          console.log('[seed] Created development editor user.')
+        }
       }
     }
   }
@@ -203,7 +295,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   let faqOrder = 1
   for (const group of faqGroups) {
     for (const item of group.items) {
-      const id = await upsertByField(payload, 'faqs', 'question', item.question, {
+      const id = await upsert('faqs', 'question', item.question, {
         question: item.question,
         answer: paragraphsToLexical([item.answer]),
         group: group.groupTitle,
@@ -224,9 +316,9 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     const videoId = e.videoUrl ? await media.ensureVideo(e.videoUrl, e.name) : null
     const storyImgId = await media.ensureImage(e.secondaryImage.url, e.secondaryImage.alt)
     const emFaqIds = e.faqs.length
-      ? await ensureFaqs(payload, 'UAE experiences', e.faqs, 200 + i * 20)
+      ? await ensureFaqs(payload, 'UAE experiences', e.faqs, 200 + i * 20, ctx)
       : uaeFaqIds.slice(0, 3)
-    const id = await upsertByField(payload, 'emirates', 'slug', e.slug, {
+    const id = await upsert('emirates', 'slug', e.slug, {
       name: e.name,
       slug: e.slug,
       intro: e.tagline,
@@ -263,7 +355,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
       await Promise.all(trip.gallery.map((g) => media.ensureImage(g.url, g.alt)))
     ).filter((id): id is number => id !== null)
 
-    await upsertByField(payload, 'dayTrips', 'slug', trip.slug, {
+    await upsert('dayTrips', 'slug', trip.slug, {
       title: trip.title,
       slug: trip.slug,
       emirate: emirateId,
@@ -299,10 +391,10 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
       })),
     )
     const pkgFaqIds = pkg.faqs.length
-      ? await ensureFaqs(payload, 'UAE experiences', pkg.faqs, 400 + i * 10)
+      ? await ensureFaqs(payload, 'UAE experiences', pkg.faqs, 400 + i * 10, ctx)
       : uaeFaqIds.slice(0, 3)
 
-    await upsertByField(payload, 'packages', 'slug', pkg.slug, {
+    await upsert('packages', 'slug', pkg.slug, {
       title: pkg.title,
       slug: pkg.slug,
       days: pkg.days,
@@ -326,7 +418,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     const emirateId = emirateIdBySlug.get(tk.emirateSlug || '') || emirateIdByName.get(tk.emirate)
     if (!emirateId) continue
     const imgId = await media.ensureImage(tk.cardImage.url, tk.cardImage.alt)
-    await upsertByField(payload, 'tickets', 'slug', tk.slug, {
+    await upsert('tickets', 'slug', tk.slug, {
       name: tk.title,
       slug: tk.slug,
       emirate: emirateId,
@@ -351,7 +443,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
       img(IMG[act.cardImageKey], act.title, 900).url,
       act.title,
     )
-    await upsertByField(payload, 'activities', 'slug', act.slug, {
+    await upsert('activities', 'slug', act.slug, {
       title: act.title,
       slug: act.slug,
       emirate: emirateId,
@@ -374,7 +466,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     if (!emirateId) continue
     const imgId = await media.ensureImage(adv.cardImage.url, adv.cardImage.alt)
     const vidId = adv.videoUrl ? await media.ensureVideo(adv.videoUrl, adv.title) : null
-    await upsertByField(payload, 'adventures', 'title', adv.title, {
+    await upsert('adventures', 'title', adv.title, {
       title: adv.title,
       emirate: emirateId,
       badge: adv.badge,
@@ -391,7 +483,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   for (let i = 0; i < holidayStyles.length; i++) {
     const st = holidayStyles[i]
     const imgId = await media.ensureImage(st.heroImage.url, st.heroImage.alt)
-    const stId = await upsertByField(payload, 'holidayStyles', 'slug', st.slug, {
+    const stId = await upsert('holidayStyles', 'slug', st.slug, {
       title: st.title,
       slug: st.slug,
       variant: 'standard',
@@ -410,7 +502,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   for (const dest of destinations) {
     const imgId = await media.ensureImage(dest.cardImage.url, dest.cardImage.alt)
     const styleId = styleIdBySlug.get(dest.styleSlug)
-    const destId = await upsertByField(payload, 'destinations', 'slug', dest.slug, {
+    const destId = await upsert('destinations', 'slug', dest.slug, {
       name: dest.name,
       slug: dest.slug,
       image: imgId || undefined,
@@ -432,19 +524,21 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   for (const st of holidayStyles) {
     const stId = styleIdBySlug.get(st.slug)
     if (!stId) continue
-    await payload.update({
-      collection: 'holidayStyles',
-      id: stId,
-      data: { destinations: destIdsByStyle.get(st.slug) || [] },
-      overrideAccess: true,
-    })
+    if (!dryRun) {
+      await payload.update({
+        collection: 'holidayStyles',
+        id: stId,
+        data: { destinations: destIdsByStyle.get(st.slug) || [] },
+        overrideAccess: true,
+      })
+    }
   }
 
   const mapImgId = await media.ensureImage(
     img(IMG.map, 'Bespoke Itineraries', 1800).url,
     'Bespoke Itineraries',
   )
-  await upsertByField(payload, 'holidayStyles', 'slug', 'bespoke-itineraries', {
+  await upsert('holidayStyles', 'slug', 'bespoke-itineraries', {
     title: 'Bespoke Itineraries',
     slug: 'bespoke-itineraries',
     variant: 'bespoke',
@@ -465,7 +559,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     const svc = b2bServices[i]
     const coverId = await media.ensureImage(svc.heroImage.url, svc.heroImage.alt)
     const secId = await media.ensureImage(svc.secondaryImage.url, svc.secondaryImage.alt)
-    await upsertByField(payload, 'b2bServices', 'slug', svc.slug, {
+    await upsert('b2bServices', 'slug', svc.slug, {
       title: svc.title,
       slug: svc.slug,
       coverImage: coverId || undefined,
@@ -485,7 +579,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   // 10. Guides (6)
   for (const guide of guides) {
     const imgId = await media.ensureImage(guide.cardImage.url, guide.cardImage.alt)
-    await upsertByField(payload, 'guides', 'slug', guide.slug, {
+    await upsert('guides', 'slug', guide.slug, {
       title: guide.title,
       slug: guide.slug,
       tag: guide.tag,
@@ -499,7 +593,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   // 11. Blog Posts (3)
   for (const post of blogPosts) {
     const imgId = await media.ensureImage(post.cardImage.url, post.cardImage.alt)
-    await upsertByField(payload, 'blogPosts', 'slug', post.slug, {
+    await upsert('blogPosts', 'slug', post.slug, {
       title: post.title,
       slug: post.slug,
       category: post.category,
@@ -511,88 +605,21 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     })
   }
 
-  // 12. Partners (C7 homepage partners + group placeholders)
+  // 12. Partners (25 real partners from static/partners.ts)
   console.log('[seed] Seeding partners...')
-  const placeholderPartners: Array<{
-    name: string
-    group: 'Hotels & resorts' | 'Attractions' | 'Airlines & cruise lines' | 'Other'
-  }> = [
-    { name: 'Global Passenger Network (GPN)', group: 'Other' },
-    { name: 'Global DMC Alliance (GDA)', group: 'Other' },
-    { name: 'Dubai Travel & Tour Agents Group (DTTAG)', group: 'Other' },
-    { name: 'Tabby', group: 'Other' },
-    { name: 'Tamara', group: 'Other' },
-    { name: '[Partner logo]', group: 'Other' },
-  ]
-  for (const { name, group } of placeholderPartners) {
-    const existing = await payload.find({
-      collection: 'partners',
-      where: { name: { equals: name } },
-      limit: 1,
-      overrideAccess: true,
-    })
-    const data = {
-      name,
-      group,
-      website: '',
-      showOnHomepage: true,
-      permissionConfirmed: false,
-      _status: 'published' as const,
-    }
-    if (existing.docs[0]) {
-      await payload.update({
-        collection: 'partners',
-        id: existing.docs[0].id,
-        data,
-        overrideAccess: true,
-      })
-    } else {
-      await payload.create({
-        collection: 'partners',
-        data,
-        overrideAccess: true,
-      })
-    }
-  }
-
   for (const p of partners) {
-    const existing = await payload.find({
-      collection: 'partners',
-      where: {
-        and: [{ name: { equals: p.name } }, { group: { equals: p.category } }],
-      },
-      limit: 1,
-      overrideAccess: true,
+    await upsert('partners', 'name', p.name, {
+      name: p.name,
+      group: p.category,
+      showOnHomepage: Boolean(p.showOnHomepage),
+      permissionConfirmed: true,
+      _status: 'published',
     })
-    if (existing.docs[0]) {
-      await payload.update({
-        collection: 'partners',
-        id: existing.docs[0].id,
-        data: {
-          showOnHomepage: false,
-          permissionConfirmed: true,
-          _status: 'published',
-        },
-        overrideAccess: true,
-      })
-    } else {
-      await payload.create({
-        collection: 'partners',
-        data: {
-          name: p.name,
-          group: p.category,
-          showOnHomepage: false,
-          permissionConfirmed: true,
-          _status: 'published',
-        },
-        overrideAccess: true,
-      })
-    }
   }
 
   // 13. Testimonials (6)
   for (const t of testimonials) {
-    await upsertByField(payload, 'testimonials', 'quote', t.quote, {
+    await upsert('testimonials', 'quote', t.quote, {
       quote: t.quote,
       name: t.author,
       countryOrCompany: t.locationOrCompany,
@@ -606,7 +633,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     img(IMG.dubai, 'AB Tours UAE', 1600).url,
     'AB Tours UAE',
   )
-  await payload.updateGlobal({
+  if (!dryRun) await payload.updateGlobal({
     slug: 'branding',
     data: {
       defaultSocialImage: dubaiImgId || undefined,
@@ -631,7 +658,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     }),
   )
 
-  await payload.updateGlobal({
+  if (!dryRun) await payload.updateGlobal({
     slug: 'header',
     data: {
       tagline: siteData.header.tagline,
@@ -646,7 +673,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     overrideAccess: true,
   })
 
-  await payload.updateGlobal({
+  if (!dryRun) await payload.updateGlobal({
     slug: 'footer',
     data: {
       description: siteData.footer.description,
@@ -666,7 +693,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     overrideAccess: true,
   })
 
-  await payload.updateGlobal({
+  if (!dryRun) await payload.updateGlobal({
     slug: 'contact-details',
     data: {
       officeAddress: siteData.contactDetails.office,
@@ -678,7 +705,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     overrideAccess: true,
   })
 
-  await payload.updateGlobal({
+  if (!dryRun) await payload.updateGlobal({
     slug: 'site-settings',
     data: {
       siteName: 'AB Tours UAE',
@@ -697,7 +724,7 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     })),
   )
 
-  await payload.updateGlobal({
+  if (!dryRun) await payload.updateGlobal({
     slug: 'form-settings',
     data: {
       recipients: {
@@ -730,10 +757,28 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
 
   // 15. Pages
   console.log('[seed] Seeding pages...')
-  await seedPages(payload, media, { emirateIdBySlug })
+  const pageStat = getStats(ctx, 'pages')
+  const seededPageSlugs = await seedPages(
+    payload,
+    media,
+    { emirateIdBySlug },
+    {
+      dryRun,
+      onPageAction: (action, slug) => {
+        recordSeededKey(ctx, 'pages', slug)
+        if (pageStat) {
+          if (action === 'create') pageStat.create++
+          else pageStat.update++
+        }
+      },
+    },
+  )
+  for (const slug of seededPageSlugs) {
+    recordSeededKey(ctx, 'pages', slug)
+  }
 
   // 16. Permanent redirects from Multi-City Packages to UAE Packages
-  await upsertByField(payload, 'redirects', 'from', '/uae-experiences/multi-city-packages', {
+  await upsert('redirects', 'from', '/uae-experiences/multi-city-packages', {
     from: '/uae-experiences/multi-city-packages',
     to: { type: 'custom', url: '/uae-experiences/uae-packages' },
     type: '301',
@@ -741,11 +786,55 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
   for (const pkg of packages) {
     const oldUrl = `/uae-experiences/multi-city-packages/${pkg.slug}`
     const newUrl = `/uae-experiences/uae-packages/${pkg.slug}`
-    await upsertByField(payload, 'redirects', 'from', oldUrl, {
+    await upsert('redirects', 'from', oldUrl, {
       from: oldUrl,
       to: { type: 'custom', url: newUrl },
       type: '301',
     })
+  }
+
+  // 17. Safe content sync: delete stale records from content collections not in static data
+  if (syncContent) {
+    console.log(`[seed] ${dryRun ? '[dry-run] ' : ''}Checking stale records across 15 content collections...`)
+    for (const { collection, keyField } of SYNC_COLLECTIONS) {
+      const keepKeys = ctx.seededKeys.get(collection) || new Set<string>()
+      const existing = await payload.find({
+        collection,
+        limit: 500,
+        depth: 0,
+        draft: true,
+        overrideAccess: true,
+      })
+      const stale = existing.docs.filter((doc) => {
+        const val = String((doc as unknown as Record<string, unknown>)[keyField] || '')
+        return !keepKeys.has(val)
+      })
+      const s = getStats(ctx, collection)!
+      s.delete = stale.length
+      s.deleteKeys = stale.map((doc) =>
+        String((doc as unknown as Record<string, unknown>)[keyField] || doc.id),
+      )
+      if (!dryRun && stale.length > 0) {
+        await payload.delete({
+          collection,
+          where: { id: { in: stale.map((d) => d.id) } },
+          overrideAccess: true,
+        })
+      }
+    }
+
+    console.log(`[seed] ${dryRun ? '[dry-run] ' : ''}Sync summary:`)
+    for (const { collection } of SYNC_COLLECTIONS) {
+      const s = ctx.stats.get(collection)!
+      console.log(
+        `[seed] ${dryRun ? '[dry-run] ' : ''}${collection}: create=${s.create} update=${s.update} delete=${s.delete}`,
+      )
+      if (s.deleteKeys.length > 0) {
+        console.log(
+          `[seed] ${dryRun ? '[dry-run] ' : ''}${collection} delete keys: ${s.deleteKeys.join(', ')}`,
+        )
+      }
+    }
   }
 
   if (repairMedia) {

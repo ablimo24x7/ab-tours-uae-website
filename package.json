@@ -14,6 +14,7 @@
     "import:client-content": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/import-client-content.ts",
     "jobs:run": "node scripts/run-jobs.mjs",
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
+    "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation BLOB_READ_WRITE_TOKEN=vercel_blob_rw_abc123_def456 payload migrate:create",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/index.ts",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",

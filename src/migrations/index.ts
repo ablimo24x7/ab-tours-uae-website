@@ -13,6 +13,7 @@ import * as migration_20261130_132749_phase_12e_partners_strip_site_details from
 import * as migration_20261130_180524_phase_13_destination_trip_length from './20261130_180524_phase_13_destination_trip_length';
 import * as migration_20261201_051229_phase_12f_partners_other_group from './20261201_051229_phase_12f_partners_other_group';
 import * as migration_20261203_032621_blob_object_key from './20261203_032621_blob_object_key';
+import * as migration_20261205_064332_c7_content_options from './20261205_064332_c7_content_options';
 
 export const migrations = [
   {
@@ -88,6 +89,11 @@ export const migrations = [
   {
     up: migration_20261203_032621_blob_object_key.up,
     down: migration_20261203_032621_blob_object_key.down,
-    name: '20261203_032621_blob_object_key'
+    name: '20261203_032621_blob_object_key',
+  },
+  {
+    up: migration_20261205_064332_c7_content_options.up,
+    down: migration_20261205_064332_c7_content_options.down,
+    name: '20261205_064332_c7_content_options'
   },
 ];

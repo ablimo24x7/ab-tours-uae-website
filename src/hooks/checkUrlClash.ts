@@ -40,6 +40,10 @@ async function resolvePageCandidateUrl(
     collection: 'pages',
     id: parentId,
     depth: 0,
+    select: {
+      slug: true,
+      breadcrumbs: true,
+    },
     overrideAccess: true,
     req,
   })
@@ -81,7 +85,9 @@ export const checkUrlClash: CollectionBeforeValidateHook = async ({
             ...(currentId ? [{ id: { not_equals: currentId } }] : []),
           ],
         },
+        depth: 0,
         limit: 1,
+        select: {},
         overrideAccess: true,
         req,
       })
@@ -99,6 +105,12 @@ export const checkUrlClash: CollectionBeforeValidateHook = async ({
       collection: 'pages',
       limit: 500,
       depth: 0,
+      select: {
+        title: true,
+        slug: true,
+        breadcrumbs: true,
+        parent: true,
+      },
       overrideAccess: true,
       req,
       where: currentId ? { id: { not_equals: currentId } } : undefined,
@@ -131,7 +143,9 @@ export const checkUrlClash: CollectionBeforeValidateHook = async ({
           const match = await req.payload.find({
             collection: colSlug as keyof typeof COLLECTION_URL_PREFIX & 'emirates',
             where: { slug: { equals: tailSlug } },
+            depth: 0,
             limit: 1,
+            select: {},
             overrideAccess: true,
             req,
           })
@@ -165,8 +179,16 @@ export const checkUrlClash: CollectionBeforeValidateHook = async ({
   const candidateUrl = buildCollectionUrl(collection.slug, rawSlug)
   const pagesRes = await req.payload.find({
     collection: 'pages',
-    limit: 500,
+    where: {
+      'breadcrumbs.url': { equals: candidateUrl },
+    },
+    limit: 10,
     depth: 0,
+    select: {
+      title: true,
+      slug: true,
+      breadcrumbs: true,
+    },
     overrideAccess: true,
     req,
   })

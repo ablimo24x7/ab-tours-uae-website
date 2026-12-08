@@ -103,9 +103,9 @@ export function Header({
               <Image
                 src={(isSolid ? logoImage : logoWhiteImage || logoImage)!.url}
                 alt={(isSolid ? logoImage : logoWhiteImage || logoImage)!.alt || 'AB Tours UAE'}
-                width={150}
-                height={42}
-                style={{ height: '38px', width: 'auto', objectFit: 'contain' }}
+                width={360}
+                height={100}
+                style={{ height: '100px', width: 'auto', objectFit: 'contain' }}
               />
             ) : (
               <>

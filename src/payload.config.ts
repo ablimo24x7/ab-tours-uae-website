@@ -152,8 +152,20 @@ export default buildConfig({
       !process.env.VITEST &&
       !process.env.PLAYWRIGHT_NO_PUSH,
     pool: {
-      connectionString:
-        process.env.DATABASE_URI || process.env.DATABASE_URL || '',
+      connectionString: (() => {
+        const raw = process.env.DATABASE_URI || process.env.DATABASE_URL || ''
+        if (!raw) return ''
+        try {
+          const url = new URL(raw)
+          const mode = url.searchParams.get('sslmode')
+          if (mode === 'require' || mode === 'prefer' || mode === 'verify-ca') {
+            url.searchParams.set('sslmode', 'verify-full')
+          }
+          return url.toString()
+        } catch {
+          return raw
+        }
+      })(),
     },
   }),
   email: process.env.SMTP_HOST

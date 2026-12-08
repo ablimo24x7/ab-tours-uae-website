@@ -97,9 +97,9 @@ export function Footer({
             <Image
               src={logoImage.url}
               alt={logoImage.alt || 'AB Tours UAE'}
-              width={160}
-              height={46}
-              style={{ height: '40px', width: 'auto', objectFit: 'contain' }}
+              width={360}
+              height={100}
+              style={{ height: '100px', width: 'auto', objectFit: 'contain' }}
             />
           ) : (
             <b>

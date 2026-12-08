@@ -264,6 +264,7 @@ export interface FilmChapterItem {
   name: string
   place: string
   videoUrl: string
+  fallbackVideoUrl?: string
   posterImage: MediaAsset
 }
 

@@ -24,28 +24,48 @@ export function FilmChaptersBlock({
 
   const screenRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const playingRef = useRef(false)
+  const loadedSrcRef = useRef(chapters[0]?.videoUrl || chapters[0]?.fallbackVideoUrl || '')
+  const fallbackTriedRef = useRef(false)
+
+  useEffect(() => {
+    playingRef.current = playing
+  }, [playing])
 
   const selectChapter = (index: number, fromUser: boolean) => {
+    const v = videoRef.current
+    if (index === active && fromUser && v) {
+      v.preload = 'auto'
+      v.play()
+        .then(() => setPlaying(true))
+        .catch(() => {})
+      return
+    }
     setActive(index)
     setRunKey((k) => k + 1)
     if (fromUser) {
+      playingRef.current = true
       setPlaying(true)
     }
   }
 
   useEffect(() => {
     const v = videoRef.current
-    if (!v) return
     const chapter = chapters[active]
+    if (!v || !chapter) return
+    const nextSrc = chapter.videoUrl || chapter.fallbackVideoUrl || ''
+    if (nextSrc === loadedSrcRef.current) return
+
+    loadedSrcRef.current = nextSrc
+    fallbackTriedRef.current = false
+    v.preload = 'auto'
     v.poster = chapter.posterImage.url
-    v.src = chapter.videoUrl
+    v.src = nextSrc
     v.load()
-    if (playing) {
+    if (playingRef.current) {
       v.play().catch(() => {})
-    } else {
-      v.pause()
     }
-  }, [active, chapters, playing])
+  }, [active, chapters])
 
   useEffect(() => {
     const sc = screenRef.current
@@ -95,6 +115,24 @@ export function FilmChaptersBlock({
     }
   }
 
+  const handleVideoError = () => {
+    const v = videoRef.current
+    const chapter = chapters[active]
+    const fallback = chapter?.fallbackVideoUrl
+    if (!v || !fallback || fallbackTriedRef.current) return
+    if (v.currentSrc === fallback || v.src === fallback) return
+    fallbackTriedRef.current = true
+    loadedSrcRef.current = fallback
+    v.preload = 'auto'
+    v.src = fallback
+    v.load()
+    if (playingRef.current) {
+      v.play().catch(() => {})
+    }
+  }
+
+  if (chapters.length === 0) return null
+
   return (
     <section className="cinema" id={anchorId}>
       <div className="wrap">
@@ -113,9 +151,10 @@ export function FilmChaptersBlock({
               muted
               loop
               playsInline
-              preload="none"
+              preload="metadata"
               poster={chapters[0].posterImage.url}
-              src={chapters[0].videoUrl}
+              src={chapters[0].videoUrl || chapters[0].fallbackVideoUrl}
+              onError={handleVideoError}
             />
             <button
               type="button"

@@ -452,12 +452,13 @@ export function RenderBlocks({
                 ? rawChapters.map((c: Record<string, unknown>, i: number) => {
                     const defChap = def.chapters[i % def.chapters.length]
                     return {
-                      name: typeof c.name === 'string' ? c.name : defChap.name,
-                      place: typeof c.place === 'string' ? c.place : defChap.place,
+                      name: typeof c.name === 'string' && c.name ? c.name : defChap.name,
+                      place: typeof c.place === 'string' && c.place ? c.place : defChap.place,
                       videoUrl:
-                        typeof c.videoUrl === 'string'
-                          ? c.videoUrl
-                          : mediaToUrl(asMedia(c.video)) || defChap.videoUrl,
+                        (typeof c.videoUrl === 'string' && c.videoUrl) ||
+                        mediaToUrl(asMedia(c.video)) ||
+                        defChap.videoUrl,
+                      fallbackVideoUrl: defChap.videoUrl,
                       posterImage:
                         c.posterImage &&
                         typeof c.posterImage === 'object' &&

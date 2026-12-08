@@ -30,6 +30,7 @@ export function FilmChaptersBlock({
 
   useEffect(() => {
     playingRef.current = playing
+    screenRef.current?.classList.toggle('playing', playing)
   }, [playing])
 
   const selectChapter = (index: number, fromUser: boolean) => {
@@ -145,7 +146,7 @@ export function FilmChaptersBlock({
         </div>
 
         <div className="cine-grid">
-          <div ref={screenRef} className={`screen rv${playing ? ' playing' : ''}`}>
+          <div ref={screenRef} className="screen rv">
             <video
               ref={videoRef}
               muted

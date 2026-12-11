@@ -99,41 +99,49 @@ function escapeHtml(val: string): string {
 }
 
 export async function POST(req: Request) {
-  let body: unknown
+  let configuredError = DEFAULT_ERROR_MESSAGE
   try {
-    body = await req.json()
-  } catch {
-    return NextResponse.json(
-      { error: 'Unable to submit enquiry. Please check your details.' },
-      { status: 400 },
-    )
-  }
+    const payload = await getPayload({ config })
+    const formSettings = await payload.findGlobal({
+      slug: 'form-settings',
+      overrideAccess: true,
+    })
+    configuredError = formSettings?.messages?.errorMessage || DEFAULT_ERROR_MESSAGE
 
-  const parsed = enquirySubmissionSchema.safeParse(body)
-  if (!parsed.success) {
-    return NextResponse.json(
-      { error: 'Unable to submit enquiry. Please check the required fields.' },
-      { status: 400 },
-    )
-  }
+    let body: unknown
+    try {
+      body = await req.json()
+    } catch {
+      return NextResponse.json(
+        { ok: false, error: configuredError },
+        { status: 400 },
+      )
+    }
 
-  const data = parsed.data
-  if (data.website || Date.now() - data.loadedAt < MIN_SUBMIT_MS) {
-    return NextResponse.json(
-      { error: 'Unable to submit enquiry. Please try again.' },
-      { status: 400 },
-    )
-  }
+    const parsed = enquirySubmissionSchema.safeParse(body)
+    if (!parsed.success) {
+      return NextResponse.json(
+        { ok: false, error: 'Unable to submit enquiry. Please check the required fields.' },
+        { status: 400 },
+      )
+    }
 
-  const payload = await getPayload({ config })
-  const ip = getClientIp(req)
-  const { allowed } = await checkEnquiryRateLimit(payload, ip)
-  if (!allowed) {
-    return NextResponse.json(
-      { error: 'Too many submissions. Please wait a few minutes and try again.' },
-      { status: 429 },
-    )
-  }
+    const data = parsed.data
+    if (data.website || Date.now() - data.loadedAt < MIN_SUBMIT_MS) {
+      return NextResponse.json(
+        { ok: false, error: configuredError },
+        { status: 400 },
+      )
+    }
+
+    const ip = getClientIp(req)
+    const { allowed } = await checkEnquiryRateLimit(payload, ip)
+    if (!allowed) {
+      return NextResponse.json(
+        { ok: false, error: 'Too many submissions. Please wait a few minutes and try again.' },
+        { status: 429 },
+      )
+    }
 
   const now = new Date().toISOString()
   const route = determineEnquiryRoute(data)
@@ -272,11 +280,6 @@ export async function POST(req: Request) {
     overrideAccess: true,
   })
 
-  const formSettings = await payload.findGlobal({
-    slug: 'form-settings',
-    overrideAccess: true,
-  })
-
   const recipientMap = formSettings?.recipients
   const recipient =
     route === 'b2b'
@@ -363,11 +366,17 @@ export async function POST(req: Request) {
   return NextResponse.json({
     ok: true,
     successMessage,
-    errorMessage: msgs?.errorMessage || DEFAULT_ERROR_MESSAGE,
+    errorMessage: configuredError,
     replyTimePromise: replyPromise || undefined,
     thankYouHeading: formSettings?.thankYouHeading || 'Your trip is in good hands',
     thankYouText:
       formSettings?.thankYouText ||
       "We've received your request and our team will be in touch shortly.",
   })
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: configuredError },
+      { status: 500 },
+    )
+  }
 }

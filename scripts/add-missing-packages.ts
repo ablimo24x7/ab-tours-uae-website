@@ -5,30 +5,28 @@ import { getPayload, type Payload } from 'payload'
 import config from '../src/payload.config'
 import { packages } from '../src/content/static/packages'
 import type { PriceInfo } from '../src/content/types'
-import { createMediaSeeder, type MediaSeeder } from '../src/seed/mediaHelper'
 import { paragraphsToLexical } from '../src/seed/richText'
 
 const TARGET_SLUGS = ['adrenaline-emirates', 'adrenaline-northern-emirates'] as const
 
-const IMAGES_ROOT =
-  'E:\\AB Group Planning\\AB Tours UAE Website Content\\Images\\UAE Experiences'
+const ASSETS_DIR = path.resolve(process.cwd(), 'scripts', 'assets', 'adrenaline')
 
 const CLIENT_PACKAGE_IMAGES: Record<string, string[]> = {
   'adrenaline-emirates': [
-    'UAE Packages\\Adrenaline Emirates\\Gemini_Dubai_Generated_Image.jpg',
-    'UAE Packages\\Adrenaline Emirates\\Gemini_Dubai Desert Safari1_Generated_Image.jpg',
-    'UAE Packages\\Adrenaline Emirates\\Gemini_Aventura Park Dubai_Generated_Image.jpg',
-    'UAE Packages\\Adrenaline Emirates\\Gemini_Abu Dhabi Eastern Mangrove Kayaking_Generated_Image.jpg',
-    'Attraction Tickets\\Gemini_SeaWorld Abu Dhabi_Generated_Image.jpg',
-    'UAE Packages\\Adrenaline Emirates\\Gemini_Dubai Marina2_Generated_Image.jpg',
+    'Gemini_Dubai_Generated_Image.jpg',
+    'Gemini_Dubai Desert Safari1_Generated_Image.jpg',
+    'Gemini_Aventura Park Dubai_Generated_Image.jpg',
+    'Gemini_Abu Dhabi Eastern Mangrove Kayaking_Generated_Image.jpg',
+    'Gemini_SeaWorld Abu Dhabi_Generated_Image.jpg',
+    'Gemini_Dubai Marina2_Generated_Image.jpg',
   ],
   'adrenaline-northern-emirates': [
-    'UAE Packages\\Adrenaline Northern Emirates\\Gemini_Al Hamra Marina Ras Al Khaimah_Generated_Image.jpg',
-    'UAE Packages\\Adrenaline Northern Emirates\\Gemini_RAK Desert Safari_Generated_Image.jpg',
-    'UAE Packages\\Adrenaline Northern Emirates\\Gemini_Dibba Fujairah_Generated_Image.jpg',
-    'UAE Packages\\Adrenaline Northern Emirates\\Gemini_Fujairah Fort_Generated_Image.jpg',
-    'UAE Packages\\Adrenaline Northern Emirates\\Gemini_Wasit Wetland Sharjah_Generated_Image.jpg',
-    'UAE Packages\\Adrenaline Northern Emirates\\Gemini_Sharjah_Generated_Image.jpg',
+    'Gemini_Al Hamra Marina Ras Al Khaimah_Generated_Image.jpg',
+    'Gemini_RAK Desert Safari_Generated_Image.jpg',
+    'Gemini_Dibba Fujairah_Generated_Image.jpg',
+    'Gemini_Fujairah Fort_Generated_Image.jpg',
+    'Gemini_Wasit Wetland Sharjah_Generated_Image.jpg',
+    'Gemini_Sharjah_Generated_Image.jpg',
   ],
 }
 
@@ -42,50 +40,48 @@ function toCmsPrice(p: PriceInfo) {
 
 async function ensureLocalImage(
   payload: Payload,
-  mediaSeeder: MediaSeeder,
-  relPath: string | undefined,
-  fallbackUrl: string,
+  filename: string | undefined,
   alt: string,
   dryRun: boolean,
-): Promise<number | null> {
-  if (relPath) {
-    const absPath = path.join(IMAGES_ROOT, relPath)
-    if (fs.existsSync(absPath)) {
-      const filename = path.basename(absPath)
-      const existing = await payload.find({
-        collection: 'media',
-        where: { filename: { equals: filename } },
-        limit: 1,
-        depth: 0,
-        select: { filename: true },
-        overrideAccess: true,
-      })
-      if (existing.docs[0]) {
-        return existing.docs[0].id
-      }
-      if (dryRun) {
-        console.log(`  [dry-run] Would upload local image: ${filename}`)
-        return null
-      }
-      const buffer = fs.readFileSync(absPath)
-      const created = await payload.create({
-        collection: 'media',
-        data: {
-          alt: alt || 'AB Tours UAE',
-          caption: 'Client content',
-        },
-        file: {
-          data: buffer,
-          mimetype: 'image/jpeg',
-          name: filename,
-          size: buffer.length,
-        },
-        overrideAccess: true,
-      })
-      return created.id
-    }
+): Promise<number> {
+  if (!filename) {
+    throw new Error(`[add-missing-packages] Missing image mapping for "${alt}"`)
   }
-  return mediaSeeder.ensureImage(fallbackUrl, alt)
+  const absPath = path.join(ASSETS_DIR, filename)
+  if (!fs.existsSync(absPath)) {
+    throw new Error(`[add-missing-packages] Required asset file not found: ${absPath}`)
+  }
+  const existing = await payload.find({
+    collection: 'media',
+    where: { filename: { equals: filename } },
+    limit: 1,
+    depth: 0,
+    select: { filename: true },
+    overrideAccess: true,
+  })
+  if (existing.docs[0]) {
+    return existing.docs[0].id
+  }
+  if (dryRun) {
+    console.log(`  [dry-run] Would upload local image: ${filename}`)
+    return 0
+  }
+  const buffer = fs.readFileSync(absPath)
+  const created = await payload.create({
+    collection: 'media',
+    data: {
+      alt: alt || 'AB Tours UAE',
+      caption: 'Client content',
+    },
+    file: {
+      data: buffer,
+      mimetype: 'image/jpeg',
+      name: filename,
+      size: buffer.length,
+    },
+    overrideAccess: true,
+  })
+  return created.id
 }
 
 async function run() {
@@ -105,8 +101,16 @@ async function run() {
     process.exit(1)
   }
 
+  for (const slug of TARGET_SLUGS) {
+    for (const filename of CLIENT_PACKAGE_IMAGES[slug] || []) {
+      const absPath = path.join(ASSETS_DIR, filename)
+      if (!fs.existsSync(absPath)) {
+        throw new Error(`[add-missing-packages] Required asset file not found: ${absPath}`)
+      }
+    }
+  }
+
   const payload = await getPayload({ config })
-  const mediaSeeder = createMediaSeeder(payload, { dryRun })
 
   const emiratesRes = await payload.find({
     collection: 'emirates',
@@ -155,9 +159,7 @@ async function run() {
     const clientImgs = CLIENT_PACKAGE_IMAGES[slug] || []
     const mainImgId = await ensureLocalImage(
       payload,
-      mediaSeeder,
       clientImgs[0],
-      pkg.cardImage.url,
       pkg.cardImage.alt,
       dryRun,
     )
@@ -168,18 +170,16 @@ async function run() {
       const dayImgId = d.image
         ? await ensureLocalImage(
             payload,
-            mediaSeeder,
             clientImgs[idx],
-            d.image.url,
             d.image.alt,
             dryRun,
           )
-        : null
+        : undefined
       itinerary.push({
         place: d.place,
         title: d.title,
         text: d.text,
-        image: dayImgId || undefined,
+        image: dayImgId,
       })
     }
 

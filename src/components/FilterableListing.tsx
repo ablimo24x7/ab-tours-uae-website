@@ -98,7 +98,6 @@ export function FilterableListing({
   const [userSort, setUserSort] = useState<SortOption | null>(null)
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE)
   const listRef = useRef<HTMLDivElement>(null)
-  const originalOrderRef = useRef<HTMLElement[] | null>(null)
 
   const activeGroups = useMemo(
     () => groups.filter((g) => g.options.length > 0),
@@ -166,24 +165,21 @@ export function FilterableListing({
 
   useEffect(() => {
     if (!mounted || !listRef.current) return
-    const listEl = listRef.current
-    if (!originalOrderRef.current || originalOrderRef.current.length !== listEl.children.length) {
-      originalOrderRef.current = Array.from(listEl.children) as HTMLElement[]
-    }
-    const baseEls = originalOrderRef.current
+    const childrenEls = Array.from(listRef.current.children) as HTMLElement[]
 
     if (!shouldShowBar) {
-      for (const el of baseEls) {
+      for (const el of childrenEls) {
         el.removeAttribute('hidden')
+        el.style.order = ''
       }
       return
     }
 
     let shown = 0
-    for (const origIdx of sortedIndices) {
-      const el = baseEls[origIdx]
-      if (!el) continue
-      listEl.appendChild(el)
+    sortedIndices.forEach((origIdx, orderPos) => {
+      const el = childrenEls[origIdx]
+      if (!el) return
+      el.style.order = String(orderPos)
       const matches = matchResults[origIdx] ?? true
       if (matches && shown < visibleLimit) {
         el.removeAttribute('hidden')
@@ -192,7 +188,7 @@ export function FilterableListing({
       } else {
         el.setAttribute('hidden', '')
       }
-    }
+    })
   }, [mounted, shouldShowBar, sortedIndices, matchResults, visibleLimit])
 
   const syncUrl = useCallback(
@@ -338,7 +334,7 @@ export function FilterableListing({
       {items.length === 0 ? (
         <p style={{ color: 'var(--muted)' }}>No items available yet.</p>
       ) : (
-        <div ref={listRef} className={layout === 'cards' ? 'cards' : undefined}>
+        <div ref={listRef} className={layout === 'cards' ? 'cards' : 'filter-rows'}>
           {children}
         </div>
       )}

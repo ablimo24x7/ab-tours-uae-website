@@ -1628,6 +1628,11 @@ footer .brand b span:nth-child(2) {
   flex-wrap: wrap;
 }
 
+.filter-rows {
+  display: flex;
+  flex-direction: column;
+}
+
 .filter-empty {
   padding: 48px 0;
   text-align: center;

@@ -4288,9 +4288,19 @@ export interface Destination {
    */
   shortDescription?: string | null;
   /**
-   * Optional longer description shown on the destination detail page.
+   * Optional day-by-day itinerary shown as an accordion on the destination page.
    */
-  longDescription?: string | null;
+  days?:
+    | {
+        /**
+         * e.g. Day 1 · Arrival in Tbilisi
+         */
+        title: string;
+        details: string;
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
   included?:
     | {
         /**
@@ -9747,7 +9757,14 @@ export interface DestinationsSelect<T extends boolean = true> {
   slug?: T;
   image?: T;
   shortDescription?: T;
-  longDescription?: T;
+  days?:
+    | T
+    | {
+        title?: T;
+        details?: T;
+        image?: T;
+        id?: T;
+      };
   included?:
     | T
     | {
@@ -10893,7 +10910,32 @@ export interface FormSetting {
     outbound?: string | null;
     b2b?: string | null;
   };
+  /**
+   * Optional reply-time phrase (leave blank to omit from confirmation messages).
+   */
   replyTimePromise?: string | null;
+  messages?: {
+    /**
+     * Shown after submitting Request a Quote. Use {name} for the visitor’s name.
+     */
+    quoteSuccess?: string | null;
+    /**
+     * Shown after submitting Consultation Request. Use {name} for the visitor’s name.
+     */
+    consultationSuccess?: string | null;
+    /**
+     * Shown after submitting Partner Enquiries. Use {name} for the visitor’s name.
+     */
+    partnerSuccess?: string | null;
+    /**
+     * Shown after submitting Enquiry Band, Quote Aside, or Quote Drawer. Use {name} for the visitor’s name.
+     */
+    quickEnquirySuccess?: string | null;
+    /**
+     * Fallback error message shown when a form submission fails.
+     */
+    errorMessage?: string | null;
+  };
   quotePlanningOptions?:
     | {
         label: string;
@@ -11136,6 +11178,15 @@ export interface FormSettingsSelect<T extends boolean = true> {
         b2b?: T;
       };
   replyTimePromise?: T;
+  messages?:
+    | T
+    | {
+        quoteSuccess?: T;
+        consultationSuccess?: T;
+        partnerSuccess?: T;
+        quickEnquirySuccess?: T;
+        errorMessage?: T;
+      };
   quotePlanningOptions?:
     | T
     | {

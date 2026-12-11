@@ -79,9 +79,9 @@ export function ThreeStepQuoteForm({
       toast(msg)
       return
     }
-    const okMsg = res.replyTimePromise
-      ? `Thank you — our team will reply within ${res.replyTimePromise}.`
-      : 'Thank you — our team has received your enquiry.'
+    const okMsg =
+      res.successMessage ||
+      `Thank you, ${fullName.trim() || 'there'}. We've received your request and our team will be in touch shortly.`
     setSuccessMsg(okMsg)
     toast(okMsg)
     setSelected([])
@@ -386,9 +386,9 @@ export function ConsultationForm({
       toast(msg)
       return
     }
-    const okMsg = res.replyTimePromise
-      ? `Thank you — our team will reply within ${res.replyTimePromise}.`
-      : 'Thank you — our team has received your consultation request.'
+    const okMsg =
+      res.successMessage ||
+      `Thank you, ${fullName.trim() || 'there'}. We've received your request and our team will be in touch shortly.`
     setSuccessMsg(okMsg)
     toast(okMsg)
     setDate('')
@@ -553,9 +553,9 @@ export function PartnerEnquiryForm({
       toast(msg)
       return
     }
-    const okMsg = res.replyTimePromise
-      ? `Thank you — our team will reply within ${res.replyTimePromise}.`
-      : 'Thank you — our team has received your partner enquiry.'
+    const okMsg =
+      res.successMessage ||
+      `Thank you, ${contactName.trim() || 'there'}. We've received your request and our team will be in touch shortly.`
     setSuccessMsg(okMsg)
     toast(okMsg)
     setCompany('')

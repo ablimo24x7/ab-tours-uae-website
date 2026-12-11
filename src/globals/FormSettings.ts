@@ -30,8 +30,66 @@ export const FormSettings: GlobalConfig = {
       name: 'replyTimePromise',
       type: 'text',
       label: 'Reply-time promise text (Admin only)',
-      defaultValue: '[response time]',
+      admin: {
+        description: 'Optional reply-time phrase (leave blank to omit from confirmation messages).',
+      },
       access: adminFieldOnly,
+    },
+    {
+      name: 'messages',
+      type: 'group',
+      label: 'Messages',
+      fields: [
+        {
+          name: 'quoteSuccess',
+          type: 'textarea',
+          label: 'Request a Quote success message',
+          defaultValue:
+            "Thank you, {name}. We've received your request and our team will be in touch shortly.",
+          admin: {
+            description: 'Shown after submitting Request a Quote. Use {name} for the visitor’s name.',
+          },
+        },
+        {
+          name: 'consultationSuccess',
+          type: 'textarea',
+          label: 'Consultation success message',
+          defaultValue:
+            "Thank you, {name}. We've received your request and our team will be in touch shortly.",
+          admin: {
+            description: 'Shown after submitting Consultation Request. Use {name} for the visitor’s name.',
+          },
+        },
+        {
+          name: 'partnerSuccess',
+          type: 'textarea',
+          label: 'Partner enquiry success message',
+          defaultValue:
+            "Thank you, {name}. We've received your request and our team will be in touch shortly.",
+          admin: {
+            description: 'Shown after submitting Partner Enquiries. Use {name} for the visitor’s name.',
+          },
+        },
+        {
+          name: 'quickEnquirySuccess',
+          type: 'textarea',
+          label: 'Quick enquiry success message (band, aside, drawer)',
+          defaultValue:
+            "Thank you, {name}. We've received your request and our team will be in touch shortly.",
+          admin: {
+            description: 'Shown after submitting Enquiry Band, Quote Aside, or Quote Drawer. Use {name} for the visitor’s name.',
+          },
+        },
+        {
+          name: 'errorMessage',
+          type: 'textarea',
+          label: 'Form error message',
+          defaultValue: 'Unable to submit your request. Please try again.',
+          admin: {
+            description: 'Fallback error message shown when a form submission fails.',
+          },
+        },
+      ],
     },
     {
       name: 'quotePlanningOptions',
@@ -85,7 +143,7 @@ export const FormSettings: GlobalConfig = {
     {
       name: 'thankYouText',
       type: 'textarea',
-      defaultValue: 'Our team will reply within [response time].',
+      defaultValue: "We've received your request and our team will be in touch shortly.",
     },
   ],
 }

@@ -51,12 +51,35 @@ export const Destinations: CollectionConfig = {
       },
     },
     {
-      name: 'longDescription',
-      type: 'textarea',
-      label: 'Longer description',
+      name: 'days',
+      type: 'array',
+      label: 'Day-by-day itinerary',
       admin: {
-        description: 'Optional longer description shown on the destination detail page.',
+        description: 'Optional day-by-day itinerary shown as an accordion on the destination page.',
       },
+      fields: [
+        {
+          name: 'title',
+          type: 'text',
+          label: 'Day title',
+          required: true,
+          admin: {
+            description: 'e.g. Day 1 · Arrival in Tbilisi',
+          },
+        },
+        {
+          name: 'details',
+          type: 'textarea',
+          label: 'Details',
+          required: true,
+        },
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          label: 'Image',
+        },
+      ],
     },
     {
       name: 'included',

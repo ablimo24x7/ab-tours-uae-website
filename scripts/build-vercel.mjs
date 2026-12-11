@@ -29,5 +29,13 @@ if (process.env.RUN_SEED_ONCE === 'true') {
   })
 }
 
+if (process.env.RUN_ADD_PACKAGES_ONCE === 'true') {
+  console.log('[build:vercel] Running add-missing-packages --allow-production...')
+  execSync('pnpm tsx scripts/add-missing-packages.ts --allow-production', {
+    stdio: 'inherit',
+    env: migrationEnv,
+  })
+}
+
 console.log('[build:vercel] Running Next.js production build...')
 execSync('pnpm build', { stdio: 'inherit', env: process.env })

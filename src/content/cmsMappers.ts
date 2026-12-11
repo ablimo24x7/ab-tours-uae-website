@@ -353,7 +353,11 @@ export function mapDestination(
     cardImage: mediaToAsset(doc.image, doc.name),
     cardNote: doc.bestSeason || formatPriceLabel(price),
     shortDescription: doc.shortDescription || '',
-    longDescription: doc.longDescription || undefined,
+    days: (doc.days || []).map((d) => ({
+      title: d.title,
+      details: d.details,
+      image: d.image ? mediaToAsset(d.image, d.title) : undefined,
+    })),
     included: (doc.included || []).map((i) => i.text),
     bestSeason: doc.bestSeason || undefined,
     tripLength: doc.tripLength || undefined,

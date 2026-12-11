@@ -48,12 +48,12 @@ import { DayTripDetailTemplate } from '@/templates/DayTripDetailTemplate'
 import { DestinationDetailTemplate } from '@/templates/DestinationDetailTemplate'
 import { EmirateTemplate } from '@/templates/EmirateTemplate'
 import { HolidayStyleTemplate } from '@/templates/HolidayStyleTemplate'
+import { ItemDetailTemplate } from '@/templates/ItemDetailTemplate'
 import { PackageDetailTemplate } from '@/templates/PackageDetailTemplate'
 import {
   BlogPostTemplate,
   GuideArticleTemplate,
 } from '@/templates/ResourcesTemplates'
-import { TicketDetailTemplate } from '@/templates/TicketDetailTemplate'
 
 export const dynamicParams = true
 
@@ -287,19 +287,31 @@ export default async function CatchAllPage({
     if (b === 'activities' && c) {
       const activity = await getActivity(c, isDraft)
       if (activity) {
-        const generalData = activity.extraSections?.length
-          ? (await getRenderData(isDraft)).general
-          : undefined
+        const [allActivities, renderData] = await Promise.all([
+          getActivities(undefined, isDraft),
+          activity.extraSections?.length ? getRenderData(isDraft) : Promise.resolve(undefined),
+        ])
+        const moreActivities = allActivities
+          .filter((x) => x.emirate === activity.emirate && x.slug !== activity.slug)
+          .slice(0, 3)
         return (
           <>
             {defaultBreadcrumbLd}
             {activity.faqs.length > 0 ? (
               <JsonLd data={buildFaqPageJsonLd(activity.faqs)} />
             ) : null}
-            <DayTripDetailTemplate
-              trip={activity}
+            <ItemDetailTemplate
               kind="activity"
-              generalData={generalData}
+              title={activity.title}
+              emirate={activity.emirateName}
+              heroImage={activity.cardImage}
+              price={activity.price}
+              included={activity.included}
+              options={activity.ticketTypes}
+              faqs={activity.faqs}
+              extraSections={activity.extraSections}
+              generalData={renderData?.general}
+              moreActivities={moreActivities}
             />
           </>
         )
@@ -331,7 +343,16 @@ export default async function CatchAllPage({
             {ticket.faqs && ticket.faqs.length > 0 ? (
               <JsonLd data={buildFaqPageJsonLd(ticket.faqs)} />
             ) : null}
-            <TicketDetailTemplate ticket={ticket} />
+            <ItemDetailTemplate
+              kind="ticket"
+              title={ticket.title}
+              emirate={ticket.emirate}
+              heroImage={ticket.cardImage}
+              price={ticket.price || { priceType: 'on_request' }}
+              included={ticket.whatsIncluded || []}
+              options={ticket.ticketTypes || []}
+              faqs={ticket.faqs}
+            />
           </>
         )
       }

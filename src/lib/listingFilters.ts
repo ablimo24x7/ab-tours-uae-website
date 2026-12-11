@@ -9,8 +9,15 @@ import type {
   DayTripItem,
   DestinationItem,
   PackageItem,
+  PriceInfo,
   TicketItem,
 } from '@/content/types'
+
+function getPriceAmount(price?: PriceInfo): number | null {
+  return price?.priceType === 'from_aed' && typeof price.amountAED === 'number'
+    ? price.amountAED
+    : null
+}
 
 function uniqueOptions(entries: Array<{ value: string; label: string } | null | undefined>): FilterOption[] {
   const map = new Map<string, string>()
@@ -43,6 +50,9 @@ export function buildActivityFilters(items: ActivityItem[]): {
   ]
   const meta: FilterableItemMeta[] = items.map((a) => ({
     id: a.slug,
+    title: a.title,
+    description: a.shortDescription,
+    priceAmount: getPriceAmount(a.price),
     values: {
       emirate: a.emirate ? toFilterValue(a.emirate) : '',
       category: a.category ? toFilterValue(a.category) : '',
@@ -66,6 +76,9 @@ export function buildDayTripFilters(items: DayTripItem[]): {
   ]
   const meta: FilterableItemMeta[] = items.map((t) => ({
     id: t.slug,
+    title: t.title,
+    description: t.shortDescription,
+    priceAmount: getPriceAmount(t.price),
     values: {
       emirate: t.emirate ? toFilterValue(t.emirate) : '',
     },
@@ -92,6 +105,9 @@ export function buildTicketFilters(items: TicketItem[]): {
   ]
   const meta: FilterableItemMeta[] = items.map((t) => ({
     id: t.slug,
+    title: t.title,
+    description: '',
+    priceAmount: getPriceAmount(t.price),
     values: {
       emirate: t.emirate ? toFilterValue(t.emirateSlug || t.emirate) : '',
     },
@@ -141,6 +157,9 @@ export function buildPackageFilters(items: PackageItem[]): {
   ]
   const meta: FilterableItemMeta[] = items.map((p) => ({
     id: p.slug,
+    title: p.title,
+    description: p.intro,
+    priceAmount: getPriceAmount(p.price),
     values: {
       emirate: p.route.map(toFilterValue),
       style: p.style ? toFilterValue(p.style) : '',
@@ -183,6 +202,9 @@ export function buildDestinationFilters(items: DestinationItem[]): {
   ]
   const meta: FilterableItemMeta[] = items.map((d) => ({
     id: d.slug,
+    title: d.name,
+    description: d.shortDescription,
+    priceAmount: getPriceAmount(d.price),
     values: {
       region: d.region ? toFilterValue(d.region) : '',
       length: d.tripLength ? toFilterValue(d.tripLength) : '',

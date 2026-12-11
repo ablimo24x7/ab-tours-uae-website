@@ -18,6 +18,7 @@ import { Ornament } from '@/components/Ornament'
 import { PackageRows } from '@/components/PackageRows'
 import { PageHero } from '@/components/PageHero'
 import { PlainHero } from '@/components/PlainHero'
+import { PriceTagIcon } from '@/components/PriceTagIcon'
 import { PriceDisplay } from '@/components/PriceDisplay'
 import { PartnersStripBlock } from '@/components/blocks/PartnersStripBlock'
 import {
@@ -38,6 +39,7 @@ import type {
   GuideItem,
   PackageItem,
   PartnerItem,
+  PriceInfo,
   SiteData,
   TestimonialItem,
   TicketItem,
@@ -229,6 +231,8 @@ export function GeneralBlockRenderer({
         tag: string
         meta: React.ReactNode
         text: string
+        price?: PriceInfo
+        showSeeDetails?: boolean
         image: MediaAsset
         href: string
         quote?: string
@@ -236,14 +240,11 @@ export function GeneralBlockRenderer({
         source === 'activities'
           ? filteredActivities.map((a) => ({
               title: a.title,
-              tag: a.category || a.emirateName,
-              meta: (
-                <>
-                  {a.durationAndTransport ? `${a.durationAndTransport} · ` : ''}
-                  <PriceDisplay price={a.price} />
-                </>
-              ),
-              text: a.shortDescription,
+              tag: 'Activity',
+              meta: a.emirateName,
+              text: '',
+              price: a.price,
+              showSeeDetails: true,
               image: a.cardImage,
               href: `/uae-experiences/activities/${a.slug}`,
               quote: `Activity: ${a.title}`,
@@ -251,9 +252,11 @@ export function GeneralBlockRenderer({
           : source === 'tickets'
             ? filteredTickets.map((t) => ({
                 title: t.title,
-                tag: t.emirate,
-                meta: t.price ? <PriceDisplay price={t.price} /> : t.metaLabel,
+                tag: 'Tickets',
+                meta: t.emirate,
                 text: '',
+                price: t.price || { priceType: 'on_request' },
+                showSeeDetails: true,
                 image: t.cardImage,
                 href: `/uae-experiences/attraction-tickets/${t.slug}`,
                 quote: `Tickets: ${t.title}`,
@@ -352,11 +355,24 @@ export function GeneralBlockRenderer({
                       )}
                     </h3>
                     {item.text ? <p>{item.text}</p> : null}
-                    {item.quote ? (
+                    {item.price ? (
+                      <p className="c7price">
+                        <PriceTagIcon />
+                        <PriceDisplay price={item.price} />
+                      </p>
+                    ) : null}
+                    {item.quote || (item.showSeeDetails && item.href) ? (
                       <div className="actions">
-                        <button type="button" className="link" data-quote={item.quote}>
-                          Request a quote <ArrowIcon />
-                        </button>
+                        {item.showSeeDetails && item.href ? (
+                          <Link className="link" href={item.href}>
+                            See details <ArrowIcon />
+                          </Link>
+                        ) : null}
+                        {item.quote ? (
+                          <button type="button" className="link" data-quote={item.quote}>
+                            Request a quote <ArrowIcon />
+                          </button>
+                        ) : null}
                       </div>
                     ) : null}
                   </div>

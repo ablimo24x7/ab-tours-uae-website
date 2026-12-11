@@ -9,6 +9,11 @@ import {
   mapPartnerTypeToClientType,
 } from '@/lib/enquiryUtils'
 import { checkEnquiryRateLimit } from '@/lib/rateLimit'
+import {
+  cleanReplyTime,
+  DEFAULT_ERROR_MESSAGE,
+  formatSuccessMessage,
+} from '@/lib/formatEnquiryMessage'
 import type { Client, Enquiry } from '@/payload-types'
 
 const MIN_SUBMIT_MS = 3000
@@ -338,12 +343,31 @@ export async function POST(req: Request) {
     })
   }
 
+  const msgs = formSettings?.messages
+  const templateByType =
+    data.type === 'request_a_quote'
+      ? msgs?.quoteSuccess
+      : data.type === 'consultation'
+        ? msgs?.consultationSuccess
+        : data.type === 'partner'
+          ? msgs?.partnerSuccess
+          : msgs?.quickEnquirySuccess
+
+  const replyPromise = cleanReplyTime(formSettings?.replyTimePromise)
+  const successMessage = formatSuccessMessage(
+    templateByType,
+    data.name || '',
+    replyPromise,
+  )
+
   return NextResponse.json({
     ok: true,
-    replyTimePromise: formSettings?.replyTimePromise || '[response time]',
+    successMessage,
+    errorMessage: msgs?.errorMessage || DEFAULT_ERROR_MESSAGE,
+    replyTimePromise: replyPromise || undefined,
     thankYouHeading: formSettings?.thankYouHeading || 'Your trip is in good hands',
     thankYouText:
       formSettings?.thankYouText ||
-      'Our team will reply within [response time].',
+      "We've received your request and our team will be in touch shortly.",
   })
 }

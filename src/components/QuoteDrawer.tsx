@@ -6,7 +6,7 @@ import { Ornament } from './Ornament'
 import { useSiteShell } from './SiteShellContext'
 import type { QuoteDrawerProps } from './types'
 
-export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerProps) {
+export function QuoteDrawer({ replyTimeText = '' }: QuoteDrawerProps) {
   const {
     drawerOpen,
     drawerItem,
@@ -32,7 +32,12 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
   const [website, setWebsite] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [formError, setFormError] = useState('')
-  const [replyPromise, setReplyPromise] = useState(replyTimeText)
+  const [successHeading, setSuccessHeading] = useState('Your trip is in good hands')
+  const [successText, setSuccessText] = useState(
+    replyTimeText && replyTimeText !== '[response time]'
+      ? replyTimeText
+      : "We've received your request and our team will be in touch shortly.",
+  )
 
   useEffect(() => {
     if (!drawerOpen) return
@@ -110,7 +115,12 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
       toast(msg)
       return
     }
-    if (res.replyTimePromise) setReplyPromise(res.replyTimePromise)
+    const okMsg =
+      res.successMessage ||
+      `Thank you, ${fullName.trim() || 'there'}. We've received your request and our team will be in touch shortly.`
+    if (res.thankYouHeading) setSuccessHeading(res.thankYouHeading)
+    setSuccessText(okMsg)
+    toast(okMsg)
     markDrawerSent()
     setFullName('')
     setEmail('')
@@ -271,9 +281,9 @@ export function QuoteDrawer({ replyTimeText = '[response time]' }: QuoteDrawerPr
             <circle cx="45" cy="45" r="40" />
             <path d="M27 46l12 12 24-26" />
           </svg>
-          <h2>Your trip is in good hands</h2>
+          <h2>{successHeading}</h2>
           <p className="about" style={{ display: 'block' }}>
-            Our team will reply within {replyPromise}.
+            {successText}
           </p>
           <button type="button" className="btn btn-line" onClick={closeDrawer}>
             Close

@@ -43,9 +43,8 @@ export function EnquiryBand({
       return
     }
     toast(
-      res.replyTimePromise
-        ? `Thank you — our team will reply within ${res.replyTimePromise}.`
-        : 'Thank you — our team has received your enquiry.',
+      res.successMessage ||
+        `Thank you, ${name.trim() || 'there'}. We've received your request and our team will be in touch shortly.`,
     )
     setName('')
     setContact('')

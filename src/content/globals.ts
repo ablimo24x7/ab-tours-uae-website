@@ -192,7 +192,10 @@ export async function getCMSSiteShell(): Promise<CMSSiteShell> {
       header,
       footer,
       whatsappNumber: contactDoc?.whatsappNumber || siteData.whatsapp.number,
-      replyTimeText: formDoc?.replyTimePromise || siteData.replyTimeText,
+      replyTimeText:
+        formDoc?.replyTimePromise && formDoc.replyTimePromise !== '[response time]'
+          ? formDoc.replyTimePromise
+          : '',
       colourStyle,
       analyticsId: siteDoc?.analyticsId || undefined,
       defaultSeoDescription: siteDoc?.defaultSeoDescription || undefined,
@@ -238,7 +241,10 @@ export async function getCMSSiteData(): Promise<SiteData> {
 
     return {
       ...siteData,
-      replyTimeText: formDoc?.replyTimePromise || siteData.replyTimeText,
+      replyTimeText:
+        formDoc?.replyTimePromise && formDoc.replyTimePromise !== '[response time]'
+          ? formDoc.replyTimePromise
+          : '',
       contactDetails: {
         office: contactDoc?.officeAddress || siteData.contactDetails.office,
         phone: contactDoc?.phone || siteData.contactDetails.phone,

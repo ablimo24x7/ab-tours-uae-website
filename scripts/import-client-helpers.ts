@@ -639,9 +639,6 @@ export async function importDestinations(payload: Payload, deps: HelpersDeps) {
           ? `${tripLength ? `${tripLength} sailing` : 'Cruise'} calling at ${portsMatch[1].trim()}.`
           : destNameRaw
         : shortMatch?.[1]?.trim() || cleanVal
-      const fullDesc = isCruise && portsMatch?.[1]
-        ? `Key ports of call: ${portsMatch[1].trim()}`
-        : rawDesc
       const shortDescription = deps.shorten(`Destination(${slug}).shortDescription`, rawDesc, 90)
 
       const bestSeason = seasonMatch?.[1]
@@ -656,8 +653,6 @@ export async function importDestinations(payload: Payload, deps: HelpersDeps) {
         : portsMatch?.[1]
           ? deps.splitListItems(portsMatch[1].replace(/,\s*/g, '\n'), `Destination(${slug}).included`, 80)
           : []
-      const longDescription = fullDesc
-
       const existing = await payload.find({
         collection: 'destinations',
         where: { slug: { equals: slug } },
@@ -672,9 +667,6 @@ export async function importDestinations(payload: Payload, deps: HelpersDeps) {
         const updates: Record<string, unknown> = {}
         if (deps.logChange(`destinations / ${slug} / shortDescription`, cur.shortDescription, shortDescription)) {
           updates.shortDescription = shortDescription
-        }
-        if (deps.logChange(`destinations / ${slug} / longDescription`, cur.longDescription, longDescription)) {
-          updates.longDescription = longDescription
         }
         if (tripLength && deps.logChange(`destinations / ${slug} / tripLength`, cur.tripLength, tripLength)) {
           updates.tripLength = tripLength
@@ -712,7 +704,6 @@ export async function importDestinations(payload: Payload, deps: HelpersDeps) {
               name,
               slug,
               shortDescription,
-              longDescription,
               tripLength,
               bestSeason,
               visaNote,

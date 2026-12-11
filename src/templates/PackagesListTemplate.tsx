@@ -1,10 +1,13 @@
 import { EnquiryBand } from '@/components/EnquiryBand'
+import { FilterableListing } from '@/components/FilterableListing'
 import { PackageRows } from '@/components/PackageRows'
 import { PageHero } from '@/components/PageHero'
 import { IMG, img } from '@/content/static/media'
 import type { PackageItem } from '@/content/types'
+import { buildPackageFilters } from '@/lib/listingFilters'
 
 export function PackagesListTemplate({ packages }: { packages: PackageItem[] }) {
+  const pkgFilters = buildPackageFilters(packages)
   return (
     <>
       <PageHero
@@ -20,7 +23,13 @@ export function PackagesListTemplate({ packages }: { packages: PackageItem[] }) 
       />
       <section className="pad">
         <div className="wrap">
-          <PackageRows packages={packages} />
+          <FilterableListing
+            layout="rows"
+            groups={pkgFilters.groups}
+            items={pkgFilters.meta}
+          >
+            <PackageRows packages={packages} />
+          </FilterableListing>
         </div>
       </section>
       <EnquiryBand

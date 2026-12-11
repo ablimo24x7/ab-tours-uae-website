@@ -512,7 +512,6 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
       slug: dest.slug,
       image: imgId || undefined,
       shortDescription: dest.shortDescription,
-      longDescription: paragraphsToLexical([dest.longDescription || dest.shortDescription]),
       included: (dest.included || []).map((text) => ({ text })),
       bestSeason: dest.bestSeason || (dest.cardNote.length <= 40 ? dest.cardNote : '[Best season]'),
       tripLength: dest.tripLength || undefined,

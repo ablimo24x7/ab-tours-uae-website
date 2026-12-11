@@ -1815,6 +1815,32 @@
   }
 }
 
+.facts.c7facts {
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  margin-bottom: 34px;
+}
+
+.c7price {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--navy);
+  font-weight: 500;
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .facts.c7facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .facts.c7facts {
+    grid-template-columns: 1fr;
+  }
+}
+
 .jump {
   position: sticky;
   top: 74px;

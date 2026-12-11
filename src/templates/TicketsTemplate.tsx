@@ -5,6 +5,7 @@ import { ArrowIcon } from '@/components/ArrowIcon'
 import { FilterableListing } from '@/components/FilterableListing'
 import { PageHero } from '@/components/PageHero'
 import { PriceDisplay } from '@/components/PriceDisplay'
+import { PriceTagIcon } from '@/components/PriceTagIcon'
 import { IMG, img } from '@/content/static/media'
 import { buildTicketFilters } from '@/lib/listingFilters'
 import type { AdventureItem, TicketItem } from '@/content/types'
@@ -49,22 +50,25 @@ export function TicketsTemplate({ tickets, adventures }: TicketsTemplateProps) {
                         sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 33vw"
                         style={{ objectFit: 'cover' }}
                       />
-                      <span className="tag">{ticket.emirate}</span>
+                      <span className="tag">Tickets</span>
                     </div>
                   </Link>
-                  <span className="meta">
-                    {ticket.price ? (
-                      <PriceDisplay price={ticket.price} />
-                    ) : (
-                      ticket.metaLabel
-                    )}
-                  </span>
+                  <span className="meta">{ticket.emirate}</span>
                   <h3>
                     <Link href={href} style={{ textDecoration: 'none' }}>
                       {ticket.title}
                     </Link>
                   </h3>
+                  <p className="c7price">
+                    <PriceTagIcon />
+                    <PriceDisplay
+                      price={ticket.price || { priceType: 'on_request' }}
+                    />
+                  </p>
                   <div className="actions">
+                    <Link className="link" href={href}>
+                      See details <ArrowIcon />
+                    </Link>
                     <button
                       type="button"
                       className="link"

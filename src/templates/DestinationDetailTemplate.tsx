@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { DestinationDaysAccordion } from '@/components/DestinationDaysAccordion'
 import { EnquiryBand } from '@/components/EnquiryBand'
 import { PageHero } from '@/components/PageHero'
 import { PriceDisplay } from '@/components/PriceDisplay'
@@ -37,11 +38,6 @@ export function DestinationDetailTemplate({
       />
       <section className="pad">
         <div className="wrap">
-          {destination.longDescription ? (
-            <div className="prose rv" style={{ marginBottom: '36px' }}>
-              <p style={{ whiteSpace: 'pre-line' }}>{destination.longDescription}</p>
-            </div>
-          ) : null}
           {hasFacts ? (
             <div className="facts rv">
               {destination.tripLength ? (
@@ -105,6 +101,7 @@ export function DestinationDetailTemplate({
           ) : null}
         </div>
       </section>
+      <DestinationDaysAccordion days={destination.days || []} />
       <EnquiryBand
         title={`Ask about ${destination.name}`}
         description="Tell us your travel dates and group size; we will tailor the itinerary to match."

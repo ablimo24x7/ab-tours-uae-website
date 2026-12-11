@@ -162,6 +162,12 @@ export interface HolidayStyleItem {
   extraSections?: ExtraSectionBlock[]
 }
 
+export interface DestinationDayItem {
+  title: string
+  details: string
+  image?: MediaAsset
+}
+
 export interface DestinationItem {
   slug: string
   name: string
@@ -170,7 +176,7 @@ export interface DestinationItem {
   cardImage: MediaAsset
   cardNote: string
   shortDescription: string
-  longDescription?: string
+  days?: DestinationDayItem[]
   included?: string[]
   bestSeason?: string
   tripLength?: string

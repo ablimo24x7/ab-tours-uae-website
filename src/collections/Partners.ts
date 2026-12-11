@@ -8,7 +8,13 @@ export const Partners: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Content',
+    listSearchableFields: ['name'],
     defaultColumns: ['name', 'group', 'showOnHomepage', 'permissionConfirmed'],
+    components: {
+      beforeListTable: [
+        '/components/admin/CollectionQuickFilters#CollectionQuickFilters',
+      ],
+    },
   },
   access: contentCollectionAccess,
   versions: {

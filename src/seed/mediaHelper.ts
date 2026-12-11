@@ -4,6 +4,11 @@ import type { Payload } from 'payload'
 
 export interface MediaSeeder {
   ensureImage: (url: string, alt: string) => Promise<number | null>
+  ensureLocalOrImage: (
+    localPath: string | null | undefined,
+    fallbackUrl: string,
+    alt: string,
+  ) => Promise<number | null>
   ensureVideo: (url: string, alt: string) => Promise<number | null>
   failures: string[]
   stats: { repaired: number; verified: number }
@@ -182,8 +187,59 @@ export function createMediaSeeder(
     return run
   }
 
+  async function ensureLocalSerialized(
+    localPath: string,
+    alt: string,
+  ): Promise<number | null> {
+    if (dryRun || !fs.existsSync(localPath)) return null
+    const filename = path.basename(localPath)
+    if (cache.has(filename)) {
+      return cache.get(filename) ?? null
+    }
+    const existing = await payload.find({
+      collection: 'media',
+      where: { filename: { equals: filename } },
+      limit: 1,
+      depth: 0,
+      select: { filename: true },
+      overrideAccess: true,
+    })
+    if (existing.docs[0]) {
+      cache.set(filename, existing.docs[0].id)
+      return existing.docs[0].id
+    }
+    const buffer = fs.readFileSync(localPath)
+    const created = await payload.create({
+      collection: 'media',
+      data: {
+        alt: alt || 'AB Tours UAE',
+        caption: 'Client content',
+      },
+      file: {
+        data: buffer,
+        mimetype: 'image/jpeg',
+        name: filename,
+        size: buffer.length,
+      },
+      overrideAccess: true,
+    })
+    cache.set(filename, created.id)
+    return created.id
+  }
+
   return {
     ensureImage: (url: string, alt: string) => ensureAsset(url, alt, false),
+    ensureLocalOrImage: (localPath, fallbackUrl, alt) => {
+      if (localPath && fs.existsSync(localPath) && !dryRun) {
+        const run = queue.then(() => ensureLocalSerialized(localPath, alt))
+        queue = run.then(
+          () => undefined,
+          () => undefined,
+        )
+        return run
+      }
+      return ensureAsset(fallbackUrl, alt, false)
+    },
     ensureVideo: (url: string, alt: string) => ensureAsset(url, alt, true),
     failures,
     stats,

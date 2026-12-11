@@ -37,5 +37,13 @@ if (process.env.RUN_ADD_PACKAGES_ONCE === 'true') {
   })
 }
 
+if (process.env.RUN_FIX_IMAGES_ONCE === 'true') {
+  console.log('[build:vercel] Running fix-duplicate-images --allow-production...')
+  execSync('pnpm tsx scripts/fix-duplicate-images.ts --allow-production', {
+    stdio: 'inherit',
+    env: migrationEnv,
+  })
+}
+
 console.log('[build:vercel] Running Next.js production build...')
 execSync('pnpm build', { stdio: 'inherit', env: process.env })

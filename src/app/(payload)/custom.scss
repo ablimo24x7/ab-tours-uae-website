@@ -133,12 +133,19 @@ select:focus-visible {
 
 .btn--style-primary.btn--disabled,
 .btn.btn--style-primary.btn--disabled,
-#action-save.btn--disabled {
+.btn--style-primary:disabled,
+.form-submit .btn.btn--disabled,
+.form-submit .btn:disabled,
+#action-save.btn--disabled,
+#action-save:disabled {
   --bg-color: var(--theme-elevation-200);
-  --color: var(--theme-elevation-800);
+  --color: var(--theme-elevation-600);
   background-color: var(--theme-elevation-200);
   border-color: var(--theme-elevation-200);
-  color: var(--theme-elevation-800);
+  color: var(--theme-elevation-600);
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .btn--style-secondary {

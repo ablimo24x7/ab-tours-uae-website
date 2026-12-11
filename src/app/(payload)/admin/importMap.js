@@ -1,3 +1,5 @@
+import { CollectionQuickFilters as CollectionQuickFilters_8a2ea319345030eb358b3f49c1ea56bd } from '../../../components/admin/CollectionQuickFilters'
+import { MediaUploadWithLimit as MediaUploadWithLimit_c6e17ea5af151a6def9c555a0ecbb1af } from '../../../components/admin/MediaUploadWithLimit'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { LexicalDiffComponent as LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -27,6 +29,8 @@ import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "/components/admin/CollectionQuickFilters#CollectionQuickFilters": CollectionQuickFilters_8a2ea319345030eb358b3f49c1ea56bd,
+  "/components/admin/MediaUploadWithLimit#MediaUploadWithLimit": MediaUploadWithLimit_c6e17ea5af151a6def9c555a0ecbb1af,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#LexicalDiffComponent": LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e,

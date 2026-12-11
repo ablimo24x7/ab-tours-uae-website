@@ -19,7 +19,13 @@ export const Packages: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     group: 'Content',
+    listSearchableFields: ['title', 'slug'],
     defaultColumns: ['title', 'days', 'style', 'price.priceType'],
+    components: {
+      beforeListTable: [
+        '/components/admin/CollectionQuickFilters#CollectionQuickFilters',
+      ],
+    },
   },
   access: contentCollectionAccess,
   versions: {

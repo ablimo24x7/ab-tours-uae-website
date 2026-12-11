@@ -1,7 +1,13 @@
 import 'dotenv/config'
+import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import config from '@payload-config'
 import { getPayload, type CollectionSlug, type Payload } from 'payload'
+import {
+  ACTIVITY_DISTINCT_IMAGES,
+  PACKAGE_DISTINCT_IMAGES,
+  TICKET_DISTINCT_IMAGES,
+} from './distinctImageMap'
 import { seedActivities } from '@/content/static/activities'
 import { adventures } from '@/content/static/adventures'
 import { b2bServices } from '@/content/static/b2bServices'
@@ -384,16 +390,29 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     const routeIds = pkg.route
       .map((name) => emirateIdByName.get(name))
       .filter((id): id is number => typeof id === 'number')
-    const mainImgId = await media.ensureImage(pkg.cardImage.url, pkg.cardImage.alt)
+    const pkgDistinct = PACKAGE_DISTINCT_IMAGES[pkg.slug]
+    const distinctDir = path.resolve(process.cwd(), 'scripts', 'assets', 'distinct')
+    const mainImgId = await media.ensureLocalOrImage(
+      pkgDistinct?.card ? path.join(distinctDir, pkgDistinct.card) : null,
+      pkg.cardImage.url,
+      pkg.cardImage.alt,
+    )
     const itinerary = await Promise.all(
-      pkg.itinerary.map(async (d) => ({
-        place: d.place,
-        title: d.title,
-        text: d.text,
-        image: d.image
-          ? (await media.ensureImage(d.image.url, d.image.alt)) || undefined
-          : undefined,
-      })),
+      pkg.itinerary.map(async (d, dayIdx) => {
+        const dayFile = pkgDistinct?.days?.[dayIdx]
+        return {
+          place: d.place,
+          title: d.title,
+          text: d.text,
+          image: d.image
+            ? (await media.ensureLocalOrImage(
+                dayFile ? path.join(distinctDir, dayFile) : null,
+                d.image.url,
+                d.image.alt,
+              )) || undefined
+            : undefined,
+        }
+      }),
     )
     const pkgFaqIds = pkg.faqs.length
       ? await ensureFaqs(payload, 'UAE experiences', pkg.faqs, 400 + i * 10, ctx)
@@ -419,10 +438,16 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
 
   // 6. Tickets (21)
   console.log('[seed] 6. Tickets...')
+  const distinctDir = path.resolve(process.cwd(), 'scripts', 'assets', 'distinct')
   for (const tk of tickets) {
     const emirateId = emirateIdBySlug.get(tk.emirateSlug || '') || emirateIdByName.get(tk.emirate)
     if (!emirateId) continue
-    const imgId = await media.ensureImage(tk.cardImage.url, tk.cardImage.alt)
+    const tkFile = TICKET_DISTINCT_IMAGES[tk.slug]
+    const imgId = await media.ensureLocalOrImage(
+      tkFile ? path.join(distinctDir, tkFile) : null,
+      tk.cardImage.url,
+      tk.cardImage.alt,
+    )
     await upsert('tickets', 'slug', tk.slug, {
       name: tk.title,
       slug: tk.slug,
@@ -444,7 +469,9 @@ export async function seed(argv: string[] = process.argv.slice(2)): Promise<void
     const act = seedActivities[i]
     const emirateId = emirateIdBySlug.get(act.emirateSlug) || dubaiFallbackId
     if (!emirateId) continue
-    const actImgId = await media.ensureImage(
+    const actFile = ACTIVITY_DISTINCT_IMAGES[act.slug]
+    const actImgId = await media.ensureLocalOrImage(
+      actFile ? path.join(distinctDir, actFile) : null,
       img(IMG[act.cardImageKey], act.title, 900).url,
       act.title,
     )

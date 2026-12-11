@@ -10,7 +10,13 @@ export const Destinations: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Content',
+    listSearchableFields: ['name', 'slug'],
     defaultColumns: ['name', 'bestSeason', 'price.priceType'],
+    components: {
+      beforeListTable: [
+        '/components/admin/CollectionQuickFilters#CollectionQuickFilters',
+      ],
+    },
   },
   access: contentCollectionAccess,
   versions: {

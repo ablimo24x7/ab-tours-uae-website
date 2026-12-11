@@ -13,7 +13,13 @@ export const Tickets: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Content',
+    listSearchableFields: ['name', 'slug'],
     defaultColumns: ['name', 'emirate', 'price.priceType', 'price.amountAED'],
+    components: {
+      beforeListTable: [
+        '/components/admin/CollectionQuickFilters#CollectionQuickFilters',
+      ],
+    },
   },
   access: contentCollectionAccess,
   versions: {

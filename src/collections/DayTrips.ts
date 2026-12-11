@@ -15,7 +15,13 @@ export const DayTrips: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     group: 'Content',
+    listSearchableFields: ['title', 'slug'],
     defaultColumns: ['title', 'emirate', 'price.priceType', 'price.amountAED'],
+    components: {
+      beforeListTable: [
+        '/components/admin/CollectionQuickFilters#CollectionQuickFilters',
+      ],
+    },
   },
   access: contentCollectionAccess,
   versions: {

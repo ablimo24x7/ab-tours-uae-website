@@ -9,7 +9,13 @@ export const FAQs: CollectionConfig = {
   admin: {
     useAsTitle: 'question',
     group: 'Content',
+    listSearchableFields: ['question'],
     defaultColumns: ['question', 'group', 'sortOrder'],
+    components: {
+      beforeListTable: [
+        '/components/admin/CollectionQuickFilters#CollectionQuickFilters',
+      ],
+    },
   },
   access: contentCollectionAccess,
   versions: {

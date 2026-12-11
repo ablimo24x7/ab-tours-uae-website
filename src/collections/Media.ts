@@ -1,11 +1,22 @@
-import type { CollectionConfig } from 'payload'
+import { APIError, type CollectionConfig } from 'payload'
 import { isAdminOrEditor } from '../access'
+import { getMediaSizeError, MEDIA_SIZE_LIMITS } from '../lib/mediaLimits'
 
 export const Media: CollectionConfig = {
   slug: 'media',
   admin: {
     group: 'Media',
+    description: MEDIA_SIZE_LIMITS.description,
+    listSearchableFields: ['filename', 'alt'],
     defaultColumns: ['filename', 'alt', 'width', 'height', 'updatedAt'],
+    components: {
+      beforeListTable: [
+        '/components/admin/CollectionQuickFilters#CollectionQuickFilters',
+      ],
+      edit: {
+        Upload: '/components/admin/MediaUploadWithLimit#MediaUploadWithLimit',
+      },
+    },
   },
   access: {
     read: () => true,
@@ -14,6 +25,27 @@ export const Media: CollectionConfig = {
     delete: isAdminOrEditor,
   },
   hooks: {
+    beforeValidate: [
+      ({ data, req }) => {
+        const filesize =
+          typeof data?.filesize === 'number'
+            ? data.filesize
+            : typeof req.file?.size === 'number'
+              ? req.file.size
+              : null
+        const mimeType =
+          typeof data?.mimeType === 'string'
+            ? data.mimeType
+            : typeof req.file?.mimetype === 'string'
+              ? req.file.mimetype
+              : ''
+        const sizeErr = getMediaSizeError(filesize, mimeType)
+        if (sizeErr) {
+          throw new APIError(sizeErr, 400)
+        }
+        return data
+      },
+    ],
     beforeChange: [
       ({ data }) => {
         const mime = typeof data?.mimeType === 'string' ? data.mimeType : ''

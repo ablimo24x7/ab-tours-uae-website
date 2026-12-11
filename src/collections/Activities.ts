@@ -19,6 +19,7 @@ export const Activities: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     group: 'Content',
+    listSearchableFields: ['title', 'slug'],
     defaultColumns: [
       'title',
       'emirate',
@@ -26,6 +27,11 @@ export const Activities: CollectionConfig = {
       'featuredOnEmiratePage',
       'sortOrder',
     ],
+    components: {
+      beforeListTable: [
+        '/components/admin/CollectionQuickFilters#CollectionQuickFilters',
+      ],
+    },
   },
   access: contentCollectionAccess,
   versions: {

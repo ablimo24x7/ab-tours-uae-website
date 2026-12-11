@@ -215,6 +215,8 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Images up to 2 MB · Videos up to 10 MB
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */

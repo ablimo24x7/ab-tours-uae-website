@@ -26,7 +26,16 @@ export const Media: CollectionConfig = {
   },
   hooks: {
     beforeValidate: [
-      ({ data, req }) => {
+      ({ data, operation, originalDoc, req }) => {
+        const filenameChanged =
+          typeof data?.filename === 'string' &&
+          typeof originalDoc?.filename === 'string' &&
+          data.filename !== originalDoc.filename
+        const isNewUpload =
+          operation === 'create' || Boolean(req.file) || filenameChanged
+        if (!isNewUpload) {
+          return data
+        }
         const filesize =
           typeof data?.filesize === 'number'
             ? data.filesize

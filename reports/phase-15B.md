@@ -129,3 +129,86 @@
 ## Known gaps
 - **Admin UI screenshots & Item 1 live browser reproduction:** Chrome remote debugging (`DevToolsActivePort`) was not active in this environment, so screenshots and live admin browser reproduction of Publish-on-image-change were not captured. Please log in to `/admin` on `pnpm dev` to verify quick filters, upload limit toast, and Publish behavior.
 - **Production deploy notes:** Set `RUN_ADD_PACKAGES_ONCE=true` and `RUN_FIX_IMAGES_ONCE=true` on Vercel for one deploy (after pushing), then unset both.
+
+## Review Fixes (Fix 1 & Fix 2)
+
+### Fix 1 — Shared media ID detection in `scripts/fix-duplicate-images.ts`
+- Updated `scripts/fix-duplicate-images.ts` to count distinct item references per media ID across `tickets`, `activities`, and `packages` at the start of the run.
+- Replaces an item's image whenever **either** its media ID is shared by more than one item (`sharedMediaIds.has(id)`) **or** its filename starts with `unsplash-` (or is unset).
+- Skips only when the media ID is used by that single item alone and is not `unsplash-`, logging each skipped item with the reason.
+- Added read-only `--live-api` flag for `--dry-run` against the public live API.
+
+#### Live `--dry-run --live-api` output (`https://ab-tours-uae-website.vercel.app`)
+```text
+[fix-duplicate-images] [dry-run] REPLACE ticket al-ain-zoo (shared media ID 188 (Dubai Safari Park_Generated_Image.jpg)) -> Gemini_Al Ain Zoo_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE ticket pearls-kingdom-water-park (shared media ID 189 (Atlantis Aquaventure_Generated_Image.jpg)) -> Gemini_Pearls Kingdom Water Park_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE ticket snow-abu-dhabi (shared media ID 182 (Burj Khalifa observation deck_Generated_Image.jpg)) -> Gemini_Snow Abu Dhabi_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE ticket the-national-aquarium-abu-dhabi (unsplash placeholder (unsplash-1512391806023-e43a4e65899f-900.jpg)) -> Gemini_National Aquarium Abu dhabi_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE ticket teamlab-phenomena (shared media ID 190 (Louvre Museum Abu dhabi_Generated_Image.jpg)) -> Gemini_Team Lab Phenomena Abu dhabi_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE ticket natural-history-museum-abu-dhabi (shared media ID 190 (Louvre Museum Abu dhabi_Generated_Image.jpg)) -> Gemini_National Museum Abu Dhabi_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE ticket qasr-al-watan-abu-dhabi (shared media ID 190 (Louvre Museum Abu dhabi_Generated_Image.jpg)) -> Gemini_Qasr Al Watan Abu Dhabi_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE ticket sea-world-yas-island (unsplash placeholder (unsplash-1512391806023-e43a4e65899f-900.jpg)) -> Gemini_SeaWorld Abu Dhabi_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE ticket warner-bros-world-day-pass (shared media ID 187 (Ferrari World Abu Dhabi_Generated_Image.jpg)) -> Gemini_Warner Bros World Abu Dhabi_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE ticket atlantis-aquaventure-waterpark (shared media ID 189 (Atlantis Aquaventure_Generated_Image.jpg)) -> Gemini_Atlantis Aquaventure_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE ticket dubai-safari-park (shared media ID 188 (Dubai Safari Park_Generated_Image.jpg)) -> Gemini_Dubai Safari Park_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE ticket ski-dubai-tickets (shared media ID 182 (Burj Khalifa observation deck_Generated_Image.jpg)) -> Gemini_Ski Dubai_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE ticket img-worlds-of-adventure (shared media ID 187 (Ferrari World Abu Dhabi_Generated_Image.jpg)) -> Gemini_IMG Dubai_Generated_Image.jpg
+[fix-duplicate-images] SKIP ticket global-village: unique client-set image (media ID 186, Dubai Global Village_Generated_Image.jpg)
+[fix-duplicate-images] [dry-run] REPLACE ticket butterfly-garden-dubai (shared media ID 185 (Dubai Butterfly Garden_Generated_Image.jpg)) -> Gemini_Dubai Butterfly Garden_Generated_Image.jpg
+[fix-duplicate-images] SKIP ticket ferrari-world-abu-dhabi: unique client-set image (media ID 298, Ferrari World Abu Dhabi_Generated_Image-1.jpg)
+[fix-duplicate-images] [dry-run] REPLACE ticket louvre-abu-dhabi (shared media ID 190 (Louvre Museum Abu dhabi_Generated_Image.jpg)) -> Gemini_Louvre Museum Abu dhabi_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE ticket burj-khalifa-observation-deck (shared media ID 182 (Burj Khalifa observation deck_Generated_Image.jpg)) -> Gemini_Burj Khalifa observation deck_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity desert-safari-with-bbq-dinner-abu-dhabi-premium-sic (unsplash placeholder (unsplash-1506645728556-ac574e628eca-900.jpg)) -> Abu Dhabi Desert Safari_5.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity desert-safari-with-bbq-dinner-abu-dhabi-standard-sic (unsplash placeholder (unsplash-1506645728556-ac574e628eca-900.jpg)) -> Abu Dhabi Desert Safari Standard2.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity desert-safari-with-bbq-dinner-dubai-premium-sic (unsplash placeholder (unsplash-1506645728556-ac574e628eca-900.jpg)) -> Dubai Desert Safari Premium.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity desert-safari-with-bbq-dinner-dubai-standard-sic (unsplash placeholder (unsplash-1506645728556-ac574e628eca-900.jpg)) -> Desert Safari Standard.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity house-of-pearls (unsplash placeholder (unsplash-1528702748617-c64d49f918af-900.jpg)) -> Gemini_Al Suwaidi Pearl Farm_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity g-force-aerobatic-flight (unsplash placeholder (unsplash-1592208128295-5aaa34f1d72b-900.jpg)) -> Gemini_GForce Aerobatic Flight_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity hot-air-balloon-ras-al-khaimah (unsplash placeholder (unsplash-1750008415039-65c10dcbb4a5-900.jpg)) -> Gemini_Hot Air Balloon Ras AL Khaimah_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity desert-safari-with-dinner-in-ras-al-khaimah (unsplash placeholder (unsplash-1506645728556-ac574e628eca-900.jpg)) -> Gemini_Ras al Khaimah Desert Safari_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity banana-boat-abu-dhabi (unsplash placeholder (unsplash-1688219039942-5f4bc1462664-900.jpg)) -> Gemini_banana boat abu dhabi_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity donut-ride-abu-dhabi-15min (unsplash placeholder (unsplash-1688219039942-5f4bc1462664-900.jpg)) -> Gemini_Donut Ride Abu Dhabi_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity kayaking-experience-in-abu-dhabi (unsplash placeholder (unsplash-1664900314549-877760f81e78-900.jpg)) -> Gemini_Kayaking Experience in Abu Dhabi_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity rose-royale-mega-yacht-dinner-cruise (unsplash placeholder (unsplash-1768463852019-4881a17a1c0e-900.jpg)) -> Gemini_Rose Royale Mega Yacht Abu Dhabi_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity jet-ski-experience-in-abu-dhabi (shared media ID 182 (Burj Khalifa observation deck_Generated_Image.jpg)) -> Gemini_Jet Ski Abu Dhabi_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity yellow-boats (unsplash placeholder (unsplash-1582120042072-d01e2fc8f3ea-900.jpg)) -> Gemini_Yellow Boats Abu Dhabi_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity abu-dhabi-city-tour-full-day-sic (unsplash placeholder (unsplash-1590273089302-ebbc53986b6e-900.jpg)) -> Gemini_Abu Dhabi City Tour_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity hot-air-balloon-flights-exotic-sunrise (unsplash placeholder (unsplash-1750008415039-65c10dcbb4a5-900.jpg)) -> Gemini_Dubai Hot Air Balloon Flights_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity helicopter-tour-dubai (unsplash placeholder (unsplash-1592208128295-5aaa34f1d72b-900.jpg)) -> Gemini_Dubai Helicopter Tour_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity kayaking (unsplash placeholder (unsplash-1664900314549-877760f81e78-900.jpg)) -> Gemini_Dubai Kayaking_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity jet-ski-experience-dubai-harbour-60-minutes (shared media ID 182 (Burj Khalifa observation deck_Generated_Image.jpg)) -> Gemini_Jet Ski Experience Dubai Harbour_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity dhow-cruise-marina (unsplash placeholder (unsplash-1582120042072-d01e2fc8f3ea-900.jpg)) -> Dubai Marina Dhow Cruise.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity dhow-cruise-creek-al-seef (unsplash placeholder (unsplash-1582120042072-d01e2fc8f3ea-900.jpg)) -> Dubai Creek Dhow Cruise.jpg
+[fix-duplicate-images] [dry-run] REPLACE activity heritage-express (unsplash placeholder (unsplash-1636924271402-d639875aa2bb-900.jpg)) -> Dubai Heritage Express Tour.jpg
+[fix-duplicate-images] [dry-run] REPLACE package urban-icon-culture mainImage (unsplash placeholder (unsplash-1512632578888-169bbbc64f33-1800.jpg)) -> Gemini_Atlantis the Palm Dubai_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE package urban-icon-culture day 1 (unsplash placeholder (unsplash-1512453979798-5ea266f8880c-1200.jpg)) -> Gemini_Dubai Marina_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE package urban-icon-culture day 2 (no image set) -> Gemini_Atlantis the Palm Dubai_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE package urban-icon-culture day 4 (unsplash placeholder (unsplash-1512632578888-169bbbc64f33-1200.jpg)) -> Gemini_Grand Mosque Abu Dhabi_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE package urban-icon-culture day 5 (unsplash placeholder (unsplash-1512632578888-169bbbc64f33-1200.jpg)) -> Gemini_Yas WaterWorld Abu Dhabi_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE package heritage-trails-of-the-emirates mainImage (unsplash placeholder (unsplash-1778067217860-971b430b84c6-1800.jpg)) -> Gemini_Al Fahidi Dubai_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE package heritage-trails-of-the-emirates day 1 (unsplash placeholder (unsplash-1636924271402-d639875aa2bb-1200.jpg)) -> Gemini_Al Seef Dubai_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE package heritage-trails-of-the-emirates day 2 (unsplash placeholder (unsplash-1636924271402-d639875aa2bb-1200.jpg)) -> Gemini_Al Fahidi Dubai_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE package heritage-trails-of-the-emirates day 3 (unsplash placeholder (unsplash-1778067217860-971b430b84c6-1200.jpg)) -> Gemini_Souq Al Arsah Sharjah_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE package heritage-trails-of-the-emirates day 4 (unsplash placeholder (unsplash-1593714215724-dc9fb548df7e-1200.jpg)) -> Gemini_Al Jahili Fort Al Ain_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE package heritage-trails-of-the-emirates day 5 (unsplash placeholder (unsplash-1506645728556-ac574e628eca-1200.jpg)) -> Gemini_Dubai Desert Safari_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE package family-fun-in-the-emirate mainImage (unsplash placeholder (unsplash-1597524678053-5e6fef52d8a3-1800.jpg)) -> Gemini_Dubai Parks Resorts_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE package family-fun-in-the-emirate day 1 (unsplash placeholder (unsplash-1512453979798-5ea266f8880c-1200.jpg)) -> Gemini_Imagine Dubai Festival City_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE package family-fun-in-the-emirate day 2 (unsplash placeholder (unsplash-1588314941393-af1c493f345c-1200.jpg)) -> Gemini_Dubai Parks Resorts_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE package family-fun-in-the-emirate day 3 (unsplash placeholder (unsplash-1588314941393-af1c493f345c-1200.jpg)) -> DET_Safari Park_02.jpg
+[fix-duplicate-images] [dry-run] REPLACE package dubai-shopping-heritage-experience mainImage (unsplash placeholder (unsplash-1636924271402-d639875aa2bb-1800.jpg)) -> Al Seef Dubai Day 1.jpg
+[fix-duplicate-images] [dry-run] REPLACE package dubai-shopping-heritage-experience day 1 (unsplash placeholder (unsplash-1512453979798-5ea266f8880c-1200.jpg)) -> Al Seef Dubai Day 1.jpg
+[fix-duplicate-images] [dry-run] REPLACE package dubai-shopping-heritage-experience day 2 (shared media ID 170 (DET_Ski Dubai_1.jpg)) -> DET_Ski Dubai_1.jpg
+[fix-duplicate-images] [dry-run] REPLACE package dubai-shopping-heritage-experience day 4 (shared media ID 170 (DET_Ski Dubai_1.jpg)) -> Gemini_Dubai Global Village_Generated_Image.jpg
+[fix-duplicate-images] SKIP package dubai-shopping-escape mainImage: unique client-set image (media ID 168, Gemini_Dubai Shopping Escape_Generated_Image.jpg)
+[fix-duplicate-images] [dry-run] REPLACE package dubai-shopping-escape day 2 (shared media ID 170 (DET_Ski Dubai_1.jpg)) -> Gemini_Dubai Shopping Escape Day 2_Generated_Image.jpg
+[fix-duplicate-images] [dry-run] REPLACE package dubai-shopping-escape day 3 (shared media ID 170 (DET_Ski Dubai_1.jpg)) -> Dubai Shopping Escape Day 3-12019-dubai-82438_1920.jpg
+[fix-duplicate-images] [dry-run] REPLACE package dubai-shopping-escape day 4 (shared media ID 170 (DET_Ski Dubai_1.jpg)) -> Dubai Shopping Escape Day 4 - wian-dubai-1235953_1920.jpg
+[fix-duplicate-images] Done. sharedMediaIds=17 updatedDocs=43 skippedClientSet=3
+```
+
+### Fix 2 — Media size hook only on new uploads (`src/collections/Media.ts`)
+- Updated `Media.hooks.beforeValidate` so size validation runs only when `operation === 'create'`, `req.file` is present, or `filename` changed.
+- Tested against dev database:
+  - Updating only `alt` on existing >2 MB image (`id=337`, `Gemini_Sharjah_Generated_Image.jpg`, `3.28 MB`): **PASS** (saved without error; original `alt` restored).
+  - Creating a new Media document with a `3.28 MB` JPEG: **PASS** — blocked with `"This image is 3.3 MB. The maximum is 2 MB. Please compress it and try again."`
+- Re-ran `pnpm lint` and `pnpm typecheck`: both passed (0 errors, 0 warnings).

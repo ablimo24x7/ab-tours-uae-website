@@ -160,3 +160,14 @@ Completed all Part A (frontend/CMS filtering, rendering, and C7 Emirate layout) 
 - `http://localhost:3000` checks:
   - `/`, `/resources/faqs`, `/resources/blog`, `/uae-experiences/day-trips/hatta-mountains`, `/uae-experiences/dubai` all returned HTTP 200.
   - Confirmed `placeholder=false`, `doubleLicence=false`, `logoUAE=true`, homepage `local experts,` = `true`, and Dubai C7 checks (`c7price`, `SeeDetails`, `AllPackages`, `c7moreAbout`, `c7cols`) all `true`.
+
+---
+
+## B5 added by Claude (12 Dec): Mark's 5 replacement photos
+Mark's admin uploads failed because of the upload crash fixed in phase 19, so the content script now sets these photos in the same one-time run:
+- **Tickets (`image`):** Dubai Miracle Garden, Dubai Frame, Dubai Aquarium.
+- **Activities (`cardImage`):** Dubai Half-Day City Tour, Jet Ski Abu Dhabi Corniche 30 min. The Jet Ski item was showing a Burj Khalifa photo.
+
+The files are in `scripts/assets/experiences/`: 1600×1200, all under 2 MB.
+
+Live dry run: `holidayUpdated=53 holidaySkipped=0 experienceUpdated=5`. Lint and typecheck: exit 0.

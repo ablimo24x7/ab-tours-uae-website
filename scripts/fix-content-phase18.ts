@@ -10,6 +10,22 @@ const LIVE_API_DEFAULT = 'https://ab-tours-uae-website.vercel.app'
 type LexicalArg = Parameters<typeof lexicalToPlainText>[0]
 const HOLIDAY_ASSETS_DIR = path.resolve(process.cwd(), 'scripts', 'assets', 'holidays')
 const ADRENALINE_ASSETS_DIR = path.resolve(process.cwd(), 'scripts', 'assets', 'adrenaline')
+const EXPERIENCE_ASSETS_DIR = path.resolve(process.cwd(), 'scripts', 'assets', 'experiences')
+
+// B5: replacement photos Mark sent on 12 Dec (tickets use `image`, activities use `cardImage`)
+const EXPERIENCE_IMAGES: Array<{
+  collection: 'tickets' | 'activities'
+  slug: string
+  field: 'image' | 'cardImage'
+  file: string
+  alt: string
+}> = [
+  { collection: 'tickets', slug: 'dubai-miracle-garden', field: 'image', file: 'Dubai Miracle Garden_Generated_Image_gconnlgconnlgcon.jpg', alt: 'Dubai Miracle Garden' },
+  { collection: 'tickets', slug: 'dubai-frame', field: 'image', file: 'Dubai Frame_Generated_Image_m5r1dym5r1dym5r1.jpg', alt: 'Dubai Frame' },
+  { collection: 'tickets', slug: 'dubai-aquarium-underwater-zoo-and-penguin-cove', field: 'image', file: 'Dubai Aquarium_Generated_Image_wrckxbwrckxbwrck.jpg', alt: 'Dubai Aquarium and Underwater Zoo' },
+  { collection: 'activities', slug: 'dubai-half-day-city-tour', field: 'cardImage', file: 'Dubai Half-Day City Tour_Generated_Image_90is3f90is3f90is.jpg', alt: 'Dubai Half-Day City Tour' },
+  { collection: 'activities', slug: 'jet-ski-abu-dhabi-corniche-30-min', field: 'cardImage', file: 'Jet Ski Abu Dhabi Corniche_Generated_Image_dr3j68dr3j68dr3j.jpg', alt: 'Jet Ski on the Abu Dhabi Corniche' },
+]
 
 const EMIRATE_FAQ3_ANSWERS: Record<string, string> = {
   dubai:
@@ -683,8 +699,53 @@ async function run() {
     holidayUpdated++
   }
 
+  // ---------------- B5. Ticket and activity photos (Mark, 12 Dec) ----------------
+  console.log('=== B5. TICKET AND ACTIVITY PHOTOS ===')
+  let experienceUpdated = 0
+  for (const item of EXPERIENCE_IMAGES) {
+    const doc = payload
+      ? (
+          await payload.find({
+            collection: item.collection,
+            where: { slug: { equals: item.slug } },
+            limit: 1,
+            depth: 1,
+            overrideAccess: true,
+          })
+        ).docs[0]
+      : (
+          await fetchLiveCollection<Record<string, unknown> & { id: number; slug: string }>(
+            liveBaseUrl,
+            `${item.collection}?where[slug][equals]=${item.slug}`,
+          )
+        )[0]
+    if (!doc) {
+      console.log(`[B5] SKIP ${item.collection}/${item.slug}: not found`)
+      continue
+    }
+    const cur = (doc as Record<string, unknown>)[item.field]
+    const curFile = cur && typeof cur === 'object' ? String((cur as { filename?: string }).filename || '') : ''
+    if (curFile === item.file) {
+      console.log(`[B5] SKIP ${item.collection}/${item.slug}: already "${item.file}"`)
+      continue
+    }
+    console.log(
+      `[B5] ${dryRun ? '[dry-run] ' : ''}REPLACE ${item.collection}/${item.slug} ${item.field}: "${curFile || 'none'}" -> "${item.file}"`,
+    )
+    const mediaId = await ensureLocalImage(payload, EXPERIENCE_ASSETS_DIR, item.file, item.alt, dryRun)
+    if (!dryRun && payload) {
+      await payload.update({
+        collection: item.collection,
+        id: doc.id,
+        data: { [item.field]: mediaId },
+        overrideAccess: true,
+      })
+    }
+    experienceUpdated++
+  }
+
   console.log(
-    `[fix-content-phase18] Done (dryRun=${dryRun}). holidayUpdated=${holidayUpdated} holidaySkipped=${holidaySkipped}`,
+    `[fix-content-phase18] Done (dryRun=${dryRun}). holidayUpdated=${holidayUpdated} holidaySkipped=${holidaySkipped} experienceUpdated=${experienceUpdated}`,
   )
   process.exit(0)
 }

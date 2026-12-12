@@ -60,6 +60,10 @@ Completed all Part A (frontend/CMS filtering, rendering, and C7 Emirate layout) 
 [B1] urban-icon-culture Day 6 ("Free at Leisure") image: "none" -> "Gemini_Dubai_Generated_Image.jpg" (alt: "Free at Leisure")
 [B1] heritage-trails-of-the-emirates route: [Dubai, Sharjah] -> [Dubai, Sharjah, Al Ain]
 [B1] NOTE: No "Al Ain" document in emirates collection; add Al Ain emirate or skip.
+[B1] heritage-trails-of-the-emirates FAQs: [29:Can I change the dates or hotels?, 30:Is it private or shared?, 31:Do you help with the UAE visa?] -> create/link 3 doc-06 FAQ docs
+[B1] family-fun-in-the-emirate FAQs: [29:Can I change the dates or hotels?, 30:Is it private or shared?, 31:Do you help with the UAE visa?] -> create/link 3 doc-06 FAQ docs
+[B1] dubai-shopping-heritage-experience FAQs: [29:Can I change the dates or hotels?, 30:Is it private or shared?, 31:Do you help with the UAE visa?] -> create/link 3 doc-06 FAQ docs
+[B1] dubai-shopping-escape FAQs: [29:Can I change the dates or hotels?, 30:Is it private or shared?, 31:Do you help with the UAE visa?] -> create/link 3 doc-06 FAQ docs
 === B2. EMIRATE PAGES ===
 [B2] ajman enquiryBand.intro: "(empty)" -> "Tell us your dates and travel style – our local UAE team will craft a custom itinerary around you."
 [B2] umm-al-quwain enquiryBand.intro: "(empty)" -> "Tell us your dates and travel style – our local UAE team will craft a custom itinerary around you."
@@ -138,6 +142,12 @@ Completed all Part A (frontend/CMS filtering, rendering, and C7 Emirate layout) 
 ## 18-fix Updates
 1. **FAQs page shows only general questions:** Updated `getFAQGroups` in `src/content/index.ts` to query `faqs` IDs linked from `emirates`, `packages`, `tickets`, `activities`, and `dayTrips` (`depth: 0`, `select: { faqs: true }`) and exclude them from `/resources/faqs` (while still filtering placeholder answers). Updated `GeneralBlockRenderer.tsx` (`case 'faqGroups'`) and `FAQsTemplate` (`src/templates/ResourcesTemplates.tsx`) to render `"Answers to common questions are coming soon. Have a question now? Contact us"` with a `/contact` link when no general questions remain. Page-level FAQs continue to render on their own pages.
 2. **Easy-visa holiday photos:** Added `easy-visa-destinations-almaty-kazakhstan`, `easy-visa-destinations-armenia-yerevan`, `easy-visa-destinations-azerbaijan-baku`, and `easy-visa-destinations-georgia-tbilisi-gudauri` to `HOLIDAY_DESTINATION_IMAGES` in `scripts/fix-content-phase18.ts`, pointing to the same filenames as their `budget-packages-*` counterparts so `ensureLocalImage` reuses the same media items by `filename`.
+
+---
+
+## 18-fix-2 Updates
+1. Added `dubai-shopping-escape`, `dubai-shopping-heritage-experience`, `family-fun-in-the-emirate`, and `heritage-trails-of-the-emirates` to `PACKAGE_FAQS` in `scripts/fix-content-phase18.ts` using the exact FAQ 1, 2, and 3 text from their doc 06 sections (matched by the Title row). `urban-icon-culture` remains on FAQs 29, 30, and 31.
+2. Updated the package FAQ loop in `scripts/fix-content-phase18.ts` to iterate over every slug present in `PACKAGE_FAQS` (reusing existing FAQ docs when answers match, including FAQ 31 for the visa question).
 
 ---
 

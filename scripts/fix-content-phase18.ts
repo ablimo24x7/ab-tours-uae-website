@@ -35,6 +35,74 @@ const FUJAIRAH_STORY =
   'On the Gulf of Oman side, Fujairah brings mountains, old forts and clear water for diving and snorkelling.'
 
 const PACKAGE_FAQS: Record<string, Array<{ question: string; answer: string }>> = {
+  'dubai-shopping-escape': [
+    {
+      question: 'Can I change the dates or hotels?',
+      answer:
+        'Yes. All AB Tours packages are fully flexible—you can customize your travel dates, extend your stay, or upgrade and swap hotels across our partner properties in Dubai to match your budget and preferred location.',
+    },
+    {
+      question: 'Is it private or shared?',
+      answer:
+        'This itinerary includes private airport transfers and personalized retail arrangements for your group, while select attraction entries (such as Ski Dubai and Global Village) are shared public venues. Private chauffeur standby and exclusive guided tours can also be added upon request.',
+    },
+    {
+      question: 'Do you help with the UAE visa?',
+      answer:
+        'Yes. Our Dubai team provides full UAE tourist visa processing and assistance—just share your passport copy and travel dates, and we will handle the application and requirements smoothly ahead of your trip.',
+    },
+  ],
+  'dubai-shopping-heritage-experience': [
+    {
+      question: 'Can I change the dates or hotels?',
+      answer:
+        'Yes. All AB Tours packages are fully customizable—you can adjust your travel dates, extend your stay, or upgrade and switch hotels across our partner properties in Dubai to match your budget and preferred location.',
+    },
+    {
+      question: 'Is it private or shared?',
+      answer:
+        'This package combines private airport transfers, a private city tour, and personalized shopping arrangements with shared public venues and group experiences (such as Ski Dubai, the dhow cruise dinner, desert safari, and Global Village).Private vehicles and exclusive guides for all activities can be arranged upon request.',
+    },
+    {
+      question: 'Do you help with the UAE visa?',
+      answer:
+        'Yes. Our Dubai team provides full UAE tourist visa processing and assistance—just share your passport copy and travel dates, and we will handle the application and requirements smoothly ahead of your trip.',
+    },
+  ],
+  'family-fun-in-the-emirate': [
+    {
+      question: 'Can I change the dates or hotels?',
+      answer:
+        'Yes. All AB Tours family packages are flexible—you can adjust your travel dates, extend your stay, or upgrade to family suites and connecting rooms across our partner hotels in Dubai to suit your schedule and budget.',
+    },
+    {
+      question: 'Is it private or shared?',
+      answer:
+        'All airport transfers and your full-day Abu Dhabi excursion are private for your family, while theme parks, gardens, and attractions (Motiongate, LEGOLAND, Miracle Garden, Louvre Abu Dhabi, and Emirates Park Zoo) are shared public venues. Private round-trip transfers for all Dubai attractions can also be added upon request.',
+    },
+    {
+      question: 'Do you help with the UAE visa?',
+      answer:
+        'Yes. Our Dubai team provides full UAE tourist visa processing and assistance—just share your passport copy and travel dates, and we will handle the application and requirements smoothly ahead of your trip.',
+    },
+  ],
+  'heritage-trails-of-the-emirates': [
+    {
+      question: 'Can I change the dates or hotels?',
+      answer:
+        'Yes. All AB Tours packages are fully customizable—you can adjust your travel dates, extend your stay, or upgrade and switch hotels across our partner properties in Dubai to match your budget and preferred location.',
+    },
+    {
+      question: 'Is it private or shared?',
+      answer:
+        'All airport transfers and your cultural excursions across Dubai, Sharjah, and Al Ain are private for your group, while museums, heritage districts, and the evening desert safari camp are shared public or group experiences. Exclusive private desert safari vehicles and dedicated licensed guides can also be arranged upon request.',
+    },
+    {
+      question: 'Do you help with the UAE visa?',
+      answer:
+        'Yes. Our Dubai team provides full UAE tourist visa processing and assistance—just share your passport copy and travel dates, and we will handle the application and requirements smoothly ahead of your trip.',
+    },
+  ],
   'adrenaline-emirates': [
     {
       question: 'Can I change the dates or hotels?',
@@ -333,8 +401,10 @@ async function run() {
       console.log(
         `[B1] ${pkg.slug} style: "${pkg.style}" -> "Adventure · Outdoor" (NOTE: requires enum_packages_style migration if not yet in schema)`,
       )
+    }
 
-      const targetFaqs = PACKAGE_FAQS[pkg.slug] || []
+    const targetFaqs = PACKAGE_FAQS[pkg.slug]
+    if (targetFaqs) {
       const curFaqs = (pkg.faqs || []).map((f) =>
         typeof f === 'object'
           ? {

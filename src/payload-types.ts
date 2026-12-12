@@ -2860,6 +2860,19 @@ export interface Package {
    */
   route?: (number | Emirate)[] | null;
   /**
+   * Towns or places that aren't emirates (for example Al Ain). Shown after the emirates above.
+   */
+  extraStops?:
+    | {
+        name: string;
+        /**
+         * The emirate this place is in. The package then also shows on that emirate's page.
+         */
+        emirate?: (number | null) | Emirate;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * One-line intro for cards (up to 90 characters).
    */
   intro: string;
@@ -8840,6 +8853,13 @@ export interface PackagesSelect<T extends boolean = true> {
   days?: T;
   style?: T;
   route?: T;
+  extraStops?:
+    | T
+    | {
+        name?: T;
+        emirate?: T;
+        id?: T;
+      };
   intro?: T;
   mainImage?: T;
   summary?: T;

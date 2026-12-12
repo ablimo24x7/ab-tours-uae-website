@@ -108,6 +108,7 @@ export interface PackageItem {
   style: string
   cardImage: MediaAsset
   route: string[]
+  routeEmirates: string[]
   intro: string
   summary: string
   price: PriceInfo

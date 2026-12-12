@@ -365,6 +365,11 @@ async function run() {
         title: string
         style: string
         route?: Array<{ id?: number; name?: string; slug?: string }> | null
+        extraStops?: Array<{
+          id?: string | null
+          name?: string | null
+          emirate?: { id?: number; slug?: string } | number | null
+        }> | null
         faqs?: Array<{ id?: number; question?: string; answer?: unknown }> | null
         itinerary?: Array<{
           id?: string | null
@@ -388,27 +393,37 @@ async function run() {
         }
       }>(liveBaseUrl, 'emirates')
 
-  const alAin = emirateDocs.find((e) => e.slug === 'al-ain' || e.name === 'Al Ain')
+  const abuDhabi = emirateDocs.find((e) => e.slug === 'abu-dhabi')
 
   for (const pkg of packageDocs) {
     if (pkg.slug === 'heritage-trails-of-the-emirates') {
-      const routeNames = (pkg.route || []).map((r) => (typeof r === 'object' ? r.name || r.slug : String(r)))
-      if (!routeNames.includes('Al Ain')) {
-        console.log(
-          `[B1] heritage-trails-of-the-emirates route: [${routeNames.join(', ')}] -> [${[...routeNames, 'Al Ain'].join(', ')}]`,
-        )
-        if (!dryRun && payload && alAin) {
-          const curIds = (pkg.route || [])
-            .map((r) => (typeof r === 'object' ? r.id : r))
-            .filter((x): x is number => typeof x === 'number')
+      const existingStops = pkg.extraStops || []
+      const hasAlAin = existingStops.some((s) => (s?.name || '').trim() === 'Al Ain')
+      if (hasAlAin) {
+        console.log('[B1] SKIP heritage-trails-of-the-emirates extraStops: already includes "Al Ain"')
+      } else {
+        console.log('[B1] heritage-trails-of-the-emirates extraStops: add "Al Ain" (emirate: abu-dhabi)')
+        if (!dryRun && payload && abuDhabi) {
+          const preservedStops = existingStops
+            .filter((s): s is { id?: string | null; name: string; emirate?: { id?: number } | number | null } =>
+              Boolean(s?.name),
+            )
+            .map((s) => ({
+              id: s.id || undefined,
+              name: s.name,
+              emirate:
+                s.emirate && typeof s.emirate === 'object' ? s.emirate.id : s.emirate || undefined,
+            }))
           await payload.update({
             collection: 'packages',
             id: pkg.id,
-            data: { route: [...curIds, alAin.id] },
+            data: {
+              extraStops: [...preservedStops, { name: 'Al Ain', emirate: abuDhabi.id }],
+            },
             overrideAccess: true,
           })
-        } else if (!alAin) {
-          console.log('[B1] NOTE: No "Al Ain" document in emirates collection; add Al Ain emirate or skip.')
+        } else if (!abuDhabi) {
+          console.log('[B1] NOTE: No "abu-dhabi" document found in emirates collection.')
         }
       }
     }

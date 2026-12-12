@@ -278,7 +278,7 @@ export async function getPackages(
   })
   const items = res.docs.map(mapPackage)
   if (!filter?.emirateName) return items
-  return items.filter((p) => p.route.includes(filter.emirateName!))
+  return items.filter((p) => p.routeEmirates.includes(filter.emirateName!))
 }
 
 export async function getPackage(

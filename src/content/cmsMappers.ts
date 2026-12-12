@@ -241,9 +241,18 @@ export function mapActivity(doc: Activity): ActivityItem {
 }
 
 export function mapPackage(doc: Package): PackageItem {
-  const route = (doc.route || [])
+  const routeEmirateNames = (doc.route || [])
     .map((r) => (typeof r === 'object' && r ? r.name : null))
     .filter((n): n is string => Boolean(n))
+  const extraStops = doc.extraStops || []
+  const extraStopNames = extraStops
+    .map((s) => s?.name)
+    .filter((n): n is string => Boolean(n))
+  const extraStopEmirateNames = extraStops
+    .map((s) => (typeof s?.emirate === 'object' && s.emirate ? s.emirate.name : null))
+    .filter((n): n is string => Boolean(n))
+  const route = [...routeEmirateNames, ...extraStopNames]
+  const routeEmirates = Array.from(new Set([...routeEmirateNames, ...extraStopEmirateNames]))
   const pdfObj = typeof doc.itineraryPdf === 'object' && doc.itineraryPdf ? doc.itineraryPdf : null
   return {
     slug: doc.slug,
@@ -252,6 +261,7 @@ export function mapPackage(doc: Package): PackageItem {
     style: doc.style,
     cardImage: mediaToAsset(doc.mainImage, doc.title),
     route,
+    routeEmirates,
     intro: doc.intro,
     summary: doc.summary || doc.intro,
     price: mapPrice(doc.price),

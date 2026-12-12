@@ -80,6 +80,32 @@ export const Packages: CollectionConfig = {
       },
     },
     {
+      name: 'extraStops',
+      type: 'array',
+      label: 'Extra route stops',
+      admin: {
+        description:
+          "Towns or places that aren't emirates (for example Al Ain). Shown after the emirates above.",
+      },
+      fields: [
+        {
+          name: 'name',
+          type: 'text',
+          required: true,
+          maxLength: 40,
+        },
+        {
+          name: 'emirate',
+          type: 'relationship',
+          relationTo: 'emirates',
+          admin: {
+            description:
+              "The emirate this place is in. The package then also shows on that emirate's page.",
+          },
+        },
+      ],
+    },
+    {
       name: 'intro',
       type: 'textarea',
       required: true,

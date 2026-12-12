@@ -49,3 +49,11 @@
   - Midrange: `/international-holidays/midrange-packages/midrange-packages-t-rkiye-istanbul-and-cappadocia`
   - Premium: `/international-holidays/premium-packages/...`
   - Day trips: `/uae-experiences/day-trips/dubai-in-a-day-tour` and a second day trip
+
+## Phase 16 Fix (`16-fix` — `PriceDisplay.tsx`)
+- Updated the `on_request` branch in `src/components/PriceDisplay.tsx` so when `price.unit` is empty or starts with `"per "` (case-insensitive, after trimming), it renders `"Price on request"`, while keeping non-`"per "` notes (such as UAE packages' USD notes).
+- Re-ran `pnpm lint` (passed, 0 errors) and `pnpm typecheck` (passed).
+- Verified rendered pages on `http://localhost:3000`:
+  - `/international-holidays/premium-packages/premium-packages-maldives` → HTTP 200, `"Price on request"` (`BarePer: false`).
+  - `/uae-experiences/day-trips/hatta-mountains` → HTTP 200, `"Price on request"` (`BarePer: false`).
+  - `/uae-experiences/uae-packages/dubai-shopping-escape` → HTTP 200, still shows its USD note (`From USD 434*...`).

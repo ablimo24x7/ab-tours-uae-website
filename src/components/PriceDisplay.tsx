@@ -11,8 +11,13 @@ export function PriceDisplay({ price }: { price: PriceInfo }) {
     )
   }
 
-  if (price.priceType === 'on_request' && price.unit) {
-    return <b style={{ color: 'var(--navy)' }}>{price.unit}</b>
+  const trimmedUnit = (price.unit || '').trim()
+  if (
+    price.priceType === 'on_request' &&
+    trimmedUnit &&
+    !/^per\s/i.test(trimmedUnit)
+  ) {
+    return <b style={{ color: 'var(--navy)' }}>{trimmedUnit}</b>
   }
 
   return (

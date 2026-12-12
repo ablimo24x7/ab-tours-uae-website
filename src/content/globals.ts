@@ -10,6 +10,7 @@ import { buildTravelAgencyJsonLd } from '@/lib/jsonLd'
 import { buildPageUrl } from '@/lib/urlResolver'
 import type { SiteData } from './types'
 import { siteData } from './static/site'
+import { getSiteUrl } from '@/lib/siteUrl'
 
 interface LinkGroupValue {
   type?: 'internal' | 'external' | null
@@ -47,9 +48,7 @@ export interface CMSSiteShell {
 }
 
 export async function getCMSSiteShell(): Promise<CMSSiteShell> {
-  const baseUrl = (
-    process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
-  ).replace(/\/$/, '')
+  const baseUrl = getSiteUrl()
   const fallback: CMSSiteShell = {
     header: siteData.header,
     footer: siteData.footer,

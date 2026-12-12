@@ -2,6 +2,7 @@ import config from '@payload-config'
 import type { MetadataRoute } from 'next'
 import { getPayload } from 'payload'
 import { buildCollectionUrl, buildPageUrl } from '@/lib/urlResolver'
+import { getSiteUrl } from '@/lib/siteUrl'
 
 const STATIC_ROUTES = [
   '/',
@@ -31,9 +32,7 @@ const STATIC_ROUTES = [
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = (
-    process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
-  ).replace(/\/$/, '')
+  const baseUrl = getSiteUrl()
 
   const entries = new Map<string, MetadataRoute.Sitemap[number]>()
   for (const route of STATIC_ROUTES) {

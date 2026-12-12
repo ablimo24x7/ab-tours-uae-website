@@ -54,6 +54,7 @@ import {
   BlogPostTemplate,
   GuideArticleTemplate,
 } from '@/templates/ResourcesTemplates'
+import { getSiteUrl } from '@/lib/siteUrl'
 
 export const dynamicParams = true
 
@@ -202,10 +203,7 @@ async function getRenderData(isDraft = false, searchEmirate?: string) {
 }
 
 function getBaseUrl(): string {
-  return (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(
-    /\/$/,
-    '',
-  )
+  return getSiteUrl()
 }
 
 function defaultCrumbsFromSegments(segments: string[]): CrumbItem[] {

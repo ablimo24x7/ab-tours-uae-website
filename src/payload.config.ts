@@ -38,6 +38,7 @@ import { Footer } from './globals/Footer'
 import { FormSettings } from './globals/FormSettings'
 import { Header } from './globals/Header'
 import { SiteSettings } from './globals/SiteSettings'
+import { getSiteUrl } from './lib/siteUrl'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -84,7 +85,7 @@ export default buildConfig({
           (data || {}) as Record<string, unknown>,
         )
         const secret = process.env.PREVIEW_SECRET || ''
-        const base = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+        const base = getSiteUrl()
         const params = new URLSearchParams({ path: targetPath, secret })
         return `${base}/api/preview?${params.toString()}`
       },

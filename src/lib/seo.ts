@@ -16,6 +16,7 @@ import {
 } from '@/content'
 import { getCMSSiteShell } from '@/content/globals'
 import type { Media } from '@/payload-types'
+import { getSiteUrl } from '@/lib/siteUrl'
 
 const STATIC_TITLES: Record<string, { title: string; description: string }> = {
   '/uae-experiences/activities': {
@@ -101,9 +102,7 @@ export async function buildPageMetadata(
   segments: string[],
   isDraft: boolean,
 ): Promise<Metadata> {
-  const baseUrl = (
-    process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
-  ).replace(/\/$/, '')
+  const baseUrl = getSiteUrl()
   const path = segments.length === 0 ? '/' : `/${segments.join('/')}`
   const canonical = `${baseUrl}${path === '/' ? '' : path}`
 

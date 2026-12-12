@@ -1855,6 +1855,72 @@
   flex: none;
 }
 
+.price-from {
+  color: var(--muted);
+}
+
+.price-amount {
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+.price-unit {
+  color: var(--blue);
+}
+
+.bg-navy .price-from,
+.cinema .price-from,
+.enquire .price-from {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.bg-navy .price-amount,
+.cinema .price-amount,
+.enquire .price-amount {
+  color: #7fd3a6;
+}
+
+.bg-navy .price-unit,
+.cinema .price-unit,
+.enquire .price-unit {
+  color: #7fb2ff;
+}
+
+.travel-dates-group {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.travel-dates-legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.enquire .travel-dates-legend {
+  color: #c9d3e6;
+}
+
+.travel-dates-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.travel-dates-grid .field input {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 400px) {
+  .travel-dates-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 900px) {
   .facts.c7facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));

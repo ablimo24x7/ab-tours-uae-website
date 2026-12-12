@@ -144,3 +144,27 @@ export function mapPartnerTypeToClientType(
   }
   return 'Other supplier'
 }
+
+const TRAVEL_DATE_FORMATTER = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+function formatSingleIsoDate(iso: string): string {
+  const parts = iso.trim().split('-')
+  if (parts.length !== 3) return iso.trim()
+  const [y, m, d] = parts.map(Number)
+  if (!y || !m || !d) return iso.trim()
+  return TRAVEL_DATE_FORMATTER.format(new Date(Date.UTC(y, m - 1, d)))
+}
+
+export function formatTravelDates(from: string, to: string): string {
+  const f = from.trim()
+  const t = to.trim()
+  if (f && t) return `${formatSingleIsoDate(f)} – ${formatSingleIsoDate(t)}`
+  if (f) return `From ${formatSingleIsoDate(f)}`
+  if (t) return `Until ${formatSingleIsoDate(t)}`
+  return ''
+}

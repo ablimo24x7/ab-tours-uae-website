@@ -1,9 +1,11 @@
 'use client'
 
 import React, { useEffect, useRef, useState } from 'react'
+import { formatTravelDates } from '@/lib/enquiryUtils'
 import { submitEnquiry } from '@/lib/submitEnquiry'
 import { Ornament } from './Ornament'
 import { useSiteShell } from './SiteShellContext'
+import { TravelDatesField } from './TravelDatesField'
 import type { QuoteDrawerProps } from './types'
 
 export function QuoteDrawer({ replyTimeText = '' }: QuoteDrawerProps) {
@@ -25,7 +27,8 @@ export function QuoteDrawer({ replyTimeText = '' }: QuoteDrawerProps) {
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
-  const [travelDates, setTravelDates] = useState('')
+  const [dateFrom, setDateFrom] = useState('')
+  const [dateTo, setDateTo] = useState('')
   const [adults, setAdults] = useState('2')
   const [children, setChildren] = useState('0')
   const [message, setMessage] = useState('')
@@ -101,7 +104,7 @@ export function QuoteDrawer({ replyTimeText = '' }: QuoteDrawerProps) {
       name: fullName,
       email,
       phone,
-      travelDates,
+      travelDates: formatTravelDates(dateFrom, dateTo),
       adults: Number(adults) || 2,
       children: Number(children) || 0,
       message,
@@ -125,7 +128,8 @@ export function QuoteDrawer({ replyTimeText = '' }: QuoteDrawerProps) {
     setFullName('')
     setEmail('')
     setPhone('')
-    setTravelDates('')
+    setDateFrom('')
+    setDateTo('')
     setAdults('2')
     setChildren('0')
     setMessage('')
@@ -221,14 +225,12 @@ export function QuoteDrawer({ replyTimeText = '' }: QuoteDrawerProps) {
                 onChange={(e) => setPhone(e.target.value)}
               />
             </label>
-            <label className="field">
-              Travel dates
-              <input
-                placeholder="Approximate is fine"
-                value={travelDates}
-                onChange={(e) => setTravelDates(e.target.value)}
-              />
-            </label>
+            <TravelDatesField
+              from={dateFrom}
+              to={dateTo}
+              onFromChange={setDateFrom}
+              onToChange={setDateTo}
+            />
           </div>
           <div className="grid2">
             <label className="field">

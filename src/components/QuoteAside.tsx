@@ -4,8 +4,10 @@ import Link from 'next/link'
 import React, { useState } from 'react'
 import { useSiteShell } from '@/components/SiteShellContext'
 import type { PriceInfo } from '@/content/types'
+import { formatTravelDates } from '@/lib/enquiryUtils'
 import { submitEnquiry } from '@/lib/submitEnquiry'
 import { PriceDisplay } from './PriceDisplay'
+import { TravelDatesField } from './TravelDatesField'
 
 export interface QuoteAsideProps {
   interestedIn: string
@@ -24,7 +26,8 @@ export function QuoteAside({
   const [loadedAt] = useState<number>(() => Date.now())
   const [name, setName] = useState('')
   const [contact, setContact] = useState('')
-  const [dates, setDates] = useState('')
+  const [dateFrom, setDateFrom] = useState('')
+  const [dateTo, setDateTo] = useState('')
   const [interest, setInterest] = useState(interestedIn)
   const [travellers, setTravellers] = useState('2 adults')
   const [website, setWebsite] = useState('')
@@ -38,7 +41,7 @@ export function QuoteAside({
       type: 'enquiry_band',
       name,
       contact,
-      travelDates: dates,
+      travelDates: formatTravelDates(dateFrom, dateTo),
       interestedIn: showTravellers ? interestedIn : interest,
       travellers: showTravellers ? travellers : undefined,
       website,
@@ -55,16 +58,15 @@ export function QuoteAside({
     )
     setName('')
     setContact('')
-    setDates('')
+    setDateFrom('')
+    setDateTo('')
   }
 
   return (
     <aside className="aside rv" aria-label="Request a quote">
       <h3>Request a quote</h3>
       <p className="note">
-        <b style={{ color: 'var(--navy)' }}>
-          <PriceDisplay price={price} />
-        </b>
+        <PriceDisplay price={price} />
         {priceNote ? (
           <>
             <br />
@@ -97,10 +99,12 @@ export function QuoteAside({
           Email or WhatsApp
           <input required value={contact} onChange={(e) => setContact(e.target.value)} />
         </label>
-        <label className="field">
-          Travel dates
-          <input value={dates} onChange={(e) => setDates(e.target.value)} />
-        </label>
+        <TravelDatesField
+          from={dateFrom}
+          to={dateTo}
+          onFromChange={setDateFrom}
+          onToChange={setDateTo}
+        />
         {showTravellers ? (
           <label className="field">
             Travellers

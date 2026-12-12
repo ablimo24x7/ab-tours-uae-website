@@ -2,10 +2,12 @@
 
 import Link from 'next/link'
 import React, { useState } from 'react'
+import { formatTravelDates } from '@/lib/enquiryUtils'
 import { submitEnquiry } from '@/lib/submitEnquiry'
 import { ArrowIcon } from './ArrowIcon'
 import { Ornament } from './Ornament'
 import { useSiteShell } from './SiteShellContext'
+import { TravelDatesField } from './TravelDatesField'
 import type { EnquiryBandProps } from './types'
 
 export function EnquiryBand({
@@ -19,7 +21,8 @@ export function EnquiryBand({
   const [loadedAt] = useState<number>(() => Date.now())
   const [name, setName] = useState('')
   const [contact, setContact] = useState('')
-  const [dates, setDates] = useState('')
+  const [dateFrom, setDateFrom] = useState('')
+  const [dateTo, setDateTo] = useState('')
   const [interest, setInterest] = useState(defaultInterest)
   const [website, setWebsite] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -32,7 +35,7 @@ export function EnquiryBand({
       type: 'enquiry_band',
       name,
       contact,
-      travelDates: dates,
+      travelDates: formatTravelDates(dateFrom, dateTo),
       interestedIn: interest,
       website,
       loadedAt,
@@ -48,7 +51,8 @@ export function EnquiryBand({
     )
     setName('')
     setContact('')
-    setDates('')
+    setDateFrom('')
+    setDateTo('')
   }
 
   return (
@@ -94,14 +98,12 @@ export function EnquiryBand({
                 onChange={(e) => setContact(e.target.value)}
               />
             </label>
-            <label className="field">
-              Travel dates
-              <input
-                placeholder="Approximate is fine"
-                value={dates}
-                onChange={(e) => setDates(e.target.value)}
-              />
-            </label>
+            <TravelDatesField
+              from={dateFrom}
+              to={dateTo}
+              onFromChange={setDateFrom}
+              onToChange={setDateTo}
+            />
             <label className="field">
               Interested in
               <input

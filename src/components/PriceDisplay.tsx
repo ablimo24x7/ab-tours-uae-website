@@ -5,8 +5,9 @@ export function PriceDisplay({ price }: { price: PriceInfo }) {
   if (price.priceType === 'from_aed' && typeof price.amountAED === 'number') {
     return (
       <>
-        From <b style={{ color: 'var(--navy)' }}>AED {price.amountAED.toLocaleString()}</b>{' '}
-        {price.unit || 'per person'}
+        <span className="price-from">From</span>{' '}
+        <span className="price-amount">AED {price.amountAED.toLocaleString()}</span>{' '}
+        <span className="price-unit">{price.unit || 'per person'}</span>
       </>
     )
   }
@@ -17,12 +18,8 @@ export function PriceDisplay({ price }: { price: PriceInfo }) {
     trimmedUnit &&
     !/^per\s/i.test(trimmedUnit)
   ) {
-    return <b style={{ color: 'var(--navy)' }}>{trimmedUnit}</b>
+    return <span className="price-unit">{trimmedUnit}</span>
   }
 
-  return (
-    <>
-      <b style={{ color: 'var(--navy)' }}>Price on request</b>
-    </>
-  )
+  return <span className="price-amount">Price on request</span>
 }

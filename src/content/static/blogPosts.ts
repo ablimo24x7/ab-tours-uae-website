@@ -1,7 +1,8 @@
+import { isPlaceholderText } from '@/lib/placeholder'
 import type { BlogPostItem } from '../types'
 import { IMG, img } from './media'
 
-export const blogPosts: BlogPostItem[] = [
+const rawBlogPosts: BlogPostItem[] = [
   {
     slug: 'old-dubai-and-the-creek',
     title: '[Post title]',
@@ -30,3 +31,7 @@ export const blogPosts: BlogPostItem[] = [
     bodyParagraphs: ['[Post body from the CMS.]'],
   },
 ]
+
+export const blogPosts: BlogPostItem[] = rawBlogPosts.filter(
+  (p) => !isPlaceholderText(p.title) && !isPlaceholderText(p.summary),
+)

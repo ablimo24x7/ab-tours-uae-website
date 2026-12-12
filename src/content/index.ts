@@ -1,6 +1,7 @@
 import config from '@payload-config'
 import { getPayload, type Where } from 'payload'
 import type { Media, Page } from '@/payload-types'
+import { isPlaceholderText } from '@/lib/placeholder'
 import { buildPageUrl } from '@/lib/urlResolver'
 import {
   mapActivity,
@@ -487,7 +488,9 @@ export async function getBlogPosts(isDraft = false): Promise<BlogPostItem[]> {
     draft: isDraft,
     overrideAccess: true,
   })
-  return res.docs.map(mapBlogPost)
+  return res.docs
+    .map(mapBlogPost)
+    .filter((p) => !isPlaceholderText(p.title) && !isPlaceholderText(p.summary))
 }
 
 export async function getBlogPost(

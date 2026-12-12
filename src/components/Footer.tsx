@@ -94,13 +94,27 @@ export function Footer({
       <div className="wrap top">
         <div className="brand">
           {logoImage ? (
-            <Image
-              src={logoImage.url}
-              alt={logoImage.alt || 'AB Tours UAE'}
-              width={360}
-              height={100}
-              style={{ height: '100px', width: 'auto', objectFit: 'contain' }}
-            />
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+              <Image
+                src={logoImage.url}
+                alt={logoImage.alt || 'AB Tours UAE'}
+                width={360}
+                height={100}
+                style={{ height: '100px', width: 'auto', objectFit: 'contain' }}
+              />
+              {logoSubtext ? (
+                <small
+                  style={{
+                    fontSize: '10.5px',
+                    letterSpacing: '0.32em',
+                    marginTop: '5px',
+                    opacity: 0.85,
+                  }}
+                >
+                  {logoSubtext}
+                </small>
+              ) : null}
+            </div>
           ) : (
             <b>
               <span>{logoPrimary}</span>
@@ -127,7 +141,7 @@ export function Footer({
 
       <div className="wrap bottom">
         <span>
-          {copyright} · Licence: {licenceNumbers}
+          {copyright} · Licence: {(licenceNumbers || '').replace(/^licence:\s*/i, '').trim()}
         </span>
         {socialLinks && socialLinks.length > 0 ? (
           <div className="footer-social">

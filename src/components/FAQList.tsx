@@ -2,6 +2,7 @@ import React from 'react'
 import type { FAQListProps } from './types'
 
 export function FAQList({ title, items }: FAQListProps) {
+  if (!items || items.length === 0) return null
   return (
     <section className="pad-s">
       <div className="wrap">

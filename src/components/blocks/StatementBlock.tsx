@@ -20,7 +20,12 @@ export function StatementBlock({
 
   const prefixWords = prefixText.trim().split(/\s+/).filter(Boolean)
   const highlightWords = highlightedPhrase.trim().split(/\s+/).filter(Boolean)
-  const suffixWords = suffixText.trim().split(/\s+/).filter(Boolean)
+  const suffixTrimmed = suffixText.trim()
+  const punctMatch = suffixTrimmed.match(/^([.,;:!?]+)\s*(.*)$/)
+  const leadingPunct = punctMatch ? punctMatch[1] : ''
+  const suffixWords = (punctMatch ? punctMatch[2] : suffixTrimmed)
+    .split(/\s+/)
+    .filter(Boolean)
   const totalWords = prefixWords.length + highlightWords.length + suffixWords.length
 
   useEffect(() => {
@@ -67,9 +72,13 @@ export function StatementBlock({
           })}
           {highlightWords.map((w, i) => {
             const idx = wordIdx++
+            const text =
+              i === highlightWords.length - 1 && leadingPunct
+                ? `${w}${leadingPunct}`
+                : w
             return (
               <React.Fragment key={`h-${i}`}>
-                <span className={`em${idx < litCount ? ' lit' : ''}`}>{w}</span>{' '}
+                <span className={`em${idx < litCount ? ' lit' : ''}`}>{text}</span>{' '}
               </React.Fragment>
             )
           })}

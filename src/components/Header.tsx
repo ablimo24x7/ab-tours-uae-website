@@ -100,13 +100,16 @@ export function Header({
             }
           >
             {(isSolid ? logoImage : logoWhiteImage || logoImage) ? (
-              <Image
-                src={(isSolid ? logoImage : logoWhiteImage || logoImage)!.url}
-                alt={(isSolid ? logoImage : logoWhiteImage || logoImage)!.alt || 'AB Tours UAE'}
-                width={360}
-                height={100}
-                style={{ height: '100px', width: 'auto', objectFit: 'contain' }}
-              />
+              <>
+                <Image
+                  src={(isSolid ? logoImage : logoWhiteImage || logoImage)!.url}
+                  alt={(isSolid ? logoImage : logoWhiteImage || logoImage)!.alt || 'AB Tours UAE'}
+                  width={360}
+                  height={100}
+                  style={{ height: '100px', width: 'auto', objectFit: 'contain' }}
+                />
+                {logoSubtext ? <small>{logoSubtext}</small> : null}
+              </>
             ) : (
               <>
                 <b>

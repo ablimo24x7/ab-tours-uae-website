@@ -1,6 +1,7 @@
+import { isPlaceholderText } from '@/lib/placeholder'
 import type { FAQGroupItem } from '../types'
 
-export const faqGroups: FAQGroupItem[] = [
+const rawFaqGroups: FAQGroupItem[] = [
   {
     groupKey: 'uae',
     groupTitle: 'UAE experiences',
@@ -56,3 +57,10 @@ export const faqGroups: FAQGroupItem[] = [
     ],
   },
 ]
+
+export const faqGroups: FAQGroupItem[] = rawFaqGroups
+  .map((g) => ({
+    ...g,
+    items: g.items.filter((item) => !isPlaceholderText(item.answer)),
+  }))
+  .filter((g) => g.items.length > 0)

@@ -45,5 +45,13 @@ if (process.env.RUN_FIX_IMAGES_ONCE === 'true') {
   })
 }
 
+if (process.env.RUN_FIX_CONTENT_ONCE === 'true') {
+  console.log('[build:vercel] Running fix-content-phase18 --allow-production...')
+  execSync('pnpm tsx scripts/fix-content-phase18.ts --allow-production', {
+    stdio: 'inherit',
+    env: migrationEnv,
+  })
+}
+
 console.log('[build:vercel] Running Next.js production build...')
 execSync('pnpm build', { stdio: 'inherit', env: process.env })

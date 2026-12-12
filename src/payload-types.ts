@@ -4313,7 +4313,7 @@ export interface Destination {
       }[]
     | null;
   /**
-   * Fact tile value (up to 40 characters).
+   * Shown as 'Sailing dates' on cruise pages. Not shown for other holiday styles.
    */
   bestSeason?: string | null;
   /**

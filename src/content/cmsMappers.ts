@@ -1,4 +1,5 @@
 import type { FAQItem, MediaAsset } from '@/components/types'
+import { isPlaceholderText } from '@/lib/placeholder'
 import type {
   Activity,
   Adventure,
@@ -120,9 +121,11 @@ function formatPriceLabel(price: PriceInfo): string {
 
 export function mapFaq(faq: number | Faq): FAQItem | null {
   if (!faq || typeof faq !== 'object') return null
+  const answer = lexicalToPlainText(faq.answer)
+  if (isPlaceholderText(answer)) return null
   return {
     question: faq.question,
-    answer: lexicalToPlainText(faq.answer),
+    answer,
   }
 }
 
@@ -472,11 +475,13 @@ export function mapFaqGroups(docs: Faq[]): FAQGroupItem[] {
     'B2B & corporate': { groupKey: 'b2b', groupTitle: 'B2B & corporate', items: [] },
   }
   for (const doc of docs) {
+    const answer = lexicalToPlainText(doc.answer)
+    if (isPlaceholderText(answer)) continue
     const bucket = groups[doc.group]
     if (bucket) {
       bucket.items.push({
         question: doc.question,
-        answer: lexicalToPlainText(doc.answer),
+        answer,
       })
     }
   }

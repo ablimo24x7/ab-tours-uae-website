@@ -12,6 +12,7 @@ import { Ornament } from '@/components/Ornament'
 import { PackageRows } from '@/components/PackageRows'
 import { PageHero } from '@/components/PageHero'
 import { PriceDisplay } from '@/components/PriceDisplay'
+import { PriceTagIcon } from '@/components/PriceTagIcon'
 import type {
   ActivityItem,
   AdventureItem,
@@ -78,7 +79,8 @@ export function EmirateTemplate({
     sc?.story?.heading || emirate.storyHeading || `${emirate.name}, our way`
   const adventuresHeading = sc?.adventures?.heading || `Thrills in ${emirate.name}`
   const activitiesHeading = sc?.dayTrips?.heading || `Activities in ${emirate.name}`
-  const packagesHeading = sc?.packages?.heading || `Packages including ${emirate.name}`
+  const packagesHeading =
+    sc?.packages?.heading || `UAE packages including ${emirate.name}`
   const ticketsHeading =
     sc?.tickets?.heading || `Attraction tickets in ${emirate.name}`
   const faqsHeading = sc?.faqs?.heading || `${emirate.name} — your questions`
@@ -182,16 +184,26 @@ export function EmirateTemplate({
                     </div>
                   </Link>
                   <span className="meta">
-                    {item.durationAndTransport ? `${item.durationAndTransport} · ` : ''}
-                    <PriceDisplay price={item.price} />
+                    {item.tag === 'Day trip'
+                      ? `${emirate.name}${item.durationAndTransport ? ` · ${item.durationAndTransport}` : ''}`
+                      : emirate.name}
                   </span>
                   <h3>
                     <Link href={item.href} style={{ textDecoration: 'none' }}>
                       {item.title}
                     </Link>
                   </h3>
-                  {item.shortDescription ? <p>{item.shortDescription}</p> : null}
+                  {item.tag === 'Day trip' && item.shortDescription ? (
+                    <p>{item.shortDescription}</p>
+                  ) : null}
+                  <p className="c7price">
+                    <PriceTagIcon />
+                    <PriceDisplay price={item.price} />
+                  </p>
                   <div className="actions">
+                    <Link className="link" href={item.href}>
+                      See details <ArrowIcon />
+                    </Link>
                     <button type="button" className="link" data-quote={item.quote}>
                       Request a quote <ArrowIcon />
                     </button>
@@ -207,6 +219,9 @@ export function EmirateTemplate({
           <div className="wrap">
             <div className="head rv">
               <h2>{packagesHeading}</h2>
+              <Link className="link" href="/uae-experiences/uae-packages">
+                All UAE packages <ArrowIcon />
+              </Link>
             </div>
             <PackageRows packages={packages.slice(0, 2)} />
           </div>
@@ -238,19 +253,22 @@ export function EmirateTemplate({
                         <span className="tag">Tickets</span>
                       </div>
                     </Link>
-                    <span className="meta">
-                      {ticket.price ? (
-                        <PriceDisplay price={ticket.price} />
-                      ) : (
-                        ticket.emirate
-                      )}
-                    </span>
+                    <span className="meta">{ticket.emirate || emirate.name}</span>
                     <h3>
                       <Link href={ticketHref} style={{ textDecoration: 'none' }}>
                         {ticket.title}
                       </Link>
                     </h3>
+                    <p className="c7price">
+                      <PriceTagIcon />
+                      <PriceDisplay
+                        price={ticket.price || { priceType: 'on_request' }}
+                      />
+                    </p>
                     <div className="actions">
+                      <Link className="link" href={ticketHref}>
+                        See details <ArrowIcon />
+                      </Link>
                       <button
                         type="button"
                         className="link"
@@ -291,32 +309,34 @@ export function EmirateTemplate({
             emirate.gettingThereDetails ||
             emirate.visaNoteDetails ||
             emirate.transfersDetails ? (
-              <div className="prose rv" style={{ marginTop: '48px' }}>
-                <h2>More about visiting {emirate.name}</h2>
-                {emirate.bestTimeDetails ? (
-                  <>
-                    <h3>Best time</h3>
-                    <p style={{ whiteSpace: 'pre-line' }}>{emirate.bestTimeDetails}</p>
-                  </>
-                ) : null}
-                {emirate.gettingThereDetails ? (
-                  <>
-                    <h3>Getting there</h3>
-                    <p style={{ whiteSpace: 'pre-line' }}>{emirate.gettingThereDetails}</p>
-                  </>
-                ) : null}
-                {emirate.visaNoteDetails ? (
-                  <>
-                    <h3>Visa</h3>
-                    <p style={{ whiteSpace: 'pre-line' }}>{emirate.visaNoteDetails}</p>
-                  </>
-                ) : null}
-                {emirate.transfersDetails ? (
-                  <>
-                    <h3>Transfers</h3>
-                    <p style={{ whiteSpace: 'pre-line' }}>{emirate.transfersDetails}</p>
-                  </>
-                ) : null}
+              <div className="c7more-about rv">
+                <h3>More about visiting {emirate.name}</h3>
+                <div className="c7cols">
+                  {emirate.bestTimeDetails ? (
+                    <div>
+                      <h4>Best time</h4>
+                      <p>{emirate.bestTimeDetails}</p>
+                    </div>
+                  ) : null}
+                  {emirate.gettingThereDetails ? (
+                    <div>
+                      <h4>Getting there</h4>
+                      <p>{emirate.gettingThereDetails}</p>
+                    </div>
+                  ) : null}
+                  {emirate.visaNoteDetails ? (
+                    <div>
+                      <h4>Visa</h4>
+                      <p>{emirate.visaNoteDetails}</p>
+                    </div>
+                  ) : null}
+                  {emirate.transfersDetails ? (
+                    <div>
+                      <h4>Transfers</h4>
+                      <p>{emirate.transfersDetails}</p>
+                    </div>
+                  ) : null}
+                </div>
               </div>
             ) : null}
           </div>

@@ -3,6 +3,8 @@ import Link from 'next/link'
 import React from 'react'
 import type { PackageItem } from '@/content/types'
 import { ArrowIcon } from './ArrowIcon'
+import { PriceDisplay } from './PriceDisplay'
+import { PriceTagIcon } from './PriceTagIcon'
 
 export function PackageRows({ packages }: { packages: PackageItem[] }) {
   return (
@@ -35,7 +37,13 @@ export function PackageRows({ packages }: { packages: PackageItem[] }) {
                 </React.Fragment>
               ))}
             </div>
-            <p style={{ color: '#3C4A66', marginBottom: '22px' }}>{pkg.intro}</p>
+            <p style={{ color: '#3C4A66', marginBottom: '14px' }}>{pkg.intro}</p>
+            {pkg.price ? (
+              <p className="c7price" style={{ marginBottom: '18px' }}>
+                <PriceTagIcon />
+                <PriceDisplay price={pkg.price} />
+              </p>
+            ) : null}
             <span className="link">
               See the itinerary <ArrowIcon />
             </span>

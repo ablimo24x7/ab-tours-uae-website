@@ -1,6 +1,7 @@
 import config from '@payload-config'
 import type { MetadataRoute } from 'next'
 import { getPayload } from 'payload'
+import { isPlaceholderText } from '@/lib/placeholder'
 import { buildCollectionUrl, buildPageUrl } from '@/lib/urlResolver'
 import { getSiteUrl } from '@/lib/siteUrl'
 
@@ -94,7 +95,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ['holidayStyles', holidayStyles.docs],
       ['b2bServices', b2bServices.docs],
       ['guides', guides.docs],
-      ['blogPosts', blogPosts.docs],
+      [
+        'blogPosts',
+        blogPosts.docs.filter(
+          (doc) =>
+            !isPlaceholderText(doc.title) && !isPlaceholderText(doc.summary),
+        ),
+      ],
     ]
 
     for (const [slug, docs] of routedGroups) {

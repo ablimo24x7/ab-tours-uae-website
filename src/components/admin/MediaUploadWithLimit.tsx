@@ -1,10 +1,16 @@
 'use client'
 
-import { toast, Upload } from '@payloadcms/ui'
+import { toast, Upload, useConfig, useDocumentInfo } from '@payloadcms/ui'
 import React from 'react'
 import { getMediaSizeError, MEDIA_SIZE_LIMITS } from '@/lib/mediaLimits'
 
-export function MediaUploadWithLimit(props: React.ComponentProps<typeof Upload>) {
+export function MediaUploadWithLimit(props: Partial<React.ComponentProps<typeof Upload>> = {}) {
+  const { getEntityConfig } = useConfig()
+  const { initialState } = useDocumentInfo()
+  const collectionSlug = props.collectionSlug || 'media'
+  const collectionConfig = getEntityConfig({ collectionSlug })
+  const uploadConfig = props.uploadConfig ?? collectionConfig?.upload
+
   const handleChangeCapture = (e: React.ChangeEvent<HTMLDivElement>) => {
     const target = e.target
     if (!(target instanceof HTMLInputElement) || target.type !== 'file') return
@@ -30,9 +36,16 @@ export function MediaUploadWithLimit(props: React.ComponentProps<typeof Upload>)
     }
   }
 
+  if (!uploadConfig) return null
+
   return (
     <div onChangeCapture={handleChangeCapture} onDropCapture={handleDropCapture}>
-      <Upload {...props} />
+      <Upload
+        {...props}
+        collectionSlug={collectionSlug}
+        initialState={props.initialState ?? initialState}
+        uploadConfig={uploadConfig}
+      />
       <p
         style={{
           marginTop: '6px',

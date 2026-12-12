@@ -1829,6 +1829,32 @@
   font-size: 15px;
 }
 
+.c7icons {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 0;
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #3c4a66;
+}
+
+.c7icons li {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.c7icons li::first-letter {
+  text-transform: uppercase;
+}
+
+.c7icons svg {
+  color: var(--green);
+  flex: none;
+}
+
 @media (max-width: 900px) {
   .facts.c7facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));

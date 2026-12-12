@@ -415,12 +415,17 @@ export default async function CatchAllPage({
   if (a === 'international-holidays' && b && c && segments.length === 3) {
     const match = await getDestinationForStyle(b, c, isDraft)
     if (match) {
+      const allStyleDestinations = await getDestinations({ styleSlug: b }, isDraft)
+      const moreDestinations = allStyleDestinations
+        .filter((d) => d.slug !== match.destination.slug)
+        .slice(0, 3)
       return (
         <>
           {defaultBreadcrumbLd}
           <DestinationDetailTemplate
             style={match.style}
             destination={match.destination}
+            moreDestinations={moreDestinations}
           />
         </>
       )

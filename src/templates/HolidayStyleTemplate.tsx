@@ -1,6 +1,4 @@
-import Image from 'next/image'
-import Link from 'next/link'
-import { ArrowIcon } from '@/components/ArrowIcon'
+import { DestinationCard } from '@/components/DestinationCard'
 import { EnquiryBand } from '@/components/EnquiryBand'
 import { FilterableListing } from '@/components/FilterableListing'
 import {
@@ -8,7 +6,6 @@ import {
   GeneralBlockRenderer,
 } from '@/components/GeneralBlockRenderer'
 import { PageHero } from '@/components/PageHero'
-import { PriceDisplay } from '@/components/PriceDisplay'
 import { buildDestinationFilters } from '@/lib/listingFilters'
 import type { DestinationItem, HolidayStyleItem } from '@/content/types'
 
@@ -63,47 +60,9 @@ export function HolidayStyleTemplate({
               items={destFilters.meta}
               showFilters={style.showFilters !== false}
             >
-              {destinations.map((dest) => {
-                const href = `/international-holidays/${style.slug}/${dest.slug}`
-                return (
-                  <div key={dest.slug} className="card rv">
-                    <Link href={href} style={{ display: 'contents' }}>
-                      <div className="ph wide" style={{ position: 'relative' }}>
-                        <Image
-                          src={dest.cardImage.url}
-                          alt={dest.cardImage.alt}
-                          fill
-                          sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 33vw"
-                          style={{ objectFit: 'cover' }}
-                        />
-                        <span className="tag">{style.title}</span>
-                      </div>
-                    </Link>
-                    <span className="meta">
-                      {dest.hasPrice && dest.price ? (
-                        <PriceDisplay price={dest.price} />
-                      ) : (
-                        style.cardNote || dest.cardNote
-                      )}
-                    </span>
-                    <h3>
-                      <Link href={href} style={{ textDecoration: 'none' }}>
-                        {dest.name}
-                      </Link>
-                    </h3>
-                    <p>{dest.shortDescription}</p>
-                    <div className="actions">
-                      <button
-                        type="button"
-                        className="link"
-                        data-quote={`${style.title}: ${dest.name}`}
-                      >
-                        Request a quote <ArrowIcon />
-                      </button>
-                    </div>
-                  </div>
-                )
-              })}
+              {destinations.map((dest) => (
+                <DestinationCard key={dest.slug} style={style} dest={dest} />
+              ))}
             </FilterableListing>
             <p className="rv" style={{ color: 'var(--muted)', marginTop: '40px' }}>
               {style.disclaimerNote}

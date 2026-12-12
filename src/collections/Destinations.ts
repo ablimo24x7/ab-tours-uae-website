@@ -104,9 +104,11 @@ export const Destinations: CollectionConfig = {
     {
       name: 'bestSeason',
       type: 'text',
+      label: 'Sailing dates (cruises only)',
       maxLength: 40,
       admin: {
-        description: 'Fact tile value (up to 40 characters).',
+        description:
+          "Shown as 'Sailing dates' on cruise pages. Not shown for other holiday styles.",
       },
     },
     {

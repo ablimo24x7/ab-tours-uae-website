@@ -190,15 +190,6 @@ export function buildDestinationFilters(items: DestinationItem[]): {
         ),
       ),
     },
-    {
-      key: 'season',
-      label: 'Best season',
-      options: uniqueOptions(
-        items.map((d) =>
-          d.bestSeason ? { value: toFilterValue(d.bestSeason), label: d.bestSeason } : null,
-        ),
-      ),
-    },
   ]
   const meta: FilterableItemMeta[] = items.map((d) => ({
     id: d.slug,
@@ -208,7 +199,6 @@ export function buildDestinationFilters(items: DestinationItem[]): {
     values: {
       region: d.region ? toFilterValue(d.region) : '',
       length: d.tripLength ? toFilterValue(d.tripLength) : '',
-      season: d.bestSeason ? toFilterValue(d.bestSeason) : '',
     },
   }))
   return { groups, meta }

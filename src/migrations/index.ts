@@ -17,6 +17,7 @@ import * as migration_20261205_064332_c7_content_options from './20261205_064332
 import * as migration_20261211_121819_phase15a_destinations_days_and_form_messages from './20261211_121819_phase15a_destinations_days_and_form_messages';
 import * as migration_20261212_134617_phase_20_adventure_outdoor_style from './20261212_134617_phase_20_adventure_outdoor_style';
 import * as migration_20261212_135844_phase_21_package_extra_stops from './20261212_135844_phase_21_package_extra_stops';
+import * as migration_20261212_141054_phase_22_per_collection_editorial_tables from './20261212_141054_phase_22_per_collection_editorial_tables';
 
 export const migrations = [
   {
@@ -112,6 +113,11 @@ export const migrations = [
   {
     up: migration_20261212_135844_phase_21_package_extra_stops.up,
     down: migration_20261212_135844_phase_21_package_extra_stops.down,
-    name: '20261212_135844_phase_21_package_extra_stops'
+    name: '20261212_135844_phase_21_package_extra_stops',
+  },
+  {
+    up: migration_20261212_141054_phase_22_per_collection_editorial_tables.up,
+    down: migration_20261212_141054_phase_22_per_collection_editorial_tables.down,
+    name: '20261212_141054_phase_22_per_collection_editorial_tables'
   },
 ];

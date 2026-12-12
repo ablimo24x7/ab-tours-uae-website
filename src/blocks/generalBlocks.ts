@@ -164,7 +164,7 @@ export const PackageRowsBlockConfig: Block = {
 
 export const EditorialTextImageBlockConfig: Block = {
   slug: 'editorialTextImage',
-  dbName: 'ed_txt_img',
+  dbName: ({ tableName }) => `${tableName ?? 'shared'}_eti`,
   labels: { singular: 'Editorial Text & Image', plural: 'Editorial Text & Images' },
   fields: [
     blockSettingsField(),

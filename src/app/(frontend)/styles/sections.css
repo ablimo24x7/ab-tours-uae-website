@@ -1793,7 +1793,7 @@
   border-right: 0;
 }
 
-.facts span {
+.facts > div > span {
   display: block;
   font-size: 12px;
   letter-spacing: 0.16em;

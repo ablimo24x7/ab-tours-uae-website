@@ -50,3 +50,10 @@
 
 ## Known gaps
 - **Screenshots:** Chrome remote debugging (`DevToolsActivePort` at `C:\Users\anees\AppData\Local\Google\Chrome\User Data\DevToolsActivePort`) was not active in this environment, so browser screenshots could not be captured; please inspect the rendered pages at 1440 px and 375 px on `http://localhost:3000`.
+
+## Phase 17 Fix (`17-fix` — `.facts > div > span`)
+- Changed `.facts span` to `.facts > div > span` in `src/app/(frontend)/styles/sections.css` (line 1796; no `.facts span` rule existed in `@media (max-width: 760px)`).
+- Verified `pnpm lint` (passed, 0 errors) and `pnpm typecheck` (passed).
+- Verified on `http://localhost:3000`:
+  - `/uae-experiences/attraction-tickets/dubai-frame` → HTTP 200, Price tile renders `<span class="price-from">From</span> <span class="price-amount">AED 50</span> <span class="price-unit">per person</span>` inline inside `<b>` (20 px Instrument Serif) while tile labels (`EMIRATE`, `PRICE`) keep `.facts > div > span` styling.
+  - `/international-holidays/midrange-packages/midrange-packages-t-rkiye-istanbul-cappadocia` → HTTP 200, Price tile renders `<span class="price-from">From</span> <span class="price-amount">AED 2,400</span> <span class="price-unit">per person</span>` inline inside `<b>`.

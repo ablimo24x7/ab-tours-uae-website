@@ -128,9 +128,13 @@ export const HOLIDAY_DESTINATION_IMAGES: Record<string, string> = {
   'budget-packages-georgia-tbilisi-gudauri': 'tbilisi-murrrphoto-buildings-5969549.jpg',
   'budget-packages-sri-lanka-colombo-kandy': 'kandy-lin2015-tea-7331591.jpg',
   'budget-packages-azerbaijan-baku': 'Baku-ghazalehtaeb-baku-3513392_1920.jpg',
-  // Easy Visa Destinations (2 with client files; 4 without client files keep current)
+  // Easy Visa Destinations (6: 2 dedicated client files + 4 reusing budget photos)
   'easy-visa-destinations-thailand-bangkok-pattaya': 'analogicus-thailand-7997042_1920.jpg',
   'easy-visa-destinations-sri-lanka-kandy-bentota': 'kandy sri lanka-musthaqsms-temple-204803_pixabay.jpg',
+  'easy-visa-destinations-almaty-kazakhstan': 'almaty-tom_aaa-kazakhstan-2726987_1920.jpg',
+  'easy-visa-destinations-armenia-yerevan': 'yerevan-ivanovatsvetelina-armenia-5021630_1920.jpg',
+  'easy-visa-destinations-azerbaijan-baku': 'Baku-ghazalehtaeb-baku-3513392_1920.jpg',
+  'easy-visa-destinations-georgia-tbilisi-gudauri': 'tbilisi-murrrphoto-buildings-5969549.jpg',
 }
 
 async function fetchLiveCollection<T>(baseUrl: string, collection: string): Promise<T[]> {

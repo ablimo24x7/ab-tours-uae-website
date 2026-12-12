@@ -503,16 +503,43 @@ export async function getBlogPost(
 
 export async function getFAQGroups(isDraft = false): Promise<FAQGroupItem[]> {
   const payload = await getPayload({ config })
-  const res = await payload.find({
-    collection: 'faqs',
-    where: publishedWhere(isDraft),
-    sort: 'sortOrder',
-    limit: 200,
-    depth: 1,
-    draft: isDraft,
-    overrideAccess: true,
-  })
-  return mapFaqGroups(res.docs)
+  const linkedCollections = ['emirates', 'packages', 'tickets', 'activities', 'dayTrips'] as const
+  const [res, ...linkedResults] = await Promise.all([
+    payload.find({
+      collection: 'faqs',
+      where: publishedWhere(isDraft),
+      sort: 'sortOrder',
+      limit: 200,
+      depth: 1,
+      draft: isDraft,
+      overrideAccess: true,
+    }),
+    ...linkedCollections.map((collection) =>
+      payload.find({
+        collection,
+        limit: 500,
+        depth: 0,
+        draft: isDraft,
+        select: { faqs: true },
+        overrideAccess: true,
+      }),
+    ),
+  ])
+
+  const linkedFaqIds = new Set<string>()
+  for (const result of linkedResults) {
+    for (const doc of result.docs) {
+      const faqs = (doc as { faqs?: Array<number | string | { id: number | string }> }).faqs
+      if (!Array.isArray(faqs)) continue
+      for (const item of faqs) {
+        const id = typeof item === 'object' && item !== null ? item.id : item
+        if (id !== undefined && id !== null) linkedFaqIds.add(String(id))
+      }
+    }
+  }
+
+  const generalDocs = res.docs.filter((doc) => !linkedFaqIds.has(String(doc.id)))
+  return mapFaqGroups(generalDocs)
 }
 
 export async function getPartners(isDraft = false): Promise<PartnerItem[]> {

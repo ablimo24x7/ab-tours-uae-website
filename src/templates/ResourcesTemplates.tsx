@@ -294,17 +294,24 @@ export function FAQsTemplate({ groups }: { groups: FAQGroupItem[] }) {
       />
       <section className="pad-s">
         <div className="wrap faq">
-          {groups.map((group) => (
-            <React.Fragment key={group.groupKey}>
-              <h3>{group.groupTitle}</h3>
-              {group.items.map((item) => (
-                <details key={item.question}>
-                  <summary>{item.question}</summary>
-                  <p>{item.answer}</p>
-                </details>
-              ))}
-            </React.Fragment>
-          ))}
+          {groups.length === 0 ? (
+            <p>
+              Answers to common questions are coming soon. Have a question now?{' '}
+              <Link href="/contact">Contact us</Link>
+            </p>
+          ) : (
+            groups.map((group) => (
+              <React.Fragment key={group.groupKey}>
+                <h3>{group.groupTitle}</h3>
+                {group.items.map((item) => (
+                  <details key={item.question}>
+                    <summary>{item.question}</summary>
+                    <p>{item.answer}</p>
+                  </details>
+                ))}
+              </React.Fragment>
+            ))
+          )}
         </div>
       </section>
     </>

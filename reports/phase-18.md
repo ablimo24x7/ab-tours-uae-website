@@ -46,7 +46,7 @@ Completed all Part A (frontend/CMS filtering, rendering, and C7 Emirate layout) 
     2. `heritage-trails-of-the-emirates` `route` is a relationship to `emirates`, and there is no `"Al Ain"` document in the `emirates` collection (only the 7 emirates). Logged in the script output.
 - **B2 (Emirate Pages):** Updates FAQ 3 and `enquiryBand.intro` across all 7 emirate pages (`dubai`, `abu-dhabi`, `sharjah`, `ras-al-khaimah`, `fujairah`, `umm-al-quwain`, `ajman`), plus the Fujairah `story` text.
 - **B3 (Company Profile):** The CMS `pages` document `company-profile` (`id: 11`) has `layout: ['pageHero', 'keyFacts', 'partnersStrip', 'linkCards']`, which overrides `AboutTemplates.tsx`. The script inserts an `editorialTextImage` (`"Who we are"`) block after `pageHero`.
-- **B4 (Holiday Destination Images):** Compressed 49 matched holiday images (`< 791 KB` each, max `2000 px` wide, JPEG `q=80`) into `scripts/assets/holidays/`. Across the 53 holiday destinations checked, 49 are matched for replacement and 4 `easy-visa-destinations` (`almaty-kazakhstan`, `armenia-yerevan`, `azerbaijan-baku`, `georgia-tbilisi-gudauri`) have no client file and are skipped.
+- **B4 (Holiday Destination Images):** Compressed 49 matched holiday images (`< 791 KB` each, max `2000 px` wide, JPEG `q=80`) into `scripts/assets/holidays/`. Across the 53 holiday destinations, all 53 are updated: 49 use dedicated client photos and the 4 `easy-visa-destinations` (`almaty-kazakhstan`, `armenia-yerevan`, `azerbaijan-baku`, `georgia-tbilisi-gudauri`) reuse the same compressed client media items already uploaded for their `budget-packages-*` counterparts (no duplicate uploads).
 
 ### `--live-api` Dry-Run Output
 
@@ -126,12 +126,18 @@ Completed all Part A (frontend/CMS filtering, rendering, and C7 Emirate layout) 
 [B4] [dry-run] REPLACE budget-packages-azerbaijan-baku: "unsplash-1596306499300-0b7b1689b9f6-900.jpg" -> "Baku-ghazalehtaeb-baku-3513392_1920.jpg"
 [B4] [dry-run] REPLACE easy-visa-destinations-thailand-bangkok-pattaya: "unsplash-1519451241324-20b4ea2c4220-900.jpg" -> "analogicus-thailand-7997042_1920.jpg"
 [B4] [dry-run] REPLACE easy-visa-destinations-sri-lanka-kandy-bentota: "unsplash-1573843981267-be1999ff37cd-900.jpg" -> "kandy sri lanka-musthaqsms-temple-204803_pixabay.jpg"
-[B4] SKIP easy-visa-destinations-almaty-kazakhstan: no client file (kept "unsplash-1527668752968-14dc70a27c95-900.jpg")
-[B4] SKIP easy-visa-destinations-armenia-yerevan: no client file (kept "unsplash-1527668752968-14dc70a27c95-900.jpg")
-[B4] SKIP easy-visa-destinations-azerbaijan-baku: no client file (kept "unsplash-1596306499300-0b7b1689b9f6-900.jpg")
-[B4] SKIP easy-visa-destinations-georgia-tbilisi-gudauri: no client file (kept "unsplash-1565008576549-57569a49371d-900.jpg")
-[fix-content-phase18] Done (dryRun=true). holidayUpdated=49 holidaySkipped=4
+[B4] [dry-run] REPLACE easy-visa-destinations-almaty-kazakhstan: "unsplash-1527668752968-14dc70a27c95-900.jpg" -> "almaty-tom_aaa-kazakhstan-2726987_1920.jpg"
+[B4] [dry-run] REPLACE easy-visa-destinations-armenia-yerevan: "unsplash-1527668752968-14dc70a27c95-900.jpg" -> "yerevan-ivanovatsvetelina-armenia-5021630_1920.jpg"
+[B4] [dry-run] REPLACE easy-visa-destinations-azerbaijan-baku: "unsplash-1596306499300-0b7b1689b9f6-900.jpg" -> "Baku-ghazalehtaeb-baku-3513392_1920.jpg"
+[B4] [dry-run] REPLACE easy-visa-destinations-georgia-tbilisi-gudauri: "unsplash-1565008576549-57569a49371d-900.jpg" -> "tbilisi-murrrphoto-buildings-5969549.jpg"
+[fix-content-phase18] Done (dryRun=true). holidayUpdated=53 holidaySkipped=0
 ```
+
+---
+
+## 18-fix Updates
+1. **FAQs page shows only general questions:** Updated `getFAQGroups` in `src/content/index.ts` to query `faqs` IDs linked from `emirates`, `packages`, `tickets`, `activities`, and `dayTrips` (`depth: 0`, `select: { faqs: true }`) and exclude them from `/resources/faqs` (while still filtering placeholder answers). Updated `GeneralBlockRenderer.tsx` (`case 'faqGroups'`) and `FAQsTemplate` (`src/templates/ResourcesTemplates.tsx`) to render `"Answers to common questions are coming soon. Have a question now? Contact us"` with a `/contact` link when no general questions remain. Page-level FAQs continue to render on their own pages.
+2. **Easy-visa holiday photos:** Added `easy-visa-destinations-almaty-kazakhstan`, `easy-visa-destinations-armenia-yerevan`, `easy-visa-destinations-azerbaijan-baku`, and `easy-visa-destinations-georgia-tbilisi-gudauri` to `HOLIDAY_DESTINATION_IMAGES` in `scripts/fix-content-phase18.ts`, pointing to the same filenames as their `budget-packages-*` counterparts so `ensureLocalImage` reuses the same media items by `filename`.
 
 ---
 
@@ -140,7 +146,7 @@ Completed all Part A (frontend/CMS filtering, rendering, and C7 Emirate layout) 
 - `pnpm lint`: passed (0 errors, 0 warnings).
 - `pnpm typecheck`: passed (`tsc --noEmit`).
 - `git diff --stat src/migrations`: empty (no schema/migration changes).
-- `pnpm tsx scripts/fix-content-phase18.ts --live-api`: passed (`holidayUpdated=49 holidaySkipped=4`).
+- `pnpm tsx scripts/fix-content-phase18.ts --live-api`: passed (`holidayUpdated=53 holidaySkipped=0`).
 - `http://localhost:3000` checks:
   - `/`, `/resources/faqs`, `/resources/blog`, `/uae-experiences/day-trips/hatta-mountains`, `/uae-experiences/dubai` all returned HTTP 200.
   - Confirmed `placeholder=false`, `doubleLicence=false`, `logoUAE=true`, homepage `local experts,` = `true`, and Dubai C7 checks (`c7price`, `SeeDetails`, `AllPackages`, `c7moreAbout`, `c7cols`) all `true`.

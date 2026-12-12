@@ -67,6 +67,7 @@ export const Packages: CollectionConfig = {
         { label: 'Shopping', value: 'Shopping' },
         { label: 'Desert', value: 'Desert' },
         { label: 'Adventure', value: 'Adventure' },
+        { label: 'Adventure · Outdoor', value: 'Adventure · Outdoor' },
       ],
     },
     {

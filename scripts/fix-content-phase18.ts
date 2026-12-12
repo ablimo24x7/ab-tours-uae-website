@@ -414,9 +414,19 @@ async function run() {
     }
 
     if (pkg.slug === 'adrenaline-emirates' || pkg.slug === 'adrenaline-northern-emirates') {
-      console.log(
-        `[B1] ${pkg.slug} style: "${pkg.style}" -> "Adventure · Outdoor" (NOTE: requires enum_packages_style migration if not yet in schema)`,
-      )
+      if (pkg.style === 'Adventure · Outdoor') {
+        console.log(`[B1] SKIP ${pkg.slug} style: already "Adventure · Outdoor"`)
+      } else {
+        console.log(`[B1] ${pkg.slug} style: "${pkg.style}" -> "Adventure · Outdoor"`)
+        if (!dryRun && payload) {
+          await payload.update({
+            collection: 'packages',
+            id: pkg.id,
+            data: { style: 'Adventure · Outdoor' },
+            overrideAccess: true,
+          })
+        }
+      }
     }
 
     const targetFaqs = PACKAGE_FAQS[pkg.slug]

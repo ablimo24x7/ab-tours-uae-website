@@ -2846,7 +2846,15 @@ export interface Package {
    */
   slug: string;
   days: number;
-  style: 'Culture' | 'Culture · Heritage' | 'Family' | 'Family · Couples' | 'Shopping' | 'Desert' | 'Adventure';
+  style:
+    | 'Culture'
+    | 'Culture · Heritage'
+    | 'Family'
+    | 'Family · Couples'
+    | 'Shopping'
+    | 'Desert'
+    | 'Adventure'
+    | 'Adventure · Outdoor';
   /**
    * Emirates in order.
    */
